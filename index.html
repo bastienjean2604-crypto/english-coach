@@ -1863,6 +1863,15 @@
       cursor: pointer;
       flex-shrink: 0;
     }
+
+    .prepa-q-blurred {
+      filter: blur(7px);
+      -webkit-filter: blur(7px);
+      user-select: none;
+      -webkit-user-select: none;
+      opacity: 0.72;
+      transition: filter 0.2s ease, opacity 0.2s ease;
+    }
   </style>
 </head>
 <body>
@@ -2471,11 +2480,15 @@
 
         <!-- BOÎTE DE LA QUESTION ACTIVE & ACTIONS -->
         <div id="prepa-active-prompt-card" class="kholle-next-box" style="margin-top:14px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px;">
             <span id="prepa-prompt-label" class="prompt-label" style="color:var(--primary);margin:0;">🎯 Question du colleur :</span>
-            <button id="btn-prepa-play-current" type="button" class="tool-btn" style="color:var(--primary);font-size:12px;background:var(--surface);" title="Écouter avec la voix Studio">🔊 Écouter la question</button>
+            <div style="display:flex;align-items:center;gap:6px;">
+              <button id="btn-prepa-play-current" type="button" class="tool-btn" style="color:var(--primary);font-size:12px;background:var(--surface);" title="Écouter avec la voix Studio">🔊 Écouter</button>
+              <button id="btn-prepa-toggle-eye" type="button" class="tool-btn" style="font-size:12px;background:var(--surface);" title="Déflouter / flouter le texte si besoin">👁️</button>
+            </div>
           </div>
-          <h2 id="prepa-question-text" class="sentence-display" style="font-size:17px;margin:6px 0 12px 0;"></h2>
+          <h2 id="prepa-question-text" class="sentence-display prepa-q-blurred" style="font-size:17px;margin:6px 0 4px 0;"></h2>
+          <div id="prepa-blur-hint" style="font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:10px;">🎧 Écoute la question du colleur sans lire — appuie sur 👁️ seulement si c'est trop dur.</div>
 
           <div class="kholle-action-bar">
             <button id="btn-prepa-record" type="button" class="btn btn-primary" style="font-size:15px;box-shadow:var(--shadow-sm);">
@@ -4812,6 +4825,27 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
     // ==================== KHÔLLE INTERACTIVE TYPE CPGE (DISCUSSION & RELANCES) ====================
     const MAX_PREPA_ROUNDS = 4;
 
+    function syncPrepaBlurUI() {
+      const revealed = !!(state.prepaSession && state.prepaSession.questionRevealed);
+      const qEl = $("prepa-question-text");
+      const eyeBtn = $("btn-prepa-toggle-eye");
+      const hintEl = $("prepa-blur-hint");
+      if (qEl) qEl.classList.toggle("prepa-q-blurred", !revealed);
+      if (eyeBtn) eyeBtn.textContent = revealed ? "🙈 Flouter" : "👁️";
+      if (hintEl) hintEl.classList.toggle("hidden", revealed);
+
+      const modTxt = $("modal-prepa-text");
+      const modEye = $("btn-modal-prepa-eye");
+      if (modTxt) modTxt.classList.toggle("prepa-q-blurred", !revealed);
+      if (modEye) modEye.textContent = revealed ? "🙈 Flouter" : "👁️";
+    }
+
+    function togglePrepaBlur() {
+      if (!state.prepaSession) return;
+      state.prepaSession.questionRevealed = !state.prepaSession.questionRevealed;
+      syncPrepaBlurUI();
+    }
+
     function renderPrepaSessionUI() {
       const session = state.prepaSession;
       if (!session) return;
@@ -4939,6 +4973,7 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
           ? `🎯 Sujet de khôlle d'ouverture (1/${MAX_PREPA_ROUNDS}) :`
           : `🎯 Relance du colleur (Question ${turnNum}/${MAX_PREPA_ROUNDS}) :`;
         $("prepa-question-text").textContent = session.currentQuestion;
+        syncPrepaBlurUI();
         $("btn-prepa-record-label").textContent = isFirst
           ? `Répondre au colleur (1/${MAX_PREPA_ROUNDS})`
           : `Répondre à cette question (${turnNum}/${MAX_PREPA_ROUNDS})`;
@@ -5127,8 +5162,12 @@ Retourne l'objet JSON :
           };
           session.pendingHookGoal = goalFallbacks[currentRoundNum] || "";
         }
+        session.questionRevealed = false;
         saveState();
         renderPrepaSessionUI();
+        if (session.currentQuestion) {
+          speakText(session.currentQuestion, state.prepaLang === "en" ? state.accent : "fr-FR", 0.95);
+        }
 
         // Scroll doux vers la nouvelle question de relance
         setTimeout(() => {
@@ -5427,6 +5466,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         topic: item.theme,
         rounds: [],
         currentQuestion: state.prepaLang === "en" ? item.questionEn : item.questionFr,
+        questionRevealed: false,
         pendingHookGoal: "",
         status: "ongoing",
         finalReport: null
@@ -7897,11 +7937,28 @@ ${errs}`;
         syncListenPlayerUI();
       } else {
         const turn = state.prepaSession ? Math.min(state.prepaSession.rounds.length + 1, MAX_PREPA_ROUNDS) : 1;
-        $("modal-title").textContent = `🎓 Khôlle Prépa (Tour ${turn} / ${MAX_PREPA_ROUNDS})`;
-        $("modal-sub").textContent = "Exprimez et argumentez vos idées en 2 ou 3 phrases";
-        $("modal-prompt").textContent = state.prepaSession
+        const qText = state.prepaSession
           ? state.prepaSession.currentQuestion
           : (state.currentPrepa ? (state.prepaLang === "en" ? state.currentPrepa.questionEn : state.currentPrepa.questionFr) : "");
+        $("modal-title").textContent = `🎓 Khôlle Prépa (Tour ${turn} / ${MAX_PREPA_ROUNDS})`;
+        $("modal-sub").textContent = "Écoutez la question et répondez à l'oral (👁️ pour déflouter si besoin)";
+        $("modal-prompt").innerHTML = `
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+              <span style="font-size:11.5px;font-weight:800;color:var(--text-muted);">🎧 Question du colleur :</span>
+              <div style="display:flex;gap:6px;">
+                <button id="btn-modal-prepa-play" type="button" class="tool-btn" style="font-size:12px;">🔊 Écouter</button>
+                <button id="btn-modal-prepa-eye" type="button" class="tool-btn" style="font-size:12px;">👁️</button>
+              </div>
+            </div>
+            <div id="modal-prepa-text" style="font-size:14px;font-weight:700;line-height:1.45;"></div>
+          </div>`;
+        $("modal-prepa-text").textContent = qText;
+        $("btn-modal-prepa-play").addEventListener("click", () => {
+          if (qText) speakText(qText, state.prepaLang === "en" ? state.accent : "fr-FR", 0.95);
+        });
+        $("btn-modal-prepa-eye").addEventListener("click", togglePrepaBlur);
+        syncPrepaBlurUI();
       }
       $("record-modal").classList.remove("hidden");
       syncBodyModalLock();
@@ -8370,6 +8427,7 @@ ${errs}`;
           speakText(state.prepaSession.currentQuestion, state.prepaLang === "en" ? state.accent : "fr-FR", 0.95);
         }
       });
+      $("btn-prepa-toggle-eye").addEventListener("click", togglePrepaBlur);
 
       $("btn-prepa-finish-early").addEventListener("click", concludePrepaSession);
 
