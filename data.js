@@ -27007,3 +27007,635 @@ window.EC_DRILL_BANK = [
     "rule": "'work' / 'fieldwork' / 'knowledge' / 'research' sont tous indénombrables -> singulier sans -s ('fieldwork')."
   }
 ];
+window.EC_LONG_LISTEN = [
+  {
+    "id": "ll-a2-1",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Vie quotidienne",
+    "en": "Every Sunday morning, I wake up a bit later and walk to the neighborhood bakery for fresh bread. After breakfast, I usually clean my apartment and prepare simple meals for the next three workdays. Around noon, I call my parents to share news about the week and ask how they are doing. In the afternoon, I meet two friends at the park if the weather is sunny and warm. Doing all these small tasks calmly helps me start Monday feeling organized and ready.",
+    "fr": "Chaque dimanche matin, je me réveille un peu plus tard et je marche jusqu'à la boulangerie du quartier pour acheter du pain frais. Après le petit-déjeuner, je nettoie généralement mon appartement et prépare des repas simples pour les trois jours de travail suivants. Vers midi, j'appelle mes parents pour échanger des nouvelles de la semaine. L'après-midi, je retrouve deux amis au parc s'il fait beau et doux. Faire toutes ces petites tâches calmement m'aide à commencer le lundi organisé et prêt.",
+    "grammarTitle": "Flux continu A2 (Habitudes & Gérondif sujet)",
+    "grammarNote": "Repérez les marqueurs de temps ('Every Sunday', 'After breakfast', 'Around noon', 'In the afternoon').",
+    "vocab": [
+      [
+        "neighborhood bakery",
+        "boulangerie de quartier"
+      ],
+      [
+        "workdays",
+        "jours de travail"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-2",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Voyage",
+    "en": "Last summer, my cousin and I took a night train from Paris to Vienna instead of flying. At first, we were worried that the train might be noisy, so we brought earplugs and a small pillow. However, the trip turned out to be very comfortable, and we slept for almost seven hours. When we woke up early in the morning, we saw green hills and small villages through the window. Best of all, we arrived right in the city center without waiting at an airport.",
+    "fr": "L'été dernier, mon cousin et moi avons pris un train de nuit de Paris à Vienne au lieu de prendre l'avion. Au début, nous craignions que le train soit bruyant, donc nous avions pris des bouchons d'oreille et un petit oreiller. Cependant, le voyage s'est révélé très confortable et nous avons dormi presque sept heures. Au réveil tôt le matin, nous avons vu des collines vertes et de petits villages par la fenêtre. Le mieux, c'est que nous sommes arrivés en plein centre-ville sans attendre à l'aéroport.",
+    "grammarTitle": "Récit au Past Simple & instead of + V-ing",
+    "grammarNote": "Suivez la chronologie : 'At first' -> 'However' -> 'When we woke up' -> 'Best of all'.",
+    "vocab": [
+      [
+        "instead of flying",
+        "au lieu de prendre l'avion"
+      ],
+      [
+        "turned out to be",
+        "s'est révélé être"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-3",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Loisirs & Culture",
+    "en": "Two years ago, I decided to learn how to play the guitar because I wanted a screen-free hobby. During the first month, my fingers hurt a lot and every simple chord sounded terrible. Instead of giving up, I practiced for fifteen minutes every single evening right after dinner. Gradually, my left hand became faster and I learned three songs by heart. Today, playing music with my friends on Friday nights is my favorite way to relax.",
+    "fr": "Il y a deux ans, j'ai décidé d'apprendre à jouer de la guitare parce que je voulais un loisir sans écran. Pendant le premier mois, j'avais très mal aux doigts et chaque accord simple sonnait mal. Au lieu d'abandonner, je me suis entraîné quinze minutes chaque soir juste après le dîner. Peu à peu, ma main gauche est devenue plus rapide et j'ai appris trois chansons par cœur. Aujourd'hui, jouer de la musique avec mes amis le vendredi soir est mon moyen préféré de me détendre.",
+    "grammarTitle": "Passé simple régulier/irrégulier & Gérondif",
+    "grammarNote": "'decided to learn', 'instead of giving up', 'playing music... is'.",
+    "vocab": [
+      [
+        "screen-free hobby",
+        "loisir sans écran"
+      ],
+      [
+        "give up",
+        "abandonner"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-4",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Restaurant & Alimentation",
+    "en": "On Saturday mornings, our family loves shopping at the open-air market near the river instead of going to a supermarket. The prices are sometimes a little higher, but the vegetables always taste much fresher. My father buys crusty bread and local cheese from a farmer who wakes up at four o'clock. Meanwhile, I usually pick ripe strawberries or apples and carry the heavy canvas bags back home. Afterward, we cook a big lunch together and eat slowly on the balcony.",
+    "fr": "Le samedi matin, notre famille adore faire ses courses au marché en plein air près de la rivière plutôt qu'au supermarché. Les prix sont parfois un peu plus élevés, mais les légumes ont toujours meilleur goût. Mon père achète du pain croustillant et du fromage local à un fermier qui se lève à quatre heures. Pendant ce temps, je choisis souvent des fraises ou des pommes mûres et je porte les sacs lourds à la maison. Ensuite, nous cuisinons un grand déjeuner ensemble sur le balcon.",
+    "grammarTitle": "Présent simple, comparatifs & Meanwhile",
+    "grammarNote": "Attention aux indénombrables/accords : 'bread', 'cheese', 'prices are higher'.",
+    "vocab": [
+      [
+        "open-air market",
+        "marché en plein air"
+      ],
+      [
+        "meanwhile",
+        "pendant ce temps"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-5",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Travail & Entreprise",
+    "en": "Last month, my older sister started her very first job at a small architecture studio in Lyon. On her first day, she felt quite nervous because she did not know anyone in the office yet. Fortunately, her manager introduced her to the whole team and explained each project patiently. She quickly learned how to organize client files and prepare clean drawings before every meeting. Now she says that feeling useful at work gives her a lot of confidence.",
+    "fr": "Le mois dernier, ma sœur aînée a commencé son tout premier emploi dans un petit cabinet d'architecture à Lyon. Le premier jour, elle était assez stressée car elle ne connaissait encore personne au bureau. Heureusement, sa responsable l'a présentée à toute l'équipe et lui a expliqué chaque projet avec patience. Elle a vite appris à classer les dossiers clients et à préparer des plans propres avant chaque réunion. Maintenant elle dit que se sentir utile au travail lui donne beaucoup de confiance.",
+    "grammarTitle": "Récit au passé ('felt', 'did not know') & 'how to + BV'",
+    "grammarNote": "Remarquez l'enchaînement : contexte ('Last month') -> émotion -> aide -> progrès -> bilan.",
+    "vocab": [
+      [
+        "quite nervous",
+        "assez stressée"
+      ],
+      [
+        "confidence",
+        "confiance"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-6",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Voyage",
+    "en": "When I visited Edinburgh in October, the weather changed three times in a single afternoon. I left my hotel under a bright blue sky, so I foolishly kept my umbrella inside my backpack. Twenty minutes later, dark clouds covered the castle and heavy rain started falling on the stone streets. I ran into a cozy café near the museum and ordered a hot cup of tea with lemon cake. By the time I finished my cake, the sun came back out and a bright rainbow appeared over the hills.",
+    "fr": "Quand j'ai visité Édimbourg en octobre, la météo a changé trois fois en un seul après-midi. J'ai quitté mon hôtel sous un ciel bleu vif, alors j'ai bêtement laissé mon parapluie dans mon sac à dos. Vingt minutes plus tard, des nuages sombres ont recouvert le château et une forte pluie s'est mise à tomber dans les rues pavées. J'ai couru dans un café chaleureux près du musée pour commander un thé chaud avec un gâteau au citron. Quand j'ai fini mon gâteau, le soleil est revenu et un bel arc-en-ciel est apparu.",
+    "grammarTitle": "Prétérit irrégulier & météo ('the weather')",
+    "grammarNote": "'left', 'kept', 'ran', 'came' : notez les verbes irréguliers et 'weather' toujours singulier.",
+    "vocab": [
+      [
+        "backpack",
+        "sac à dos"
+      ],
+      [
+        "rainbow",
+        "arc-en-ciel"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-7",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Vie quotidienne",
+    "en": "Since September, I have tried to stop checking my phone during the last hour before sleeping. At the beginning, it felt strange because I was used to watching short videos in bed every night. So I bought a cheap alarm clock and started leaving my phone on the kitchen table overnight. Within two weeks, I began falling asleep much faster and waking up with a clearer mind. Reading fifteen pages of a real paper book instead has completely changed my evenings.",
+    "fr": "Depuis septembre, j'essaie d'arrêter de regarder mon téléphone pendant la dernière heure avant de dormir. Au début, cela faisait bizarre car j'avais l'habitude de regarder de courtes vidéos au lit chaque soir. J'ai donc acheté un réveil simple et commencé à laisser mon téléphone sur la table de la cuisine la nuit. En deux semaines, j'ai commencé à m'endormir bien plus vite et à me réveiller l'esprit plus clair. Lire quinze pages d'un vrai livre papier à la place a complètement changé mes soirées.",
+    "grammarTitle": "Habitudes & Gérondif ('stop checking', 'was used to watching')",
+    "grammarNote": "Attention : 'stop + V-ing' (= cesser une habitude), 'was used to + V-ing' (= être habitué à).",
+    "vocab": [
+      [
+        "alarm clock",
+        "réveil"
+      ],
+      [
+        "overnight",
+        "toute la nuit"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-8",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Opinions & Société",
+    "en": "Many cities across France are creating shared community gardens between apartment buildings. Neighbors who barely knew each other's names now meet on weekends to plant tomatoes and water flowers. Elderly residents often share practical gardening advice with young couples and children from nearby schools. Besides growing healthy food, these small green spaces make noisy streets feel calmer and friendlier. Everyone agrees that taking care of a garden together brings people closer.",
+    "fr": "De nombreuses villes en France créent des jardins partagés entre les immeubles d'habitation. Des voisins qui connaissaient à peine leurs noms se retrouvent le week-end pour planter des tomates et arroser les fleurs. Les habitants âgés partagent souvent des conseils pratiques avec les jeunes couples et les enfants des écoles voisines. En plus de faire pousser des aliments sains, ces petits espaces verts rendent les rues bruyantes plus calmes et conviviales. Tout le monde s'accorde à dire que s'occuper d'un jardin ensemble rapproche les gens.",
+    "grammarTitle": "Present Continuous, 'advice' indénombrable & 'Everyone agrees'",
+    "grammarNote": "'advice' reste toujours singulier, et 'Everyone' prend toujours -s au verbe ('agrees').",
+    "vocab": [
+      [
+        "shared gardens",
+        "jardins partagés"
+      ],
+      [
+        "advice",
+        "des conseils (sg)"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-9",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Vie quotidienne",
+    "en": "Yesterday evening, I locked myself out of my apartment because I forgot my keys on the hallway table. Unfortunately, my roommate was away visiting her family in Nantes until Sunday night. I had to wait outside in the cold for almost an hour until the building caretaker arrived with a spare key. While waiting on the stairs, a kind neighbor brought me a warm cup of coffee and let me charge my dead phone. Now I always check my coat pocket twice before pulling the front door shut.",
+    "fr": "Hier soir, je me suis enfermé dehors car j'avais oublié mes clés sur la table de l'entrée. Malheureusement, ma colocataire était partie voir sa famille à Nantes jusqu'à dimanche soir. J'ai dû attendre dehors dans le froid près d'une heure que le gardien de l'immeuble arrive avec un double. En attendant dans l'escalier, un voisin gentil m'a apporté un café chaud et m'a laissé charger mon téléphone déchargé. Maintenant je vérifie toujours la poche de mon manteau deux fois avant de fermer la porte.",
+    "grammarTitle": "Past Simple ('forgot', 'had to wait') & 'let me charge'",
+    "grammarNote": "'must' au passé devient 'had to wait' ; 'let someone DO' prend la base verbale sans 'to'.",
+    "vocab": [
+      [
+        "roommate",
+        "colocataire"
+      ],
+      [
+        "spare key",
+        "double des clés"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-10",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Environnement & Climat",
+    "en": "In our town, the high school recently replaced plastic water bottles in the cafeteria with filtered water fountains. At first, several students complained because they forgot to bring reusable bottles from home. However, the school gave every student a free metal bottle during the first week of October. After just two months, the amount of plastic waste in the school bins dropped by more than half. Even better, students now drink more water during the day instead of sugary sodas.",
+    "fr": "Dans notre ville, le lycée a récemment remplacé les bouteilles d'eau en plastique à la cantine par des fontaines filtrantes. Au début, plusieurs élèves se sont plaints parce qu'ils oubliaient d'apporter leur gourde réutilisable. Cependant, le lycée a donné à chaque élève une gourde en métal gratuite la première semaine d'octobre. Après seulement deux mois, la quantité de déchets plastiques dans les poubelles a chuté de plus de moitié. Mieux encore, les élèves boivent désormais plus d'eau que de sodas sucrés.",
+    "grammarTitle": "Récit concret & quantité ('waste', 'dropped by half')",
+    "grammarNote": "Suivez les chiffres et connecteurs ('At first' -> 'However' -> 'After just two months').",
+    "vocab": [
+      [
+        "reusable bottles",
+        "gourdes réutilisables"
+      ],
+      [
+        "plastic waste",
+        "déchets plastiques"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-1",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Travail & Entreprise",
+    "en": "Over the past two years, our company has tested a four-day workweek with no reduction in monthly pay. Before launching the trial, several managers feared that customer service would slow down dramatically on Fridays. To everyone's surprise, employees became much more focused during their four working days and took fewer sick days. Staff members also used Friday mornings for doctor appointments instead of missing hours midweek. As a result, the management team has decided to keep this schedule permanently.",
+    "fr": "Au cours des deux dernières années, notre entreprise a testé la semaine de quatre jours sans baisse de salaire mensuel. Avant de lancer l'essai, plusieurs responsables craignaient que le service client ne ralentisse fortement le vendredi. À la surprise générale, les employés sont devenus bien plus concentrés durant leurs quatre jours de travail et ont pris moins d'arrêts maladie. Le personnel utilisait aussi le vendredi matin pour ses rendez-vous médicaux au lieu de s'absenter en semaine. En conséquence, la direction a décidé de maintenir cet horaire de façon permanente.",
+    "grammarTitle": "Present Perfect + Past Simple + As a result",
+    "grammarNote": "Notez l'opposition entre la crainte passée ('feared that... would') et le bilan actuel ('has decided').",
+    "vocab": [
+      [
+        "trial",
+        "essai / test"
+      ],
+      [
+        "sick days",
+        "jours d'arrêt maladie"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-2",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Environnement & Climat",
+    "en": "Many coastal towns are discovering that restoring natural sand dunes protects homes better than building concrete walls. When strong winter storms hit the coast, dunes absorb wave energy instead of pushing water toward nearby streets. In addition, native grasses grow on the sand and create safe shelters for local birds and insects. By contrast, concrete barriers often crack after a few decades and damage sandy beaches further down the coast. Although natural restoration takes patience, it costs much less to maintain over twenty years.",
+    "fr": "De nombreuses villes côtières découvrent que restaurer les dunes naturelles protège mieux les maisons que construire des murs en béton. Lorsque de fortes tempêtes hivernales frappent la côte, les dunes absorbent l'énergie des vagues au lieu de repousser l'eau vers les rues voisines. De plus, des plantes locales poussent sur le sable et créent des abris sûrs pour les oiseaux et insectes. À l'inverse, les barrières de béton se fissurent souvent au bout de quelques décennies et abîment les plages plus loin. Bien que la restauration naturelle demande de la patience, elle coûte bien moins cher à entretenir sur vingt ans.",
+    "grammarTitle": "Gérondif sujet & Connecteurs ('In addition', 'By contrast', 'Although')",
+    "grammarNote": "Écoutez les connecteurs qui organisent la comparaison entre dunes naturelles et béton.",
+    "vocab": [
+      [
+        "concrete walls",
+        "murs en béton"
+      ],
+      [
+        "crack",
+        "se fissurer"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-3",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Intelligence Artificielle",
+    "en": "Voice translation apps have made traveling abroad much easier for tourists who do not speak the local language. Whenever I visit a new country, I still make an effort to learn polite phrases like 'hello' and 'thank you' first. However, having an offline translator on my phone really helps when reading hospital signs or complex train schedules. At the same time, relying blindly on a screen can create distance and stop travelers from smiling and talking to locals. Technology works best when it supports human effort rather than replacing curiosity.",
+    "fr": "Les applis de traduction vocale ont rendu les voyages à l'étranger bien plus faciles pour les touristes qui ne parlent pas la langue locale. Chaque fois que je visite un nouveau pays, je fais tout de même l'effort d'apprendre d'abord les formules polies. Toutefois, avoir un traducteur hors ligne aide vraiment pour lire les panneaux d'hôpital ou les horaires complexes. Dans le même temps, s'en remettre aveuglément à un écran peut créer de la distance et empêcher d'échanger avec les habitants. La technologie fonctionne au mieux lorsqu'elle soutient l'effort humain plutôt que de remplacer la curiosité.",
+    "grammarTitle": "Whenever + rather than + V-ing",
+    "grammarNote": "Structure claire : constat -> nuance personnelle -> limite -> thèse finale.",
+    "vocab": [
+      [
+        "abroad",
+        "à l'étranger"
+      ],
+      [
+        "relying blindly on",
+        "s'en remettre aveuglément à"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-4",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Voyage",
+    "en": "Historic cities such as Venice and Barcelona are struggling with a massive surge in short-term tourist rentals. Whenever landlords convert normal apartments into holiday flats, local nurses, teachers, and students can no longer afford to live near their workplaces. As neighborhood bakeries turn into souvenir shops, the everyday life that attracted visitors in the first place slowly disappears. In response, several city councils have begun limiting the number of nights an owner can rent to tourists each year. Critics worry about lost revenue, yet residents argue that a living city cannot become an empty museum.",
+    "fr": "Des villes historiques comme Venise et Barcelone peinent face à la hausse massive des meublés touristiques de courte durée. Quand des propriétaires transforment des logements ordinaires en locations de vacances, infirmiers, enseignants et étudiants locaux n'ont plus les moyens d'habiter près de leur travail. Tandis que les boulangeries deviennent des boutiques de souvenirs, la vie de quartier qui attirait les visiteurs disparaît peu à peu. En réaction, plusieurs mairies limitent désormais le nombre de nuits touristiques par an. Si certains craignent une baisse de revenus, les habitants rappellent qu'une ville vivante ne doit pas devenir un musée vide.",
+    "grammarTitle": "Présent progressif, causalité & vocabulaire surtourisme",
+    "grammarNote": "Thème classique de khôlle : 'afford to', 'in the first place', 'empty museum'.",
+    "vocab": [
+      [
+        "short-term rentals",
+        "locations courte durée"
+      ],
+      [
+        "afford to",
+        "avoir les moyens de"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-5",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Opinions & Société",
+    "en": "Many secondary schools in Britain and France have introduced strict bans on smartphones during the entire school day. Before these rules, teachers complained that constant notifications interrupted lessons and fueled online bullying during lunch breaks. Six months after locking phones in individual pouches, headteachers noticed quieter classrooms and livelier conversations in schoolyards. Initially, some parents were anxious because they could no longer text their children between classes. Eventually, most families admitted that students seemed less stressed without screens for seven hours.",
+    "fr": "De nombreux collèges et lycées britanniques et français ont instauré une interdiction stricte des smartphones toute la journée. Avant ces règles, les enseignants se plaignaient que les notifications coupaient les cours et alimentaient le harcèlement à la pause déjeuner. Six mois après avoir rangé les téléphones dans des pochettes, les chefs d'établissement ont noté des classes plus calmes et davantage d'échanges dans la cour. Au départ, certains parents étaient inquiets de ne plus pouvoir envoyer de SMS entre deux cours. Au bout du compte, la plupart des familles ont reconnu que les élèves semblaient moins stressés.",
+    "grammarTitle": "Faux-amis ('initially', 'eventually') & Past Perfect / Past",
+    "grammarNote": "Attention : 'eventually' = au bout du compte / finalement (jamais 'éventuellement' !).",
+    "vocab": [
+      [
+        "bullying",
+        "harcèlement"
+      ],
+      [
+        "eventually",
+        "au bout du compte"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-6",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Loisirs & Culture",
+    "en": "Public libraries in several European cities are quietly transforming into vibrant community centers for every generation. While older citizens still visit to read daily newspapers in peace, teenagers use free high-speed Wi-Fi and quiet study tables after school. Some libraries even lend sewing machines, board games, and musical instruments to families on tight budgets. Although politicians regularly threaten to cut library funding to save money, local petitions quickly show how popular they remain. In an expensive digital world, having one indoor space where nobody asks you to buy anything feels priceless.",
+    "fr": "Les bibliothèques publiques de plusieurs villes européennes se transforment discrètement en centres de vie pour toutes les générations. Tandis que les seniors y lisent encore les journaux au calme, les ados profitent du Wi-Fi gratuit et des tables de travail après les cours. Certaines bibliothèques prêtent même des machines à coudre, des jeux de société et des instruments aux familles modestes. Bien que des élus menacent régulièrement de réduire leurs budgets, des pétitions locales montrent leur immense popularité. Dans un monde cher et numérique, disposer d'un lieu gratuit sans obligation d'achat n'a pas de prix.",
+    "grammarTitle": "Concession ('While', 'Although') & faux-ami 'library'",
+    "grammarNote": "'library' = bibliothèque (et JAMAIS librairie = 'bookshop').",
+    "vocab": [
+      [
+        "tight budgets",
+        "budgets serrés"
+      ],
+      [
+        "priceless",
+        "inestimable / sans prix"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-7",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Travail & Entreprise",
+    "en": "Young engineering and business graduates today look for far more than a competitive starting salary when choosing an employer. Recent surveys indicate that flexible working hours and clear social purpose weigh heavily in job interviews. Many candidates turn down high-paying offers in sectors they view as harmful to the climate or overly rigid. Faced with recruitment shortages, traditional firms are slowly updating their management styles and offering mentoring programs. Still, critics point out that only privileged graduates can truly afford to be selective during tight economic times.",
+    "fr": "Les jeunes diplômés d'écoles d'ingénieurs et de commerce cherchent aujourd'hui bien plus qu'un bon salaire de départ pour choisir un employeur. Des enquêtes récentes montrent que les horaires flexibles et le sens social pèsent lourd en entretien. Beaucoup de candidats refusent des postes très bien payés dans des secteurs jugés néfastes au climat ou trop rigides. Confrontées à des pénuries de recrutement, les entreprises traditionnelles modernisent leur management et proposent du mentorat. Toutefois, certains rappellent que seuls les diplômés favorisés peuvent vraiment se permettre d'être sélectifs en période difficile.",
+    "grammarTitle": "Phrasal verbs ('look for', 'turn down', 'point out')",
+    "grammarNote": "'turn down an offer' = refuser une offre ; 'shortage' = pénurie.",
+    "vocab": [
+      [
+        "turn down",
+        "refuser (une offre)"
+      ],
+      [
+        "shortages",
+        "pénuries"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-8",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Choix sociaux & Économie",
+    "en": "Fast fashion brands release thousands of cheap clothing items every week, encouraging teenagers to treat outfits as disposable. Because social media trends vanish within days, many shoppers wear a jacket once or twice before donating or throwing it away. Behind those five-euro T-shirts lie massive water consumption, synthetic fibers, and underpaid factory workers thousands of miles away. In response, some countries are considering extra environmental fees on ultra-cheap parcels shipped directly from abroad. Ultimately, changing shopping habits requires both stricter laws on brands and slower, smarter choices by consumers.",
+    "fr": "Les marques de mode éphémère lancent chaque semaine des milliers de vêtements bon marché, incitant les ados à les traiter comme jetables. Comme les tendances sociales disparaissent en quelques jours, beaucoup portent une veste une ou deux fois avant de la jeter ou donner. Derrière ces tee-shirts à cinq euros se cachent une énorme consommation d'eau, des fibres synthétiques et des ouvriers sous-payés à l'autre bout du monde. En réaction, certains pays envisagent des éco-taxes sur les colis ultra-low-cost expédiés depuis l'étranger. Au final, changer les habitudes demande à la fois des lois strictes et des choix plus réfléchis des acheteurs.",
+    "grammarTitle": "Cause & conséquence ('Because', 'In response', 'Ultimately')",
+    "grammarNote": "Excellent résumé type khôlle sur la consommation : constat -> envers du décor -> régulation -> bilan.",
+    "vocab": [
+      [
+        "disposable",
+        "jetable"
+      ],
+      [
+        "underpaid",
+        "sous-payés"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-9",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Intelligence Artificielle",
+    "en": "Social media feeds are engineered to keep users scrolling for hours rather than helping them stay accurately informed. Because angry or shocking headlines receive far more clicks and shares, algorithms naturally push extreme opinions to the top. As a result, moderate and nuanced explanations rarely go viral, even when they come from reliable scientists or journalists. When citizens live inside separate information bubbles, calm political compromise becomes almost impossible during elections. Teaching students how to pause and check two independent sources before reacting is now as vital as reading or math.",
+    "fr": "Les fils des réseaux sociaux sont conçus pour faire défiler les utilisateurs pendant des heures plutôt que pour les informer fidèlement. Comme les titres choquants ou colériques génèrent beaucoup plus de clics, les algorithmes mettent en avant les opinions extrêmes. En conséquence, les explications nuancées deviennent rarement virales, même venant de scientifiques ou journalistes fiables. Quand les citoyens vivent dans des bulles d'information séparées, le compromis politique calme devient presque impossible en période électorale. Apprendre aux élèves à vérifier deux sources indépendantes avant de réagir est désormais aussi vital que lire ou compter.",
+    "grammarTitle": "Voix passive ('are engineered') & Gérondif ('Teaching... is')",
+    "grammarNote": "Attention : pas de 'the' dans 'reliable scientists' / 'political compromise' (généralités).",
+    "vocab": [
+      [
+        "accurate",
+        "exact / fidèle"
+      ],
+      [
+        "echo bubbles",
+        "bulles d'information"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-10",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Énergie & Transition",
+    "en": "Every summer, severe droughts force southern European regions to rethink how they manage fresh water. While swimming pools and golf courses draw sharp criticism during heatwaves, agriculture actually accounts for the vast majority of water consumption. Investing in drip irrigation and collecting winter rainwater can save huge volumes without hurting rural food production. At the same time, several cities are testing progressive tariffs so essential household drinking water stays affordable while luxury waste costs far more. Protecting water fairly requires balancing farmers' livelihoods, urban needs, and fragile river ecosystems.",
+    "fr": "Chaque été, de graves sécheresses forcent les régions du sud de l'Europe à repenser la gestion de l'eau douce. Si les piscines et golfs attirent les critiques pendant les canicules, l'agriculture représente en réalité l'immense majorité de la consommation d'eau. Investir dans le goutte-à-goutte et récupérer l'eau de pluie hivernale permet d'économiser d'énormes volumes sans nuire à la production agricole. Parallèlement, plusieurs villes testent des tarifs progressifs pour garder l'eau potable abordable tout en surtaxant le gaspillage de luxe. Protéger l'eau équitablement exige d'équilibrer revenus agricoles, besoins urbains et rivières fragiles.",
+    "grammarTitle": "While (concessif), 'actually' (en réalité) & 'account for'",
+    "grammarNote": "'account for' = représenter (une proportion). 'actually' = en réalité.",
+    "vocab": [
+      [
+        "droughts",
+        "sécheresses"
+      ],
+      [
+        "livelihoods",
+        "moyens de subsistance"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-1",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Intelligence Artificielle",
+    "en": "Rarely has a technological wave spread as rapidly into classrooms and newsrooms as generative artificial intelligence. While proponents highlight huge gains in drafting speed and personalized tutoring, skeptics warn against intellectual laziness and silent plagiarism. Whenever students outsource the struggle of structuring an argument to a chatbot, they forfeit the cognitive friction that actually builds critical thinking. Moreover, teachers increasingly struggle to distinguish authentic student reflection from polished, soulless algorithmic prose. Consequently, universities must redesign assessments around oral defense, in-class reasoning, and real-time questioning.",
+    "fr": "Rarement une vague technologique ne s'est propagée aussi rapidement dans les salles de classe et les rédactions que l'IA générative. Tandis que ses partisans soulignent des gains immenses en rapidité de rédaction et tutorat personnalisé, les sceptiques mettent en garde contre la paresse intellectuelle et le plagiat discret. Chaque fois que des étudiants sous-traitent l'effort de structurer un argument à un chatbot, ils renoncent à l'effort cognitif qui forge l'esprit critique. De plus, les enseignants peinent de plus en plus à distinguer une réflexion personnelle authentique d'une prose algorithmique lisse mais sans âme. Par conséquent, les universités doivent repenser l'évaluation autour de la soutenance orale et du questionnement en direct.",
+    "grammarTitle": "Inversion (Rarely has...) & Lexique Prépa IA",
+    "grammarNote": "Discours type khôlle : inversion d'ouverture, balancement 'While proponents... skeptics...', conséquence.",
+    "vocab": [
+      [
+        "forfeit",
+        "renoncer à / perdre"
+      ],
+      [
+        "assessments",
+        "évaluations"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-2",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Énergie & Transition",
+    "en": "Had European policymakers invested consistently in grid interconnections twenty years ago, balancing renewable electricity across borders would be far smoother today. Instead, regional bottlenecks frequently force wind farms in the north to curtail output while southern regions burn imported fossil gas. Building high-voltage links and large-scale storage is therefore not a secondary detail; it is the backbone of decarbonization. However, local opposition to new power lines often delays permits by up to a decade across democratic countries. Without faster planning alongside fair compensation for residents, adding wind turbines alone will hit diminishing returns.",
+    "fr": "Si les décideurs européens avaient investi avec constance dans les interconnexions de réseau il y a vingt ans, équilibrer l'électricité renouvelable par-delà les frontières serait bien plus fluide aujourd'hui. Au lieu de cela, des goulets d'étranglement régionaux obligent souvent les parcs éoliens du nord à brider leur production pendant que le sud brûle du gaz fossile importé. Construire des liaisons haute tension et du stockage à grande échelle n'est donc pas un détail secondaire ; c'est le pilier de la décarbonation. Toutefois, l'opposition locale aux nouvelles lignes retarde souvent les permis jusqu'à dix ans. Sans planification accélérée et juste compensation pour les riverains, ajouter des éoliennes seul atteindra des rendements décroissants.",
+    "grammarTitle": "Conditionnel mixte inversé (Had ... invested) & Énergie",
+    "grammarNote": "Vocabulaire clé : 'bottlenecks', 'curtail output', 'backbone', 'diminishing returns'.",
+    "vocab": [
+      [
+        "curtail output",
+        "brider la production"
+      ],
+      [
+        "diminishing returns",
+        "rendements décroissants"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-3",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Choix sociaux & Économie",
+    "en": "For all the rhetoric surrounding meritocracy, social mobility in several advanced economies has stalled over the past generation. Rising housing costs in dynamic cities increasingly act as a gatekeeper, pricing young people without family wealth out of top universities and entry-level jobs. Addressing this quiet crisis requires far more than scholarships alone; it demands ambitious public housing and reliable regional rail links. Meanwhile, employers who still hire predominantly from the same narrow circle of elite institutions overlook vast pools of regional talent. Otherwise, opportunity will remain inherited rather than earned, eroding both social fairness and economic vitality.",
+    "fr": "Malgré toute la rhétorique entourant la méritocratie, la mobilité sociale dans plusieurs économies avancées s'est enrayée depuis une génération. La hausse du coût du logement dans les métropoles dynamiques agit comme un filtre, évinçant les jeunes sans patrimoine familial des meilleures universités et premiers emplois. Régler cette crise silencieuse exige bien plus que des bourses ; cela demande du logement public ambitieux et des trains régionaux fiables. Parallèlement, les employeurs qui recrutent encore dans le même cercle étroit d'écoles d'élite négligent d'immenses viviers de talents. Sinon, les opportunités resteront héritées plutôt que méritées.",
+    "grammarTitle": "For all + nom & Lexique méritocratie/logement",
+    "grammarNote": "Progression d'oral B2 : constat concessif -> mécanisme économique -> double solution -> mise en garde.",
+    "vocab": [
+      [
+        "gatekeeper",
+        "filtre / barrière d'accès"
+      ],
+      [
+        "stalled",
+        "s'est enrayée"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-4",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Science & Éthique",
+    "en": "It is high time biomedical research shifted part of its focus from extending extreme longevity for the wealthy to tackling preventable diseases worldwide. While anti-aging startups attract billions in venture capital, millions of patients still lack basic diagnostics and affordable insulin. Scientific prestige ought not to be dictated solely by sensational breakthroughs that serve a narrow elite. Yet public funding cuts in many Western budgets have forced university laboratories to chase lucrative private contracts just to survive. Ultimately, the true measure of medical progress lies in how equitably it alleviates human suffering.",
+    "fr": "Il est grand temps que la recherche biomédicale déplace une partie de son attention de l'allongement de la longévité extrême pour les plus riches vers les maladies évitables dans le monde. Tandis que les start-up anti-âge attirent des milliards en capital-risque, des millions de patients manquent encore de diagnostics de base et d'insuline abordable. Le prestige scientifique ne devrait pas être dicté uniquement par des percées spectaculaires réservées à une élite. Pourtant, les coupes budgétaires publiques poussent de nombreux laboratoires universitaires à courir après des contrats privés lucratifs. Au final, la vraie mesure du progrès médical réside dans l'équité avec laquelle il soulage la souffrance.",
+    "grammarTitle": "It is high time + Past Simple & Ought not to",
+    "grammarNote": "Structure oratoire percutante pour un sujet bioéthique ou justice sociale.",
+    "vocab": [
+      [
+        "venture capital",
+        "capital-risque"
+      ],
+      [
+        "alleviates",
+        "soulage / atténue"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-5",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Choix sociaux & Économie",
+    "en": "Across southern Europe, resident protests against overtourism have moved from niche headlines to mainstream political debates. Cities like Palma, Lisbon, and Amsterdam increasingly view unchecked cruise ships and low-cost flights as a threat to daily livability rather than an unqualified blessing. Although local shops and hotels undeniably benefit from visitor spending, seasonal jobs rarely compensate for soaring rents and overcrowded public services. Consequently, municipal leaders are experimenting with tourist entry fees, cruise caps, and strict freezes on new holiday apartments. Whether these measures can rebalance hospitality with residents' rights will test European urban policy for years to come.",
+    "fr": "Dans toute l'Europe du Sud, les manifestations d'habitants contre le surtourisme sont passées de faits divers à des débats politiques majeurs. Des villes comme Palma, Lisbonne et Amsterdam voient de plus en plus les paquebots incontrôlés et vols low-cost comme une menace pour la qualité de vie plutôt qu'une bénédiction absolue. Bien que commerces et hôtels profitent indéniablement des dépenses des visiteurs, les emplois saisonniers compensent rarement l'envolée des loyers et les transports saturés. En conséquence, les maires testent des droits d'entrée, des plafonds de croisières et le gel des meublés touristiques. La capacité de ces mesures à réconcilier accueil et droit des habitants mettra à l'épreuve les politiques urbaines européennes.",
+    "grammarTitle": "Presse The Economist (Overtourism & Urban Policy)",
+    "grammarNote": "Expressions clés : 'unqualified blessing', 'soaring rents', 'for years to come'.",
+    "vocab": [
+      [
+        "livability",
+        "qualité de vie / habitabilité"
+      ],
+      [
+        "soaring rents",
+        "loyers qui flambent"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-6",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Opinions & Société",
+    "en": "Declining trust in traditional newspapers poses one of the sharpest challenges to modern democratic accountability. When local papers close due to falling advertising revenue, municipal corruption and school board scandals often go completely unreported. Meanwhile, partisan podcasts and viral video clips thrive by confirming audiences' existing prejudices rather than challenging them with verified evidence. Supporting independent journalism therefore requires innovative business models, from reader cooperatives to tax-deductible nonprofit newsrooms. Unless democracies protect credible fact-finding, citizens will struggle to share even basic common facts before casting their votes.",
+    "fr": "Le recul de la confiance envers les journaux traditionnels constitue l'un des défis les plus aigus pour la responsabilité démocratique moderne. Quand la presse locale ferme faute de recettes publicitaires, la corruption municipale et les scandales locaux passent souvent totalement inaperçus. Parallèlement, podcasts partisans et vidéos virales prospèrent en confirmant les préjugés de leur public plutôt qu'en les confrontant à des faits vérifiés. Soutenir le journalisme indépendant exige donc des modèles économiques nouveaux, des coopératives de lecteurs aux rédactions à but non lucratif défiscalisées. À moins de protéger une information fiable, les citoyens peineront à partager ne serait-ce que des faits communs avant de voter.",
+    "grammarTitle": "Presse & Démocratie ('evidence' sg, 'Unless + présent')",
+    "grammarNote": "Notez 'go unreported', 'verified evidence' (indénombrable sg) et 'cast a vote'.",
+    "vocab": [
+      [
+        "accountability",
+        "obligation de rendre compte"
+      ],
+      [
+        "thrive",
+        "prospérer"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-7",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Travail & Entreprise",
+    "en": "Remote work initially sparked predictions that pricey city-center office towers would turn into ghost districts overnight. Five years on, the reality looks far more nuanced across both London and New York. While older financial firms insist on four or five days in person to mentor junior staff, younger tech companies mostly embrace structured hybrid weeks. Yet this divide is quietly widening workplace inequality between well-paid office professionals and essential service workers who commute every dawn. As a result, urban planners now face the delicate task of converting empty glass offices into badly needed affordable homes.",
+    "fr": "Le télétravail avait d'abord suscité la prédiction que les tours de bureaux coûteuses deviendraient des quartiers fantômes du jour au lendemain. Cinq ans plus tard, la réalité paraît bien plus nuancée à Londres comme à New York. Si les grandes banques traditionnelles exigent quatre à cinq jours en présentiel pour former les juniors, les jeunes entreprises tech adoptent majoritairement un rythme hybride structuré. Pourtant, ce clivage creuse discrètement les inégalités entre cadres de bureau et travailleurs essentiels qui prennent les transports chaque matin. Les urbanistes doivent donc reconvertir les bureaux vitrés vides en logements abordables.",
+    "grammarTitle": "Comparaison UK/US & Travail hybride",
+    "grammarNote": "Exemples concrets UK/US prêts pour la khôlle : Londres / New York, 'mentor junior staff'.",
+    "vocab": [
+      [
+        "ghost districts",
+        "quartiers fantômes"
+      ],
+      [
+        "widening inequality",
+        "creuser les inégalités"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-8",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Environnement & Climat",
+    "en": "Few debates divide European politics more sharply than how quickly to tighten agricultural pesticide and environmental rules. Policymakers rightly emphasize that collapsing insect populations and polluted groundwater threaten long-term food security itself. Yet farmers protesting in Brussels or Berlin argue that strict domestic bans simply shift production to overseas competitors facing far looser standards. Imposing mirror clauses on imported food appears fair in theory, though trade lawyers warn it risks painful tariff retaliation from major partners. Bridging this gap demands combining environmental rules with generous transition payments so small family farms survive the shift.",
+    "fr": "Peu de débats divisent plus vivement la politique européenne que le rythme du durcissement des normes agricoles et pesticides. Les décideurs soulignent à juste titre que l'effondrement des insectes et la pollution des nappes menacent la sécurité alimentaire à long terme. Pourtant, les agriculteurs manifestant à Bruxelles ou Berlin dénoncent des interdictions nationales qui déplacent simplement la production vers des concurrents étrangers moins contraints. Imposer des clauses miroirs aux importations semble juste en théorie, mais les juristes commerciaux redoutent des représailles douanières. Combler ce fossé suppose d'associer normes écologiques et aides généreuses à la transition pour les fermes familiales.",
+    "grammarTitle": "Clause miroir, 'Few + pluriel' & concession ('though')",
+    "grammarNote": "Vocabulaire agricole & UE de haut niveau : 'groundwater', 'mirror clauses', 'retaliation'.",
+    "vocab": [
+      [
+        "mirror clauses",
+        "clauses miroirs"
+      ],
+      [
+        "retaliation",
+        "mesures de rétorsion"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-9",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Opinions & Société",
+    "en": "Across Britain and North America, rising student debt and soaring campus fees have revived fierce arguments over the value of university degrees. Whereas higher education once guaranteed a comfortable middle-class career, many graduates now enter stagnant job markets burdened by decade-long loans. Consequently, practical vocational apprenticeships in engineering, healthcare, and clean trades are regaining overdue respect among teenagers and parents alike. Nevertheless, narrowing education strictly to immediate job skills risks producing specialists who struggle to think critically outside their narrow field. A healthy society therefore needs both respected technical pathways and accessible, debt-free humanities.",
+    "fr": "En Grande-Bretagne et en Amérique du Nord, la dette étudiante et l'envolée des frais universitaires ravivent le débat sur la valeur des diplômes. Alors que les études supérieures garantissaient jadis une carrière confortable de classe moyenne, beaucoup de diplômés entrent sur un marché atone lestés de prêts sur dix ans. En conséquence, les apprentissages professionnels concrets en ingénierie, santé et métiers de la transition regagnent un respect mérité. Toutefois, réduire l'éducation à des compétences d'emploi immédiates risque de former des spécialistes incapables de recul critique. Une société saine a donc besoin autant de filières techniques valorisées que d'humanités accessibles sans endettement.",
+    "grammarTitle": "Système universitaire UK/US & 'Whereas / Nevertheless'",
+    "grammarNote": "Parfait pour relance UK/US en khôlle : frais de scolarité, dette étudiante, apprentissage.",
+    "vocab": [
+      [
+        "vocational apprenticeships",
+        "apprentissages professionnels"
+      ],
+      [
+        "burdened by loans",
+        "lestés par des prêts"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-10",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Intelligence Artificielle",
+    "en": "As companion chatbots grow remarkably fluent and empathetic, psychologists warn of an unprecedented emotional experiment on lonely teenagers. Unlike flawed human friendships that demand patience, compromise, and mutual effort, an AI companion stays endlessly agreeable at three in the morning. For shy or isolated users, practicing casual conversation with a virtual voice may temporarily ease social anxiety. Over months, however, substituting effortless synthetic affection for messy real-world relationships risks weakening crucial social skills. Regulating age limits and requiring clear reminders that bots cannot genuinely care should no longer wait.",
+    "fr": "À mesure que les chatbots compagnons deviennent remarquablement fluides et empathiques, les psychologues alertent sur une expérience émotionnelle inédite chez les ados isolés. Contrairement aux amitiés humaines imparfaites qui exigent patience, compromis et effort mutuel, un compagnon IA reste infiniment accommodant à trois heures du matin. Pour des utilisateurs timides, s'exercer à discuter avec une voix virtuelle peut apaiser temporairement l'anxiété sociale. Mais sur la durée, substituer une affection synthétique sans effort aux vraies relations humaines risque d'affaiblir des aptitudes sociales cruciales. Fixer des limites d'âge et rappeler clairement qu'un bot ne ressent rien ne devrait plus attendre.",
+    "grammarTitle": "Nuance psychologique & 'Unlike + nom' / 'substitute X for Y'",
+    "grammarNote": "Structure sans faille : concession ('may temporarily ease') -> bascule ('Over months, however') -> recommandation.",
+    "vocab": [
+      [
+        "endlessly agreeable",
+        "infiniment accommodant"
+      ],
+      [
+        "ease anxiety",
+        "apaiser l'anxiété"
+      ]
+    ]
+  }
+];
