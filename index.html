@@ -3244,81 +3244,36 @@
       updateProgressUI();
     }
 
-    // Monologues longs (4 à 5 phrases) pour entraîner la compréhension de flux continu
-    const LONG_LISTEN_BANK = [
+    // Monologues longs (30 monologues 5-6 phrases dans data.js : 10 A2, 10 B1, 10 B2)
+    const FALLBACK_LONG_LISTEN_BANK = [
       {
         id: "ll-a2-1", mode: "listen", isLong: true, level: "A2", theme: "Vie quotidienne",
-        en: "Every Sunday morning, I wake up a bit later and walk to the neighborhood bakery for fresh bread. After breakfast, I usually clean my apartment and prepare meals for the next three workdays. In the afternoon, I meet two friends at the park if the weather is sunny. Doing all these simple tasks helps me start Monday feeling calm and organized.",
-        fr: "Chaque dimanche matin, je me réveille un peu plus tard et je marche jusqu'à la boulangerie du quartier pour acheter du pain frais. Après le petit-déjeuner, je nettoie généralement mon appartement et je prépare des repas pour les trois jours de travail suivants. L'après-midi, je retrouve deux amis au parc s'il fait beau. Faire toutes ces tâches simples m'aide à commencer le lundi en me sentant calme et organisé.",
+        en: "Every Sunday morning, I wake up a bit later and walk to the neighborhood bakery for fresh bread. After breakfast, I usually clean my apartment and prepare simple meals for the next three workdays. Around noon, I call my parents to share news about the week and ask how they are doing. In the afternoon, I meet two friends at the park if the weather is sunny and warm. Doing all these small tasks calmly helps me start Monday feeling organized and ready.",
+        fr: "Chaque dimanche matin, je me réveille un peu plus tard et je marche jusqu'à la boulangerie du quartier pour acheter du pain frais. Après le petit-déjeuner, je nettoie généralement mon appartement et prépare des repas simples pour les trois jours de travail suivants. Vers midi, j'appelle mes parents pour échanger des nouvelles de la semaine. L'après-midi, je retrouve deux amis au parc s'il fait beau et doux. Faire toutes ces petites tâches calmement m'aide à commencer le lundi organisé et prêt.",
         grammarTitle: "Flux continu A2 (Habitudes & Gérondif sujet)",
-        grammarNote: "Repérez les marqueurs de temps ('Every Sunday', 'After breakfast', 'In the afternoon') pour structurer votre compréhension.",
+        grammarNote: "Repérez les marqueurs de temps ('Every Sunday', 'After breakfast', 'Around noon', 'In the afternoon').",
         vocab: [["neighborhood bakery", "boulangerie de quartier"], ["workdays", "jours de travail"]]
       },
       {
-        id: "ll-a2-2", mode: "listen", isLong: true, level: "A2", theme: "Voyage",
-        en: "Last summer, my cousin and I took a night train from Paris to Vienna instead of flying. At first, we were worried that the train might be noisy, so we brought earplugs and a small pillow. However, the trip turned out to be very comfortable, and we slept for almost seven hours. When we woke up, we saw green hills through the window and arrived right in the city center.",
-        fr: "L'été dernier, mon cousin et moi avons pris un train de nuit de Paris à Vienne au lieu de prendre l'avion. Au début, nous avions peur que le train soit bruyant, alors nous avons apporté des bouchons d'oreille et un petit oreiller. Cependant, le trajet s'est révélé très confortable et nous avons dormi presque sept heures. Au réveil, nous avons vu des collines vertes par la fenêtre et sommes arrivés en plein centre-ville.",
-        grammarTitle: "Récit au Past Simple & instead of + V-ing",
-        grammarNote: "Suivez la chronologie : 'At first' -> 'However' -> 'When we woke up'.",
-        vocab: [["instead of flying", "au lieu de prendre l'avion"], ["turned out to be", "s'est révélé être"]]
-      },
-      {
         id: "ll-b1-1", mode: "listen", isLong: true, level: "B1", theme: "Travail & Entreprise",
-        en: "Over the past two years, our company has tested a four-day workweek with no reduction in monthly pay. Before launching the trial, several managers feared that customer service would slow down on Fridays. To everyone's surprise, employees became much more focused during their four working days and took fewer sick days. As a result, the management team has decided to keep this schedule permanently.",
-        fr: "Au cours des deux dernières années, notre entreprise a testé la semaine de quatre jours sans baisse de salaire mensuel. Avant de lancer l'essai, plusieurs responsables craignaient que le service client ne ralentisse le vendredi. À la surprise générale, les employés sont devenus beaucoup plus concentrés durant leurs quatre jours de travail et ont pris moins d'arrêts maladie. En conséquence, la direction a décidé de maintenir cet horaire de façon permanente.",
+        en: "Over the past two years, our company has tested a four-day workweek with no reduction in monthly pay. Before launching the trial, several managers feared that customer service would slow down dramatically on Fridays. To everyone's surprise, employees became much more focused during their four working days and took fewer sick days. Staff members also used Friday mornings for doctor appointments instead of missing hours midweek. As a result, the management team has decided to keep this schedule permanently.",
+        fr: "Au cours des deux dernières années, notre entreprise a testé la semaine de quatre jours sans baisse de salaire mensuel. Avant de lancer l'essai, plusieurs responsables craignaient que le service client ne ralentisse fortement le vendredi. À la surprise générale, les employés sont devenus bien plus concentrés durant leurs quatre jours de travail et ont pris moins d'arrêts maladie. Le personnel utilisait aussi le vendredi matin pour ses rendez-vous médicaux au lieu de s'absenter en semaine. En conséquence, la direction a décidé de maintenir cet horaire de façon permanente.",
         grammarTitle: "Present Perfect + Past Simple + As a result",
         grammarNote: "Notez l'opposition entre la crainte passée ('feared that... would') et le bilan actuel ('has decided').",
         vocab: [["trial", "essai / test"], ["sick days", "jours d'arrêt maladie"]]
       },
       {
-        id: "ll-b1-2", mode: "listen", isLong: true, level: "B1", theme: "Environnement & Climat",
-        en: "Many coastal towns are discovering that restoring natural sand dunes protects homes better than building concrete walls. When strong winter storms hit the coast, dunes absorb wave energy instead of pushing water toward nearby streets. In addition, native grasses grow on the sand and create shelters for local birds. Although restoration takes patience, it costs much less to maintain over twenty years.",
-        fr: "De nombreuses villes côtières découvrent que restaurer les dunes de sable naturelles protège mieux les maisons que construire des murs en béton. Lorsque de fortes tempêtes hivernales frappent la côte, les dunes absorbent l'énergie des vagues au lieu de repousser l'eau vers les rues voisines. De plus, des herbes locales poussent sur le sable et créent des abris pour les oiseaux locaux. Bien que la restauration demande de la patience, elle coûte bien moins cher à entretenir sur vingt ans.",
-        grammarTitle: "Gérondif sujet & Connecteurs (In addition, Although)",
-        grammarNote: "Écoutez les connecteurs qui organisent les arguments : cause ('When'), ajout ('In addition'), concession ('Although').",
-        vocab: [["concrete walls", "murs en béton"], ["shelters", "abris"]]
-      },
-      {
-        id: "ll-b1-3", mode: "listen", isLong: true, level: "B1", theme: "Intelligence Artificielle",
-        en: "Voice translation apps have made traveling abroad much easier for people who do not speak the local language. Whenever I visit a new country, I still try to learn polite phrases like 'hello' and 'thank you' first. However, having an offline translator on my phone really helps when reading hospital signs or complex train schedules. Technology works best when it supports human effort rather than replacing curiosity.",
-        fr: "Les applications de traduction vocale ont rendu les voyages à l'étranger bien plus faciles pour ceux qui ne parlent pas la langue locale. Chaque fois que je visite un nouveau pays, j'essaie tout de même d'apprendre d'abord les formules polies comme 'bonjour' et 'merci'. Toutefois, avoir un traducteur hors ligne sur mon téléphone aide vraiment pour lire les panneaux d'hôpital ou les horaires de train complexes. La technologie fonctionne le mieux lorsqu'elle soutient l'effort humain plutôt que de remplacer la curiosité.",
-        grammarTitle: "Whenever + Present Perfect + rather than + V-ing",
-        grammarNote: "Structure d'argumentation claire : constat -> nuance personnelle -> thèse finale.",
-        vocab: [["abroad", "à l'étranger"], ["rather than", "plutôt que de"]]
-      },
-      {
         id: "ll-b2-1", mode: "listen", isLong: true, level: "B2", theme: "Intelligence Artificielle",
-        en: "Rarely has a technological wave spread as rapidly into classrooms and newsrooms as generative artificial intelligence. While proponents highlight huge gains in drafting speed and personalized tutoring, skeptics warn against intellectual laziness and epistemic erosion. Whenever students outsource the struggle of structuring an argument to a chatbot, they forfeit the cognitive friction that builds critical thinking. Consequently, universities must redesign assessments around oral defense, in-class reasoning, and source verification.",
-        fr: "Rarement une vague technologique ne s'est propagée aussi rapidement dans les salles de classe et les rédactions que l'intelligence artificielle générative. Tandis que ses partisans soulignent des gains immenses en rapidité de rédaction et tutorat personnalisé, les sceptiques mettent en garde contre la paresse intellectuelle et l'érosion épistémique. Chaque fois que des étudiants sous-traitent l'effort de structurer un argument à un chatbot, ils renoncent à la friction cognitive qui forge l'esprit critique. Par conséquent, les universités doivent repenser les évaluations autour de la soutenance orale, du raisonnement en classe et de la vérification des sources.",
+        en: "Rarely has a technological wave spread as rapidly into classrooms and newsrooms as generative artificial intelligence. While proponents highlight huge gains in drafting speed and personalized tutoring, skeptics warn against intellectual laziness and silent plagiarism. Whenever students outsource the struggle of structuring an argument to a chatbot, they forfeit the cognitive friction that actually builds critical thinking. Moreover, teachers increasingly struggle to distinguish authentic student reflection from polished, soulless algorithmic prose. Consequently, universities must redesign assessments around oral defense, in-class reasoning, and real-time questioning.",
+        fr: "Rarement une vague technologique ne s'est propagée aussi rapidement dans les salles de classe et les rédactions que l'IA générative. Tandis que ses partisans soulignent des gains immenses en rapidité de rédaction et tutorat personnalisé, les sceptiques mettent en garde contre la paresse intellectuelle et le plagiat discret. Chaque fois que des étudiants sous-traitent l'effort de structurer un argument à un chatbot, ils renoncent à l'effort cognitif qui forge l'esprit critique. De plus, les enseignants peinent de plus en plus à distinguer une réflexion personnelle authentique d'une prose algorithmique lisse mais sans âme. Par conséquent, les universités doivent repenser l'évaluation autour de la soutenance orale et du questionnement en direct.",
         grammarTitle: "Inversion (Rarely has...) & Lexique Prépa IA",
-        grammarNote: "Discours type khôlle : inversion d'ouverture, balancement 'While proponents... skeptics...', conséquence 'Consequently'.",
+        grammarNote: "Discours type khôlle : inversion d'ouverture, balancement 'While proponents... skeptics...', conséquence.",
         vocab: [["forfeit", "renoncer à / perdre"], ["assessments", "évaluations"]]
-      },
-      {
-        id: "ll-b2-2", mode: "listen", isLong: true, level: "B2", theme: "Énergie & Transition",
-        en: "Had European policymakers invested consistently in grid interconnections twenty years ago, balancing renewable electricity across borders would be far smoother today. Instead, regional bottlenecks frequently force wind farms in the north to curtail output while southern regions burn imported fossil gas. Building high-voltage links and large-scale storage is therefore not a secondary detail; it is the backbone of decarbonization. Without modern infrastructure, adding more solar panels alone will hit diminishing returns.",
-        fr: "Si les décideurs européens avaient investi de façon constante dans les interconnexions de réseau il y a vingt ans, équilibrer l'électricité renouvelable par-delà les frontières serait bien plus fluide aujourd'hui. Au lieu de cela, des goulets d'étranglement régionaux forcent souvent les parcs éoliens du nord à brider leur production pendant que le sud brûle du gaz fossile importé. Construire des liaisons haute tension et du stockage à grande échelle n'est donc pas un détail secondaire ; c'est la colonne vertébrale de la décarbonation. Sans infrastructures modernes, ajouter davantage de panneaux solaires seul finira par atteindre des rendements décroissants.",
-        grammarTitle: "Conditionnel mixte inversé (Had ... invested) & Énergie",
-        grammarNote: "Vocabulaire clé : 'bottlenecks', 'curtail output', 'backbone', 'diminishing returns'.",
-        vocab: [["curtail output", "brider/réduire la production"], ["diminishing returns", "rendements décroissants"]]
-      },
-      {
-        id: "ll-b2-3", mode: "listen", isLong: true, level: "B2", theme: "Choix sociaux & Économie",
-        en: "For all the rhetoric surrounding meritocracy, social mobility in several advanced economies has stalled over the past generation. Rising housing costs in dynamic cities increasingly act as a gatekeeper, pricing young people without family wealth out of top universities and entry-level jobs. Addressing this quiet crisis requires far more than scholarships alone; it demands ambitious public housing and regional transport links. Otherwise, talent will remain unevenly tapped, eroding both social fairness and economic vitality.",
-        fr: "Malgré toute la rhétorique entourant la méritocratie, la mobilité sociale dans plusieurs économies avancées s'est enrayée au cours de la dernière génération. La hausse du coût du logement dans les villes dynamiques agit de plus en plus comme un filtre, évinçant les jeunes sans patrimoine familial des meilleures universités et des premiers emplois. Régler cette crise silencieuse exige bien plus que de simples bourses ; cela demande des logements publics ambitieux et des liaisons de transport régionales. Sinon, les talents resteront inégalement exploités, érodant à la fois l'équité sociale et la vitalité économique.",
-        grammarTitle: "For all + nom & Vocabulary (stalled, gatekeeper, price out)",
-        grammarNote: "Remarquez la progression logique : constat concessif -> mécanisme causal -> solution structurelle -> mise en garde.",
-        vocab: [["gatekeeper", "filtre / gardien d'accès"], ["tapped", "exploité / mobilisé"]]
-      },
-      {
-        id: "ll-b2-4", mode: "listen", isLong: true, level: "B2", theme: "Science & Éthique",
-        en: "It is high time biomedical research shifted part of its focus from extending extreme longevity for the wealthy to tackling preventable chronic diseases worldwide. While anti-aging startups attract billions in venture capital, millions of patients still lack basic diagnostics and affordable insulin. Scientific prestige ought not to be dictated solely by sensational breakthroughs that serve a narrow elite. Ultimately, the true measure of medical progress lies in how equitably it alleviates human suffering.",
-        fr: "Il est grand temps que la recherche biomédicale déplace une partie de son attention de l'allongement de la longévité extrême pour les plus riches vers la lutte contre les maladies chroniques évitables dans le monde. Tandis que les start-up anti-âge attirent des milliards en capital-risque, des millions de patients manquent encore de diagnostics de base et d'insuline abordable. Le prestige scientifique ne devrait pas être dicté uniquement par des percées sensationnelles servant une élite restreinte. Au final, la véritable mesure du progrès médical réside dans l'équité avec laquelle il soulage la souffrance humaine.",
-        grammarTitle: "It is high time + Past Simple & Ought not to",
-        grammarNote: "Structure oratoire percutante pour conclure un oral sur la bioéthique et la justice sanitaire.",
-        vocab: [["venture capital", "capital-risque"], ["alleviates", "soulage / atténue"]]
       }
     ];
+    const LONG_LISTEN_BANK = (Array.isArray(window.EC_LONG_LISTEN) && window.EC_LONG_LISTEN.length)
+      ? window.EC_LONG_LISTEN
+      : FALLBACK_LONG_LISTEN_BANK;
 
     // Sélection intelligente anti-répétition, filtre grammaire, Monologues Longs & Révision
     function pickNextItem(mode, excludeId) {
@@ -4429,7 +4384,7 @@
       formData.append("response_format", "json");
 
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 25000);
+      const timer = setTimeout(() => controller.abort(), 45000);
       const t0 = performance.now();
 
       try {
@@ -4458,51 +4413,91 @@
       }
     }
 
+    function parseRobustJson(raw) {
+      const cleaned = String(raw || "{}")
+        .replace(/^```json\s*/i, "")
+        .replace(/^```\s*/i, "")
+        .replace(/```\s*$/i, "")
+        .trim();
+      try {
+        return JSON.parse(cleaned);
+      } catch (firstErr) {
+        const start = cleaned.indexOf("{");
+        const end = cleaned.lastIndexOf("}");
+        if (start !== -1 && end > start) {
+          try {
+            return JSON.parse(cleaned.slice(start, end + 1));
+          } catch (_) {}
+        }
+        throw firstErr;
+      }
+    }
+
     async function callGroqChat(systemPrompt, userPrompt, customKey, customModel) {
       const key = (customKey || state.apiKey || "").trim();
       const model = customModel || state.groqModel || "llama-3.3-70b-versatile";
-
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 25000);
       const t0 = performance.now();
 
-      try {
-        const resp = await fetch("https://api.groq.com/openai/v1/chat/completions", {
-          method: "POST",
-          headers: {
-            "Authorization": `Bearer ${key}`,
-            "Content-Type": "application/json"
-          },
-          signal: controller.signal,
-          body: JSON.stringify({
+      const runOnce = async (useStrictJsonMode) => {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 45000);
+        try {
+          const payload = {
             model: model,
             temperature: 0.2,
-            max_tokens: 1500,
-            response_format: { type: "json_object" },
+            max_tokens: 3200,
             messages: [
               { role: "system", content: systemPrompt },
               { role: "user", content: userPrompt }
             ]
-          })
-        });
-        clearTimeout(timer);
+          };
+          if (useStrictJsonMode) {
+            payload.response_format = { type: "json_object" };
+          }
+          const resp = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+            method: "POST",
+            headers: {
+              "Authorization": `Bearer ${key}`,
+              "Content-Type": "application/json"
+            },
+            signal: controller.signal,
+            body: JSON.stringify(payload)
+          });
+          clearTimeout(timer);
 
-        if (!resp.ok) {
-          let detail = `Groq HTTP ${resp.status}`;
-          try {
-            const errJson = await resp.json();
-            if (errJson?.error?.message) detail = `Groq HTTP ${resp.status} — ${errJson.error.message}`;
-          } catch (_) {}
-          throw new Error(detail);
+          if (!resp.ok) {
+            let detail = `Groq HTTP ${resp.status}`;
+            let errCode = "";
+            try {
+              const errJson = await resp.json();
+              if (errJson?.error?.code) errCode = String(errJson.error.code);
+              if (errJson?.error?.message) detail = `Groq HTTP ${resp.status} — ${errJson.error.message}`;
+            } catch (_) {}
+            const err = new Error(detail);
+            err.isJsonValidation = resp.status === 400 && (/json/i.test(detail) || /json/i.test(errCode));
+            throw err;
+          }
+
+          const json = await resp.json();
+          const raw = json?.choices?.[0]?.message?.content || "{}";
+          const data = parseRobustJson(raw);
+          return { data, ms: Math.round(performance.now() - t0) };
+        } catch (err) {
+          clearTimeout(timer);
+          throw err;
         }
+      };
 
-        const json = await resp.json();
-        const raw = json?.choices?.[0]?.message?.content || "{}";
-        const cleaned = raw.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```\s*$/i, "").trim();
-        const data = JSON.parse(cleaned);
-        return { data, ms: Math.round(performance.now() - t0) };
+      try {
+        return await runOnce(true);
       } catch (err) {
-        clearTimeout(timer);
+        if (err && (err.isJsonValidation || err instanceof SyntaxError)) {
+          try {
+            return await runOnce(false);
+          } catch (retryErr) {
+            throw new Error(formatNetworkError(retryErr));
+          }
+        }
         throw new Error(formatNetworkError(err));
       }
     }
@@ -5043,11 +5038,15 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
           ? "La discussion se déroule en anglais (khôlle d'oral d'anglais en CPGE scientifique)."
           : "La discussion se déroule en français.";
 
-        // Résumé de l'historique précédent pour un vrai fil de discussion cohérent
-        const historyText = session.rounds.map((r, i) => `[Tour ${i + 1}]
+        // Résumé de l'historique précédent (borné pour garder le prompt compact même sur de longues réponses)
+        const historyText = session.rounds.map((r, i) => {
+          const st = String(r.studentText || "");
+          const shortStudent = st.length > 360 ? st.slice(0, 360) + " [...]" : st;
+          return `[Tour ${i + 1}]
 Khôlleur : "${r.question}"
-Étudiant : "${r.studentText}"
-Commentaire colleur : "${r.examinerReaction || ""}"`).join("\n\n");
+Étudiant : "${shortStudent}"
+Commentaire colleur : "${r.examinerReaction || ""}"`;
+        }).join("\n\n");
 
         const isLastRound = currentRoundNum >= MAX_PREPA_ROUNDS;
         const prevHookGoal = session.pendingHookGoal || "";
@@ -5067,7 +5066,7 @@ Tu animes une vraie khôlle orale en ${MAX_PREPA_ROUNDS} questions où tu cherch
 ${langPrompt}
 Consignes pour ce tour (${currentRoundNum}/${MAX_PREPA_ROUNDS}) :
 1. Analyse la réponse de l'étudiant : clarté de la thèse, vocabulaire, grammaire.
-2. Détecte TOUTES les fautes précises ("badWords": [{"wrong":"...","right":"...","why":"..."}]).
+2. Détecte les 6 à 8 fautes grammaticales/lexicales LES PLUS IMPORTANTES uniquement ("badWords": max 8 éléments [{"wrong":"...","right":"...","why":"..."}], inutiles de lister 25 bégaiements d'oral). Évalue cependant la langue globalement sur toute la réponse.
 3. Relève 1 à 3 points forts ou tournures bien trouvées ("goodPoints").
 4. Rédige une réaction directe et courte ("examinerReaction") en 1 ou 2 phrases qui réagit à ses arguments comme un vrai colleur.
 5. ${prevHookGoal ? `L'étudiant vient de répondre à ta relance dont l'intention cachée était : "${prevHookGoal}". Dans "hookFeedback" (en français, 1 à 2 phrases), décode pour lui ce que tu cherchais à lui faire dire derrière ta question, et dis-lui franchement s'il a bien saisi ta perche ou s'il est resté à côté.` : 'Laisse "hookFeedback" vide ("").'}
@@ -5104,6 +5103,7 @@ Retourne l'objet JSON :
 
         const { data } = await callGroqChat(sysPrompt, userPrompt);
         if (seq !== state.correctionSeq) return;
+        state.pendingPrepaDraft = "";
         loadEl.classList.add("hidden");
 
         const scoreRound = typeof data.scoreRound === "number" ? Math.max(0, Math.min(100, Math.round(data.scoreRound))) : 55;
@@ -5178,7 +5178,12 @@ Retourne l'objet JSON :
       } catch (e) {
         if (seq !== state.correctionSeq) return;
         loadEl.classList.add("hidden");
-        showToast(`❌ ${e.message}`);
+        if (finalAnswerText && finalAnswerText.trim()) {
+          state.pendingPrepaDraft = finalAnswerText.trim();
+          showToast(`❌ ${e.message} — Ton texte transcrit est sauvegardé ! Rouvre le micro pour renvoyer sans réenregistrer.`);
+        } else {
+          showToast(`❌ ${e.message}`);
+        }
       }
     }
 
@@ -5451,7 +5456,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       $("listen-theme-badge").textContent = item.theme;
       $("listen-ai-badge").classList.toggle("hidden", !item.isAi);
       $("listen-status").textContent = item.isLong
-        ? "📻 Monologue long (4 phrases) — Écoutez et résumez les grandes idées en français"
+        ? "📻 Monologue long (5 phrases) — Écoutez et résumez par morceaux"
         : "Écoutez l'audio et résumez les grandes idées en français";
       $("listen-result").classList.add("hidden");
       updateFavUI();
@@ -7900,7 +7905,7 @@ ${errs}`;
       audioChunks = [];
       clearRecordedClips();
       isRecording = false;
-      $("modal-textarea").value = "";
+      $("modal-textarea").value = (mode === "prepa" && state.pendingPrepaDraft) ? state.pendingPrepaDraft : "";
       $("modal-mic-alert").classList.add("hidden");
       setMicUI(false);
 
