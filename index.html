@@ -5637,6 +5637,7 @@
       if (!Array.isArray(errs) || !errs.length) return;
       if (!Array.isArray(state.errorLog)) state.errorLog = [];
       const now = new Date().toISOString();
+      const todayKey = todayISO();
       errs.forEach(e => {
         const wrong = String(e?.wrong || "").trim();
         const right = String(e?.right || "").trim();
@@ -5649,10 +5650,15 @@
           existing.lastAt = now;
           existing.archived = false;
           if (!existing.level) existing.level = state.level;
+          if (!existing.dates || typeof existing.dates !== "object") existing.dates = {};
+          existing.dates[todayKey] = (existing.dates[todayKey] || 0) + 1;
           delete existing.archivedAt;
           if (why) existing.why = why;
         } else {
-          state.errorLog.unshift({ key, wrong, right, why, mode, level: state.level, count: 1, lastAt: now, archived: false });
+          state.errorLog.unshift({
+            key, wrong, right, why, mode, level: state.level,
+            count: 1, lastAt: now, dates: { [todayKey]: 1 }, archived: false
+          });
         }
       });
       if (state.errorLog.length > 200) {
@@ -6869,6 +6875,32 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       recordLevelAttempt("drill", currentDrill, isOk);
       ensureDailyFresh();
       state.daily.drillDone = (state.daily.drillDone || 0) + 1;
+      if (!isOk) {
+        const dDate = todayISO();
+        if (!state.history) state.history = {};
+        if (!state.history[dDate]) state.history[dDate] = {};
+        if (!Array.isArray(state.history[dDate].drillMistakes)) state.history[dDate].drillMistakes = [];
+        const dWrong = String(currentDrill.q || "").replace("___", currentDrill.opts?.[chosenIdx] || "?");
+        const dRight = String(currentDrill.q || "").replace("___", currentDrill.opts?.[currentDrill.ans] || "?");
+        const dKey = `drill__${getDrillId(currentDrill)}`;
+        const dList = state.history[dDate].drillMistakes;
+        const exD = dList.find(x => x.key === dKey);
+        if (exD) {
+          exD.count = (exD.count || 1) + 1;
+          exD.wrong = dWrong;
+        } else if (dList.length < 25) {
+          dList.unshift({
+            key: dKey,
+            wrong: dWrong,
+            right: dRight,
+            why: currentDrill.rule || currentDrill.cat || "Règle de grammaire / conjugaison",
+            mode: "drill",
+            level: currentDrill.level || state.level,
+            count: 1,
+            lastAt: new Date().toISOString()
+          });
+        }
+      }
       awardXP(isOk ? 15 : 5);
       saveState();
 
@@ -9046,7 +9078,221 @@ Retourne STRICTEMENT ce JSON :
       wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;max-height:175px;display:block;">${gridLines}${segs.join("")}${dots}</svg>`;
     }
 
-    function renderCalendarDayDetail(dateKey, lvl, dayTimelineMap) {
+    function classifyAndScoreError(err, dateKey, activeLvl) {
+      const mode = err?.mode || "speak";
+      const wrong = String(err?.wrong || "");
+      const right = String(err?.right || "");
+      const why = String(err?.why || "");
+      const text = `${why} ${wrong}`.toLowerCase();
+
+      const modeWeightMap = { essay: 28, prepa: 24, speak: 15, listen: 14, drill: 12 };
+      const modeLabels = { essay: "✍️ Essai", prepa: "🎓 Khôlle", speak: "🎙️ Oral", listen: "🎧 Écoute", drill: "⚡ Verbes" };
+      let score = modeWeightMap[mode] || 14;
+
+      const cats = [
+        { name: "Conjugaison / Accord", pts: 26, re: /accord|conjug|sujet.?verbe|3e pers|temps|prétérit|passé|present perfect|continu|auxiliaire|modal|infinitif|gérondif|participe|without \+|it's \+|do an accident|have an accident|must\b/i },
+        { name: "Syntaxe / Structure", pts: 22, re: /syntaxe|ordre des mots|construction|structure|confuse|maladroit|comparatif|tournure|pronom|relatif|\bwho\b|\bwhich\b|formulation/i },
+        { name: "Catégorie / Pluriel-Sing.", pts: 20, re: /adjectif|invariable|singulier|pluriel|dénombrable|non comptable|indénombrable|differents/i },
+        { name: "Article / Généralité", pts: 16, re: /article|généralité|générique|manque l'article|inutile|défini/i },
+        { name: "Lexique / Préposition", pts: 12, re: /préposition|faux.?ami|idiomatique|inapproprié|naturelle|expression|orthographe|redondance/i }
+      ];
+
+      const matched = [];
+      cats.forEach(c => {
+        if (c.re.test(text)) matched.push(c);
+      });
+      if (mode === "listen" && !matched.length) {
+        matched.push({ name: "Compréhension clé", pts: 18 });
+      }
+      if (!matched.length) {
+        matched.push({ name: "Précision de langue", pts: 10 });
+      }
+
+      score += matched[0].pts;
+      if (matched.length > 1) score += Math.min(12, (matched.length - 1) * 6);
+
+      const dayCount = (err?.dates && typeof err.dates === "object" && err.dates[dateKey])
+        ? Number(err.dates[dateKey])
+        : 1;
+      const totalCount = Math.max(dayCount, Number(err?.count) || 1);
+      if (totalCount > 1) score += Math.min(30, (totalCount - 1) * 12);
+
+      const wordLen = wrong.trim().split(/\s+/).filter(Boolean).length;
+      if (wordLen >= 6) score += 6;
+      else if (wordLen >= 4) score += 3;
+
+      if (err?.level && err.level === activeLvl) score += 1;
+
+      const severityLabel = score >= 54 ? "🔴 Critique" : score >= 38 ? "🟠 Coûteuse" : "🟡 À corriger";
+      const severityCls = score >= 54 ? "badge-rose" : score >= 38 ? "badge-amber" : "badge-muted";
+
+      return {
+        err,
+        mode,
+        modeLabel: modeLabels[mode] || "📝 Exos",
+        category: matched[0].name,
+        impactScore: score,
+        severityLabel,
+        severityCls,
+        totalCount,
+        dayCount
+      };
+    }
+
+    function getDayTopCostlyErrors(dateKey, activeLvl, limit = 5) {
+      const h = state.history?.[dateKey] || null;
+      const matchesDate = e => {
+        if (!e || !e.wrong || !e.right) return false;
+        if (e.dates && typeof e.dates === "object" && e.dates[dateKey]) return true;
+        if (e.lastAt && String(e.lastAt).slice(0, 10) === dateKey) return true;
+        return false;
+      };
+
+      const seen = new Set();
+      const rawList = [];
+      (state.errorLog || []).forEach(e => {
+        if (!matchesDate(e)) return;
+        const k = e.key || `${String(e.wrong).toLowerCase()}__${String(e.right).toLowerCase()}`;
+        if (seen.has(k)) return;
+        seen.add(k);
+        rawList.push(e);
+      });
+      (h?.drillMistakes || []).forEach(e => {
+        if (!e || !e.wrong || !e.right) return;
+        const k = e.key || `${String(e.wrong).toLowerCase()}__${String(e.right).toLowerCase()}`;
+        if (seen.has(k)) return;
+        seen.add(k);
+        rawList.push(e);
+      });
+
+      const scored = rawList.map(e => classifyAndScoreError(e, dateKey, activeLvl));
+      scored.sort((a, b) => b.impactScore - a.impactScore);
+
+      const categoryCounts = {};
+      scored.forEach(s => {
+        categoryCounts[s.category] = (categoryCounts[s.category] || 0) + 1;
+      });
+
+      return {
+        topErrors: scored.slice(0, limit),
+        totalErrors: scored.length,
+        categoryCounts
+      };
+    }
+
+    function buildDayDropDiagnosticsHtml(dateKey, lvl, entry, readiness, dayKholles, dayEssays, errorStats) {
+      const todayKey = todayISO();
+      const isToday = dateKey === todayKey;
+      const reasons = [];
+
+      // 1. Notes Khôlle / Essai du jour qui tirent la moyenne vers le bas
+      if (dayKholles.length) {
+        const worstK = [...dayKholles].sort((a, b) => (a.grade20 || 0) - (b.grade20 || 0))[0];
+        if ((worstK.grade20 || 0) < 14) {
+          reasons.push(`🎓 <strong>Khôlle à ${worstK.grade20}/20</strong> (${worstK.errorsCount || 0} fautes · moy. ${worstK.avgRoundScore || 0}%/tour) : le volume d'erreurs de grammaire et lexique limite fortement la note.`);
+        }
+      }
+      if (dayEssays.length) {
+        const worstE = [...dayEssays].sort((a, b) => (a.grade20 || 0) - (b.grade20 || 0))[0];
+        if ((worstE.grade20 || 0) < 14) {
+          reasons.push(`✍️ <strong>Essai à ${worstE.grade20}/20</strong> (${worstE.wordCount || 0} mots) : les fautes de syntaxe et d'accords sur des phrases longues plombent la note écrite.`);
+        }
+      }
+
+      // 2. Piliers /100 les plus bas ce jour-là
+      let pillarList = null;
+      if (isToday && readiness && Array.isArray(readiness.pillarsDetail)) {
+        pillarList = readiness.pillarsDetail.map(p => ({ label: p.label, pts: p.pts, max: p.max, pct: p.pct }));
+      } else if (entry && entry.pillars) {
+        pillarList = CAL_PILLAR_META.map(m => {
+          const pts = Number(entry.pillars[m.id] || 0);
+          return { label: m.label, pts, max: m.max, pct: (pts / m.max) * 100 };
+        });
+      }
+      if (pillarList && pillarList.length) {
+        const weakTwo = [...pillarList].sort((a, b) => a.pct - b.pct).slice(0, 2).filter(p => p.pct < 75);
+        if (weakTwo.length) {
+          const txt = weakTwo.map(p => `${p.label.replace(/^[^\s]+\s*/, "")} (<strong>${p.pts.toFixed(2)}/${p.max}</strong> · ${p.pct.toFixed(0)}%)`).join(" et ");
+          reasons.push(`📊 <strong>Piliers les plus bas sur l'indice /100 :</strong> ${txt}.`);
+        }
+      }
+
+      // 3. Pénalité de révision / erreurs actives (en direct aujourd'hui)
+      if (isToday) {
+        const nowMs = Date.now();
+        const missedCnt = getMissedItems("speak").filter(x => x.level === lvl).length + getMissedItems("listen").filter(x => x.level === lvl).length;
+        const activeErrsCnt = (state.errorLog || []).filter(e =>
+          e && !isErrorArchived(e, nowMs) && errorDaysAgo(e, nowMs) <= 10 && (!e.level || e.level === lvl)
+        ).length;
+        if (missedCnt >= 3 || activeErrsCnt >= 10) {
+          reasons.push(`🔁 <strong>Pénalité fiabilité :</strong> ${missedCnt} exercice(s) en attente de rattrapage et ${activeErrsCnt} faute(s) active(s) sur 10j freinent le pilier Fiabilité/Prépa.`);
+        }
+      }
+
+      // 4. Familles de fautes dominantes ce jour-là
+      if (errorStats.totalErrors > 0) {
+        const topCats = Object.entries(errorStats.categoryCounts).sort((a, b) => b[1] - a[1]).slice(0, 2);
+        if (topCats.length) {
+          const catStr = topCats.map(([c, n]) => `<strong>${esc(c)}</strong> (${n})`).join(", ");
+          reasons.push(`⚠️ <strong>Fautes dominantes du jour (${errorStats.totalErrors} relevées) :</strong> ${catStr} — ce sont les « fautes cadeaux » qui coûtent le plus de points en Prépa.`);
+        }
+      }
+
+      if (!reasons.length) return "";
+      return `
+        <div style="margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--rose-soft);border:1px solid #F5C2C7;">
+          <div style="font-size:12px;font-weight:900;color:var(--rose);margin-bottom:5px;">📉 Ce qui fait baisser ta note ce jour-là</div>
+          <ul style="margin:0;padding-left:16px;font-size:12px;line-height:1.5;color:var(--text);">
+            ${reasons.map(r => `<li style="margin-bottom:3px;">${r}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }
+
+    function renderDayTopErrorsHtml(dateKey, errorStats) {
+      const todayKey = todayISO();
+      const scopeLbl = dateKey === todayKey ? "de la session / journée" : `du ${formatCalFullDate(dateKey)}`;
+      if (!errorStats.topErrors.length) {
+        return `
+          <div style="margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--border);font-size:12px;color:var(--text-muted);">
+            <strong>🚨 Top 5 des fautes coûteuses (${esc(scopeLbl)}) :</strong> Aucune faute détaillée enregistrée ce jour-là (les fautes sont captées dès qu'une phrase orale, une écoute, un essai, un drill ou une khôlle est corrigé).
+          </div>
+        `;
+      }
+
+      const rowsHtml = errorStats.topErrors.map((item, idx) => {
+        const e = item.err;
+        return `
+          <div class="error-item" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:9px 11px;margin-bottom:7px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
+              <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                <span class="badge ${item.severityCls}" style="font-weight:900;">#${idx + 1} · ${esc(item.severityLabel)}</span>
+                <span class="badge badge-muted">${esc(item.modeLabel)}</span>
+                <span class="badge badge-primary">${esc(item.category)}</span>
+                ${item.totalCount > 1 ? `<span class="badge badge-amber">🔁 x${item.totalCount}</span>` : ""}
+              </div>
+              <button type="button" class="tool-btn" data-speak-err-right="${esc(e.right)}" title="Écouter la version correcte" style="font-size:11px;padding:2px 8px;">🔊</button>
+            </div>
+            <div class="error-pair" style="font-size:12.5px;line-height:1.45;">
+              <span class="chip-wrong">${esc(e.wrong)}</span> → <span class="chip-ok">${esc(e.right)}</span>
+            </div>
+            ${e.why ? `<div style="font-size:11.5px;color:var(--text-muted);margin-top:4px;line-height:1.4;">💡 ${esc(e.why)}</div>` : ""}
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div style="margin-top:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px;">
+            <div style="font-size:13px;font-weight:900;color:var(--text);">🚨 Top ${errorStats.topErrors.length} des fautes qui coûtent le plus de points (${esc(scopeLbl)})</div>
+            <span class="badge badge-muted">${errorStats.totalErrors} faute(s) au total ce jour</span>
+          </div>
+          ${rowsHtml}
+        </div>
+      `;
+    }
+
+    function renderCalendarDayDetail(dateKey, lvl, dayTimelineMap, readiness = null) {
       const box = $("cal-day-detail");
       if (!box) return;
       const todayKey = todayISO();
@@ -9056,8 +9302,9 @@ Retourne STRICTEMENT ce JSON :
       const dayKholles = (state.kholleLog || []).filter(k => k && k.date === dateKey);
       const dayEssays = (state.essayLog || []).filter(e => e && e.date === dateKey);
       const act = getDayActivityStats(h);
+      const errorStats = getDayTopCostlyErrors(dateKey, lvl, 5);
 
-      if (!h && !entry && !dayKholles.length && !dayEssays.length) {
+      if (!h && !entry && !dayKholles.length && !dayEssays.length && !errorStats.totalErrors) {
         if (dateKey === todayKey) {
           box.classList.add("hidden");
           return;
@@ -9096,6 +9343,9 @@ Retourne STRICTEMENT ce JSON :
           </div>`
         : "";
 
+      const dropDiagHtml = buildDayDropDiagnosticsHtml(dateKey, lvl, entry, readiness, dayKholles, dayEssays, errorStats);
+      const topErrorsHtml = renderDayTopErrorsHtml(dateKey, errorStats);
+
       if (entry) {
         const deltaStr = entry.delta === null
           ? "Base J1 (1re séance)"
@@ -9125,6 +9375,8 @@ Retourne STRICTEMENT ce JSON :
           </div>` : ""}
           ${extraLogsHtml ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">${extraLogsHtml}</div>` : ""}
           ${otherLvlsHtml}
+          ${dropDiagHtml}
+          ${topErrorsHtml}
         `;
       } else {
         box.innerHTML = `
@@ -9140,6 +9392,8 @@ Retourne STRICTEMENT ce JSON :
           </div>
           ${extraLogsHtml ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">${extraLogsHtml}</div>` : ""}
           ${otherLvlsHtml}
+          ${dropDiagHtml}
+          ${topErrorsHtml}
         `;
       }
     }
@@ -9361,7 +9615,7 @@ Retourne STRICTEMENT ce JSON :
         grid.appendChild(cell);
       }
 
-      renderCalendarDayDetail(selDate, lvl, timelineMap);
+      renderCalendarDayDetail(selDate, lvl, timelineMap, readiness);
       renderCalendarEquitySvg(timelineList.slice(-28), selDate);
 
       // Décomposition des 5 piliers (cohérente avec le jour sélectionné)
@@ -9690,11 +9944,18 @@ Retourne STRICTEMENT ce JSON :
             const latestArchived = (rArch > lArch) ? !!re.archived : (lArch > rArch) ? !!le.archived : (useRemote ? !!re.archived : !!le.archived);
             const latestAt = useRemote ? re.lastAt : le.lastAt;
             const reactivatedAfterArchive = latestAt && (latestAt > (rArch > lArch ? rArch : lArch));
-            if (mc !== le.count || useRemote || rArch !== lArch) {
+            const mergedDates = { ...(le.dates || {}) };
+            if (re.dates && typeof re.dates === "object") {
+              Object.keys(re.dates).forEach(dt => {
+                mergedDates[dt] = Math.max(Number(mergedDates[dt]) || 0, Number(re.dates[dt]) || 0);
+              });
+            }
+            if (mc !== le.count || useRemote || rArch !== lArch || Object.keys(mergedDates).length !== Object.keys(le.dates || {}).length) {
               map.set(re.key, {
                 ...le,
                 count: mc,
                 lastAt: latestAt,
+                dates: Object.keys(mergedDates).length ? mergedDates : undefined,
                 archived: reactivatedAfterArchive ? false : latestArchived,
                 archivedAt: reactivatedAfterArchive ? undefined : (rArch > lArch ? rArch : lArch) || undefined,
                 why: (useRemote && re.why) ? re.why : le.why
@@ -10715,6 +10976,11 @@ ${errs}`;
       }
       if ($("cal-day-detail")) {
         $("cal-day-detail").addEventListener("click", e => {
+          const speakBtn = e.target.closest("[data-speak-err-right]");
+          if (speakBtn) {
+            speakEnglish(speakBtn.dataset.speakErrRight, 0.95);
+            return;
+          }
           const btn = e.target.closest("[data-switch-cal-level]");
           if (!btn) return;
           calendarRuntime.viewLevel = btn.dataset.switchCalLevel;
