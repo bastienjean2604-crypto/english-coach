@@ -3960,6 +3960,8 @@
 
     // ==================== MOTEUR VOCAL STUDIO IA (KOKORO-82M + AZURE EDGE HD) ====================
     const audioCache = new Map();
+    const pendingAudioRequests = new Map();
+    let remskyZeroGpuBlockedUntil = 0;
     let activeAudio = null;
     let isAudioGenerating = false;
 
@@ -4034,42 +4036,93 @@
       }
     }
 
-    async function fetchKokoroAudioUrl(cleanText, kokoroVoicePrefixed, speed = 1.0) {
+    async function fetchKokoroCpuAudioUrl(cleanText, kokoroVoicePrefixed, speed = 1.0) {
       const voiceId = String(kokoroVoicePrefixed || "kokoro:af_heart").replace(/^kokoro:/, "");
       const clampedSpeed = Math.max(0.65, Math.min(1.5, Number(speed) || 1.0));
+      const sseTimeout = cleanText.length > 220 ? 55000 : 28000;
+      const res1 = await fetchWithTimeout("https://robinsaiworld-kokoro-tts-cpu.hf.space/gradio_api/call/generate_first", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data: [cleanText, voiceId, clampedSpeed, false] })
+      }, 16000);
+      if (!res1.ok) throw new Error(`Kokoro CPU POST (${res1.status})`);
+      const json1 = await res1.json();
+      const event_id = json1?.event_id;
+      if (!event_id) throw new Error("Kokoro CPU: event_id manquant");
+
+      const res2 = await fetchWithTimeout(`https://robinsaiworld-kokoro-tts-cpu.hf.space/gradio_api/call/generate_first/${event_id}`, {}, sseTimeout);
+      if (!res2.ok) throw new Error(`Kokoro CPU SSE (${res2.status})`);
+      const raw = await res2.text();
+      if (/event:\s*error/i.test(raw)) throw new Error("Kokoro CPU SSE error");
+      const pathMatch = raw.match(/"path"\s*:\s*"([^"]+\.(?:wav|mp3))"/);
+      if (pathMatch && pathMatch[1]) {
+        return `https://robinsaiworld-kokoro-tts-cpu.hf.space/gradio_api/file=${pathMatch[1]}`;
+      }
+      const urlMatch = raw.match(/https:\/\/robinsaiworld-kokoro-tts-cpu\.hf\.space\/(?:gradio_a\/)?gradio_api\/file=[^\s"\\]+\.(?:wav|mp3)/);
+      if (urlMatch && urlMatch[0]) {
+        return urlMatch[0].replace("/gradio_a/gradio_api/", "/gradio_api/");
+      }
+      throw new Error("Kokoro CPU: audio introuvable");
+    }
+
+    async function fetchKokoroRemskyAudioUrl(cleanText, kokoroVoicePrefixed, speed = 1.0) {
+      if (Date.now() < remskyZeroGpuBlockedUntil) {
+        throw new Error("ZeroGPU en pause temporaire");
+      }
+      const voiceId = String(kokoroVoicePrefixed || "kokoro:af_heart").replace(/^kokoro:/, "");
+      const clampedSpeed = Math.max(0.65, Math.min(1.5, Number(speed) || 1.0));
+      const sseTimeout = cleanText.length > 220 ? 45000 : 25000;
       const res1 = await fetchWithTimeout("https://remsky-kokoro-tts-zero.hf.space/gradio_api/call/generate_speech_from_ui", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ data: [cleanText, [voiceId], clampedSpeed] })
-      }, 14000);
+      }, 15000);
       if (!res1.ok) throw new Error(`Kokoro POST (${res1.status})`);
       const json1 = await res1.json();
       const event_id = json1?.event_id;
       if (!event_id) throw new Error("Kokoro: event_id manquant");
 
-      const res2 = await fetchWithTimeout(`https://remsky-kokoro-tts-zero.hf.space/gradio_api/call/generate_speech_from_ui/${event_id}`, {}, 18000);
+      const res2 = await fetchWithTimeout(`https://remsky-kokoro-tts-zero.hf.space/gradio_api/call/generate_speech_from_ui/${event_id}`, {}, sseTimeout);
       if (!res2.ok) throw new Error(`Kokoro SSE (${res2.status})`);
       const raw = await res2.text();
+      if (/ZeroGPU|exceeded|quota|event:\s*error/i.test(raw)) {
+        if (/ZeroGPU|exceeded|quota/i.test(raw)) {
+          remskyZeroGpuBlockedUntil = Date.now() + 30 * 60 * 1000;
+        }
+        throw new Error("Kokoro ZeroGPU quota atteint");
+      }
       const m = raw.match(/https:\/\/remsky-kokoro-tts-zero\.hf\.space\/gradio_api\/file=[^\s"\\]+\.(?:wav|mp3)/);
       if (m && m[0]) return m[0];
       throw new Error("Kokoro: audio introuvable");
     }
 
+    async function fetchKokoroAudioUrl(cleanText, kokoroVoicePrefixed, speed = 1.0) {
+      try {
+        return await fetchKokoroCpuAudioUrl(cleanText, kokoroVoicePrefixed, speed);
+      } catch (cpuErr) {
+        if (Date.now() < remskyZeroGpuBlockedUntil) throw cpuErr;
+        console.warn("Repli Kokoro CPU -> Kokoro ZeroGPU:", cpuErr);
+        return await fetchKokoroRemskyAudioUrl(cleanText, kokoroVoicePrefixed, speed);
+      }
+    }
+
     async function fetchEdgeAudioUrl(cleanText, edgeVoice, speed = 1.0) {
       const ratePct = Math.max(-45, Math.min(45, Math.round(((Number(speed) || 1.0) - 1.0) * 100)));
+      const sseTimeout = cleanText.length > 220 ? 55000 : 28000;
       const res1 = await fetchWithTimeout("https://innoai-edge-tts-text-to-speech.hf.space/gradio_api/call/tts_interface", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ data: [cleanText, edgeVoice, ratePct, 0] })
-      }, 14000);
+      }, 16000);
       if (!res1.ok) throw new Error(`Edge HD (${res1.status})`);
       const json1 = await res1.json();
       const event_id = json1?.event_id;
       if (!event_id) throw new Error("Edge HD: event_id manquant");
 
-      const res2 = await fetchWithTimeout(`https://innoai-edge-tts-text-to-speech.hf.space/gradio_api/call/tts_interface/${event_id}`, {}, 18000);
+      const res2 = await fetchWithTimeout(`https://innoai-edge-tts-text-to-speech.hf.space/gradio_api/call/tts_interface/${event_id}`, {}, sseTimeout);
       if (!res2.ok) throw new Error(`Edge HD SSE (${res2.status})`);
       const raw = await res2.text();
+      if (/event:\s*error/i.test(raw)) throw new Error("Edge HD SSE error");
       const m = raw.match(/https:\/\/innoai-edge-tts-text-to-speech\.hf\.space\/gradio_api\/file=[^\s"\\]+\.mp3/);
       if (m && m[0]) return m[0];
       throw new Error("Edge HD: audio introuvable");
@@ -4077,29 +4130,46 @@
 
     async function fetchJennyAudioUrl(text, voice, speed = 1.0) {
       const cleanText = String(text || "").trim();
+      const spd = Number(speed) || 1.0;
       const actualVoice = voice || resolveActiveNeuralVoice(cleanText, state.accent);
+      const cacheKey = `studio_${actualVoice}_${spd}_${cleanText}`;
+
+      if (audioCache.has(cacheKey)) return audioCache.get(cacheKey);
+      if (pendingAudioRequests.has(cacheKey)) return await pendingAudioRequests.get(cacheKey);
+
       const isUK = String(actualVoice).includes("en-GB") || String(actualVoice).includes(":bf_") || String(actualVoice).includes(":bm_") || state.accent === "en-GB";
 
-      if (String(actualVoice).startsWith("kokoro:")) {
-        try {
-          return await fetchKokoroAudioUrl(cleanText, actualVoice, speed);
-        } catch (err) {
-          console.warn("Repli Kokoro -> Azure Edge HD:", err);
-          const fallbackEdge = isUK ? "en-GB-LibbyNeural - en-GB (Female)" : "en-US-AvaMultilingualNeural - en-US (Female)";
-          return await fetchEdgeAudioUrl(cleanText, fallbackEdge, speed);
+      const run = (async () => {
+        if (String(actualVoice).startsWith("kokoro:")) {
+          try {
+            return await fetchKokoroAudioUrl(cleanText, actualVoice, spd);
+          } catch (err) {
+            console.warn("Repli Kokoro -> Azure Edge HD:", err);
+            const fallbackEdge = isUK ? "en-GB-LibbyNeural - en-GB (Female)" : "en-US-AvaMultilingualNeural - en-US (Female)";
+            return await fetchEdgeAudioUrl(cleanText, fallbackEdge, spd);
+          }
+        } else {
+          try {
+            return await fetchEdgeAudioUrl(cleanText, actualVoice, spd);
+          } catch (err) {
+            console.warn("Repli Azure Edge HD -> Kokoro CPU:", err);
+            const fallbackKokoro = isUK ? "kokoro:bm_george" : "kokoro:af_heart";
+            return await fetchKokoroAudioUrl(cleanText, fallbackKokoro, spd);
+          }
         }
-      } else {
-        try {
-          return await fetchEdgeAudioUrl(cleanText, actualVoice, speed);
-        } catch (err) {
-          console.warn("Repli Azure Edge HD -> Kokoro Studio:", err);
-          const fallbackKokoro = isUK ? "kokoro:bm_george" : "kokoro:af_heart";
-          return await fetchKokoroAudioUrl(cleanText, fallbackKokoro, speed);
-        }
+      })();
+
+      pendingAudioRequests.set(cacheKey, run);
+      try {
+        const url = await run;
+        audioCache.set(cacheKey, url);
+        return url;
+      } finally {
+        pendingAudioRequests.delete(cacheKey);
       }
     }
 
-    // Préchargement anticipé silencieux pour latence 0 ms dès que l'utilisateur clique
+    // Préchargement anticipé silencieux (dédupliqué via pendingAudioRequests)
     function preloadAudio(text, langCode, speed = 1.0) {
       if (!text || state.voiceEngine !== "jenny") return;
       const cleanText = text.trim();
@@ -4107,7 +4177,7 @@
       const voice = resolveActiveNeuralVoice(cleanText, langCode || state.accent);
       const cacheKey = `studio_${voice}_${spd}_${cleanText}`;
 
-      if (audioCache.has(cacheKey)) return;
+      if (audioCache.has(cacheKey) || pendingAudioRequests.has(cacheKey)) return;
 
       fetchJennyAudioUrl(cleanText, voice, spd)
         .then(url => {
@@ -4349,25 +4419,45 @@
       const speed = rate || 1.0;
       const isEnglish = targetLang.startsWith("en");
 
-      // 1. Moteur Studio Neural (Kokoro-82M + Azure Edge HD gratuit & illimité)
+      // 1. Moteur Studio Neural (Kokoro CPU + Azure Edge HD gratuit & illimité)
       if (state.voiceEngine === "jenny" && isEnglish) {
         const voice = resolveActiveNeuralVoice(cleanText, targetLang);
         const cacheKey = `studio_${voice}_${speed}_${cleanText}`;
 
+        const playCachedOrRetry = (url, allowRetry) => {
+          playDirectAudioUrl(url, async (err) => {
+            if (!err) {
+              if (onEnd) onEnd();
+              return;
+            }
+            if (err.name === "NotAllowedError") {
+              showToast("✅ Voix Studio prête ! Appuie à nouveau pour lire (0 ms).");
+              if (onEnd) onEnd();
+              return;
+            }
+            audioCache.delete(cacheKey);
+            if (allowRetry) {
+              try {
+                const freshUrl = await fetchJennyAudioUrl(cleanText, voice, speed);
+                audioCache.set(cacheKey, freshUrl);
+                playCachedOrRetry(freshUrl, false);
+                return;
+              } catch (retryErr) {
+                console.warn("Échec réessai Studio Neural:", retryErr);
+              }
+            }
+            showToast("⚠️ Voix Studio temporairement indisponible : Voix système.");
+            speakWithBrowser(cleanText, targetLang, speed, onEnd);
+          });
+        };
+
         // Si déjà en cache -> Lecture 0 ms immédiate
         if (audioCache.has(cacheKey)) {
-          playDirectAudioUrl(audioCache.get(cacheKey), (err) => {
-            if (err) {
-              audioCache.delete(cacheKey);
-              speakWithBrowser(cleanText, targetLang, speed, onEnd);
-            } else if (onEnd) {
-              onEnd();
-            }
-          });
+          playCachedOrRetry(audioCache.get(cacheKey), true);
           return;
         }
 
-        // Génération via Studio Neural (Kokoro / Edge HD avec bascule auto)
+        // Génération via Studio Neural (Kokoro CPU / Edge HD dédupliqué)
         isAudioGenerating = true;
         const eq = $("listen-eq");
         if (eq) eq.classList.add("eq-playing");
@@ -4376,14 +4466,7 @@
           const audioUrl = await fetchJennyAudioUrl(cleanText, voice, speed);
           audioCache.set(cacheKey, audioUrl);
           if (isAudioGenerating) {
-            playDirectAudioUrl(audioUrl, (err) => {
-              if (err) {
-                audioCache.delete(cacheKey);
-                speakWithBrowser(cleanText, targetLang, speed, onEnd);
-              } else if (onEnd) {
-                onEnd();
-              }
-            });
+            playCachedOrRetry(audioUrl, false);
             return;
           }
         } catch (err) {
@@ -4426,55 +4509,69 @@
       listenPlayer.browserFallback = false;
       syncListenPlayerUI();
       try {
-        let audioUrl = audioCache.get(cacheKey);
-        if (!audioUrl) {
-          audioUrl = await fetchJennyAudioUrl(cleanText, voice, speed);
-          audioCache.set(cacheKey, audioUrl);
-        }
-        const audio = new Audio(audioUrl);
-        audio.preload = "auto";
-        listenPlayer.audio = audio;
-        listenPlayer.cacheKey = cacheKey;
-        listenPlayer.duration = 0;
-
-        audio.addEventListener("loadedmetadata", () => {
-          if (listenPlayer.audio !== audio) return;
-          listenPlayer.duration = Number.isFinite(audio.duration) ? audio.duration : 0;
-          syncListenPlayerUI();
-        });
-        audio.addEventListener("timeupdate", () => {
-          if (listenPlayer.audio !== audio) return;
-          if (Number.isFinite(audio.duration) && audio.duration > 0) listenPlayer.duration = audio.duration;
-          syncListenPlayerUI();
-        });
-        audio.addEventListener("play", () => { if (listenPlayer.audio === audio) syncListenPlayerUI(); });
-        audio.addEventListener("pause", () => { if (listenPlayer.audio === audio) syncListenPlayerUI(); });
-        audio.addEventListener("ended", () => { if (listenPlayer.audio === audio) syncListenPlayerUI(); });
-        audio.addEventListener("error", () => {
-          if (listenPlayer.audio !== audio) return;
-          audioCache.delete(cacheKey);
-          listenPlayer.audio = null;
-          listenPlayer.browserFallback = true;
-          syncListenPlayerUI();
-        });
-
-        await new Promise((resolve) => {
-          if (Number.isFinite(audio.duration) && audio.duration > 0) {
-            listenPlayer.duration = audio.duration;
-            resolve();
-            return;
+        const buildAndLoadAudio = async (forceRefresh = false) => {
+          if (forceRefresh) audioCache.delete(cacheKey);
+          let audioUrl = audioCache.get(cacheKey);
+          if (!audioUrl) {
+            audioUrl = await fetchJennyAudioUrl(cleanText, voice, speed);
+            audioCache.set(cacheKey, audioUrl);
           }
-          const done = () => {
+          const audio = new Audio(audioUrl);
+          audio.preload = "auto";
+          listenPlayer.audio = audio;
+          listenPlayer.cacheKey = cacheKey;
+          listenPlayer.duration = 0;
+
+          audio.addEventListener("loadedmetadata", () => {
+            if (listenPlayer.audio !== audio) return;
+            listenPlayer.duration = Number.isFinite(audio.duration) ? audio.duration : 0;
+            syncListenPlayerUI();
+          });
+          audio.addEventListener("timeupdate", () => {
+            if (listenPlayer.audio !== audio) return;
             if (Number.isFinite(audio.duration) && audio.duration > 0) listenPlayer.duration = audio.duration;
-            resolve();
-          };
-          audio.addEventListener("loadedmetadata", done, { once: true });
-          audio.addEventListener("canplay", done, { once: true });
-          setTimeout(done, 1500);
-        });
+            syncListenPlayerUI();
+          });
+          audio.addEventListener("play", () => { if (listenPlayer.audio === audio) syncListenPlayerUI(); });
+          audio.addEventListener("pause", () => { if (listenPlayer.audio === audio) syncListenPlayerUI(); });
+          audio.addEventListener("ended", () => { if (listenPlayer.audio === audio) syncListenPlayerUI(); });
+
+          let hadLoadError = false;
+          audio.addEventListener("error", () => {
+            if (listenPlayer.audio !== audio) return;
+            hadLoadError = true;
+            audioCache.delete(cacheKey);
+            listenPlayer.audio = null;
+          });
+
+          await new Promise((resolve) => {
+            if (Number.isFinite(audio.duration) && audio.duration > 0) {
+              listenPlayer.duration = audio.duration;
+              resolve();
+              return;
+            }
+            const done = () => {
+              if (Number.isFinite(audio.duration) && audio.duration > 0) listenPlayer.duration = audio.duration;
+              resolve();
+            };
+            audio.addEventListener("loadedmetadata", done, { once: true });
+            audio.addEventListener("canplay", done, { once: true });
+            audio.addEventListener("error", done, { once: true });
+            setTimeout(done, 1800);
+          });
+          return { audio, hadLoadError };
+        };
+
+        let res = await buildAndLoadAudio(false);
+        if (res.hadLoadError) {
+          res = await buildAndLoadAudio(true);
+        }
+        if (res.hadLoadError || !listenPlayer.audio) {
+          listenPlayer.browserFallback = true;
+        }
         listenPlayer.isLoading = false;
         syncListenPlayerUI();
-        return audio;
+        return listenPlayer.audio;
       } catch (err) {
         console.warn("Repli lecteur Listen vers navigateur:", err);
         listenPlayer.isLoading = false;
@@ -4523,6 +4620,11 @@
         syncListenPlayerUI();
       } catch (e) {
         console.warn("Lecture audio bloquée:", e);
+        if (e && e.name === "NotAllowedError") {
+          syncListenPlayerUI();
+          showToast("✅ Audio Studio prêt ! Appuie une fois sur ▶️ Écouter.");
+          return;
+        }
         speakWithBrowser(item.en, state.accent, speed, () => syncListenPlayerUI());
       }
     }
