@@ -27637,5 +27637,1895 @@ window.EC_LONG_LISTEN = [
         "apaiser l'anxiété"
       ]
     ]
+  },
+  {
+    "id": "ll-a2-11",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Vie quotidienne",
+    "en": "On Monday evenings, I always prepare my backpack before going to sleep so I am never late on Tuesday morning. First, I put my notebooks, pens, and calculator neatly inside the main pocket. Next, I fill my metal water bottle and place my metro card right beside my house keys on the table. Setting out my clothes the night before also saves ten precious minutes when my alarm rings at six thirty. Thanks to this simple routine, my mornings start peacefully without forgetting anything important.",
+    "fr": "Le lundi soir, je prépare toujours mon sac à dos avant d'aller dormir pour ne jamais être en retard le mardi matin. D'abord, je range mes cahiers, mes stylos et ma calculatrice proprement dans la grande poche. Ensuite, je remplis ma gourde en métal et je pose ma carte de métro juste à côté de mes clés sur la table. Préparer mes vêtements la veille fait aussi gagner dix précieuses minutes quand mon réveil sonne à six heures trente. Grâce à cette routine simple, mes matins commencent paisiblement sans rien oublier d'important.",
+    "grammarTitle": "Habitudes & Gérondif ('before going', 'Setting out')",
+    "grammarNote": "Observez 'without forgetting' (préposition + V-ing) et 'saves ten minutes' (fait gagner).",
+    "vocab": [
+      [
+        "neatly",
+        "proprement / avec soin"
+      ],
+      [
+        "thanks to",
+        "grâce à"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-12",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Voyage",
+    "en": "Two years ago, my family rented a small wooden cottage near the sea in Brittany for ten days. Every morning, we walked down a sandy path to swim before the beach got crowded at noon. One rainy afternoon, my brother and I visited an old lighthouse and climbed nearly two hundred stone steps to the top. Even though the wind blew strongly outside, the view over the gray ocean was completely unforgettable. In the evenings, we played card games around a warm table while eating hot pancakes.",
+    "fr": "Il y a deux ans, ma famille a loué un petit chalet en bois près de la mer en Bretagne pour dix jours. Chaque matin, nous descendions un sentier sablonneux pour nager avant que la plage ne devienne bondée à midi. Un après-midi pluvieux, mon frère et moi avons visité un vieux phare et monté près de deux cents marches en pierre jusqu'au sommet. Même si le vent soufflait fort dehors, la vue sur l'océan gris était inoubliable. Le soir, nous jouions aux cartes autour d'une table chaleureuse en mangeant des crêpes chaudes.",
+    "grammarTitle": "Récit au Past Simple & connecteurs temporels",
+    "grammarNote": "Attention aux verbes irréguliers : 'blew' (blow), 'got' (get), 'even though' (= même si).",
+    "vocab": [
+      [
+        "lighthouse",
+        "phare"
+      ],
+      [
+        "crowded",
+        "bondé"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-13",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Restaurant & Alimentation",
+    "en": "Last Friday, my friend Lucas invited me to try a tiny Japanese restaurant hidden behind the train station. Neither of us knew much about traditional ramen, so the friendly waiter kindly explained the whole menu. I ordered hot noodle soup with roasted vegetables, and Lucas chose crispy chicken with steamed rice. Both dishes arrived quickly, smelled delicious, and tasted much fresher than typical fast food. Although we waited twenty minutes for a table, the meal was completely worth the short wait.",
+    "fr": "Vendredi dernier, mon ami Lucas m'a invité à tester un tout petit restaurant japonais caché derrière la gare. Aucun de nous deux ne connaissait grand-chose aux ramen traditionnels, donc le serveur aimable nous a expliqué tout le menu. J'ai commandé une soupe de nouilles chaude aux légumes rôtis et Lucas a choisi du poulet croustillant avec du riz vapeur. Les deux plats sont arrivés vite, sentaient bon et avaient bien meilleur goût qu'un fast-food classique. Bien que nous ayons attendu vingt minutes une table, le repas valait vraiment cette petite attente.",
+    "grammarTitle": "Past Simple ('knew', 'chose') & 'worth the wait'",
+    "grammarNote": "'Although + sujet + verbe' (= Bien que). 'worth + nom/V-ing' (= valoir la peine).",
+    "vocab": [
+      [
+        "waiter",
+        "serveur"
+      ],
+      [
+        "worth the wait",
+        "vaut l'attente"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-14",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Travail & Entreprise",
+    "en": "During the winter holidays, I worked part-time for three weeks in a busy neighborhood post office. My main job was sorting heavy packages by postal code and welcoming customers at the front desk. Sometimes people arrived tired after work, so staying polite and smiling calmly made a real difference. On my last day, the manager thanked me warmly and said I learned very fast for a first job. Earning my own pocket money taught me how much effort everyday jobs require.",
+    "fr": "Pendant les vacances d'hiver, j'ai travaillé à temps partiel trois semaines dans un bureau de poste animé du quartier. Ma tâche principale consistait à trier de gros colis par code postal et accueillir les clients au guichet. Parfois les gens arrivaient fatigués après le travail, alors rester poli et sourire calmement faisait vraiment la différence. Le dernier jour, la directrice m'a remercié chaleureusement et m'a dit que j'apprenais très vite pour un premier emploi. Gagner mon propre argent de poche m'a appris combien d'efforts demandent les métiers du quotidien.",
+    "grammarTitle": "Passé ('worked', 'taught') & Gérondif sujet ('Earning')",
+    "grammarNote": "'teach -> taught' ; pas de 'the' devant 'work' au sens général ('after work').",
+    "vocab": [
+      [
+        "part-time",
+        "à temps partiel"
+      ],
+      [
+        "packages",
+        "colis"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-15",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Loisirs & Culture",
+    "en": "Last weekend, our local science museum stayed open until midnight for a special photography exhibition. Instead of staying home watching television, my sister and I bought two student tickets online at half price. Inside the quiet rooms, we saw amazing pictures of wild animals taken in mountains and snowy forests. My favorite photograph showed a small red fox standing carefully on a frozen river at sunrise. Before leaving at eleven o'clock, we bought two postcards at the museum shop for our grandparents.",
+    "fr": "Le week-end dernier, notre musée local des sciences est resté ouvert jusqu'à minuit pour une exposition photo spéciale. Au lieu de rester regarder la télévision à la maison, ma sœur et moi avons acheté deux billets étudiants en ligne à moitié prix. Dans les salles calmes, nous avons vu d'incroyables photos d'animaux sauvages prises en montagne et forêt enneigée. Ma photo préférée montrait un petit renard roux debout avec précaution sur une rivière gelée au lever du jour. Avant de partir à vingt-trois heures, nous avons acheté deux cartes postales à la boutique pour nos grands-parents.",
+    "grammarTitle": "Instead of + V-ing & Before + V-ing",
+    "grammarNote": "Attention : 'Before leaving', jamais 'Before to leave' ! Et 'at half price' = à moitié prix.",
+    "vocab": [
+      [
+        "exhibition",
+        "exposition"
+      ],
+      [
+        "half price",
+        "à moitié prix"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-16",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Vie quotidienne",
+    "en": "Every Wednesday afternoon, my grandmother visits our house to bake a traditional apple tart with me. She never reads a recipe from a book because she already knows every measurement by heart. While I peel and slice the green apples carefully, she prepares the sweet butter dough by hand. After forty minutes in the hot oven, the whole kitchen smells wonderfully of warm apples and cinnamon. Sharing that fresh tart around five o'clock is always the happiest moment of my week.",
+    "fr": "Chaque mercredi après-midi, ma grand-mère vient chez nous faire une tarte aux pommes traditionnelle avec moi. Elle ne lit jamais de recette dans un livre car elle connaît déjà chaque mesure par cœur. Pendant que j'épluche et tranche les pommes vertes avec soin, elle prépare la pâte sucrée au beurre à la main. Après quarante minutes au four chaud, toute la cuisine sent merveilleusement les pommes chaudes et la cannelle. Partager cette tarte fraîche vers dix-sept heures est toujours le meilleur moment de ma semaine.",
+    "grammarTitle": "Présent simple 3e pers. sg ('visits', 'knows', 'smells')",
+    "grammarNote": "Ne pas oublier le -s sur chaque verbe avec 'she' / 'the kitchen' / 'Sharing'!",
+    "vocab": [
+      [
+        "recipe",
+        "recette"
+      ],
+      [
+        "by heart",
+        "par cœur"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-17",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Voyage",
+    "en": "Three months ago, I traveled alone by coach to Belgium for the very first time in my life. Because my bus left Paris early at six in the morning, I bought a big hot chocolate at the station. Unfortunately, heavy traffic near the border delayed our arrival in Brussels by nearly fifty minutes. Once I stepped off the bus, I followed my paper map carefully and found my youth hostel easily. Spending two days exploring an unfamiliar city alone made me feel much more independent.",
+    "fr": "Il y a trois mois, j'ai voyagé seul en car vers la Belgique pour la toute première fois de ma vie. Comme mon bus partait tôt de Paris à six heures du matin, j'ai acheté un grand chocolat chaud à la gare. Malheureusement, de gros bouchons près de la frontière ont retardé notre arrivée à Bruxelles de près de cinquante minutes. Une fois descendu du bus, j'ai suivi mon plan papier attentivement et trouvé mon auberge de jeunesse facilement. Passer deux jours à explorer une ville inconnue seul m'a fait me sentir bien plus autonome.",
+    "grammarTitle": "'Three months ago' + Past Simple & 'traffic' indénombrable",
+    "grammarNote": "'ago' exige toujours le prétérit ('traveled'). 'traffic' est toujours singulier indénombrable.",
+    "vocab": [
+      [
+        "border",
+        "frontière"
+      ],
+      [
+        "youth hostel",
+        "auberge de jeunesse"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-18",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Opinions & Société",
+    "en": "Our town recently opened a public repair café in an old brick building near the market square. Every Saturday morning, retired mechanics and electricians help neighbors fix broken toasters, radios, and bicycles for free. Instead of throwing useful objects in the trash, families learn how simple repairs actually work. Children often watch curiously while their parents mend torn jackets or replace small bicycle lights. Many visitors say they come not only to save money, but also to meet friendly neighbors.",
+    "fr": "Notre ville a récemment ouvert un café de réparation public dans un vieux bâtiment en briques près de la place du marché. Chaque samedi matin, des mécaniciens et électriciens retraités aident les habitants à réparer gratuitement grille-pain, radios et vélos cassés. Au lieu de jeter des objets utiles à la poubelle, les familles apprennent comment marchent des réparations simples. Les enfants regardent souvent avec curiosité pendant que leurs parents raccommodent des vestes ou changent des feux de vélo. Beaucoup de visiteurs disent qu'ils viennent non seulement pour économiser, mais aussi pour rencontrer des voisins sympathiques.",
+    "grammarTitle": "'help someone DO' (sans to) & adjectifs invariables",
+    "grammarNote": "'help neighbors fix' (base verbale). 'broken toasters' = adjectif invariable sans -s.",
+    "vocab": [
+      [
+        "for free",
+        "gratuitement"
+      ],
+      [
+        "save money",
+        "économiser de l'argent"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-19",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Loisirs & Culture",
+    "en": "Every Tuesday and Thursday evening, I run five kilometers along the canal with my neighbor Karim. When we started running together in April, I could barely run ten minutes without stopping to catch my breath. Karim encouraged me patiently and told me to run much slower during the first few weeks. Little by little, my legs felt stronger and the evening runs became a pleasant habit rather than a chore. Now I look forward to putting on my running shoes right after finishing my classes.",
+    "fr": "Chaque mardi et jeudi soir, je cours cinq kilomètres le long du canal avec mon voisin Karim. Quand nous avons commencé à courir ensemble en avril, je pouvais à peine courir dix minutes sans m'arrêter pour reprendre mon souffle. Karim m'a encouragé patiemment et dit de courir bien plus lentement les premières semaines. Petit à petit, mes jambes sont devenues plus fortes et les sorties du soir sont devenues une habitude agréable plutôt qu'une corvée. Maintenant j'ai hâte d'enfiler mes baskets juste après mes cours.",
+    "grammarTitle": "'without stopping' & 'look forward to + V-ing'",
+    "grammarNote": "'look forward to putting on' : après 'look forward to', le verbe prend toujours -ing !",
+    "vocab": [
+      [
+        "catch my breath",
+        "reprendre mon souffle"
+      ],
+      [
+        "chore",
+        "corvée"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-20",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Environnement & Climat",
+    "en": "During hot summer weeks, dark roofs and wide concrete roads make city streets feel much warmer at night. Last spring, our school planted twelve young trees around the concrete playground to create natural shade. Two gardeners showed students how to water the roots deeply once a week without wasting clean water. After just one summer, the benches under the trees already feel noticeably cooler during afternoon breaks. Taking care of green spaces in cities helps both people and small birds stay comfortable.",
+    "fr": "Pendant les chaudes semaines d'été, les toits sombres et larges routes en béton rendent les rues bien plus chaudes la nuit. Au printemps dernier, notre école a planté douze jeunes arbres autour de la cour en béton pour créer de l'ombre naturelle. Deux jardiniers ont montré aux élèves comment arroser profondément une fois par semaine sans gaspiller d'eau propre. Après un seul été, les bancs sous les arbres paraissent déjà nettement plus frais aux pauses d'après-midi. Prendre soin des espaces verts en ville aide à la fois les habitants et les oiseaux à rester à l'aise.",
+    "grammarTitle": "'how to + BV' & 'without wasting'",
+    "grammarNote": "'make streets feel' (make + objet + BV sans 'to'). 'clean water' sans article 'the'.",
+    "vocab": [
+      [
+        "shade",
+        "ombre"
+      ],
+      [
+        "waste water",
+        "gaspiller de l'eau"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-21",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Restaurant & Alimentation",
+    "en": "I recently stopped buying sweet snacks in plastic boxes between my morning classes. Instead, I pack a handful of almonds and a crisp green apple in a small container every morning. At first, I really missed eating chocolate biscuits around eleven o'clock when I felt tired. However, after ten days, my energy felt much steadier and I stopped feeling hungry right before lunch. Making small food changes is far easier than following a strict, complicated diet.",
+    "fr": "J'ai récemment arrêté d'acheter des goûters sucrés en boîtes plastiques entre mes cours du matin. À la place, j'emporte chaque matin une poignée d'amandes et une pomme verte croquante dans une petite boîte. Au début, manger des biscuits au chocolat vers onze heures me manquait vraiment quand j'étais fatigué. Cependant, au bout de dix jours, mon énergie semblait bien plus stable et j'ai cessé d'avoir faim juste avant déjeuner. Faire de petits changements alimentaires est bien plus simple que suivre un régime strict.",
+    "grammarTitle": "'stop + V-ing', 'miss + V-ing' & comparatifs",
+    "grammarNote": "'miss eating' = le fait de manger me manquait ; 'easier than' (pas 'more easy').",
+    "vocab": [
+      [
+        "handful",
+        "poignée"
+      ],
+      [
+        "steady",
+        "stable / régulier"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-22",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Intelligence Artificielle",
+    "en": "My ten-year-old nephew loves asking a voice assistant questions about dinosaurs and distant planets every morning. Yesterday, however, the smart speaker misunderstood his question and started playing loud opera music in the kitchen. My sister laughed and explained that machines sometimes guess the wrong meaning when a room is noisy. She also reminded him that checking an encyclopedia or asking a teacher gives safer answers for homework. Smart tools are fun to use, yet human thinking must always stay in charge.",
+    "fr": "Mon neveu de dix ans adore poser des questions à un assistant vocal sur les dinosaures et les planètes lointaines chaque matin. Hier pourtant, l'enceinte connectée a mal compris sa question et s'est mise à jouer de l'opéra très fort dans la cuisine. Ma sœur a ri et expliqué que les machines devinent parfois le mauvais sens quand une pièce est bruyante. Elle lui a aussi rappelé que vérifier dans une encyclopédie ou demander à un professeur donne des réponses plus sûres pour les devoirs. Les outils intelligents sont amusants, mais l'esprit humain doit rester aux commandes.",
+    "grammarTitle": "Présent vs Past Simple ('Yesterday... misunderstood')",
+    "grammarNote": "'misunderstand -> misunderstood' ; 'homework' est indénombrable (toujours singulier).",
+    "vocab": [
+      [
+        "voice assistant",
+        "assistant vocal"
+      ],
+      [
+        "in charge",
+        "aux commandes"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-23",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Vie quotidienne",
+    "en": "Before last winter, my bedroom always felt freezing cold whenever the wind blew from the north. Then our landlord finally replaced the old wooden window frames with thick double glass. Even on snowy January mornings, the room stayed warm without turning the electric heater to maximum. As a nice surprise, the new windows also blocked almost all the noisy bus traffic from the main street. Sleeping quietly in a warm room made the whole winter much more enjoyable.",
+    "fr": "Avant l'hiver dernier, ma chambre était toujours glaciale dès que le vent soufflait du nord. Puis notre propriétaire a enfin remplacé les vieux cadres de fenêtres en bois par du double vitrage épais. Même les matins enneigés de janvier, la pièce restait chaude sans mettre le radiateur électrique au maximum. Bonne surprise, les nouvelles fenêtres bloquaient aussi presque tout le bruit des bus de l'avenue. Dormir au calme dans une pièce chaude a rendu tout l'hiver bien plus agréable.",
+    "grammarTitle": "Prétérit ('felt', 'blew') & 'without turning'",
+    "grammarNote": "'feel -> felt', 'blow -> blew'. Attention : 'landlord' = propriétaire bailleur.",
+    "vocab": [
+      [
+        "landlord",
+        "propriétaire"
+      ],
+      [
+        "heater",
+        "radiateur"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-24",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Voyage",
+    "en": "Last April, my parents and I took the Eurostar train under the sea from Paris to London. Passing through security took less than thirty minutes, which felt much calmer than a busy airport. Inside the train, we bought sandwiches and watched green countryside fields race past the wide window. Two hours and fifteen minutes later, we stepped out at St Pancras station right in central London. Taking the train directly between two capital cities saved us time and avoided airport stress.",
+    "fr": "En avril dernier, mes parents et moi avons pris l'Eurostar sous la mer de Paris à Londres. Passer les contrôles a pris moins de trente minutes, ce qui paraissait bien plus calme qu'un aéroport bondé. Dans le train, nous avons acheté des sandwichs et regardé les champs verts défiler par la grande fenêtre. Deux heures et quart plus tard, nous sommes descendus à la gare de Saint-Pancras en plein centre de Londres. Prendre le train directement entre deux capitales nous a fait gagner du temps et éviter le stress de l'aéroport.",
+    "grammarTitle": "Relative ', which' & 'less than + durée'",
+    "grammarNote": "Pour reprendre toute une idée après une virgule ('ce qui'), utiliser ', which' (jamais 'what').",
+    "vocab": [
+      [
+        "countryside",
+        "campagne"
+      ],
+      [
+        "avoid stress",
+        "éviter le stress"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-25",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Travail & Entreprise",
+    "en": "In my uncle's bakery, work begins long before most people in the street open their curtains. He arrives at four o'clock in the morning to turn on the large ovens and prepare fresh bread dough. By six thirty, warm croissants sit neatly on wooden trays, filling the whole street with a buttery smell. His two young apprentices learn carefully how to shape loaves and serve early customers politely. Although getting up before dawn is tiring, my uncle loves seeing neighbors smile over fresh bread.",
+    "fr": "Dans la boulangerie de mon oncle, le travail commence bien avant que la plupart des gens n'ouvrent leurs rideaux. Il arrive à quatre heures du matin pour allumer les grands fours et préparer la pâte à pain fraîche. Dès six heures trente, des croissants chauds reposent sur des plateaux en bois, parfumant toute la rue d'une odeur beurrée. Ses deux jeunes apprentis apprennent attentivement à façonner les pains et servir les premiers clients poliment. Bien que se lever avant l'aube soit fatiguant, mon oncle adore voir les voisins sourire devant du pain frais.",
+    "grammarTitle": "Présent simple habitude & 'before dawn'",
+    "grammarNote": "'work' (le travail en général) sans 'the' ; 'learn how to + BV'.",
+    "vocab": [
+      [
+        "dough",
+        "pâte"
+      ],
+      [
+        "apprentices",
+        "apprentis"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-26",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Loisirs & Culture",
+    "en": "When I was twelve years old, I hated reading thick books because I found long descriptions boring. Everything changed when an older cousin lent me a short adventure novel about sea explorers. The story moved fast from the very first page, so I finished two chapters before dinner that evening. After that week, I started borrowing mystery novels and short biographies from our town library every Friday. Reading for twenty minutes before sleeping is now something I genuinely enjoy every night.",
+    "fr": "Quand j'avais douze ans, je détestais lire de gros livres parce que je trouvais les longues descriptions ennuyeuses. Tout a changé lorsqu'un cousin plus âgé m'a prêté un court roman d'aventure sur des explorateurs des mers. L'histoire avançait vite dès la première page, si bien que j'ai fini deux chapitres avant dîner ce soir-là. Après cette semaine, j'ai commencé à emprunter des romans policiers et courtes biographies à la bibliothèque municipale chaque vendredi. Lire vingt minutes avant de dormir est maintenant quelque chose que j'apprécie vraiment chaque soir.",
+    "grammarTitle": "'lent' (prétérit de lend), 'borrow' vs 'lend' & 'library'",
+    "grammarNote": "'lend' = prêter, 'borrow' = emprunter ; 'library' = bibliothèque (pas librairie = bookshop).",
+    "vocab": [
+      [
+        "lent",
+        "a prêté"
+      ],
+      [
+        "borrow",
+        "emprunter"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-27",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Énergie & Transition",
+    "en": "Last month, my parents bought two simple solar lamps to light the garden path near our garage. During sunny afternoons, a small panel on top of each lamp charges an internal battery automatically. As soon as it gets dark in the evening, a gentle warm light turns on without using any grid electricity. My father checked that the installation took only five minutes and required no electrical wires at all. Small practical tools like these are an easy first step toward using less power at home.",
+    "fr": "Le mois dernier, mes parents ont acheté deux lampes solaires simples pour éclairer l'allée du jardin près du garage. Pendant les après-midis ensoleillés, un petit panneau au sommet de chaque lampe recharge automatiquement une batterie interne. Dès qu'il fait nuit le soir, une douce lumière chaude s'allume sans utiliser d'électricité du réseau. Mon père a vérifié que l'installation prenait cinq minutes et ne demandait aucun fil électrique. De petits outils pratiques comme ceux-ci sont un premier pas facile pour consommer moins d'énergie à la maison.",
+    "grammarTitle": "'As soon as + présent' & 'required no wires'",
+    "grammarNote": "'using less power' ('less' avec nom indénombrable 'power', pas 'fewer').",
+    "vocab": [
+      [
+        "garden path",
+        "allée du jardin"
+      ],
+      [
+        "wires",
+        "fils électriques"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-28",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Opinions & Société",
+    "en": "Once a month, volunteers in our neighborhood collect clean clothes and winter blankets at the community hall. People bring coats that no longer fit their growing children or extra scarves sitting unused in closets. Two retired teachers carefully sort everything by size and check that zippers and buttons still work properly. Local families in need can then choose warm winter clothes politely without paying anything. Knowing that unused jackets can keep someone warm in January gives everyone a quiet sense of pride.",
+    "fr": "Une fois par mois, des bénévoles de notre quartier collectent des vêtements propres et couvertures d'hiver à la salle municipale. Les habitants apportent des manteaux devenus trop petits pour leurs enfants qui grandissent ou des écharpes inutilisées dans les placards. Deux professeurs retraités trient tout soigneusement par taille et vérifient fermetures et boutons. Les familles locales dans le besoin peuvent alors choisir des habits chauds dignement sans rien payer. Savoir que des vestes inutilisées gardent quelqu'un au chaud en janvier donne à chacun une fierté discrète.",
+    "grammarTitle": "Présent simple pluriel & 'without paying anything'",
+    "grammarNote": "Attention : pas de double négation -> 'without paying anything' (jamais 'without paying nothing').",
+    "vocab": [
+      [
+        "volunteers",
+        "bénévoles"
+      ],
+      [
+        "blankets",
+        "couvertures"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-29",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Science & Éthique",
+    "en": "Every Friday in biology class, we perform small experiments with ordinary microscopes and drops of pond water. Last week, our teacher showed us how tiny green organisms move smoothly when light touches the glass slide. At first, several students found adjusting the small mirror tricky and only saw a bright white circle. After five minutes of careful practice, everyone could clearly spot living shapes swimming across the screen. Seeing invisible life with our own eyes makes science lessons much more memorable than reading textbooks alone.",
+    "fr": "Chaque vendredi en cours de biologie, nous réalisons de petites expériences avec des microscopes simples et des gouttes d'eau d'étang. La semaine dernière, notre professeur nous a montré comment de minuscules organismes verts bougent doucement quand la lumière touche la lame. Au début, plusieurs élèves trouvaient le réglage du petit miroir délicat et ne voyaient qu'un rond blanc. Après cinq minutes de pratique attentive, tout le monde arrivait à repérer des formes vivantes. Voir la vie invisible de nos yeux rend les cours de sciences bien plus mémorables que lire seuls les manuels.",
+    "grammarTitle": "'make + objet + adjectif' & 'everyone' singulier",
+    "grammarNote": "'makes science lessons memorable' ; 'finding X tricky' (V-ing sujet).",
+    "vocab": [
+      [
+        "pond water",
+        "eau d'étang"
+      ],
+      [
+        "textbooks",
+        "manuels scolaires"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-30",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Vie quotidienne",
+    "en": "When I moved into my tiny student studio in September, I owned way too many useless items from home. My two small bookshelves immediately overflowed, and finding my favorite jacket every morning took way too long. One Saturday afternoon, I placed everything on my bed and sorted items into three simple piles. I kept what I truly needed, sold five old video games online, and gave away bags of spare clothes. Living in a tidy, uncluttered room now helps me focus much better when studying at my desk.",
+    "fr": "Quand j'ai emménagé dans mon petit studio étudiant en septembre, je possédais beaucoup trop d'objets inutiles de chez moi. Mes deux petites étagères ont aussitôt débordé et retrouver ma veste préférée chaque matin prenait trop de temps. Un samedi après-midi, j'ai tout posé sur mon lit et trié mes affaires en trois piles simples. J'ai gardé ce dont j'avais vraiment besoin, vendu cinq vieux jeux vidéo en ligne et donné des sacs d'habits. Vivre dans une pièce rangée et épurée m'aide maintenant à bien mieux me concentrer à mon bureau.",
+    "grammarTitle": "'what I needed' (relatif sans antécédent) & 'sold / kept / gave'",
+    "grammarNote": "'what' = ce que (sans nom devant). Verbes irréguliers : 'keep -> kept', 'sell -> sold', 'give -> gave'.",
+    "vocab": [
+      [
+        "tidy",
+        "rangé"
+      ],
+      [
+        "focus",
+        "se concentrer"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-31",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Voyage",
+    "en": "Last August, my friends and I went hiking in the Pyrenees mountains with light backpacks and strong walking boots. We started climbing early at seven in the morning to avoid walking under the hot midday sun. Around ten thirty, we reached a clear blue lake where cows rested quietly near the cold water. While eating cheese sandwiches on flat warm stones, we watched two large eagles glide slowly across the valley. Coming down safely before dusk made us feel both exhausted and deeply proud of our day.",
+    "fr": "En août dernier, mes amis et moi sommes partis randonner dans les Pyrénées avec des sacs légers et de bonnes chaussures de marche. Nous avons commencé à grimper tôt à sept heures du matin pour éviter de marcher sous le chaud soleil de midi. Vers dix heures trente, nous avons atteint un lac bleu limpide où des vaches se reposaient près de l'eau froide. En mangeant des sandwichs au fromage sur des pierres plates et tièdes, nous avons observé deux grands aigles planer lentement dans la vallée. Redescendre prudemment avant la tombée du jour nous a rendus à la fois épuisés et fiers.",
+    "grammarTitle": "'go + V-ing' ('went hiking') & 'avoid + V-ing'",
+    "grammarNote": "'avoid walking' (jamais 'avoid to walk'). 'before dusk' = avant le crépuscule.",
+    "vocab": [
+      [
+        "hiking",
+        "randonnée"
+      ],
+      [
+        "exhausted",
+        "épuisés"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-32",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Restaurant & Alimentation",
+    "en": "My brother used to eat only plain pasta and frozen pizza during his first year living away from home. Whenever I visited his kitchen, his fridge contained almost nothing except orange juice and two eggs. Last autumn, he finally bought a simple cookbook for beginners and tried making vegetable soup on Sunday. After burning garlic twice, he learned to watch the pan carefully and lower the heat in time. Now he invites friends over every month and cooks surprisingly tasty homemade curry.",
+    "fr": "Mon frère avait l'habitude de ne manger que des pâtes nature et des pizzas surgelées sa première année hors de la maison. Chaque fois que je visitais sa cuisine, son frigo ne contenait presque rien sauf du jus d'orange et deux œufs. L'automne dernier, il a enfin acheté un livre de cuisine simple pour débutants et tenté une soupe de légumes le dimanche. Après avoir brûlé l'ail deux fois, il a appris à surveiller la casserole et baisser le feu à temps. Maintenant il invite des amis chaque mois et cuisine un curry maison étonnamment bon.",
+    "grammarTitle": "'used to + BV' (habitude passée révolue) & 'nothing except'",
+    "grammarNote": "'used to eat' = mangeait autrefois (et ne le fait plus aujourd'hui).",
+    "vocab": [
+      [
+        "frozen pizza",
+        "pizza surgelée"
+      ],
+      [
+        "homemade",
+        "fait maison"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-33",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Travail & Entreprise",
+    "en": "Twice a week, Claire leaves her accounting office at five sharp to volunteer at an animal shelter nearby. She spends ninety minutes walking energetic dogs around a quiet grassy field behind the building. Although her day job involves staring at spreadsheets on a bright computer screen, the evening walks clear her mind completely. Shelter workers say that regular attention makes shy dogs much calmer and easier for families to adopt. Claire insists she receives just as much happiness from those dogs as she gives them.",
+    "fr": "Deux fois par semaine, Claire quitte son bureau de comptabilité à cinq heures pile pour être bénévole dans un refuge animalier voisin. Elle passe quatre-vingt-dix minutes à promener des chiens pleins d'énergie dans un champ calme derrière le bâtiment. Bien que son métier consiste à fixer des tableurs sur un écran lumineux, ces balades du soir lui vident complètement l'esprit. Les employés du refuge disent qu'une attention régulière rend les chiens timides plus calmes et faciles à adopter. Claire assure qu'elle reçoit autant de bonheur de ces chiens qu'elle leur en donne.",
+    "grammarTitle": "'spend time + V-ing' & 'at five sharp'",
+    "grammarNote": "'spends ninety minutes walking' : toujours 'spend + durée + V-ing' !",
+    "vocab": [
+      [
+        "animal shelter",
+        "refuge animalier"
+      ],
+      [
+        "spreadsheets",
+        "tableurs"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-34",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Loisirs & Culture",
+    "en": "Every summer, the town council turns the main square into an open-air cinema on Friday nights. Families bring folding chairs, light blankets, and homemade popcorn well before the sun goes down. Just after nine thirty, the giant white screen lights up and hundreds of neighbors grow completely quiet together. Last Friday, we watched a classic black-and-white comedy that made both teenagers and grandparents laugh out loud. Watching a film outdoors under real stars creates a warm community feeling you cannot find online.",
+    "fr": "Chaque été, la mairie transforme la place centrale en cinéma en plein air le vendredi soir. Les familles apportent chaises pliantes, couvertures légères et pop-corn maison bien avant le coucher du soleil. Juste après vingt-et-une heures trente, le grand écran blanc s'allume et des centaines de voisins font silence ensemble. Vendredi dernier, nous avons regardé une comédie classique en noir et blanc qui a fait rire ados et grands-parents aux éclats. Regarder un film dehors sous de vraies étoiles crée une chaleur collective qu'on ne trouve pas en ligne.",
+    "grammarTitle": "'made teenagers laugh' (make + objet + BV sans to)",
+    "grammarNote": "Attention : 'make someone DO' (sans 'to'). Et 'black-and-white' invariable.",
+    "vocab": [
+      [
+        "folding chairs",
+        "chaises pliantes"
+      ],
+      [
+        "outdoors",
+        "en plein air"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-35",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Choix sociaux & Économie",
+    "en": "In many small French towns, elderly residents often miss local shops that closed ten years ago. Recently, a young couple reopened the village grocery store and added a friendly coffee corner inside. Besides selling fresh milk, eggs, and fruit, they now deliver heavy boxes directly to older neighbors who cannot drive. At lunchtime, local builders and office workers often stop by for fresh sandwiches and quick conversations. Having one welcoming shop open every morning brings real life back to the quiet village center.",
+    "fr": "Dans beaucoup de petites communes françaises, les habitants âgés regrettent les commerces de proximité fermés il y a dix ans. Récemment, un jeune couple a rouvert l'épicerie du village et ajouté un coin café convivial à l'intérieur. En plus de vendre du lait frais, des œufs et des fruits, ils livrent les cartons lourds directement aux voisins âgés qui ne peuvent plus conduire. À l'heure du déjeuner, artisans et employés s'arrêtent souvent pour des sandwichs frais et quelques discussions. Avoir un commerce accueillant ouvert chaque matin redonne vie au centre du village.",
+    "grammarTitle": "'fruit' collectif invariable & 'stop by'",
+    "grammarNote": "'fruit' sans -s au sens collectif ('milk, eggs, and fruit'). 'cannot drive' en un mot.",
+    "vocab": [
+      [
+        "grocery store",
+        "épicerie"
+      ],
+      [
+        "deliver",
+        "livrer"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-36",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Voyage",
+    "en": "Before flying to Ireland last spring, I worried constantly that understanding local accents would feel impossible for me. On my first morning in Galway, I ordered breakfast slowly at a small café near the harbor. The friendly waitress spoke clearly and patiently explained two unfamiliar dishes on the chalkboard menu. During the next five days, listening closely to bus drivers and shopkeepers gave me much more confidence. By the end of the trip, holding simple everyday conversations in English felt surprisingly natural.",
+    "fr": "Avant de m'envoler pour l'Irlande au printemps dernier, je craignais sans cesse que comprendre les accents locaux me soit impossible. Mon premier matin à Galway, j'ai commandé mon petit-déjeuner doucement dans un petit café près du port. La serveuse sympathique a parlé clairement et expliqué avec patience deux plats inconnus sur l'ardoise. Durant les cinq jours suivants, écouter attentivement chauffeurs de bus et commerçants m'a donné bien plus confiance. À la fin du voyage, tenir de simples conversations quotidiennes en anglais semblait étonnamment naturel.",
+    "grammarTitle": "Gérondif sujet ('listening closely... gave me') & 'harbor'",
+    "grammarNote": "'before flying' (préposition + V-ing). 'felt impossible' (feel -> felt).",
+    "vocab": [
+      [
+        "harbor",
+        "port"
+      ],
+      [
+        "shopkeepers",
+        "commerçants"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-37",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Vie quotidienne",
+    "en": "On Sunday afternoons, my father and I always check our bicycles together in the courtyard behind our building. First, we pump air into soft tires and wipe dust off the metal chain with an old cloth. Last week, we noticed my front brake felt loose, so we tightened one small screw carefully before Monday morning. Checking simple things regularly prevents frustrating breakdowns while cycling across the city to work or school. Spending twenty quiet minutes fixing our bikes has also become a nice weekly tradition.",
+    "fr": "Le dimanche après-midi, mon père et moi vérifions toujours nos vélos ensemble dans la cour derrière notre immeuble. D'abord, nous regonflons les pneus un peu mous et essuyons la poussière de la chaîne métallique avec un vieux chiffon. La semaine dernière, nous avons remarqué que mon frein avant avait du jeu, donc nous avons resserré une petite vis avant lundi matin. Vérifier les choses simples régulièrement évite des pannes frustrantes en roulant vers le travail ou l'école. Passer vingt minutes tranquilles à entretenir nos vélos est aussi devenu une jolie tradition hebdomadaire.",
+    "grammarTitle": "Présent simple habitude vs Past Simple ('Last week, we noticed')",
+    "grammarNote": "'Checking... prevents' (gérondif sujet singulier -> verbe + -s).",
+    "vocab": [
+      [
+        "tires",
+        "pneus"
+      ],
+      [
+        "breakdowns",
+        "pannes"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-38",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Intelligence Artificielle",
+    "en": "Every week, more fake advertisements appear on social platforms promising miraculous language courses in just seven days. My friend Paul nearly paid eighty euros after seeing a short video showing a confident young speaker. Before entering his bank card details, he wisely searched the company's real name on an independent consumer website. Dozens of angry reviews warned people that the company charged monthly fees without offering real lessons. Checking two independent sources for one minute saved Paul from an expensive online trap.",
+    "fr": "Chaque semaine, davantage de fausses publicités apparaissent sur les réseaux promettant des cours de langue miracles en sept jours. Mon ami Paul a failli payer quatre-vingts euros après avoir vu une courte vidéo montrant un jeune orateur sûr de lui. Avant d'entrer les numéros de sa carte bancaire, il a sagement cherché le vrai nom de l'entreprise sur un site indépendant de consommateurs. Des dizaines d'avis en colère prévenaient que le site facturait des frais mensuels sans offrir de vrais cours. Vérifier deux sources indépendantes une minute a sauvé Paul d'un piège coûteux.",
+    "grammarTitle": "'Before entering', 'warned people that' & chiffres",
+    "grammarNote": "'eighty euros', 'nearly paid' (= a failli payer). 'advice/information' sans -s mais 'reviews' avec -s.",
+    "vocab": [
+      [
+        "advertisements",
+        "publicités"
+      ],
+      [
+        "monthly fees",
+        "frais mensuels"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-39",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Énergie & Transition",
+    "en": "At the start of winter, our neighbors noticed that leaving apartment hallway lights on all night wasted huge electricity. So the building committee installed simple motion sensors near every staircase and ground-floor entrance door. Whenever someone steps out of an apartment or opens the front gate, bright LED bulbs turn on immediately. Two minutes after the stairs become empty again, the lights switch off silently on their own. Within six months, our shared building electricity bill fell by nearly one third.",
+    "fr": "Au début de l'hiver, nos voisins ont remarqué que laisser les lumières du couloir allumées toute la nuit gaspillait énormément d'électricité. Le syndic a donc installé de simples détecteurs de mouvement près de chaque escalier et de la porte d'entrée. Dès que quelqu'un sort d'un appartement ou ouvre le portail, les ampoules LED s'allument aussitôt. Deux minutes après que l'escalier redevient vide, les lumières s'éteignent silencieusement toutes seules. En six mois, la facture d'électricité commune de l'immeuble a baissé de près d'un tiers.",
+    "grammarTitle": "'fell' (prétérit de fall) & 'on their own'",
+    "grammarNote": "'fall -> fell' ; 'electricity' indénombrable singulier.",
+    "vocab": [
+      [
+        "motion sensors",
+        "détecteurs de mouvement"
+      ],
+      [
+        "one third",
+        "un tiers"
+      ]
+    ]
+  },
+  {
+    "id": "ll-a2-40",
+    "mode": "listen",
+    "isLong": true,
+    "level": "A2",
+    "theme": "Loisirs & Culture",
+    "en": "Last Sunday, my sister persuaded me to join a board game afternoon at a cozy neighborhood café. I expected to feel bored after twenty minutes, because I had only played simple family games before. Instead, a friendly host taught our table a clever mystery game in under five minutes. For nearly three hours, nobody looked at a smartphone while we traded clues and laughed together. Going out to play face-to-face turned a gray rainy Sunday into a bright memory.",
+    "fr": "Dimanche dernier, ma sœur m'a convaincu de participer à un après-midi jeux de société dans un café de quartier chaleureux. Je m'attendais à m'ennuyer après vingt minutes, car je n'avais joué qu'à des jeux familiaux simples avant. À la place, un animateur sympathique a expliqué à notre table un jeu d'enquête astucieux en moins de cinq minutes. Pendant presque trois heures, personne n'a regardé son téléphone tandis qu'on échangeait des indices et riait ensemble. Sortir jouer en face-à-face a transformé un dimanche gris et pluvieux en beau souvenir.",
+    "grammarTitle": "'persuaded me to join', 'taught' & 'nobody looked'",
+    "grammarNote": "'teach -> taught' ; 'nobody' suivi d'un verbe affirmatif en anglais ('nobody looked').",
+    "vocab": [
+      [
+        "board game",
+        "jeu de société"
+      ],
+      [
+        "clues",
+        "indices"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-11",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Travail & Entreprise",
+    "en": "Since remote work became widespread, many young engineers have noticed a drop in informal mentoring. In a physical office, junior staff can simply turn around and ask a quick question without scheduling a video call. However, hybrid schedules have made spontaneous conversations much rarer on Mondays and Fridays. If managers organised short weekly check-ins, newcomers would feel far more connected to their teams. Finding the right balance between flexibility and collaboration remains one of the biggest workplace challenges today.",
+    "fr": "Depuis que le télétravail s'est généralisé, de nombreux jeunes ingénieurs ont remarqué une baisse du mentorat informel. Dans un bureau physique, les juniors peuvent simplement se retourner et poser une question rapide sans planifier d'appel vidéo. Cependant, les emplois du temps hybrides ont rendu les conversations spontanées beaucoup plus rares le lundi et le vendredi. Si les managers organisaient de courts points hebdomadaires, les nouveaux arrivants se sentiraient bien plus connectés à leurs équipes. Trouver le juste équilibre entre flexibilité et collaboration reste aujourd'hui l'un des plus grands défis au travail.",
+    "grammarTitle": "Present Perfect + Conditionnel 2e type",
+    "grammarNote": "'Since remote work became..., engineers have noticed...' relie un point de départ passé au présent; 'If managers organised..., newcomers would feel...' exprime une hypothèse.",
+    "vocab": [
+      [
+        "widespread",
+        "répandu / généralisé"
+      ],
+      [
+        "mentoring",
+        "mentorat / accompagnement"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-12",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Environnement & Climat",
+    "en": "Over the past decade, urban heat islands have turned summer afternoons into a real health risk in southern cities. Dark asphalt roads absorb solar radiation all day and release warmth long after sunset. To solve this issue, several municipal councils are planting dense rows of trees along major boulevards. Early measurements show that shaded pavements can stay up to six degrees cooler than exposed streets. Residents clearly welcome these green corridors because they also reduce traffic noise and improve air quality.",
+    "fr": "Au cours de la dernière décennie, les îlots de chaleur urbains ont transformé les après-midi d'été en un véritable risque sanitaire dans les villes du sud. Les routes en asphalte sombre absorbent le rayonnement solaire toute la journée et restituent la chaleur longtemps après le coucher du soleil. Pour résoudre ce problème, plusieurs conseils municipaux plantent des rangées d'arbres denses le long des grands boulevards. Les premières mesures montrent que les trottoirs ombragés peuvent rester jusqu'à six degrés plus frais que les rues exposées. Les habitants accueillent clairement ces couloirs verts avec satisfaction car ils réduisent aussi le bruit du trafic et améliorent la qualité de l'air.",
+    "grammarTitle": "Comparatifs & Present Perfect continu/résultatif",
+    "grammarNote": "'Over the past decade' entraîne le Present Perfect ('have turned'); notez le comparatif 'six degrees cooler than'.",
+    "vocab": [
+      [
+        "heat island",
+        "îlot de chaleur"
+      ],
+      [
+        "council",
+        "conseil municipal"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-13",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Intelligence Artificielle",
+    "en": "Hospital radiologists are now testing computer vision tools designed to detect tiny lung nodules on medical scans. Although the software highlights suspicious areas in seconds, doctors still review every image before giving a diagnosis. Researchers emphasise that algorithms make fewer errors when they are trained on diverse patient groups. At the same time, patients want clear explanations about how automated systems use their confidential records. Trust in medical technology will ultimately depend on strict clinical testing and human oversight.",
+    "fr": "Les radiologues hospitaliers testent désormais des outils de vision par ordinateur conçus pour détecter de minuscules nodules pulmonaires sur les scanners médicaux. Bien que le logiciel mette en évidence les zones suspectes en quelques secondes, les médecins examinent toujours chaque image avant de poser un diagnostic. Les chercheurs soulignent que les algorithmes font moins d'erreurs lorsqu'ils sont entraînés sur des groupes de patients diversifiés. Dans le même temps, les patients souhaitent des explications claires sur la façon dont les systèmes automatisés utilisent leurs dossiers confidentiels. La confiance dans la technologie médicale dépendra en fin de compte de tests cliniques stricts et d'une supervision humaine.",
+    "grammarTitle": "Concession avec Although + Passif au présent",
+    "grammarNote": "'Although' introduit une opposition suivie d'un sujet + verbe (jamais de nom seul); 'are trained' est un passif décrivant un processus.",
+    "vocab": [
+      [
+        "diagnosis",
+        "diagnostic"
+      ],
+      [
+        "oversight",
+        "supervision / contrôle"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-14",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Voyage",
+    "en": "Instead of flying across Europe for a weekend break, more university students are booking overnight sleeper trains. Even though a railway ticket sometimes costs more than a budget flight, travellers save money on hotel nights and airport transfers. Modern cabins offer power sockets, clean bedding, and quiet compartments where you can actually sleep before arriving downtown. Rail operators have already announced new cross-border routes between Paris, Vienna, and Berlin for next winter. If national networks coordinated their booking websites, international rail travel would become far simpler for everyone.",
+    "fr": "Au lieu de traverser l'Europe en avion pour un week-end, de plus en plus d'étudiants réservent des trains de nuit. Même si un billet de train coûte parfois plus cher qu'un vol low-cost, les voyageurs économisent sur les nuits d'hôtel et les transferts d'aéroport. Les cabines modernes offrent des prises électriques, une literie propre et des compartiments calmes où l'on peut vraiment dormir avant d'arriver en centre-ville. Les opérateurs ferroviaires ont déjà annoncé de nouvelles lignes transfrontalières entre Paris, Vienne et Berlin pour l'hiver prochain. Si les réseaux nationaux coordonnaient leurs sites de réservation, le voyage en train international deviendrait bien plus simple pour tout le monde.",
+    "grammarTitle": "Instead of + -ing / Even though",
+    "grammarNote": "'Instead of flying' utilise toujours la forme en -ing après la préposition 'of'; 'actually' est un faux ami signifiant 'vraiment / en fait'.",
+    "vocab": [
+      [
+        "sleeper train",
+        "train de nuit"
+      ],
+      [
+        "cross-border",
+        "transfrontalier"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-15",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Opinions & Société",
+    "en": "Several European secondary schools have decided to lock pupils' smartphones in magnetic pouches every morning. Teachers reported that constant notifications used to interrupt lessons and encourage cyberbullying during lunch breaks. After one full term without screens, students started talking face to face in the playground again. Some parents initially complained that they could not reach their children instantly between classes. Nevertheless, the school board kept the rule in place because academic focus improved noticeably.",
+    "fr": "Plusieurs lycées européens ont décidé d'enfermer les smartphones des élèves dans des pochettes magnétiques chaque matin. Les enseignants ont signalé que les notifications constantes interrompaient autrefois les cours et favorisaient le cyberharcèlement pendant les pauses déjeuner. Après un trimestre complet sans écrans, les élèves ont recommencé à se parler en face à face dans la cour de récréation. Certains parents se sont d'abord plaints de ne pas pouvoir joindre leurs enfants instantanément entre deux cours. Néanmoins, le conseil d'établissement a maintenu la règle parce que la concentration scolaire s'est sensiblement améliorée.",
+    "grammarTitle": "Used to + Discours indirect",
+    "grammarNote": "'used to interrupt' décrit une habitude passée aujourd'hui révolue; 'reported that...' garde la concordance des temps.",
+    "vocab": [
+      [
+        "pouch",
+        "pochette"
+      ],
+      [
+        "board",
+        "conseil / direction"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-16",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Énergie & Transition",
+    "en": "When wind turbines spin during stormy nights, regions often produce more electricity than local households can consume. Without large storage systems, grid engineers sometimes have to switch off clean generators to keep voltage stable. To avoid wasting surplus power, one coastal town has built a giant battery facility beside its harbour. The batteries absorb excess energy overnight and feed it back into the network during peak morning hours. Local officials believe this storage project will cut fossil fuel use by nearly twenty percent this year.",
+    "fr": "Lorsque les éoliennes tournent pendant les nuits tempétueuses, les régions produisent souvent plus d'électricité que les foyers locaux ne peuvent en consommer. Sans grands systèmes de stockage, les ingénieurs réseau doivent parfois arrêter les générateurs propres pour maintenir la tension stable. Pour éviter de gaspiller l'électricité excédentaire, une ville côtière a construit une installation géante de batteries près de son port. Les batteries absorbent le surplus d'énergie pendant la nuit et le réinjectent dans le réseau aux heures de pointe du matin. Les responsables locaux pensent que ce projet de stockage réduira l'usage des énergies fossiles de près de vingt pour cent cette année.",
+    "grammarTitle": "Have to vs Must / Infinitif de but",
+    "grammarNote": "'have to switch off' exprime une contrainte technique extérieure; 'To avoid wasting' enchaîne 'to + V' suivi du gérondif après 'avoid'.",
+    "vocab": [
+      [
+        "surplus",
+        "excédentaire / surplus"
+      ],
+      [
+        "peak hours",
+        "heures de pointe"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-17",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Science & Éthique",
+    "en": "Before a new vaccine reaches pharmacies, it must pass three strict phases of clinical trials involving thousands of volunteers. During the final stage, half of the participants receive the active formula while the rest receive a harmless placebo. Independent monitors check the data regularly to make sure no unexpected side effects appear. Even if a laboratory faces intense media pressure, regulators refuse to skip safety inspections. Public confidence in science relies on transparent rules rather than rushed announcements.",
+    "fr": "Avant qu'un nouveau vaccin n'atteigne les pharmacies, il doit passer trois phases strictes d'essais cliniques impliquant des milliers de volontaires. Lors de l'étape finale, la moitié des participants reçoivent la formule active tandis que les autres reçoivent un placebo inoffensif. Des contrôleurs indépendants vérifient régulièrement les données pour s'assurer qu'aucun effet secondaire imprévu n'apparaît. Même si un laboratoire subit une forte pression médiatique, les régulateurs refusent de sauter les inspections de sécurité. La confiance du public dans la science repose sur des règles transparentes plutôt que sur des annonces précipitées.",
+    "grammarTitle": "Subordonnée de temps (Before + Présent) + Even if",
+    "grammarNote": "'Before a vaccine reaches...' utilise le présent simple (jamais le futur) dans une subordonnée temporelle; 'rather than' oppose deux choix.",
+    "vocab": [
+      [
+        "clinical trial",
+        "essai clinique"
+      ],
+      [
+        "side effect",
+        "effet secondaire"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-18",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Choix sociaux & Économie",
+    "en": "Rising grocery prices have forced many families to compare supermarket brands much more carefully than before. Retail surveys show that shoppers now buy store-label pasta, rice, and dairy products instead of famous brands. At the same time, discount chains are opening smaller outlets inside city centres to attract students and pensioners. Economists warn that high food inflation hits low-income households hardest because groceries absorb a huge share of their budget. Unless wages keep pace with basic living costs, consumer spending on leisure and clothing will continue to fall.",
+    "fr": "La hausse des prix alimentaires a contraint de nombreuses familles à comparer les marques de supermarché beaucoup plus attentivement qu'auparavant. Les enquêtes sur la distribution montrent que les clients achètent désormais les pâtes, le riz et les produits laitiers de marque distributeur plutôt que les grandes marques. Dans le même temps, les chaînes discount ouvrent de plus petits points de vente en centre-ville pour attirer les étudiants et les retraités. Les économistes avertissent qu'une forte inflation alimentaire frappe le plus durement les ménages à faibles revenus car l'alimentation absorbe une énorme part de leur budget. À moins que les salaires ne suivent le coût de la vie de base, les dépenses des consommateurs pour les loisirs et les vêtements continueront de baisser.",
+    "grammarTitle": "Unless + Présent / Force someone to",
+    "grammarNote": "'Unless wages keep pace' signifie 'if wages do not keep pace'; 'force someone to + V' exprime la contrainte.",
+    "vocab": [
+      [
+        "store-label",
+        "marque distributeur"
+      ],
+      [
+        "keep pace with",
+        "suivre le rythme de"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-19",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Loisirs & Culture",
+    "en": "Public libraries in medium-sized towns are transforming their quiet reading rooms into lively community workshops. Alongside thousands of novels, members can now borrow sewing machines, board games, and even repair tools for free. Last autumn, our local library hosted a Saturday repair clinic where retired technicians fixed broken toasters and bicycles. Young visitors who came only for free internet ended up learning practical skills from older neighbours. By reinventing their role, libraries prove that shared physical spaces still matter in the digital age.",
+    "fr": "Les bibliothèques publiques des villes moyennes transforment leurs salles de lecture silencieuses en ateliers communautaires animés. Aux côtés de milliers de romans, les membres peuvent désormais emprunter gratuitement des machines à coudre, des jeux de société et même des outils de réparation. L'automne dernier, notre bibliothèque locale a accueilli un atelier de réparation du samedi où des techniciens retraités réparaient des grille-pains et des vélos cassés. Les jeunes visiteurs venus uniquement pour le Wi-Fi gratuit ont fini par apprendre des compétences pratiques auprès de voisins plus âgés. En réinventant leur rôle, les bibliothèques prouvent que les espaces physiques partagés comptent toujours à l'ère numérique.",
+    "grammarTitle": "End up + -ing / By + -ing",
+    "grammarNote": "'ended up learning' signifie 'ont fini par apprendre'; 'library' est un faux ami qui veut dire bibliothèque (librairie = bookshop).",
+    "vocab": [
+      [
+        "library",
+        "bibliothèque"
+      ],
+      [
+        "repair clinic",
+        "atelier de réparation"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-20",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Restaurant & Alimentation",
+    "en": "School canteens in several regions are replacing pre-packaged desserts with fresh seasonal fruit grown by local orchards. At first, kitchen staff worried that teenagers would leave apples and pears untouched on their trays. However, slicing fruit into bite-sized bowls and offering plain yoghurt made healthy options far more popular. Buying directly from nearby farms also cut plastic waste and shortened delivery routes across the district. Nutritionists hope that good habits formed at school will encourage healthier family meals at home.",
+    "fr": "Les cantines scolaires de plusieurs régions remplacent les desserts préemballés par des fruits frais de saison cultivés dans des vergers locaux. Au début, le personnel de cuisine craignait que les adolescents ne laissent les pommes et les poires intactes sur leurs plateaux. Cependant, couper les fruits en bols de bouchées et proposer du yaourt nature a rendu les options saines bien plus populaires. Acheter directement auprès des fermes voisines a également réduit les déchets plastiques et raccourci les circuits de livraison dans le canton. Les nutritionnistes espèrent que les bonnes habitudes prises à l'école encourageront des repas familiaux plus sains à la maison.",
+    "grammarTitle": "Gérondif sujet + Participes passés adjectifs",
+    "grammarNote": "'slicing fruit... made options popular' utilise le gérondif comme sujet; 'grown by local orchards' réduit une relative passive.",
+    "vocab": [
+      [
+        "orchard",
+        "verger"
+      ],
+      [
+        "bite-sized",
+        "en bouchées"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-21",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Vie quotidienne",
+    "en": "Last month, my cousin Clara decided to leave her car parked all week and commute by electric bicycle instead. She was surprised to discover that her morning journey took only twenty-two minutes instead of forty in traffic jams. Although heavy rain forced her to buy waterproof trousers, she has already saved sixty euros on petrol. Even better, cycling along the canal cleared her mind before long shifts at the hospital. She now wonders why she waited so long before trying a two-wheeled commute.",
+    "fr": "Le mois dernier, ma cousine Clara a décidé de laisser sa voiture garée toute la semaine et de faire ses trajets en vélo électrique à la place. Elle a été surprise de découvrir que son trajet du matin ne prenait que vingt-deux minutes au lieu de quarante dans les embouteillages. Bien qu'une forte pluie l'ait obligée à acheter un pantalon imperméable, elle a déjà économisé soixante euros d'essence. Mieux encore, pédaler le long du canal lui a libéré l'esprit avant ses longues gardes à l'hôpital. Elle se demande maintenant pourquoi elle a attendu si longtemps avant d'essayer les déplacements à deux-roues.",
+    "grammarTitle": "Prétérit daté vs Present Perfect récent",
+    "grammarNote": "'Last month... decided' est ancré dans le passé (Prétérit), tandis que 'has already saved' dresse le bilan présent (Present Perfect).",
+    "vocab": [
+      [
+        "commute",
+        "trajet domicile-travail"
+      ],
+      [
+        "waterproof",
+        "imperméable"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-22",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Travail & Entreprise",
+    "en": "Manufacturing companies across northern Europe are struggling to recruit qualified welders, electricians, and maintenance mechanics. For years, career advisers pushed nearly every teenager toward academic degrees rather than technical apprenticeships. As experienced technicians retire, factories are offering higher starting salaries and paid training to attract young applicants. Twenty-year-old apprentices now earn a steady income while learning robotics and precision engineering on site. Gradually, society is beginning to value skilled manual trades as much as office jobs.",
+    "fr": "Les entreprises manufacturières d'Europe du Nord peinent à recruter des soudeurs, électriciens et mécaniciens de maintenance qualifiés. Pendant des années, les conseillers d'orientation ont poussé presque chaque adolescent vers des diplômes universitaires plutôt que vers des apprentissages techniques. À mesure que les techniciens expérimentés partent à la retraite, les usines proposent des salaires d'embauche plus élevés et une formation rémunérée pour attirer les jeunes candidats. Les apprentis de vingt ans gagnent désormais un revenu stable tout en apprenant la robotique et l'ingénierie de précision sur place. Progressivement, la société commence à valoriser les métiers manuels qualifiés autant que les emplois de bureau.",
+    "grammarTitle": "Struggle to + V / While + -ing",
+    "grammarNote": "'while learning' abrège 'while they are learning'; notez l'adjectif composé 'twenty-year-old' sans s à 'year'.",
+    "vocab": [
+      [
+        "apprenticeship",
+        "apprentissage"
+      ],
+      [
+        "skilled trade",
+        "métier qualifié"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-23",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Environnement & Climat",
+    "en": "Mountain resorts below fifteen hundred metres can no longer rely on natural snowfall throughout the winter season. Generating artificial snow consumes enormous volumes of water and electricity just when reservoirs are running low. Consequently, several Alpine villages are investing in year-round hiking trails, mountain biking parks, and thermal spas. Local hotels have noticed that summer bookings now compensate for shorter ski holidays in February. Adapting tourism early helps rural valleys protect both their fragile ecosystems and their local jobs.",
+    "fr": "Les stations de montagne situées sous mille cinq cents mètres ne peuvent plus compter sur les chutes de neige naturelles tout au long de la saison hivernale. Produire de la neige artificielle consomme d'énormes volumes d'eau et d'électricité au moment même où les réservoirs baissent. Par conséquent, plusieurs villages alpins investissent dans des sentiers de randonnée ouverts toute l'année, des parcs de VTT et des thermes. Les hôtels locaux ont remarqué que les réservations d'été compensent désormais les séjours de ski plus courts en février. Adapter le tourisme tôt aide les vallées rurales à protéger à la fois leurs écosystèmes fragiles et leurs emplois locaux.",
+    "grammarTitle": "Both ... and / No longer",
+    "grammarNote": "'no longer rely' (ne plus compter sur) se place devant le verbe lexical ou après le modal 'can'; 'both A and B' assure le parallélisme.",
+    "vocab": [
+      [
+        "snowfall",
+        "chutes de neige"
+      ],
+      [
+        "year-round",
+        "ouvert toute l'année"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-24",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Intelligence Artificielle",
+    "en": "Live translation earbuds allow tourists and shopkeepers to hold basic conversations without sharing a common language. When you speak into your phone, an automated voice translates your sentence aloud in under two seconds. However, the system still struggles with regional slang, background street noise, and humorous idioms. Language teachers point out that learning foreign grammar trains memory and cultural empathy in ways no gadget can match. Technology works best as a helpful bridge in emergencies rather than a substitute for human study.",
+    "fr": "Les écouteurs de traduction en direct permettent aux touristes et aux commerçants d'avoir des conversations simples sans langue commune. Lorsque vous parlez dans votre téléphone, une voix automatisée traduit votre phrase à voix haute en moins de deux secondes. Cependant, le système peine toujours avec l'argot régional, le bruit de la rue et les expressions humoristiques. Les professeurs de langues soulignent qu'apprendre une grammaire étrangère entraîne la mémoire et l'empathie culturelle d'une manière qu'aucun gadget ne peut égaler. La technologie fonctionne au mieux comme un pont utile en cas d'urgence plutôt que comme un substitut à l'étude humaine.",
+    "grammarTitle": "Allow someone to + V / Relative de manière",
+    "grammarNote": "'allow tourists to hold' exige toujours 'to'; 'in ways (that) no gadget can match' omet le relatif objet 'that'.",
+    "vocab": [
+      [
+        "earbuds",
+        "écouteurs intra-auriculaires"
+      ],
+      [
+        "slang",
+        "argot"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-25",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Science & Éthique",
+    "en": "Space agencies track tens of thousands of metallic fragments orbiting Earth at speeds faster than a rifle bullet. Even a tiny fleck of lost paint can crack a satellite solar panel or damage a crewed station window. Because old rocket stages remain in orbit for decades, engineers must design new craft that burn up after finishing their mission. Experimental satellites equipped with robotic nets or harpoons have already tested ways to capture dead hardware. Protecting orbital lanes is becoming essential for weather forecasts, navigation maps, and global communications.",
+    "fr": "Les agences spatiales suivent des dizaines de milliers de fragments métalliques en orbite autour de la Terre à des vitesses supérieures à celle d'une balle de fusil. Même une minuscule écaille de peinture perdue peut fissurer le panneau solaire d'un satellite ou endommager un hublot de station habitée. Comme les vieux étages de fusée restent en orbite pendant des décennies, les ingénieurs doivent concevoir de nouveaux engins qui se consument après leur mission. Des satellites expérimentaux équipés de filets ou de harpons robotiques ont déjà testé des méthodes pour capturer du matériel hors service. Protéger les couloirs orbitaux devient essentiel pour les prévisions météo, les cartes de navigation et les communications mondiales.",
+    "grammarTitle": "Tendances actuelles & Quantifieurs",
+    "grammarNote": "'tens of thousands of' prend toujours 's' et 'of' pour un nombre approximatif (contrairement à 'two thousand fragments').",
+    "vocab": [
+      [
+        "crewed",
+        "habité (vaisseau)"
+      ],
+      [
+        "hardware",
+        "matériel"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-26",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Opinions & Société",
+    "en": "Volunteer firefighters protect nearly eighty percent of rural territory in France while balancing ordinary day jobs. Whenever an emergency pager beeps at night, bakers, nurses, and engineers rush to the fire station within five minutes. Yet demographic shifts and demanding work schedules have made recruiting young volunteers harder in small villages. Local mayors now urge employers to sign flexible agreements allowing volunteers to attend training without losing wages. Without stronger public support, rural emergency response times could lengthen dangerously over the next decade.",
+    "fr": "Les pompiers volontaires protègent près de quatre-vingts pour cent du territoire rural en France tout en exerçant un métier ordinaire la journée. Chaque fois qu'un bip d'urgence sonne la nuit, boulangers, infirmières et ingénieurs se précipitent à la caserne en moins de cinq minutes. Pourtant, les évolutions démographiques et des horaires exigeants ont rendu le recrutement de jeunes volontaires plus difficile dans les petits villages. Les maires locaux exhortent désormais les employeurs à signer des accords flexibles permettant aux volontaires de suivre des formations sans perte de salaire. Sans un soutien public plus fort, les délais d'intervention d'urgence en zone rurale pourraient s'allonger dangereusement au cours de la prochaine décennie.",
+    "grammarTitle": "Whenever + Présent / Without + Nom",
+    "grammarNote": "'Whenever' signifie 'chaque fois que'; 'Without stronger support, times could lengthen' exprime une condition négative.",
+    "vocab": [
+      [
+        "volunteer",
+        "bénévole / volontaire"
+      ],
+      [
+        "lengthen",
+        "s'allonger"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-27",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Énergie & Transition",
+    "en": "Many apartment blocks built during the nineteen seventies lose almost half their heating energy through uninsulated walls and single-glazed windows. Installing external cladding requires significant upfront savings that low-income owners often struggle to borrow from banks. Once a building completes full thermal renovation, however, monthly energy bills drop sharply during cold winters. Several regional governments therefore offer zero-interest loans to speed up collective building upgrades. Insulating existing homes remains cheaper and faster than building new power plants to cover winter demand.",
+    "fr": "De nombreux immeubles construits dans les années 1970 perdent presque la moitié de leur énergie de chauffage par des murs non isolés et du simple vitrage. Poser un bardage extérieur exige d'importantes économies initiales que les propriétaires modestes peinent souvent à emprunter aux banques. Une fois qu'un bâtiment achève une rénovation thermique complète, les factures mensuelles d'énergie chutent toutefois fortement pendant les hivers froids. Plusieurs gouvernements régionaux proposent donc des prêts à taux zéro pour accélérer la rénovation collective des immeubles. Isoler les logements existants reste moins cher et plus rapide que de construire de nouvelles centrales électriques pour couvrir la demande hivernale.",
+    "grammarTitle": "Once + Présent / Zero-interest",
+    "grammarNote": "'Once a building completes...' signifie 'dès qu'un bâtiment achève...'; les adjectifs composés comme 'single-glazed' ou 'zero-interest' sont invariables.",
+    "vocab": [
+      [
+        "cladding",
+        "bardage / isolation extérieure"
+      ],
+      [
+        "loan",
+        "prêt"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-28",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Choix sociaux & Économie",
+    "en": "In cities where housing costs have doubled over ten years, newly qualified teachers and nurses can barely afford a one-bedroom flat. As a result, essential public workers are moving forty kilometres away and spending two hours a day on crowded commuter trains. Hospitals now report staff shortages simply because young applicants cannot find decent accommodation nearby. Some municipalities have started reserving affordable rental units specifically for key public employees. Keeping essential workers inside the city strengthens local services and reduces daily road congestion.",
+    "fr": "Dans les villes où le coût du logement a doublé en dix ans, les enseignants et infirmières fraîchement diplômés peuvent à peine s'offrir un deux-pièces. Par conséquent, les travailleurs publics essentiels déménagent à quarante kilomètres et passent deux heures par jour dans des trains de banlieue bondés. Les hôpitaux signalent désormais des pénuries de personnel simplement parce que les jeunes candidats ne trouvent pas de logement décent à proximité. Certaines municipalités ont commencé à réserver des logements locatifs abordables spécifiquement aux employés publics clés. Garder les travailleurs essentiels en ville renforce les services locaux et réduit la congestion routière quotidienne.",
+    "grammarTitle": "Barely + modal / Where relatif de lieu",
+    "grammarNote": "'barely' (à peine) porte un sens négatif; attention : 'one-bedroom flat' en anglais correspond à un 'deux-pièces' (T2) en français !",
+    "vocab": [
+      [
+        "accommodation",
+        "logement (indénombrable)"
+      ],
+      [
+        "shortage",
+        "pénurie"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-29",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Voyage",
+    "en": "After popular coastal cities introduced tourist taxes on day-trippers, smaller inland towns launched campaigns inviting visitors to slow down. Instead of rushing between famous monuments for selfies, travellers spend three days hiking local trails and visiting family workshops. In Portugal, several historic villages restored abandoned stone cottages as eco-friendly guesthouses run by local residents. This slower model spreads tourism revenue beyond overcrowded capitals during the peak summer months. Many holidaymakers say they return far more rested when their itinerary avoids tight queues and crowded buses.",
+    "fr": "Après que des villes côtières populaires ont instauré des taxes touristiques sur les excursionnistes à la journée, de plus petites villes de l'intérieur ont lancé des campagnes invitant les visiteurs à ralentir. Au lieu de courir entre monuments célèbres pour des selfies, les voyageurs passent trois jours à randonner sur les sentiers locaux et à visiter des ateliers familiaux. Au Portugal, plusieurs villages historiques ont restauré des maisonnettes en pierre abandonnées en maisons d'hôtes écologiques gérées par des habitants. Ce modèle plus lent répartit les revenus du tourisme au-delà des capitales surpeuplées pendant les mois de pointe estivaux. De nombreux vacanciers disent rentrer bien plus reposés lorsque leur itinéraire évite les files serrées et les bus bondés.",
+    "grammarTitle": "Avoid + -ing / Spend time + -ing",
+    "grammarNote": "'spend three days hiking' (jamais 'to hike') et 'avoids...' utilisent le gérondif; 'day-tripper' désigne un visiteur sans nuitée.",
+    "vocab": [
+      [
+        "day-tripper",
+        "excursionniste à la journée"
+      ],
+      [
+        "overcrowded",
+        "surpeuplé / bondé"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-30",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Loisirs & Culture",
+    "en": "Independent cinemas across Europe feared that streaming platforms would empty their theatres permanently after the pandemic. To win back young audiences, small venues began hosting director debates, classic film marathons, and midnight screenings. Sharing laughter or tension inside a dark room creates a collective emotion that no sofa screen can replicate. Discount passes for under-twenty-fives have also filled weekday seats that used to sit empty. Cinema managers now see streaming and big-screen outings as two distinct habits rather than direct enemies.",
+    "fr": "Les cinémas indépendants à travers l'Europe craignaient que les plateformes de streaming ne vident leurs salles durablement après la pandémie. Pour reconquérir le jeune public, les petites salles ont commencé à organiser des débats avec des réalisateurs, des marathons de classiques et des séances de minuit. Partager un fou rire ou une tension dans une salle obscure crée une émotion collective qu'aucun écran depuis son canapé ne peut reproduire. Les cartes à tarif réduit pour les moins de vingt-cinq ans ont également rempli les sièges en semaine qui restaient autrefois vides. Les directeurs de cinéma considèrent désormais le streaming et les sorties sur grand écran comme deux habitudes distinctes plutôt que des ennemis directs.",
+    "grammarTitle": "See A as B / Used to sit",
+    "grammarNote": "'see A as B' exprime le point de vue; 'used to sit empty' indique un état habituel passé aujourd'hui terminé.",
+    "vocab": [
+      [
+        "screening",
+        "projection / séance"
+      ],
+      [
+        "venue",
+        "lieu / salle"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-31",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Vie quotidienne",
+    "en": "People who keep their smartphones outside the bedroom at night often report deeper sleep within just one week. Buying a simple ten-euro alarm clock removes the last excuse for scrolling through news feeds before turning off the light. Bright blue light slows down natural sleep hormones, while shocking headlines keep the brain alert long after midnight. When mornings begin with quiet stretching instead of thirty unread messages, stress levels drop noticeably. Small changes in evening routines frequently improve concentration far more than expensive productivity apps.",
+    "fr": "Les personnes qui laissent leur smartphone hors de la chambre la nuit rapportent souvent un sommeil plus profond en une seule semaine. Acheter un simple réveil à dix euros supprime la dernière excuse pour faire défiler les fils d'actualité avant d'éteindre la lumière. La lumière bleue vive ralentit les hormones naturelles du sommeil, tandis que les gros titres choquants maintiennent le cerveau en alerte bien après minuit. Lorsque les matins commencent par des étirements calmes au lieu de trente messages non lus, le niveau de stress baisse sensiblement. De petits changements dans les habitudes du soir améliorent fréquemment la concentration bien plus que des applications de productivité coûteuses.",
+    "grammarTitle": "While d'opposition + Gérondif sujet",
+    "grammarNote": "'Buying a simple alarm clock removes...' utilise la forme -ing comme sujet singulier (verbe en -s).",
+    "vocab": [
+      [
+        "alarm clock",
+        "réveil"
+      ],
+      [
+        "headline",
+        "gros titre"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-32",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Restaurant & Alimentation",
+    "en": "Supermarkets throw away tonnes of curved carrots and spotted apples every day simply because shoppers expect perfect shapes. To fight food waste, several startup companies now deliver boxes of wonky vegetables straight from farms to city doorsteps. Customers pay roughly twenty percent less while tasting produce harvested only forty-eight hours earlier. Farmers appreciate the extra income because crops damaged by hail no longer go straight into compost. Once people cook with ugly vegetables, they quickly realise that shape has zero effect on flavour.",
+    "fr": "Les supermarchés jettent chaque jour des tonnes de carottes tordues et de pommes tachetées simplement parce que les acheteurs attendent des formes parfaites. Pour lutter contre le gaspillage alimentaire, plusieurs start-up livrent désormais des paniers de légumes biscornus directement des fermes aux portes des citadins. Les clients paient environ vingt pour cent moins cher tout en goûtant des produits récoltés seulement quarante-huit heures plus tôt. Les agriculteurs apprécient ce revenu supplémentaire car les récoltes abîmées par la grêle ne partent plus directement au compost. Une fois que les gens cuisinent avec des légumes moches, ils réalisent vite que la forme n'a aucun effet sur le goût.",
+    "grammarTitle": "Passive participle reduced clause + Roughly",
+    "grammarNote": "'crops damaged by hail' équivaut à 'crops which were damaged by hail'; 'realise' est un faux ami qui signifie 'se rendre compte'.",
+    "vocab": [
+      [
+        "wonky",
+        "tordu / biscornu"
+      ],
+      [
+        "harvested",
+        "récolté"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-33",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Travail & Entreprise",
+    "en": "A recent trial in sixty British firms tested a four-day working week without cutting employees' monthly salaries. Instead of working fewer tasks, teams streamlined pointless meetings and focused intensely between nine and five. After six months, staff reported lower burnout rates and companies recorded almost zero drop in overall revenue. Over ninety percent of the participating businesses decided to keep the shorter schedule permanently. However, economists point out that factories and hospitals face harder staffing puzzles than office-based firms.",
+    "fr": "Un essai récent dans soixante entreprises britanniques a testé une semaine de travail de quatre jours sans réduire les salaires mensuels des employés. Au lieu de faire moins de tâches, les équipes ont rationalisé les réunions inutiles et se sont concentrées intensément entre neuf et dix-sept heures. Après six mois, le personnel a signalé des taux d'épuisement professionnel plus bas et les entreprises n'ont enregistré presque aucune baisse de chiffre d'affaires global. Plus de quatre-vingt-dix pour cent des entreprises participantes ont décidé de conserver définitivement l'horaire réduit. Cependant, les économistes soulignent que les usines et les hôpitaux font face à des casse-tête d'effectifs plus difficiles que les entreprises de bureau.",
+    "grammarTitle": "Without + -ing / Point out",
+    "grammarNote": "'without cutting salaries' utilise 'without + V-ing'; 'between nine and five' (huit heures) reste au présent ou en contexte habituel.",
+    "vocab": [
+      [
+        "streamline",
+        "rationaliser / simplifier"
+      ],
+      [
+        "burnout",
+        "épuisement professionnel"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-34",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Environnement & Climat",
+    "en": "Around industrial ports, giant container ships usually burn heavy diesel engines even while parked at the dock for unloading. Port residents suffer from fine particles that trigger asthma and coat nearby balconies in grey dust. Shore power systems allow docked vessels to plug into clean electricity grids and switch off their noisy generators. Although building high-voltage quayside cables requires heavy public investment, air quality near harbours improves almost overnight. European regulations will soon require major passenger and cargo ports to supply shore power by twenty-thirty.",
+    "fr": "Autour des ports industriels, les porte-conteneurs géants font habituellement tourner de lourds moteurs diesel même lorsqu'ils sont amarrés au quai pour le déchargement. Les riverains du port souffrent de particules fines qui déclenchent de l'asthme et recouvrent les balcons voisins de poussière grise. Les systèmes d'alimentation à quai permettent aux navires amarrés de se brancher sur des réseaux électriques propres et d'éteindre leurs générateurs bruyants. Bien que l'installation de câbles haute tension à quai exige un lourd investissement public, la qualité de l'air près des ports s'améliore presque du jour au lendemain. Les réglementations européennes imposeront bientôt aux grands ports de passagers et de fret de fournir le courant à quai d'ici deux mille trente.",
+    "grammarTitle": "Even while / By + date future",
+    "grammarNote": "'by twenty-thirty' (d'ici 2030) fixe une date butoir pour l'achèvement de l'action; 'overnight' signifie 'du jour au lendemain'.",
+    "vocab": [
+      [
+        "dock",
+        "quai"
+      ],
+      [
+        "vessel",
+        "navire"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-35",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Intelligence Artificielle",
+    "en": "Second-year engineering students increasingly use AI coding assistants to spot syntax bugs and explain unfamiliar error messages. When used like a patient tutor, the tool speeds up homework and lets learners test more ambitious prototypes. Unfortunately, students who copy entire solutions blindly often panic during handwritten campus exams without internet access. Several universities now ask candidates to defend their project code orally in front of a panel of lecturers. Understanding every line you submit remains the only reliable way to grow into a competent engineer.",
+    "fr": "Les étudiants de deuxième année en école d'ingénieurs utilisent de plus en plus des assistants de code par IA pour repérer les erreurs de syntaxe et expliquer les messages d'erreur peu familiers. Lorsqu'il est utilisé comme un tuteur patient, l'outil accélère les devoirs et laisse les apprenants tester des prototypes plus ambitieux. Malheureusement, les étudiants qui copient aveuglément des solutions entières paniquent souvent lors des examens manuscrits sur le campus sans accès internet. Plusieurs universités demandent désormais aux candidats de défendre le code de leur projet à l'oral devant un jury de maîtres de conférences. Comprendre chaque ligne que l'on rend reste le seul moyen fiable de devenir un ingénieur compétent.",
+    "grammarTitle": "When + participe passé / Let + V sans to",
+    "grammarNote": "'When used...' raccourcit 'When it is used...'; 'lets learners test' n'utilise jamais 'to' après 'let'.",
+    "vocab": [
+      [
+        "blindly",
+        "aveuglément"
+      ],
+      [
+        "lecturer",
+        "maître de conférences / enseignant"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-36",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Science & Éthique",
+    "en": "Deep-sea mining robots could soon scrape metallic nodules containing cobalt and nickel from the Pacific Ocean floor. Supporters argue that battery makers urgently need these metals to build electric cars and wind turbines. Marine biologists counter that giant plumes of stirred-up mud could suffocate slow-growing creatures miles from the mining site. Because scientists have mapped less than a quarter of the deep seabed, we barely know which species live down there. More than thirty countries are demanding an international pause until independent studies measure the true ecological cost.",
+    "fr": "Les robots miniers en eaux profondes pourraient bientôt racler des nodules métalliques contenant du cobalt et du nickel au fond de l'océan Pacifique. Les partisans soutiennent que les fabricants de batteries ont un besoin urgent de ces métaux pour construire des voitures électriques et des éoliennes. Les biologistes marins répliquent que d'immenses panaches de boue soulevée pourraient asphyxier des créatures à croissance lente à des kilomètres du site minier. Comme les scientifiques ont cartographié moins d'un quart des grands fonds marins, nous savons à peine quelles espèces vivent là-bas. Plus de trente pays exigent une pause internationale jusqu'à ce que des études indépendantes mesurent le véritable coût écologique.",
+    "grammarTitle": "Until + Présent / Less than",
+    "grammarNote": "'until independent studies measure...' prend le présent simple après une conjonction temporelle avec portée future.",
+    "vocab": [
+      [
+        "seabed",
+        "fond marin"
+      ],
+      [
+        "plume",
+        "panache"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-37",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Opinions & Société",
+    "en": "Local newspapers used to fund investigative journalism through print subscriptions and classified job adverts. Now that major tech platforms capture most online advertising revenue, hundreds of regional newsrooms have shrunk or closed. Without local reporters watching town hall meetings, residents often miss crucial decisions about schools, roads, and water bills. Some independent outlets survive by asking loyal readers for modest monthly contributions in exchange for trusted reporting. Preserving local democracy depends heavily on citizens being willing to pay for verified facts.",
+    "fr": "Les journaux locaux finançaient autrefois le journalisme d'investigation grâce aux abonnements papier et aux petites annonces d'emploi. Maintenant que les grandes plateformes technologiques captent l'essentiel des revenus publicitaires en ligne, des centaines de rédactions régionales ont rétréci ou fermé. Sans journalistes locaux suivant les conseils municipaux, les habitants manquent souvent des décisions cruciales sur les écoles, les routes et les factures d'eau. Certains médias indépendants survivent en demandant aux lecteurs fidèles de modestes contributions mensuelles en échange d'informations fiables. Préserver la démocratie locale dépend fortement de la volonté des citoyens de payer pour des faits vérifiés.",
+    "grammarTitle": "Now that + Présent / Gérondif avec sujet logique",
+    "grammarNote": "'depends on citizens being willing' place un nom ('citizens') avant le gérondif ('being').",
+    "vocab": [
+      [
+        "newsroom",
+        "rédaction"
+      ],
+      [
+        "town hall",
+        "mairie"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-38",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Énergie & Transition",
+    "en": "Cycling lanes only attract nervous beginners when concrete kerbs separate bikes cleanly from heavy trucks and buses. Painted white strips beside parked cars rarely make parents feel safe enough to cycle to primary school with young children. Whenever Dutch or French cities build continuous, physically protected routes, weekday bicycle numbers rise sharply within months. Drivers benefit too because every commuter who switches to two wheels frees up space on congested morning roads. Safe infrastructure changes daily transport habits much faster than posters or polite awareness campaigns.",
+    "fr": "Les pistes cyclables n'attirent les débutants craintifs que lorsque des bordures en béton séparent nettement les vélos des poids lourds et des bus. De simples bandes blanches peintes à côté des voitures garées mettent rarement les parents assez en confiance pour aller à l'école primaire à vélo avec de jeunes enfants. Chaque fois que des villes néerlandaises ou françaises construisent des itinéraires continus et physiquement protégés, le nombre de vélos en semaine augmente nettement en quelques mois. Les automobilistes en profitent aussi car chaque navetteur qui passe aux deux-roues libère de la place sur les routes congestionnées du matin. Des infrastructures sûres changent les habitudes de transport quotidiennes bien plus vite que des affiches ou des campagnes de sensibilisation polies.",
+    "grammarTitle": "Make + Objet + Adjectif / Enough",
+    "grammarNote": "'make parents feel safe enough': 'make + O + BV' sans to; 'enough' suit l'adjectif ('safe enough') mais précède le nom.",
+    "vocab": [
+      [
+        "kerb",
+        "bordure de trottoir"
+      ],
+      [
+        "awareness campaign",
+        "campagne de sensibilisation"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-39",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Choix sociaux & Économie",
+    "en": "After decades of outsourcing clothes manufacturing abroad, consumers now throw away millions of cheap garments after barely three wears. Fast-fashion brands release fresh micro-collections every week to keep teenagers scrolling and ordering late at night. To curb textile pollution, lawmakers are debating new rules that would tax ultra-cheap parcels and promote garment repair bonuses. Second-hand apps have already become popular among students hunting for durable wool coats and vintage trainers. Buying fewer well-made items saves closet space while rewarding workshops that pay fair wages.",
+    "fr": "Après des décennies de délocalisation de la fabrication textile à l'étranger, les consommateurs jettent désormais des millions de vêtements bon marché après trois utilisations à peine. Les marques de mode éphémère lancent de nouvelles micro-collections chaque semaine pour garder les adolescents à faire défiler et commander tard le soir. Pour freiner la pollution textile, les législateurs débattent de nouvelles règles qui taxeraient les colis ultra-bon marché et encourageraient des bonus de réparation. Les applications de seconde main sont déjà devenues populaires auprès des étudiants en quête de manteaux en laine durables et de baskets vintage. Acheter moins d'articles bien confectionnés libère de la place dans les placards tout en récompensant les ateliers qui versent des salaires équitables.",
+    "grammarTitle": "Keep someone + -ing / To curb (infinitif de but)",
+    "grammarNote": "'keep teenagers scrolling' exprime la continuité d'une action subie; 'curb' signifie freiner ou endiguer.",
+    "vocab": [
+      [
+        "outsourcing",
+        "délocalisation / sous-traitance"
+      ],
+      [
+        "garment",
+        "vêtement"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b1-40",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B1",
+    "theme": "Voyage",
+    "en": "Two summers ago, my brother and I hiked across Scotland with backpacks and discovered how quickly weather changes near the coast. At nine o'clock, bright sunshine warmed the valley while sheep grazed calmly beside clear mountain streams. By noon, thick fog swept over the ridge and forced us to follow our paper compass carefully down to the nearest village. Warm soup and dry wool socks inside a tiny stone inn tasted better than any five-star restaurant meal. That trip taught us to respect local forecasts and pack waterproof layers even on sunny mornings.",
+    "fr": "Il y a deux étés, mon frère et moi avons traversé l'Écosse sac au dos et découvert à quelle vitesse la météo change près de la côte. À neuf heures, un soleil éclatant réchauffait la vallée tandis que des moutons paissaient calmement au bord de clairs ruisseaux de montagne. À midi, un brouillard épais a balayé la crête et nous a forcés à suivre attentivement notre boussole papier jusqu'au village le plus proche. Une soupe chaude et des chaussettes en laine sèches dans une minuscule auberge en pierre ont eu meilleur goût que n'importe quel repas de restaurant cinq étoiles. Ce voyage nous a appris à respecter les prévisions locales et à emporter des couches imperméables même par matin ensoleillé.",
+    "grammarTitle": "Two summers ago + Prétérit / Teach someone to",
+    "grammarNote": "'ago' renvoie toujours à un prétérit daté; 'sheep' est invariable au pluriel ('sheep grazed').",
+    "vocab": [
+      [
+        "ridge",
+        "crête"
+      ],
+      [
+        "compass",
+        "boussole"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-11",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Intelligence Artificielle",
+    "en": "As generative models devour billions of pages scraped from the open web, creative industries are demanding legal safeguards against uncompensated copying. Not only do visual artists and novelists find their signature styles mimicked within seconds, but news outlets also lose advertising clicks to automated summaries. In Brussels, lawmakers backed binding transparency clauses requiring AI developers to disclose copyrighted training sets. Conversely, Washington policymakers remain split between fostering fast domestic innovation and enforcing strict intellectual property settlements. Without enforceable licensing revenue, human creators may quietly stop feeding the open web with original reporting and art.",
+    "fr": "À mesure que les modèles génératifs dévorent des milliards de pages aspirées sur le web ouvert, les industries créatives exigent des garanties juridiques contre la copie sans rémunération. Non seulement les plasticiens et romanciers voient leurs styles emblématiques imités en quelques secondes, mais les médias perdent aussi des clics publicitaires au profit des résumés automatisés. À Bruxelles, les législateurs ont soutenu des clauses de transparence contraignantes obligeant les développeurs d'IA à divulguer les jeux d'entraînement protégés par le droit d'auteur. À l'inverse, les décideurs de Washington restent divisés entre l'encouragement d'une innovation nationale rapide et l'application d'accords stricts de propriété intellectuelle. Sans revenus de licence applicables, les créateurs humains pourraient discrètement cesser d'alimenter le web ouvert en reportages et œuvres originales.",
+    "grammarTitle": "Inversion négative : Not only do...",
+    "grammarNote": "Placer 'Not only' en tête impose l'inversion auxiliaire-sujet ('Not only do artists find...') suivie de 'but ... also'.",
+    "vocab": [
+      [
+        "safeguard",
+        "garantie / garde-fou"
+      ],
+      [
+        "enforceable",
+        "applicable / exécutoire"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-12",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Énergie & Transition",
+    "en": "Expanding wind and solar parks at breakneck speed solves only half the equation if copper transmission lines lag decades behind. Across Texas and Germany alike, gigawatts of clean capacity sit idle waiting for grid bottlenecks to be cleared. Had planners modernised high-voltage interconnectors fifteen years ago, northern surpluses could now power southern factories seamlessly. Instead, local landowners frequently challenge overhead pylons in court, dragging permitting procedures out for eight years or more. Bridging clean generation and industrial demand therefore hinges as much on administrative reform as on engineering breakthroughs.",
+    "fr": "Développer les parcs éoliens et solaires à une vitesse vertigineuse ne résout que la moitié de l'équation si les lignes de transport en cuivre accusent des décennies de retard. Au Texas comme en Allemagne, des gigawatts de capacité propre restent inutilisés en attendant que les goulets d'étranglement du réseau soient levés. Si les planificateurs avaient modernisé les interconnexions haute tension il y a quinze ans, les surplus du nord pourraient désormais alimenter sans heurts les usines du sud. Au lieu de cela, les propriétaires locaux contestent fréquemment les pylônes aériens en justice, étirant les procédures d'autorisation sur huit ans ou plus. Relier production propre et demande industrielle dépend donc tout autant de la réforme administrative que des avancées techniques.",
+    "grammarTitle": "Inversion conditionnelle 3e type : Had planners modernised...",
+    "grammarNote": "'Had planners modernised...' équivaut à 'If planners had modernised...' dans un registre formel (condition mixte avec 'could now power').",
+    "vocab": [
+      [
+        "bottleneck",
+        "goulet d'étranglement"
+      ],
+      [
+        "hinge on",
+        "dépendre crucialement de"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-13",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Choix sociaux & Économie",
+    "en": "For decades, rich economies treated cheap Asian imports as a painless dividend that held down household inflation at home. Rarely did political leaders weigh that bargain against hollowed-out industrial towns where lifelong factory closures fuelled voter resentment. Now, both the United States and the European Union are pouring billions into green subsidies to rebuild domestic battery and chip factories. Yet subsidised reindustrialisation carries a steep price tag, risking trade retaliation and higher consumer prices for green hardware. How governments balance strategic resilience against fiscal discipline will define economic policy throughout the coming decade.",
+    "fr": "Pendant des décennies, les économies riches ont considéré les importations asiatiques bon marché comme un dividende indolore contenant l'inflation des ménages chez elles. Rarement les dirigeants politiques ont-ils mis ce marché en balance avec des villes industrielles vidées de leur substance où les fermetures d'usines nourrissaient la rancœur des électeurs. Aujourd'hui, les États-Unis comme l'Union européenne déversent des milliards dans les subventions vertes pour rebâtir des usines nationales de batteries et de puces. Pourtant, la réindustrialisation subventionnée comporte une facture salée, risquant des représailles commerciales et des prix plus élevés pour les équipements verts. La manière dont les gouvernements équilibreront résilience stratégique et discipline budgétaire définira la politique économique au cours de la décennie à venir.",
+    "grammarTitle": "Inversion avec adverbe restrictif : Rarely did...",
+    "grammarNote": "'Rarely did political leaders weigh...' impose l'inversion verbe auxiliaire + sujet en tête de phrase soutenue.",
+    "vocab": [
+      [
+        "hollowed-out",
+        "vidé de sa substance"
+      ],
+      [
+        "retaliation",
+        "représailles"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-14",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Science & Éthique",
+    "en": "Advances in CRISPR gene editing now allow researchers to silence faulty DNA sequences responsible for devastating inherited blood disorders. Whereas somatic therapies alter only an individual patient's cells, heritable germline modifications would pass down through future generations forever. Scientific academies overwhelmingly insist that reproductive embryo editing remain off-limits until long-term safety and social consensus exist. Nonetheless, uneven national enforcement creates loopholes whereby private clinics could relocate risky procedures to lax jurisdictions. Preventing biological inequality from deepening requires binding treaties rather than voluntary laboratory pledges.",
+    "fr": "Les progrès de l'édition génétique CRISPR permettent désormais aux chercheurs de désactiver des séquences d'ADN défectueuses responsables de graves maladies héréditaires du sang. Tandis que les thérapies somatiques ne modifient que les cellules d'un patient individuel, les modifications germinales héréditaires se transmettraient pour toujours aux générations futures. Les académies scientifiques insistent massivement pour que la modification reproductive d'embryons demeure interdite tant qu'une sécurité à long terme et un consensus social n'existent pas. Néanmoins, l'application nationale inégale crée des failles par lesquelles des cliniques privées pourraient délocaliser des procédures risquées vers des juridictions laxistes. Empêcher le creusement d'une inégalité biologique exige des traités contraignants plutôt que des engagements volontaires de laboratoires.",
+    "grammarTitle": "Subjonctif mandatif : insist that ... remain",
+    "grammarNote": "Après 'insist / demand / urge that', l'anglais soutenu emploie la base verbale sans -s ('remain') à toutes les personnes.",
+    "vocab": [
+      [
+        "off-limits",
+        "interdit d'accès / proscrit"
+      ],
+      [
+        "loophole",
+        "faille juridique"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-15",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Environnement & Climat",
+    "en": "Across the American Southwest, seven states must renegotiate how they share a shrinking Colorado River depleted by decades of warming and booming suburbs. Under century-old water law, senior agricultural districts retain generous quotas to flood alfalfa fields even as urban reservoirs drop to historic lows. Much as California mayors demand steeper farm cutbacks, rural coalitions warn that drastic reductions would devastate winter vegetable harvests. Should prolonged megadrought persist into the next decade, federal engineers may be forced to ration hydropower from major dams altogether. Scarcity is turning dry-land farming and urban lawns from private choices into fierce constitutional battles.",
+    "fr": "Dans le Sud-Ouest américain, sept États doivent renégocier le partage d'un fleuve Colorado qui rétrécit sous l'effet de décennies de réchauffement et d'expansion des banlieues. Selon un droit de l'eau centenaire, les anciens districts agricoles conservent des quotas généreux pour inonder les champs de luzerne même lorsque les réservoirs urbains tombent à des niveaux historiquement bas. Bien que les maires californiens réclament des coupes agricoles plus sévères, les coalitions rurales avertissent que des réductions drastiques dévasteraient les récoltes de légumes d'hiver. Si une mégasécheresse prolongée persistait au cours de la prochaine décennie, les ingénieurs fédéraux pourraient être contraints de rationner totalement l'hydroélectricité des grands barrages. La rareté transforme l'agriculture en zone aride et les pelouses urbaines, autrefois choix privés, en féroces batailles constitutionnelles.",
+    "grammarTitle": "Much as (concession) + Should ... persist",
+    "grammarNote": "'Much as X demand...' signifie 'même si X réclame vivement...'; 'Should megadrought persist...' = 'If megadrought should persist...'.",
+    "vocab": [
+      [
+        "depleted",
+        "épuisé / tari"
+      ],
+      [
+        "scarcity",
+        "rareté / pénurie"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-16",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Opinions & Société",
+    "en": "While early optimists hailed social media as an egalitarian town square, algorithmic feeds increasingly reward outrage over nuanced civic debate. Polarising posts generate swift clicks and shares, whereas measured policy explanations quietly sink beneath millions of daily uploads. In Britain, the Online Safety Act obliges major platforms to curtail harmful algorithms targeting minors, albeit amid fierce arguments over free expression. Critics counter that empowering state regulators to police grey-area speech risks chilling legitimate political dissent. Rebuilding healthy public discourse demands transparent ranking audits rather than heavy-handed censorship or total laissez-faire.",
+    "fr": "Alors que les premiers optimistes saluaient les réseaux sociaux comme une agora égalitaire, les fils algorithmiques récompensent de plus en plus l'indignation au détriment d'un débat civique nuancé. Les publications clivantes génèrent rapidement des clics et des partages, tandis que les explications politiques mesurées sombrent discrètement sous des millions de mises en ligne quotidiennes. Au Royaume-Uni, l'Online Safety Act oblige les grandes plateformes à restreindre les algorithmes nuisibles visant les mineurs, quoique dans un contexte de vifs débats sur la liberté d'expression. Les critiques répliquent que donner aux régulateurs publics le pouvoir de contrôler les propos en zone grise risque de paralyser la contestation politique légitime. Reconstruire un débat public sain exige des audits transparents de classement plutôt qu'une censure autoritaire ou un laissez-faire total.",
+    "grammarTitle": "Albeit + syntactic ellipsis / Rather than",
+    "grammarNote": "'albeit amid fierce arguments' signifie 'quoique au milieu de...'; 'chilling dissent' signifie 'refroidir / dissuader par la peur'.",
+    "vocab": [
+      [
+        "curtail",
+        "restreindre / limiter"
+      ],
+      [
+        "chilling effect",
+        "effet dissuasif"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-17",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Travail & Entreprise",
+    "en": "Four years after the pandemic disrupted corporate real estate, skyscraper owners in London and San Francisco face staggering debt deadlines. Mid-tier glass towers built without daylight balconies or green terraces struggle to retain tenants whose staff prefer working remotely twice a week. Were banks to demand immediate repayment across dozens of half-empty office buildings, regional lenders could suffer painful balance-sheet losses. Urban architects therefore propose converting obsolete downtown offices into affordable apartments, student housing, and neighbourhood clinics. However, deep floor plans lacking central plumbing make residential conversion far costlier than simply demolishing and rebuilding.",
+    "fr": "Quatre ans après que la pandémie a bouleversé l'immobilier d'entreprise, les propriétaires de gratte-ciels à Londres et San Francisco font face à des échéances de dette vertigineuses. Les tours vitrées de gamme intermédiaire construites sans balcons éclairés ni terrasses végétalisées peinent à retenir des locataires dont le personnel préfère télétravailler deux fois par semaine. Si les banques venaient à exiger le remboursement immédiat sur des dizaines d'immeubles de bureaux à moitié vides, les prêteurs régionaux pourraient subir de douloureuses pertes comptables. Les architectes urbains proposent donc de reconvertir les bureaux obsolètes du centre-ville en logements abordables, résidences étudiantes et cliniques de quartier. Toutefois, des plateaux profonds dépourvus de plomberie centrale rendent la transformation résidentielle bien plus coûteuse que de simplement démolir et reconstruire.",
+    "grammarTitle": "Were + sujet + to + V (hypothétique soutenu)",
+    "grammarNote": "'Were banks to demand...' exprime une hypothèse lourde de conséquences ('Si les banques en venaient à exiger...').",
+    "vocab": [
+      [
+        "staggering",
+        "vertigineux / stupéfiant"
+      ],
+      [
+        "tenant",
+        "locataire"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-18",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Intelligence Artificielle",
+    "en": "Every time users prompt a large language model to summarise emails or generate video clips, distant data centres draw megawatts of electricity and cooling water. Tech giants racing to dominate artificial intelligence have quietly revised their carbon neutrality pledges as server clusters multiply. So steep is projected power demand in Ireland and Virginia that utilities are reviving gas turbines and investing in small nuclear reactors. Software researchers point out that pruning bloated models and running smaller chips locally could slash energy footprints dramatically. Whether artificial intelligence accelerates decarbonisation or strains fragile grids will depend on efficiency discipline, not sheer computing scale.",
+    "fr": "Chaque fois que des utilisateurs demandent à un grand modèle de langage de résumer des courriels ou de générer des vidéos, des centres de données lointains puisent des mégawatts d'électricité et d'eau de refroidissement. Les géants de la tech lancés dans la course à la domination de l'IA ont discrètement révisé leurs promesses de neutralité carbone à mesure que les grappes de serveurs se multiplient. La demande électrique prévue en Irlande et en Virginie est si forte que les fournisseurs d'énergie relancent des turbines à gaz et investissent dans de petits réacteurs nucléaires. Les chercheurs en informatique soulignent que l'élagage de modèles obèses et l'exécution locale sur des puces plus petites pourraient réduire drastiquement l'empreinte énergétique. Savoir si l'intelligence artificielle accélérera la décarbonation ou mettra sous tension des réseaux fragiles dépendra d'une discipline d'efficacité, et non de la seule puissance de calcul.",
+    "grammarTitle": "Inversion intensive : So steep is...",
+    "grammarNote": "'So + adjectif + be + sujet + that...' met en valeur la cause avec élégance en commentaire d'article.",
+    "vocab": [
+      [
+        "utility",
+        "fournisseur d'énergie / service public"
+      ],
+      [
+        "sheer",
+        "pur / simple"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-19",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Voyage",
+    "en": "Residents of Barcelona, Venice, and Amsterdam have grown weary of cruise megaships offloading thousands of visitors into fragile historic centres for six chaotic hours. Short-term holiday rentals have driven up monthly rents to such an extent that young nurses and teachers are squeezed out of coastal neighbourhoods. In response, city councils are capping new hotel beds, banning cruise berths downtown, and phasing out tourist flats altogether. Hoteliers nonetheless warn that blunt bans could shift visitors into neighbouring suburbs without lowering overall demand. Reconciling hospitality revenue with everyday liveability has become one of southern Europe's sharpest urban dilemmas.",
+    "fr": "Les habitants de Barcelone, Venise et Amsterdam sont las des paquebots géants débarquant des milliers de visiteurs dans des centres historiques fragiles pendant six heures chaotiques. Les locations touristiques de courte durée ont fait flamber les loyers mensuels à tel point que de jeunes infirmières et enseignants sont chassés des quartiers côtiers. En réponse, les conseils municipaux plafonnent les nouveaux lits hôteliers, interdisent les quais de croisière en centre-ville et suppriment progressivement les meublés touristiques. Les hôteliers avertissent néanmoins que des interdictions brutales pourraient déplacer les visiteurs vers les banlieues voisines sans réduire la demande globale. Concilier les recettes d'accueil avec la qualité de vie quotidienne est devenu l'un des dilemmes urbains les plus aigus d'Europe du Sud.",
+    "grammarTitle": "To such an extent that / Phase out",
+    "grammarNote": "'to such an extent that' traduit 'à tel point que'; 'phase out' signifie 'supprimer progressivement'.",
+    "vocab": [
+      [
+        "weary of",
+        "las de"
+      ],
+      [
+        "liveability",
+        "qualité de vie / habitabilité"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-20",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Science & Éthique",
+    "en": "When governments invest heavily in quantum encryption, geopolitical rivals simultaneously fund hardware meant to break today's banking codes. Intelligence experts warn of harvest-now-decrypt-later campaigns in which adversaries store encrypted diplomatic cables until quantum machines mature. National standards institutes in Washington and Europe have therefore begun rolling out post-quantum mathematical algorithms across public networks. Migrating millions of legacy routers, hospital databases, and payment terminals will nonetheless take a decade of unglamorous maintenance work. Digital security rarely fails because math is weak; more often, institutions postpone mundane upgrades until a breach makes headlines.",
+    "fr": "Lorsque les gouvernements investissent massivement dans le chiffrement quantique, les rivaux géopolitiques financent simultanément le matériel destiné à casser les codes bancaires actuels. Les experts du renseignement mettent en garde contre les campagnes consistant à collecter aujourd'hui pour déchiffrer plus tard, où des adversaires stockent des câbles diplomatiques chiffrés jusqu'à maturation des machines quantiques. Les instituts nationaux de normalisation à Washington et en Europe ont donc commencé à déployer des algorithmes mathématiques post-quantiques sur les réseaux publics. Migrer des millions d'anciens routeurs, bases de données hospitalières et terminaux de paiement demandera néanmoins une décennie de travail de maintenance peu glorieux. La sécurité numérique échoue rarement par faiblesse mathématique ; plus souvent, les institutions reportent des mises à jour banales jusqu'à ce qu'une brèche fasse la une.",
+    "grammarTitle": "Rarely (in context) / Legacy + nom",
+    "grammarNote": "'legacy routers' désigne les équipements anciens encore en exploitation; 'roll out' signifie déployer à grande échelle.",
+    "vocab": [
+      [
+        "roll out",
+        "déployer"
+      ],
+      [
+        "breach",
+        "brèche / faille de sécurité"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-21",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Choix sociaux & Économie",
+    "en": "Across the OECD, falling birth rates and rising life expectancy mean that shrinking workforces must support rapidly growing cohorts of retirees. Governments raising the statutory pension age swiftly encounter mass strikes from manual workers whose health deteriorates earlier than desk staff. Nor can immigration alone offset demographic ageing when housing shortages and credential barriers slow labour market integration. Economists argue that boosting productivity through lifelong vocational retraining offers a far fairer cushion than endless tax hikes. Confronting demographic arithmetic honestly requires painful trade-offs that short electoral cycles consistently tempt leaders to defer.",
+    "fr": "À travers l'OCDE, la baisse des taux de natalité et la hausse de l'espérance de vie impliquent que des populations actives en recul doivent financer des cohortes de retraités en forte croissance. Les gouvernements qui relèvent l'âge légal de départ à la retraite se heurtent rapidement à des grèves massives de travailleurs manuels dont la santé se dégrade plus tôt que celle des cadres de bureau. L'immigration ne peut pas non plus compenser à elle seule le vieillissement démographique lorsque les pénuries de logements et la non-reconnaissance des diplômes freinent l'intégration sur le marché du travail. Les économistes soutiennent qu'accroître la productivité via la reconversion professionnelle tout au long de la vie offre un amortisseur bien plus juste que des hausses d'impôts sans fin. Affronter honnêtement l'arithmétique démographique exige des arbitrages douloureux que les cycles électoraux courts incitent sans cesse les dirigeants à reporter.",
+    "grammarTitle": "Nor can... (coordination négative inversée)",
+    "grammarNote": "'Nor can immigration alone offset...' enchaîne une seconde phrase négative avec inversion obligatoire modal + sujet.",
+    "vocab": [
+      [
+        "statutory",
+        "légal / réglementaire"
+      ],
+      [
+        "trade-off",
+        "arbitrage / compromis"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-22",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Environnement & Climat",
+    "en": "When ocean temperatures spiked across the North Atlantic last summer, Scottish salmon farms suffered severe losses alongside stressed wild reefs. Climatologists warn that marine heatwaves disrupt plankton blooms, undermining entire food webs from tiny anchovies up to migratory whales. Notwithstanding strict fishing quotas in certain European waters, warming currents keep pushing commercial fish stocks swiftly northward toward the Arctic. Coastal nations that fail to renegotiate catch allocations risk fierce disputes over newly shared fishing grounds. Managing shifting seas demands agile international treaties grounded in live satellite telemetry rather than static twentieth-century maps.",
+    "fr": "Lorsque les températures océaniques ont bondi dans l'Atlantique Nord l'été dernier, les fermes écossaises de saumon ont subi de lourdes pertes aux côtés de récifs sauvages fragilisés. Les climatologues avertissent que les vagues de chaleur marines perturbent les efflorescences de plancton, fragilisant des chaînes alimentaires entières des minuscules anchois jusqu'aux baleines migratrices. En dépit de quotas de pêche stricts dans certaines eaux européennes, le réchauffement des courants continue de pousser rapidement les stocks de poissons commerciaux vers le nord et l'Arctique. Les nations côtières qui échouent à renégocier la répartition des prises risquent de vifs différends sur des zones de pêche nouvellement partagées. Gérer des mers mouvantes exige des traités internationaux agiles fondés sur la télémétrie satellitaire en direct plutôt que sur des cartes figées du vingtième siècle.",
+    "grammarTitle": "Notwithstanding + Groupe Nominal",
+    "grammarNote": "'Notwithstanding strict fishing quotas' est une préposition soutenue équivalente à 'despite' en style presse et khôlle.",
+    "vocab": [
+      [
+        "undermine",
+        "saper / fragiliser"
+      ],
+      [
+        "spike",
+        "bondir / grimper en flèche"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-23",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Loisirs & Culture",
+    "en": "Major European museums are facing growing moral pressure to return colonial-era bronzes and sacred carvings looted during imperial expeditions. Curators in London and Paris once contended that encyclopaedic collections safeguarded fragile heritage for universal scholarship. Yet museum directors in Benin City and Cairo counter that African and Asian visitors deserve access to their ancestors' masterpieces at home. France, Germany, and the Netherlands have accordingly passed frameworks enabling targeted restitutions alongside long-term curatorial loans. Whether former imperial capitals embrace shared stewardship will test their sincerity toward global cultural equality.",
+    "fr": "Les grands musées européens font face à une pression morale croissante pour restituer les bronzes de l'époque coloniale et les sculptures sacrées pillés lors des expéditions impériales. Les conservateurs à Londres et Paris soutenaient jadis que les collections encyclopédiques préservaient un patrimoine fragile au service de la recherche universelle. Pourtant, les directeurs de musées à Benin City et au Caire répliquent que les visiteurs africains et asiatiques méritent d'avoir accès chez eux aux chefs-d'œuvre de leurs ancêtres. La France, l'Allemagne et les Pays-Bas ont en conséquence adopté des cadres permettant des restitutions ciblées parallèlement à des prêts scientifiques de longue durée. La manière dont les anciennes capitales impériales assumeront une intendance partagée mettra à l'épreuve leur sincérité envers l'égalité culturelle mondiale.",
+    "grammarTitle": "Once contended / Contend vs Counter",
+    "grammarNote": "'contend' signifie 'soutenir fermement (une thèse)'; 'stewardship' désigne la garde et la gestion responsable d'un bien commun.",
+    "vocab": [
+      [
+        "looted",
+        "pillé"
+      ],
+      [
+        "stewardship",
+        "gestion responsable / intendance"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-24",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Opinions & Société",
+    "en": "Once heralded as an unstoppable leveller of class barriers, higher education in the United States now leaves millions buried under crippling student loans. Tuition fees at private colleges have outpaced inflation threefold since nineteen ninety, pricing out ambitious first-generation applicants. Meanwhile, public universities in continental Europe protect low tuition through taxation, yet often wrestle with overcrowded lecture halls and high dropout rates. Neither system has perfected the dual mission of broad social access alongside rigorous world-class research funding. As skilled technical careers command higher pay, families are questioning whether an expensive four-year degree always repays the debt.",
+    "fr": "Autrefois célébré comme un niveleur imparable des barrières sociales, l'enseignement supérieur aux États-Unis laisse désormais des millions de personnes ensevelies sous des prêts étudiants écrasants. Les frais de scolarité des universités privées ont dépassé l'inflation d'un facteur trois depuis 1990, excluant de fait les candidats ambitieux de première génération. Parallèlement, les universités publiques d'Europe continentale protègent des frais réduits grâce à l'impôt, mais peinent souvent face aux amphithéâtres bondés et aux forts taux d'abandon. Aucun des deux systèmes n'a maîtrisé la double mission d'un large accès social allié à un financement rigoureux d'une recherche de rang mondial. À mesure que les carrières techniques qualifiées attirent de meilleurs salaires, les familles se demandent si un diplôme coûteux en quatre ans rembourse toujours la dette.",
+    "grammarTitle": "Participe apposé en tête : Once heralded as...",
+    "grammarNote": "'Once heralded as...' ouvre l'analyse en contrastant une promesse passée et son revers actuel; 'wrestle with' = se débattre face à.",
+    "vocab": [
+      [
+        "tuition fees",
+        "frais de scolarité"
+      ],
+      [
+        "outpace",
+        "dépasser / devancer"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-25",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Énergie & Transition",
+    "en": "After Russia slashed pipeline gas deliveries in twenty twenty-two, European energy policy underwent its fastest upheaval in half a century. Within twenty-four months, countries built floating liquefied gas terminals while accelerating heat pump installations and rooftop solar panels. Nonetheless, substituting piped Russian fuel with seaborne American cargo left energy-intensive German chemical plants paying uncompetitive winter prices. Industrial lobbies warn that decarbonisation goals could spark silent deindustrialisation unless clean baseload electricity grows more affordable. Europe now walks a tightrope between energy sovereignty, industrial competitiveness, and strict emissions targets.",
+    "fr": "Après que la Russie a réduit drastiquement ses livraisons de gaz par gazoduc en deux mille vingt-deux, la politique énergétique européenne a connu son bouleversement le plus rapide depuis un demi-siècle. En vingt-quatre mois, les pays ont construit des terminaux méthaniers flottants tout en accélérant la pose de pompes à chaleur et de panneaux solaires en toiture. Néanmoins, remplacer le gaz russe par gazoduc par des cargaisons américaines acheminées par mer a laissé les usines chimiques allemandes énergivores payer des tarifs hivernaux non compétitifs. Les lobbys industriels avertissent que les objectifs de décarbonation pourraient déclencher une désindustrialisation silencieuse à moins que l'électricité propre de base ne devienne plus abordable. L'Europe marche désormais sur une corde raide entre souveraineté énergétique, compétitivité industrielle et objectifs stricts d'émissions.",
+    "grammarTitle": "Slashed / Unless + Présent",
+    "grammarNote": "'walk a tightrope between A and B' est une image idiomatique très appréciée en khôlle pour décrire un équilibre précaire.",
+    "vocab": [
+      [
+        "upheaval",
+        "bouleversement"
+      ],
+      [
+        "baseload",
+        "production de base (réseau)"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-26",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Restaurant & Alimentation",
+    "en": "Global cocoa prices quadrupled over two turbulent years after erratic rainfall and plant disease devastated West African harvests. Smallholder farmers in Ivory Coast and Ghana rarely reap those windfall prices because ageing trees yield shrinking pods and middlemen capture hefty margins. Meanwhile, European anti-deforestation rules compel chocolate giants to map every plot by satellite or forfeit access to wealthy markets. Unless buyers sign long-term living-income contracts, strict environmental rules risk pushing impoverished growers out of certified supply chains altogether. True sustainability in supermarket aisles costs money and cannot rest solely on compliance paperwork borne by vulnerable farmers.",
+    "fr": "Les cours mondiaux du cacao ont quadruplé en deux années mouvementées après que des pluies erratiques et des maladies végétales ont dévasté les récoltes d'Afrique de l'Ouest. Les petits exploitants de Côte d'Ivoire et du Ghana récoltent rarement cette manne car des arbres vieillissants produisent des cabosses plus maigres et les intermédiaires captent de lourdes marges. Parallèlement, les règles européennes anti-déforestation obligent les géants du chocolat à cartographier chaque parcelle par satellite sous peine de perdre l'accès aux marchés riches. À moins que les acheteurs ne signent des contrats à long terme assurant un revenu décent, des normes écologiques strictes risquent d'exclure totalement les producteurs pauvres des filières certifiées. La véritable durabilité dans les rayons coûte cher et ne peut reposer uniquement sur de la paperasserie réglementaire supportée par des paysans vulnérables.",
+    "grammarTitle": "Or forfeit / Borne by (participe de bear)",
+    "grammarNote": "'forfeit access' signifie perdre un droit par sanction; 'borne by' est le participe passé de 'bear' (supporter un poids/coût).",
+    "vocab": [
+      [
+        "windfall",
+        "manne inattendue / aubaine"
+      ],
+      [
+        "smallholder",
+        "petit exploitant agricole"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-27",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Intelligence Artificielle",
+    "en": "When autonomous delivery vans and warehouse robots take over routine logistics, productivity rises swiftly alongside renewed anxiety over white-collar redundancy. Historically, technological revolutions destroyed narrow tasks before inventing unexpected industries that eventually absorbed displaced workers. What unsettles economists today is the sheer speed at which software tools replicate junior legal drafting, customer support, and basic coding simultaneously. Without affordable adult retraining schemes, rising returns to software capital could widen regional wealth gaps beyond social tolerance. Steering automation toward augmenting human judgement rather than hollowing out entry-level ladders represents an urgent political choice.",
+    "fr": "Lorsque les fourgonnettes autonomes et les robots d'entrepôt prennent le relais sur la logistique courante, la productivité grimpe vite parallèlement à une anxiété renouvelée face au licenciement des cols blancs. Historiquement, les révolutions technologiques ont détruit des tâches ciblées avant d'inventer des secteurs inattendus qui ont fini par absorber les travailleurs déplacés. Ce qui inquiète les économistes aujourd'hui, c'est la vitesse pure à laquelle les outils logiciels reproduisent simultanément la rédaction juridique junior, le support client et le code de base. Sans dispositifs abordables de reconversion pour adultes, des rendements croissants du capital logiciel pourraient creuser les écarts régionaux de richesse au-delà de la tolérance sociale. Orienter l'automatisation vers l'augmentation du jugement humain plutôt que vers la destruction des premiers échelons de carrière représente un choix politique urgent.",
+    "grammarTitle": "Clivée emphatique : What unsettles economists... is...",
+    "grammarNote": "La structure 'What + verbe + is + groupe nominal' isole élégamment le point clé d'un raisonnement argumenté.",
+    "vocab": [
+      [
+        "redundancy",
+        "licenciement économique"
+      ],
+      [
+        "displaced",
+        "déplacé / évincé"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-28",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Travail & Entreprise",
+    "en": "Nearly a century after pioneering mass industrial pensions, major corporations quietly dismantled guaranteed retirement payouts in favour of stock-linked savings accounts. That shift transferred investment risk directly from corporate balance sheets onto individual workers' shoulders. Today, a market crash five years before retirement can wipe out a third of a factory technician's lifelong savings overnight. In Britain, mandatory workplace enrolment lifted participation dramatically, yet median contributions remain too thin to prevent modest living standards in old age. Rebalancing risk fairly between employers, states, and savers remains an unfinished chapter of post-industrial capitalism.",
+    "fr": "Près d'un siècle après avoir ouvert la voie aux retraites industrielles de masse, les grandes entreprises ont discrètement démantelé les pensions garanties au profit de comptes d'épargne liés à la bourse. Ce basculement a transféré le risque d'investissement directement des bilans d'entreprises vers les épaules des travailleurs individuels. Aujourd'hui, un krach boursier cinq ans avant la retraite peut effacer du jour au lendemain un tiers de l'épargne d'une vie d'un technicien d'usine. Au Royaume-Uni, l'inscription automatique au travail a fait grimper la participation de façon spectaculaire, mais les cotisations médianes restent trop faibles pour éviter des niveaux de vie modestes au grand âge. Rééquilibrer justement le risque entre employeurs, États et épargnants reste un chapitre inachevé du capitalisme post-industriel.",
+    "grammarTitle": "In favour of / Too + Adj + to + V",
+    "grammarNote": "'too thin to prevent' illustre la structure 'too + adjectif + to' (trop faible pour empêcher); 'balance sheet' = bilan comptable.",
+    "vocab": [
+      [
+        "mandatory",
+        "obligatoire"
+      ],
+      [
+        "wipe out",
+        "anéantir / effacer"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-29",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Vie quotidienne",
+    "en": "Urban noise pollution rarely makes parliamentary debates, yet medical studies link chronic motorway and aircraft roar directly to cardiovascular strain. Unlike sudden alarms, relentless low-frequency traffic hum keeps stress hormones elevated even while city dwellers sleep deeply. In response, Paris and Brussels are testing acoustic speed cameras that automatically fine modified motorbikes shattering midnight silence. Planting thick roadside hedges and lowering urban speed limits to thirty kilometres an hour cut ambient decibels noticeably at minimal expense. Treating acoustic calm as an essential public health asset could transform dense apartment districts into genuinely restorative places to live.",
+    "fr": "La pollution sonore urbaine occupe rarement les débats parlementaires, pourtant les études médicales relient directement le grondement chronique des autoroutes et des avions aux tensions cardiovasculaires. Contrairement aux alarmes soudaines, le bourdonnement incessant basse fréquence de la circulation maintient les hormones du stress élevées même pendant que les citadins dorment profondément. En réponse, Paris et Bruxelles testent des radars acoustiques qui verbalisent automatiquement les motos modifiées brisant le silence de minuit. Planter d'épaisses haies en bord de route et abaisser la vitesse urbaine à trente kilomètres-heure réduisent sensiblement les décibels ambiants à moindre coût. Considérer le calme acoustique comme un bien essentiel de santé publique pourrait transformer des quartiers d'immeubles denses en lieux de vie véritablement réparateurs.",
+    "grammarTitle": "Cut + nom + at minimal expense / Unlike",
+    "grammarNote": "'dwellers' (habitants) est plus idiomatique que 'inhabitants' dans la presse urbaine; 'relentless' = implacable / incessant.",
+    "vocab": [
+      [
+        "relentless",
+        "incessant / implacable"
+      ],
+      [
+        "restorative",
+        "réparateur / apaisant"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-30",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Science & Éthique",
+    "en": "As commercial rockets slash launch costs, private constellations of thousands of low-orbit satellites are beaming broadband internet to remote oceans and rural valleys. Astronomers, however, dismayed by bright streaks ruining deep-sky telescope exposures, warn that uncontrolled mega-constellations blind humanity's view of the cosmos. Worse still, solar storms or minor collisions could trigger a cascading debris cloud making polar launches hazardous for decades. No global treaty currently caps orbital crowding or assigns binding financial liability for derelict craft drifting out of control. Without enforceable traffic rules above the atmosphere, Earth's closest orbital frontier risks becoming a tragedy of the commons.",
+    "fr": "À mesure que les fusées commerciales réduisent drastiquement les coûts de lancement, des constellations privées de milliers de satellites en orbite basse diffusent l'internet haut débit vers les océans isolés et les vallées rurales. Les astronomes, cependant consternés par les traînées lumineuses gâchant les poses des télescopes du ciel profond, avertissent que des mégaconstellations incontrôlées aveuglent la vision humaine du cosmos. Pire encore, des tempêtes solaires ou des collisions mineures pourraient déclencher un nuage de débris en cascade rendant les lancements polaires dangereux pendant des décennies. Aucun traité mondial ne plafonne actuellement l'encombrement orbital ni n'attribue de responsabilité financière contraignante pour les engins abandonnés dérivant hors de contrôle. Sans règles de circulation exécutoires au-dessus de l'atmosphère, la frontière orbitale la plus proche de la Terre risque de devenir une tragédie des biens communs.",
+    "grammarTitle": "Worse still + Apposition participiale",
+    "grammarNote": "'Astronomers, dismayed by..., warn...' insère une proposition participiale explicative; 'tragedy of the commons' désigne la surexploitation d'une ressource partagée.",
+    "vocab": [
+      [
+        "liability",
+        "responsabilité juridique"
+      ],
+      [
+        "derelict",
+        "à l'abandon / hors service"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-31",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Choix sociaux & Économie",
+    "en": "Throughout postwar Britain, the National Health Service inspired deep public affection by promising free hospital care regardless of personal wealth. Today, however, record waiting lists of several million appointments highlight how chronic underinvestment and staff burnout strain universal healthcare. Successive ministers hesitate between raising progressive taxes and inviting private clinics to clear routine surgery backlogs under public contracts. Across the Channel, France blends social insurance with private practitioners, delivering faster outpatient visits at the cost of steeper payroll deductions. Ultimately, no funding formula spares an ageing society from choosing which share of national income it commits to collective care.",
+    "fr": "Dans la Grande-Bretagne d'après-guerre, le National Health Service a suscité une profonde affection publique en promettant des soins hospitaliers gratuits indépendamment de la richesse personnelle. Aujourd'hui cependant, des listes d'attente records de plusieurs millions de rendez-vous soulignent combien le sous-investissement chronique et l'épuisement du personnel pèsent sur la santé universelle. Les ministres successifs hésitent entre relever des impôts progressifs et inviter des cliniques privées à résorber les retards de chirurgie courante sous contrat public. Outre-Manche, la France mêle assurance sociale et praticiens libéraux, offrant des consultations externes plus rapides au prix de cotisations salariales plus lourdes. En définitive, aucune formule de financement n'épargne à une société vieillissante le choix de la part de revenu national qu'elle consacre aux soins collectifs.",
+    "grammarTitle": "Regardless of / At the cost of",
+    "grammarNote": "'regardless of' (sans tenir compte de / quel que soit) est indispensable dans les synthèses socio-économiques; comparez 'spare someone from -ing'.",
+    "vocab": [
+      [
+        "backlog",
+        "retard accumulé"
+      ],
+      [
+        "outpatient",
+        "patient en consultation externe"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-32",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Intelligence Artificielle",
+    "en": "Deepfake audio scams have escalated from clumsy political parodies into hyper-realistic voice clones capable of mimicking a distressed relative within seconds. Fraudsters harvest brief video clips posted publicly on family accounts before telephoning grandparents to demand urgent wire transfers. Banks increasingly pair biometric voice screening with mandatory cooling-off delays whenever unusual sums leave elderly customers' accounts. At the same time, platform executives argue that watermark standards cannot keep pace unless open-source model hubs enforce verification too. Digital literacy now entails teaching families shared secret codewords, a sobering reminder of how swiftly synthetic media erodes everyday trust.",
+    "fr": "Les escroqueries audio par deepfake sont passées de parodies politiques maladroites à des clones vocaux hyperréalistes capables d'imiter un proche en détresse en quelques secondes. Les fraudeurs récoltent de courts extraits vidéo publiés publiquement sur des comptes familiaux avant de téléphoner aux grands-parents pour exiger des virements urgents. Les banques associent de plus en plus le filtrage vocal biométrique à des délais de réflexion obligatoires dès que des sommes inhabituelles quittent les comptes de clients âgés. Dans le même temps, les dirigeants de plateformes soutiennent que les normes de tatouage numérique ne suivront pas à moins que les dépôts de modèles open source n'imposent aussi une vérification. La culture numérique implique désormais d'apprendre aux familles des mots de code secrets partagés, un rappel saisissant de la rapidité avec laquelle les médias synthétiques érodent la confiance quotidienne.",
+    "grammarTitle": "Apposition résomptive en fin de phrase",
+    "grammarNote": "', a sobering reminder of...' commente élégamment toute la proposition qui précède (outil idéal pour conclure un résumé).",
+    "vocab": [
+      [
+        "wire transfer",
+        "virement bancaire"
+      ],
+      [
+        "cooling-off delay",
+        "délai de carence / réflexion"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-33",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Environnement & Climat",
+    "en": "Lithium, rare earths, and refined cobalt form the indispensable mineral backbone of electric batteries, wind generators, and modern defence hardware. Yet processing over seventy percent of those critical minerals currently takes place inside a single geopolitical superpower, exposing Western supply chains. To diversify sourcing, European industrialists seek new mines in Scandinavia and Serbia alongside large-scale battery recycling hubs. No sooner are local permits filed, however, than environmental protesters challenge groundwater risks and rural land loss. Achieving genuine clean-tech autonomy forces societies to accept visible industrial footprints closer to home instead of exporting ecological harm.",
+    "fr": "Le lithium, les terres rares et le cobalt raffiné forment l'épine dorsale minérale indispensable des batteries électriques, éoliennes et matériels de défense modernes. Pourtant, le raffinage de plus de soixante-dix pour cent de ces minerais critiques s'effectue actuellement au sein d'une seule superpuissance géopolitique, exposant les chaînes d'approvisionnement occidentales. Pour diversifier leurs sources, les industriels européens cherchent de nouvelles mines en Scandinavie et en Serbie ainsi que de grands pôles de recyclage de batteries. À peine les permis locaux sont-ils déposés, toutefois, que des manifestants écologistes contestent les risques pour les nappes phréatiques et la perte de terres rurales. Atteindre une véritable autonomie technologique propre contraint les sociétés à accepter des empreintes industrielles visibles près de chez elles au lieu d'exporter les dommages écologiques.",
+    "grammarTitle": "Inversion temporelle : No sooner ... than",
+    "grammarNote": "'No sooner are permits filed than...' impose l'inversion après 'No sooner' et appelle obligatoirement 'than' (jamais 'when').",
+    "vocab": [
+      [
+        "backbone",
+        "épine dorsale"
+      ],
+      [
+        "groundwater",
+        "nappes phréatiques"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-34",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Opinions & Société",
+    "en": "Few civic shifts have divided modern democracies as sharply as the divergence between bustling metropolitan corridors and left-behind industrial hinterlands. Graduate hubs accumulate venture capital, high-speed rail links, and cultural venues, while former steel towns watch clinics and post offices shut down. National statistics showing healthy GDP growth mean little to families whose neighbourhood bus route vanished five years ago. Resentment born of geographic neglect repeatedly fuels anti-establishment ballots across Europe and the American Midwest alike. Bridging that spatial divide demands steady regional investment in vocational schools and rail links rather than last-minute election speeches.",
+    "fr": "Peu de basculements civiques ont divisé les démocraties modernes aussi nettement que la divergence entre des corridors métropolitains dynamiques et des arrière-pays industriels délaissés. Les pôles universitaires accumulent capital-risque, lignes à grande vitesse et lieux culturels, tandis que d'anciennes villes sidérurgiques voient fermer cliniques et bureaux de poste. Les statistiques nationales affichant une croissance saine du PIB signifient peu pour des familles dont la ligne de bus de quartier a disparu il y a cinq ans. La rancœur née de l'abandon géographique alimente de manière répétée les votes anti-système en Europe comme dans le Midwest américain. Combler ce fossé territorial exige un investissement régional constant dans les lycées professionnels et le rail plutôt que des discours électoraux de dernière minute.",
+    "grammarTitle": "Participe actif/passif en modificateur : born of",
+    "grammarNote": "'Resentment born of...' raccourcit élégamment 'which is born of...'; 'mean little' traduit 'signifient bien peu'.",
+    "vocab": [
+      [
+        "hinterland",
+        "arrière-pays"
+      ],
+      [
+        "anti-establishment",
+        "anti-système"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-35",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Travail & Entreprise",
+    "en": "Over the past decade, gig-economy delivery apps turned millions of urban cyclists into algorithmic pieceworkers paid per completed drop. Platforms long insisted that riders functioned as independent contractors free to log off whenever personal obligations arose. Yet supreme courts in Spain, France, and the United Kingdom repeatedly noted that automated penalties and route tracking constitute hidden employment control. New European directives now seek to presume employee status whenever digital interfaces dictate shifts, dress rules, or pricing ceilings. Whether convenience delivery survives with higher labour standards will test consumers' willingness to pay the true price of instant service.",
+    "fr": "Au cours de la dernière décennie, les applications de livraison de l'économie des plateformes ont transformé des millions de cyclistes urbains en travailleurs à la pièce gérés par algorithme et payés à la course. Les plateformes ont longtemps soutenu que les livreurs opéraient comme des prestataires indépendants libres de se déconnecter dès que surgissaient des obligations personnelles. Pourtant, les cours suprêmes en Espagne, en France et au Royaume-Uni ont relevé à maintes reprises que les pénalités automatisées et le suivi d'itinéraire constituent un lien de subordination déguisé. De nouvelles directives européennes visent désormais à présumer le statut de salarié dès lors que des interfaces numériques dictent les créneaux, les règles vestimentaires ou les plafonds tarifaires. La survie de la livraison express avec des normes sociales plus élevées mettra à l'épreuve la disposition des consommateurs à payer le prix réel du service instantané.",
+    "grammarTitle": "Pieceworker / Willingness to",
+    "grammarNote": "'seek to + V' exprime une finalité institutionnelle; 'willingness to pay' = consentement à payer (notion clé d'économie).",
+    "vocab": [
+      [
+        "contractor",
+        "prestataire indépendant"
+      ],
+      [
+        "pieceworker",
+        "travailleur à la pièce"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-36",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Science & Éthique",
+    "en": "Once dismissed as science fiction, solar geoengineering proposals to inject reflective aerosols into the upper stratosphere are entering mainstream climate hearings. Proponents compare stratospheric cooling to an emergency painkiller that could curb catastrophic heatwaves while societies finish cutting fossil fuels. Atmospheric scientists nevertheless warn that artificial dimming could destabilise Asian monsoon rains and trigger sudden warming if spraying ever halted. Because a single wealthy nation could deploy high-altitude aircraft unilaterally, global governance lags dangerously behind technical feasibility. Focusing research on strict transparency rather than secret field trials remains essential before humanity tampers with Earth's thermostat.",
+    "fr": "Autrefois écartées comme de la science-fiction, les propositions de géo-ingénierie solaire visant à injecter des aérosols réfléchissants dans la haute stratosphère entrent dans les auditions climatiques officielles. Les partisans comparent le refroidissement stratosphérique à un antalgique d'urgence qui pourrait freiner des canicules catastrophiques pendant que les sociétés achèvent de réduire les énergies fossiles. Les physiciens de l'atmosphère avertissent néanmoins qu'un assombrissement artificiel pourrait déstabiliser les pluies de mousson asiatiques et provoquer un réchauffement brutal si la pulvérisation venait à s'arrêter. Puisqu'une seule nation riche pourrait déployer des avions à haute altitude unilatéralement, la gouvernance mondiale accuse un retard dangereux sur la faisabilité technique. Concentrer la recherche sur une transparence stricte plutôt que sur des essais secrets sur le terrain reste essentiel avant que l'humanité ne touche au thermostat terrestre.",
+    "grammarTitle": "If spraying ever halted / Tamper with",
+    "grammarNote": "'tamper with' signifie altérer imprudemment ou bidouiller quelque chose de sensible; 'if + V-ed' pose l'irréel du présent.",
+    "vocab": [
+      [
+        "painkiller",
+        "antalgique"
+      ],
+      [
+        "tamper with",
+        "trafiquer / toucher imprudemment à"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-37",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Voyage",
+    "en": "Cross-border rail enthusiasts have long wondered why Europe built dazzling high-speed tracks domestically yet neglected midnight sleepers linking neighbouring capitals. Technical mismatches in signalling voltages, steep track-access charges, and zero fuel taxes for airlines consistently tilted budgets toward short flights. Now, climate-conscious travellers and European rail consortia are reviving direct sleeper services connecting Brussels, Prague, Milan, and Paris. Still, outdated rolling stock and fragmented national ticketing portals undermine reliability whenever cross-border engineering works force late diversions. Making long-distance rail Europe's natural backbone will require harmonised track fees alongside heavy investment in brand-new sleeping carriages.",
+    "fr": "Les passionnés du rail transfrontalier se demandent depuis longtemps pourquoi l'Europe a bâti d'éblouissantes lignes à grande vitesse à l'échelle nationale tout en négligeant les trains de nuit reliant les capitales voisines. Les incompatibilités techniques de tensions de signalisation, les péages ferroviaires élevés et l'exonération de taxe sur le kérosène aérien ont constamment fait pencher les budgets vers les vols courts. Désormais, voyageurs soucieux du climat et consortiums ferroviaires européens relancent des liaisons de nuit directes entre Bruxelles, Prague, Milan et Paris. Pourtant, un matériel roulant vieillissant et des portails nationaux de billetterie fragmentés minent la fiabilité dès que des travaux transfrontaliers imposent des déviations nocturnes. Faire du rail longue distance la colonne vertébrale naturelle de l'Europe exigera l'harmonisation des péages parallèlement à de lourds investissements dans des voitures-lits neuves.",
+    "grammarTitle": "Tilt toward / Rolling stock",
+    "grammarNote": "'have long wondered' emploie le Present Perfect pour une interrogation durable jusqu'aujourd'hui; 'rolling stock' = matériel roulant.",
+    "vocab": [
+      [
+        "rolling stock",
+        "matériel roulant"
+      ],
+      [
+        "tilt toward",
+        "pencher en faveur de"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-38",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Choix sociaux & Économie",
+    "en": "When global maritime crises strike the Red Sea or drought lowers the Panama Canal, just-in-time factory warehouses empty out within weeks. For thirty years, lean corporate planners shaved inventory buffers down to hours of supply in pursuit of quarterly shareholder returns. Pandemic disruptions and geopolitical chokepoints exposed how brittle hyper-optimised logistics turn whenever a single port stalls. Multinationals are now shifting quietly from strict efficiency toward dual-sourcing strategies often nicknamed just-in-case manufacturing. Holding regional stockpiles raises working capital costs slightly, yet protects firms against devastating assembly-line shutdowns.",
+    "fr": "Lorsque des crises maritimes mondiales frappent la mer Rouge ou qu'une sécheresse abaisse le canal de Panama, les entrepôts d'usines en flux tendu se vident en quelques semaines. Pendant trente ans, les planificateurs industriels du « lean » ont raboté les stocks tampons à quelques heures d'approvisionnement en quête de rendements trimestriels pour les actionnaires. Les perturbations pandémiques et les points d'étranglement géopolitiques ont révélé à quel point la logistique hyper-optimisée devient cassante dès qu'un seul port s'arrête. Les multinationales basculent désormais discrètement d'une efficacité stricte vers des stratégies de double approvisionnement souvent surnommées la production « au cas où ». Détenir des réserves régionales augmente légèrement les coûts de fonds de roulement, mais protège les entreprises contre des arrêts dévastateurs de chaînes de montage.",
+    "grammarTitle": "Turn + adjectif / In pursuit of",
+    "grammarNote": "'how brittle logistics turn' utilise 'turn' comme verbe copule signifiant 'deviennent (subitement/de façon visible)'.",
+    "vocab": [
+      [
+        "chokepoint",
+        "point d'étranglement stratégique"
+      ],
+      [
+        "brittle",
+        "cassant / vulnérable"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-39",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Loisirs & Culture",
+    "en": "In an era dominated by algorithmic streaming playlists, global music revenues have recovered remarkably from the collapse of compact disc sales. Behind headline streaming growth, however, thousands of mid-tier touring musicians argue that fractions of a cent per play barely cover studio rent. Ticket giants and dynamic pricing have simultaneously pushed arena concert seats out of ordinary fans' reach while small grassroots clubs shutter quietly. If local venues keep vanishing under rising insurance costs and noise complaints, future headliners will lack the modest stages needed to hone their craft. Cultural vitality depends on nurturing precarious independent ecosystems rather than monetising nostalgia through mega-tours alone.",
+    "fr": "À une époque dominée par les listes de lecture algorithmiques en streaming, les revenus mondiaux de la musique se sont remarquablement redressés après l'effondrement des ventes de disques compacts. Derrière la croissance affichée du streaming, des milliers de musiciens intermédiaires en tournée soutiennent toutefois que des fractions de centime par écoute couvrent à peine le loyer du studio. Les géants de la billetterie et la tarification dynamique ont simultanément mis les places de concert en arène hors de portée des fans ordinaires tandis que les petits clubs locaux ferment discrètement. Si les salles de proximité continuent de disparaître sous la hausse des assurances et les plaintes pour tapage, les futures têtes d'affiche manqueront des scènes modestes nécessaires pour affûter leur art. La vitalité culturelle dépend du soutien aux écosystèmes indépendants précaires plutôt que de la seule monétisation de la nostalgie par des méga-tournées.",
+    "grammarTitle": "Hone one's craft / Grassroots",
+    "grammarNote": "'grassroots' qualifie ce qui vient du terrain ou de la base locale (clubs de proximité, initiatives citoyennes); 'shutter' = baisser le rideau / fermer.",
+    "vocab": [
+      [
+        "grassroots",
+        "de proximité / de la base"
+      ],
+      [
+        "hone",
+        "affûter / perfectionner"
+      ]
+    ]
+  },
+  {
+    "id": "ll-b2-40",
+    "mode": "listen",
+    "isLong": true,
+    "level": "B2",
+    "theme": "Énergie & Transition",
+    "en": "While heavy lorries and passenger cars gradually embrace lithium batteries, long-haul aviation and container shipping confront stubborn laws of physics. Jet fuel packs over thirty times more energy per kilogram than today's finest battery cells, making transatlantic electric airliners improbable for decades. Engineers are therefore racing to produce sustainable aviation fuels from agricultural residues or synthetic hydrogen captured alongside green electricity. Yet clean jet fuels still cost three to five times more than kerosene, prompting airlines to lobby against strict blending mandates unless rivals face equal rules. Curbing aviation emissions honestly means pairing costly clean-fuel innovation with fewer short-haul flights wherever fast trains already exist.",
+    "fr": "Tandis que les poids lourds et voitures particulières adoptent progressivement les batteries au lithium, l'aviation long-courrier et le transport maritime se heurtent à des lois physiques tenaces. Le kérosène concentre plus de trente fois plus d'énergie par kilogramme que les meilleures cellules de batterie actuelles, rendant improbables les avions électriques transatlantiques pendant des décennies. Les ingénieurs s'empressent donc de produire des carburants d'aviation durables à partir de résidus agricoles ou d'hydrogène synthétique capté avec de l'électricité verte. Pourtant, les carburants propres coûtent encore trois à cinq fois plus cher que le kérosène, incitant les compagnies aériennes à faire pression contre les quotas stricts d'incorporation sauf si leurs rivaux subissent les mêmes règles. Freiner honnêtement les émissions aériennes signifie associer une innovation coûteuse en carburants propres à une réduction des vols court-courriers partout où des trains rapides existent déjà.",
+    "grammarTitle": "Make + Objet + Adjectif (inversé en longueur) / Wherever",
+    "grammarNote": "'making [transatlantic electric airliners] improbable' place l'adjectif après un groupe nominal long; 'stubborn laws of physics' = lois physiques inflexibles.",
+    "vocab": [
+      [
+        "long-haul",
+        "long-courrier / longue distance"
+      ],
+      [
+        "blending mandate",
+        "obligation d'incorporation"
+      ]
+    ]
   }
 ];
