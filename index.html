@@ -3325,6 +3325,7 @@
     const LEGACY_STORAGE_KEY = "english_coach_v5_jenny";
     const ACTIVE_PROFILE_KEY = "english_coach_v6_active_profile";
     const PROFILE_STORAGE_PREFIX = "english_coach_v6_profile_";
+    const SHARED_TTS_KEYS_STORAGE = "english_coach_v6_shared_tts";
     const PROFILES = {
       bastien: { id: "bastien", name: "Bastien", initial: "B" },
       mathys: { id: "mathys", name: "Mathys", initial: "M" }
@@ -3543,6 +3544,45 @@
       }
     }
 
+    function normalizeKeyList(arr) {
+      return Array.isArray(arr) ? Array.from(new Set(arr.map(k => String(k || "").trim()).filter(Boolean))) : [];
+    }
+
+    function readSharedTtsKeys() {
+      let dg = [];
+      let el = [];
+      try {
+        const raw = localStorage.getItem(SHARED_TTS_KEYS_STORAGE);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          dg = normalizeKeyList(parsed?.dg);
+          el = normalizeKeyList(parsed?.el);
+        }
+      } catch (e) {}
+      Object.keys(PROFILES).forEach(p => {
+        const pd = readRawProfile(p);
+        if (!pd) return;
+        dg = Array.from(new Set([...dg, ...normalizeKeyList(pd.ttsDeepgramKeys)]));
+        el = Array.from(new Set([...el, ...normalizeKeyList(pd.ttsElevenKeys)]));
+      });
+      return { dg, el };
+    }
+
+    function persistSharedTtsKeys(dgKeys, elKeys, overwrite = false) {
+      try {
+        const nextDg = normalizeKeyList(dgKeys);
+        const nextEl = normalizeKeyList(elKeys);
+        if (overwrite) {
+          localStorage.setItem(SHARED_TTS_KEYS_STORAGE, JSON.stringify({ dg: nextDg, el: nextEl }));
+          return;
+        }
+        const cur = readSharedTtsKeys();
+        const mergedDg = Array.from(new Set([...cur.dg, ...nextDg]));
+        const mergedEl = Array.from(new Set([...cur.el, ...nextEl]));
+        localStorage.setItem(SHARED_TTS_KEYS_STORAGE, JSON.stringify({ dg: mergedDg, el: mergedEl }));
+      } catch (e) {}
+    }
+
     function migrateLegacyIfNeeded() {
       try {
         if (!localStorage.getItem(getProfileKey("bastien"))) {
@@ -3631,8 +3671,16 @@
       }
       state.voiceUpdatedAt = typeof d.voiceUpdatedAt === "string" ? d.voiceUpdatedAt : "";
       state.ttsFastStream = d.ttsFastStream !== false;
-      state.ttsDeepgramKeys = Array.isArray(d.ttsDeepgramKeys) ? d.ttsDeepgramKeys.map(k => String(k).trim()).filter(Boolean) : [];
-      state.ttsElevenKeys = Array.isArray(d.ttsElevenKeys) ? d.ttsElevenKeys.map(k => String(k).trim()).filter(Boolean) : [];
+      state.ttsDeepgramKeys = normalizeKeyList(d.ttsDeepgramKeys);
+      state.ttsElevenKeys = normalizeKeyList(d.ttsElevenKeys);
+      if (!state.ttsDeepgramKeys.length || !state.ttsElevenKeys.length) {
+        const sharedTts = readSharedTtsKeys();
+        if (!state.ttsDeepgramKeys.length && sharedTts.dg.length) state.ttsDeepgramKeys = sharedTts.dg;
+        if (!state.ttsElevenKeys.length && sharedTts.el.length) state.ttsElevenKeys = sharedTts.el;
+      }
+      if (state.ttsDeepgramKeys.length || state.ttsElevenKeys.length) {
+        persistSharedTtsKeys(state.ttsDeepgramKeys, state.ttsElevenKeys, false);
+      }
       state.voiceUpgradedV10 = true;
       state.voiceUpgradedAura1 = true;
       state.voiceUnifiedV36 = true;
@@ -10337,6 +10385,24 @@ Retourne STRICTEMENT ce JSON :
         const { sha, data } = await fetchRemoteProfileFile(pid, token);
         if (pid !== state.profileId) return false;
         if (data) mergeRemoteIntoLocal(data);
+        if (!state.ttsDeepgramKeys.length || !state.ttsElevenKeys.length) {
+          const sharedTts = readSharedTtsKeys();
+          if (!state.ttsDeepgramKeys.length && sharedTts.dg.length) state.ttsDeepgramKeys = sharedTts.dg;
+          if (!state.ttsElevenKeys.length && sharedTts.el.length) state.ttsElevenKeys = sharedTts.el;
+        }
+        if ((!state.ttsDeepgramKeys.length || !state.ttsElevenKeys.length) && pid !== "bastien") {
+          try {
+            const fallbackRemote = await fetchRemoteProfileFile("bastien", token);
+            if (pid !== state.profileId) return false;
+            const fbDg = normalizeKeyList(fallbackRemote?.data?.ttsDeepgramKeys);
+            const fbEl = normalizeKeyList(fallbackRemote?.data?.ttsElevenKeys);
+            if (!state.ttsDeepgramKeys.length && fbDg.length) state.ttsDeepgramKeys = fbDg;
+            if (!state.ttsElevenKeys.length && fbEl.length) state.ttsElevenKeys = fbEl;
+          } catch (fbErr) {}
+        }
+        if (state.ttsDeepgramKeys.length || state.ttsElevenKeys.length) {
+          persistSharedTtsKeys(state.ttsDeepgramKeys, state.ttsElevenKeys, false);
+        }
         const nextVoiceState = `${(state.ttsDeepgramKeys || []).join(",")}|${(state.ttsElevenKeys || []).join(",")}|${state.jennyVoiceUS}|${state.jennyVoiceUK}|${!!state.voiceMix}`;
         if (nextVoiceState !== prevVoiceState && typeof invalidateVoiceAudioCaches === "function") invalidateVoiceAudioCaches(true);
         await putRemoteProfileFile(pid, token, buildRemoteSyncPayload(), sha, 1);
@@ -11679,6 +11745,7 @@ ${errs}`;
           .filter(Boolean);
         state.ttsDeepgramKeys = parseKeys($("input-deepgram-keys")?.value);
         state.ttsElevenKeys = parseKeys($("input-eleven-keys")?.value);
+        persistSharedTtsKeys(state.ttsDeepgramKeys, state.ttsElevenKeys, true);
         invalidateVoiceAudioCaches(true);
         saveState();
         updateVoiceUIState();
