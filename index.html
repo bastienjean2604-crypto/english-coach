@@ -950,24 +950,27 @@
     .bottom-nav-inner {
       max-width: 760px;
       margin: 0 auto;
-      padding: 6px 6px calc(8px + env(safe-area-inset-bottom, 0px));
+      padding: 6px 4px calc(8px + env(safe-area-inset-bottom, 0px));
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(7, minmax(0, 1fr));
       gap: 2px;
     }
 
     .nav-btn {
       border: none;
       background: transparent;
-      padding: 7px 2px;
-      border-radius: 14px;
+      padding: 6px 1px;
+      border-radius: 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 2px;
       color: var(--text-muted);
-      font-size: 10.5px;
+      font-size: clamp(8.5px, 2.35vw, 10.5px);
       font-weight: 800;
+      letter-spacing: -0.015em;
+      white-space: nowrap;
+      overflow: hidden;
       cursor: pointer;
       transition: background 0.15s, color 0.15s;
     }
@@ -1872,6 +1875,191 @@
       opacity: 0.72;
       transition: filter 0.2s ease, opacity 0.2s ease;
     }
+
+    /* ===== TRADER CALENDAR & LEVEL READINESS (/100) ===== */
+    .cal-hero {
+      background: linear-gradient(135deg, #2D1B12 0%, #4A2B1D 52%, #7E432E 100%);
+      color: #FFFDF8;
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(45, 27, 18, 0.18);
+    }
+
+    .cal-hero-score {
+      font-size: 36px;
+      font-weight: 900;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+
+    .cal-delta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    .cal-delta-pill.up { background: rgba(16, 185, 129, 0.22); color: #86EFAC; border: 1px solid rgba(110, 231, 183, 0.45); }
+    .cal-delta-pill.down { background: rgba(239, 68, 68, 0.24); color: #FCA5A5; border: 1px solid rgba(252, 165, 165, 0.45); }
+    .cal-delta-pill.flat { background: rgba(255, 253, 248, 0.16); color: #FDE68A; border: 1px solid rgba(253, 230, 138, 0.35); }
+
+    .cal-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 520px) {
+      .cal-kpi-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .cal-kpi-box {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: var(--shadow-sm);
+    }
+    .cal-kpi-lbl { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+    .cal-kpi-val { font-size: 16.5px; font-weight: 900; color: var(--text); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .cal-kpi-sub { font-size: 11px; font-weight: 700; color: var(--text-muted); margin-top: 1px; }
+
+    .cal-weekdays, .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .cal-weekdays {
+      margin-bottom: 6px;
+      text-align: center;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .cal-cell {
+      min-height: 64px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      padding: 4px 3px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.12s, box-shadow 0.12s;
+      overflow: hidden;
+    }
+    @media (min-width: 520px) {
+      .cal-cell { min-height: 76px; padding: 6px 5px; }
+    }
+    .cal-cell:hover { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(45, 27, 18, 0.08); }
+    .cal-cell.empty { background: transparent; border-color: transparent; cursor: default; pointer-events: none; min-height: 40px; }
+    .cal-cell.selected { box-shadow: 0 0 0 2.5px var(--primary); }
+    .cal-cell.is-today:not(.selected) { border-style: dashed; border-color: var(--primary); }
+
+    .cal-cell.gain { background: #ECFDF5; border-color: #6EE7B7; }
+    .cal-cell.gain-strong { background: #D1FAE5; border-color: #34D399; }
+    .cal-cell.loss { background: #FEF2F2; border-color: #FCA5A5; }
+    .cal-cell.loss-strong { background: #FEE2E2; border-color: #F87171; }
+    .cal-cell.base { background: #FFFBEB; border-color: #FCD34D; }
+    .cal-cell.partial { background: #FFF7ED; border-color: #FDBA74; }
+
+    .cal-cell-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .cal-cell-lvl {
+      font-size: 8px;
+      padding: 1px 3px;
+      border-radius: 4px;
+      background: rgba(45, 27, 18, 0.08);
+      color: var(--text);
+      font-weight: 900;
+    }
+    .cal-cell-score {
+      font-size: 10.5px;
+      font-weight: 900;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+      color: var(--text);
+    }
+    @media (min-width: 520px) {
+      .cal-cell-score { font-size: 12.5px; }
+    }
+    .cal-cell.gain .cal-cell-score, .cal-cell.gain-strong .cal-cell-score { color: #047857; }
+    .cal-cell.loss .cal-cell-score, .cal-cell.loss-strong .cal-cell-score { color: #B91C1C; }
+    .cal-cell.base .cal-cell-score { color: #92400E; }
+
+    .cal-cell-delta {
+      font-size: 8.5px;
+      font-weight: 900;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+      line-height: 1.05;
+    }
+    .cal-cell.gain .cal-cell-delta, .cal-cell.gain-strong .cal-cell-delta { color: #059669; }
+    .cal-cell.loss .cal-cell-delta, .cal-cell.loss-strong .cal-cell-delta { color: #DC2626; }
+    .cal-cell.base .cal-cell-delta { color: #B45309; }
+
+    .cal-cell-time {
+      font-size: 8px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .pillar-row {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .pillar-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text);
+    }
+    .pillar-row-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    .cal-lvl-btn {
+      border: none;
+      background: transparent;
+      color: rgba(255, 253, 248, 0.85);
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .cal-lvl-btn.active {
+      background: #FFFDF8;
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(45, 27, 18, 0.25);
+    }
   </style>
 </head>
 <body>
@@ -1952,10 +2140,11 @@
           <div id="guided-step-title" style="font-size:15px;font-weight:800;margin-top:2px;">🔥 Échauffement Conjugaison</div>
           <div id="guided-step-progress" style="font-size:12px;color:#DECBB4;margin-top:1px;">0 / 8 complétés dans ce bloc</div>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;">
-          <span class="badge" style="background:rgba(255,248,238,0.16);color:#FFF8EE;font-size:12px;">⏱️ <span id="guided-elapsed">00:00</span></span>
+        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+          <span id="guided-elapsed-pill" class="badge" style="background:rgba(255,248,238,0.16);color:#FFF8EE;font-size:12px;">⏱️ <span id="guided-elapsed">00:00</span></span>
+          <button id="btn-guided-resume" type="button" class="tool-btn hidden" style="background:#10B981;color:#fff;border-color:#059669;font-weight:800;">▶️ Reprendre</button>
           <button id="btn-guided-skip" type="button" class="tool-btn" style="background:rgba(255,248,238,0.14);color:#FFF8EE;border-color:rgba(255,248,238,0.28);">⏭️ Passer</button>
-          <button id="btn-guided-stop" type="button" class="tool-btn" style="background:rgba(184,58,69,0.28);color:#FFD6DA;border-color:rgba(255,214,218,0.35);">✕ Quitter</button>
+          <button id="btn-guided-stop" type="button" class="tool-btn" style="background:rgba(184,58,69,0.28);color:#FFD6DA;border-color:rgba(255,214,218,0.35);">⏸️ Pause</button>
         </div>
       </div>
       <div id="guided-step-bar" class="guided-step-bar"></div>
@@ -2007,6 +2196,9 @@
 
           <button id="btn-start-guided" type="button" class="btn" style="width:100%;padding:13px 16px;background:#FFFDF8;color:var(--primary);font-size:15px;box-shadow:0 4px 14px rgba(45,27,18,0.18);">
             🚀 Démarrer ma séance guidée (1h)
+          </button>
+          <button id="btn-reset-guided" type="button" class="tool-btn hidden" style="width:100%;margin-top:8px;background:rgba(255,253,248,0.16);color:#FFFDF8;border-color:rgba(255,253,248,0.35);justify-content:center;">
+            🔄 Recommencer un plan neuf à 0 (chrono remis à 00:00)
           </button>
 
           <div class="plan-progress-track">
@@ -2462,6 +2654,7 @@
             <span id="prepa-theme-badge" class="badge badge-muted">Intelligence Artificielle</span>
             <span id="prepa-progress-badge" class="badge badge-emerald" title="Questions de khôlle uniques complétées">🎯 0/80 faites</span>
             <span id="prepa-turn-badge" class="badge badge-primary">Tour 1 / 4</span>
+            <span id="prepa-adaptive-badge" class="badge badge-muted" title="Les relances s'adaptent à ton niveau oral réel tout en conservant le barème strict CPGE">🎯 Niveau : Auto</span>
           </div>
           <div class="card-tools">
             <button id="btn-prepa-gen" type="button" class="tool-btn" title="Générer un sujet IA">✨ Sujet IA</button>
@@ -2541,6 +2734,102 @@
       </div>
     </section>
 
+    <!-- ONGLET 3B : CALENDRIER DE PROGRESSION FAÇON TRADER (/100) -->
+    <section id="tab-calendar" class="tab-panel">
+      <div class="cal-hero">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
+          <div>
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;opacity:0.86;">
+              📊 Indice de Maîtrise · Niveau <span id="cal-active-lvl">A2</span> → Passage <span id="cal-next-lvl">B1</span>
+            </div>
+            <div style="display:flex;align-items:baseline;gap:8px;margin-top:6px;">
+              <span id="cal-hero-score" class="cal-hero-score">0.00</span>
+              <span style="font-size:16px;font-weight:800;opacity:0.85;">/ 100</span>
+              <span id="cal-hero-delta" class="cal-delta-pill flat">Base J0</span>
+            </div>
+            <p id="cal-hero-status" style="font-size:12px;opacity:0.9;margin-top:6px;">
+              Termine ton plan guidé du jour pour graver ta note officielle et ton temps sur le calendrier.
+            </p>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
+            <div class="level-group" role="group" aria-label="Niveau analysé" style="background:rgba(255,253,248,0.14);border-color:rgba(255,253,248,0.28);">
+              <button type="button" class="cal-lvl-btn active" data-cal-level="A2">A2</button>
+              <button type="button" class="cal-lvl-btn" data-cal-level="B1">B1</button>
+              <button type="button" class="cal-lvl-btn" data-cal-level="B2">B2</button>
+            </div>
+            <span id="cal-last-time-pill" class="badge" style="background:rgba(255,253,248,0.16);color:#FFF8EE;">⏱️ Dernier plan : --</span>
+          </div>
+        </div>
+        <div class="plan-progress-track" style="margin-top:12px;">
+          <div id="cal-hero-bar" class="plan-progress-fill" style="width:0%;"></div>
+        </div>
+      </div>
+
+      <div class="cal-kpi-strip">
+        <div class="cal-kpi-box">
+          <div class="cal-kpi-lbl">Progression mois</div>
+          <div id="cal-kpi-net" class="cal-kpi-val">+0.00 pts</div>
+          <div id="cal-kpi-net-sub" class="cal-kpi-sub">Variation cumulée</div>
+        </div>
+        <div class="cal-kpi-box">
+          <div class="cal-kpi-lbl">Plans validés</div>
+          <div id="cal-kpi-days" class="cal-kpi-val">0 jour</div>
+          <div id="cal-kpi-hl" class="cal-kpi-sub">🟢 0 · 🔴 0</div>
+        </div>
+        <div class="cal-kpi-box">
+          <div class="cal-kpi-lbl">Temps total (mois)</div>
+          <div id="cal-kpi-time" class="cal-kpi-val">0h 00m</div>
+          <div id="cal-kpi-avgtime" class="cal-kpi-sub">Moy. -- / plan</div>
+        </div>
+        <div class="cal-kpi-box">
+          <div class="cal-kpi-lbl">Meilleure note</div>
+          <div id="cal-kpi-best" class="cal-kpi-val">0.00 / 100</div>
+          <div id="cal-kpi-promote" class="cal-kpi-sub">100.00 = prêt niveau +</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" style="margin-bottom:10px;">
+          <button id="btn-cal-prev" type="button" class="tool-btn">◀ Mois préc.</button>
+          <h3 id="cal-month-title" style="font-size:16px;font-weight:900;margin:0;text-transform:capitalize;">Novembre 2026</h3>
+          <button id="btn-cal-next" type="button" class="tool-btn">Mois suiv. ▶</button>
+        </div>
+
+        <div class="cal-weekdays">
+          <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+        </div>
+        <div id="cal-grid" class="cal-grid"></div>
+        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:11px;font-weight:700;color:var(--text-muted);">
+          <span>🟢 Amélioration</span>
+          <span>🔴 Régression</span>
+          <span>🟡 Base J1 / Stable</span>
+          <span>⏱️ Durée du plan</span>
+        </div>
+      </div>
+
+      <div id="cal-day-detail" class="card hidden"></div>
+
+      <div class="card">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div>
+            <h3 style="font-size:15px;font-weight:900;margin:0;">📈 Courbe d'évolution du niveau (<span id="cal-curve-lvl">A2</span>)</h3>
+            <p style="font-size:11.5px;color:var(--text-muted);margin:2px 0 0;">Chaque point correspond à la note /100 attribuée à la fin du plan du jour.</p>
+          </div>
+        </div>
+        <div id="cal-equity-wrap" style="width:100%;overflow-x:auto;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header" style="margin-bottom:8px;">
+          <div>
+            <h3 style="font-size:15px;font-weight:900;margin:0;">🧮 Décomposition exacte de ta note (<span id="cal-live-total">0.00</span> / 100)</h3>
+            <p style="font-size:11.5px;color:var(--text-muted);margin:2px 0 0;">Calcul 100 % isolé sur le niveau actif : qualité récente + rétention + couverture réelle.</p>
+          </div>
+        </div>
+        <div id="cal-pillars-list"></div>
+      </div>
+    </section>
+
     <!-- ONGLET 4 : BANQUE & RÉVISIONS -->
     <section id="tab-bank" class="tab-panel">
       <div class="card">
@@ -2605,6 +2894,10 @@
       <button type="button" class="nav-btn" data-tab="prepa">
         <span class="nav-ico">🎓</span>
         <span>Prépa</span>
+      </button>
+      <button type="button" class="nav-btn" data-tab="calendar">
+        <span class="nav-ico">📈</span>
+        <span>Calendrier</span>
       </button>
       <button type="button" class="nav-btn" data-tab="bank">
         <span class="nav-ico">📚</span>
@@ -2874,7 +3167,8 @@
     };
 
     function todayISO() {
-      return new Date().toISOString().slice(0, 10);
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
     // Classification grammaticale automatique de chaque phrase
@@ -2920,10 +3214,54 @@
       };
     }
 
+    function createEmptyLevelPerf() {
+      return {
+        A2: { speakRecent: [], listenRecent: [], drillRecent: [], seeded: false },
+        B1: { speakRecent: [], listenRecent: [], drillRecent: [], seeded: false },
+        B2: { speakRecent: [], listenRecent: [], drillRecent: [], seeded: false }
+      };
+    }
+
+    function createFreshGuidedProgress() {
+      return { drill: 0, srs: 0, speak: 0, listen: 0, longListen: 0, essay: 0, prepa: 0, missed: 0 };
+    }
+
+    function normalizeGuidedState(g) {
+      if (!g || !g.active || g.date !== todayISO()) return null;
+      return {
+        active: true,
+        paused: true,
+        date: g.date,
+        duration: [20, 40, 60].includes(Number(g.duration)) ? Number(g.duration) : 60,
+        elapsedMs: Math.max(0, Number(g.elapsedMs) || 0),
+        lastResumedAt: null,
+        idx: Math.max(0, Number(g.idx) || 0),
+        blockDone: Math.max(0, Number(g.blockDone) || 0),
+        progress: { ...createFreshGuidedProgress(), ...(g.progress && typeof g.progress === "object" ? g.progress : {}) }
+      };
+    }
+
+    function normalizeLevelPerf(raw) {
+      const base = createEmptyLevelPerf();
+      if (!raw || typeof raw !== "object") return base;
+      ["A2", "B1", "B2"].forEach(lvl => {
+        const s = raw[lvl];
+        if (!s || typeof s !== "object") return;
+        base[lvl] = {
+          speakRecent: Array.isArray(s.speakRecent) ? s.speakRecent.slice(0, 30) : [],
+          listenRecent: Array.isArray(s.listenRecent) ? s.listenRecent.slice(0, 20) : [],
+          drillRecent: Array.isArray(s.drillRecent) ? s.drillRecent.slice(0, 40) : [],
+          seeded: !!s.seeded
+        };
+      });
+      return base;
+    }
+
     function createDefaultProfileData(profileId) {
       return {
         level: "B1",
         planDuration: 60,
+        guidedSession: null,
         accent: "en-US",
         apiKey: "",
         groqModel: "llama-3.3-70b-versatile",
@@ -2939,6 +3277,8 @@
         srs: {},
         errorLog: [],
         history: {},
+        planLog: [],
+        levelPerf: createEmptyLevelPerf(),
         kholleLog: [],
         essayLog: [],
         syncToken: "",
@@ -2980,6 +3320,8 @@
       srs: {},
       errorLog: [],
       history: {},
+      planLog: [],
+      levelPerf: createEmptyLevelPerf(),
       kholleLog: [],
       essayLog: [],
       syncToken: "",
@@ -3029,8 +3371,8 @@
     function pruneHistory(hist) {
       const out = (hist && typeof hist === "object") ? { ...hist } : {};
       const keys = Object.keys(out).sort();
-      if (keys.length > 90) {
-        keys.slice(0, keys.length - 90).forEach(k => delete out[k]);
+      if (keys.length > 365) {
+        keys.slice(0, keys.length - 365).forEach(k => delete out[k]);
       }
       return out;
     }
@@ -3041,6 +3383,7 @@
       const dateKey = d.date || todayISO();
       const prev = state.history[dateKey] || {};
       state.history[dateKey] = {
+        ...prev,
         drillDone: Math.max(Number(prev.drillDone) || 0, Number(d.drillDone) || 0),
         missedDone: Math.max(Number(prev.missedDone) || 0, Number(d.missedDone) || 0),
         srsDone: Math.max(Number(prev.srsDone) || 0, Number(d.srsDone) || 0),
@@ -3062,6 +3405,9 @@
       } else if (!state.daily || state.daily.date !== t) {
         state.daily = createEmptyDaily();
       }
+      if (state.guided && state.guided.date && state.guided.date !== t) {
+        state.guided = null;
+      }
     }
 
     function loadProfileState(pid) {
@@ -3072,7 +3418,7 @@
       const d = readRawProfile(target) || createDefaultProfileData(target);
       state.level = ["A2", "B1", "B2"].includes(d.level) ? d.level : "B1";
       state.planDuration = [20, 40, 60].includes(d.planDuration) ? d.planDuration : 60;
-      state.guided = null;
+      state.guided = normalizeGuidedState(d.guidedSession);
       state.accent = (d.accent === "en-GB" || d.accent === "en-US") ? d.accent : "en-US";
       state.apiKey = typeof d.apiKey === "string" ? d.apiKey : "";
       state.voiceEngine = d.voiceEngine === "browser" ? "browser" : "jenny";
@@ -3098,6 +3444,8 @@
       state.srs = (d.srs && typeof d.srs === "object") ? d.srs : {};
       state.errorLog = Array.isArray(d.errorLog) ? d.errorLog : [];
       state.history = pruneHistory(d.history);
+      state.planLog = Array.isArray(d.planLog) ? d.planLog.slice(0, 120) : [];
+      state.levelPerf = normalizeLevelPerf(d.levelPerf);
       state.kholleLog = Array.isArray(d.kholleLog) ? d.kholleLog : [];
       state.essayLog = Array.isArray(d.essayLog) ? d.essayLog : [];
       state.syncToken = typeof d.syncToken === "string" ? d.syncToken : "";
@@ -3130,6 +3478,67 @@
       state.speakMode = "normal";
       state.listenMode = "normal";
       state.prepaSession = null;
+      bootstrapLevelPerfAndTags();
+    }
+
+    function bootstrapLevelPerfAndTags() {
+      const defLvl = ["A2", "B1", "B2"].includes(state.level) ? state.level : "A2";
+      (state.kholleLog || []).forEach(k => { if (k && !k.appLevel) k.appLevel = defLvl; });
+      (state.essayLog || []).forEach(e => { if (e && !e.appLevel) e.appLevel = defLvl; });
+      (state.errorLog || []).forEach(e => { if (e && !e.level) e.level = defLvl; });
+
+      if (!state.levelPerf || typeof state.levelPerf !== "object") state.levelPerf = createEmptyLevelPerf();
+      const speakAll = [...(window.EC_BUILTIN_SPEAK || []), ...(state.aiItems || []).filter(x => x.mode === "speak")];
+      const listenAll = [...(window.EC_BUILTIN_LISTEN || []), ...(window.EC_LONG_LISTEN || []), ...(state.aiItems || []).filter(x => x.mode === "listen")];
+      const drillBank = Array.isArray(window.EC_DRILL_BANK) ? window.EC_DRILL_BANK : [];
+
+      ["A2", "B1", "B2"].forEach(lvl => {
+        if (!state.levelPerf[lvl]) state.levelPerf[lvl] = { speakRecent: [], listenRecent: [], drillRecent: [], seeded: false };
+        const lp = state.levelPerf[lvl];
+        if (lp.seeded) return;
+
+        if (!lp.speakRecent.length) {
+          const entries = [];
+          speakAll.filter(x => x.level === lvl).forEach(x => {
+            const c = state.completed?.speak?.[x.id];
+            const r = state.reviews?.[x.id];
+            if (c) entries.push({ id: x.id, score: Number(c.lastScore || c.bestScore || 85), at: c.lastAt || "" });
+            else if (r && r.missed) entries.push({ id: x.id, score: Number(r.lastScore != null ? r.lastScore : 45), at: r.updatedAt || "" });
+          });
+          entries.sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
+          lp.speakRecent = entries.slice(0, 30);
+        }
+
+        if (!lp.listenRecent.length) {
+          const entries = [];
+          listenAll.filter(x => x.level === lvl).forEach(x => {
+            const c = state.completed?.listen?.[x.id];
+            const r = state.reviews?.[x.id];
+            if (c) entries.push({ id: x.id, score: Number(c.lastScore || c.bestScore || 75), isLong: !!x.isLong, at: c.lastAt || "" });
+            else if (r && r.missed) entries.push({ id: x.id, score: Number(r.lastScore != null ? r.lastScore : 35), isLong: !!x.isLong, at: r.updatedAt || "" });
+          });
+          entries.sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
+          lp.listenRecent = entries.slice(0, 20);
+        }
+
+        if (!lp.drillRecent.length && drillBank.length) {
+          const seenL = drillBank.filter(d => d.level === lvl && state.drillSeenIds?.[d.id]);
+          if (seenL.length > 0 && (state.drillStats?.total || 0) > 0) {
+            const acc = Math.max(0.25, Math.min(0.98, (state.drillStats.correct || 0) / Math.max(1, state.drillStats.total)));
+            const n = Math.min(40, seenL.length);
+            const seeded = [];
+            let cur = 0;
+            for (let i = 0; i < n; i++) {
+              const targetOk = Math.round((i + 1) * acc);
+              const isOk = targetOk > cur;
+              if (isOk) cur = targetOk;
+              seeded.push({ id: seenL[i].id, ok: isOk, at: new Date().toISOString() });
+            }
+            lp.drillRecent = seeded;
+          }
+        }
+        lp.seeded = true;
+      });
     }
 
     function loadState() {
@@ -3143,9 +3552,17 @@
     }
 
     function buildProfilePayload() {
+      const serializedGuided = state.guided && state.guided.active
+        ? {
+            ...state.guided,
+            elapsedMs: (typeof getGuidedElapsedMs === "function") ? getGuidedElapsedMs() : (Number(state.guided.elapsedMs) || 0),
+            lastResumedAt: state.guided.lastResumedAt ? Date.now() : null
+          }
+        : null;
       return {
         level: state.level,
         planDuration: state.planDuration,
+        guidedSession: serializedGuided,
         accent: state.accent,
         apiKey: state.apiKey,
         groqModel: state.groqModel,
@@ -3161,6 +3578,8 @@
         srs: state.srs,
         errorLog: state.errorLog,
         history: state.history,
+        planLog: state.planLog,
+        levelPerf: state.levelPerf,
         kholleLog: state.kholleLog,
         essayLog: state.essayLog,
         syncToken: state.syncToken,
@@ -3524,7 +3943,7 @@
     function awardXP(score) {
       const gained = score >= 80 ? 20 : score >= 50 ? 12 : 6;
       state.stats.xp += gained;
-      const today = new Date().toISOString().slice(0, 10);
+      const today = todayISO();
       if (state.stats.lastDate !== today) {
         if (state.stats.lastDate) {
           const days = Math.round((new Date(today) - new Date(state.stats.lastDate)) / 86400000);
@@ -4536,10 +4955,11 @@
           existing.count = (existing.count || 1) + 1;
           existing.lastAt = now;
           existing.archived = false;
+          if (!existing.level) existing.level = state.level;
           delete existing.archivedAt;
           if (why) existing.why = why;
         } else {
-          state.errorLog.unshift({ key, wrong, right, why, mode, count: 1, lastAt: now, archived: false });
+          state.errorLog.unshift({ key, wrong, right, why, mode, level: state.level, count: 1, lastAt: now, archived: false });
         }
       });
       if (state.errorLog.length > 200) {
@@ -4551,19 +4971,55 @@
       if (typeof renderErrorNotebook === "function") renderErrorNotebook();
     }
 
+    function recordLevelAttempt(kind, item, scoreOrOk) {
+      const lvl = ["A2", "B1", "B2"].includes(item?.level) ? item.level : state.level;
+      if (!state.levelPerf || typeof state.levelPerf !== "object") state.levelPerf = createEmptyLevelPerf();
+      if (!state.levelPerf[lvl]) state.levelPerf[lvl] = { speakRecent: [], listenRecent: [], drillRecent: [], seeded: true };
+      const lp = state.levelPerf[lvl];
+      const now = new Date().toISOString();
+      const itemId = item?.id || "";
+
+      if (kind === "speak") {
+        const s = Math.max(0, Math.min(100, Math.round(Number(scoreOrOk) || 0)));
+        if (lp.speakRecent.length && lp.speakRecent[0].id === itemId && (Date.now() - new Date(lp.speakRecent[0].at).getTime()) < 120000) {
+          lp.speakRecent[0].score = s;
+          lp.speakRecent[0].at = now;
+        } else {
+          lp.speakRecent.unshift({ id: itemId, score: s, at: now });
+          if (lp.speakRecent.length > 30) lp.speakRecent = lp.speakRecent.slice(0, 30);
+        }
+      } else if (kind === "listen") {
+        const s = Math.max(0, Math.min(100, Math.round(Number(scoreOrOk) || 0)));
+        if (lp.listenRecent.length && lp.listenRecent[0].id === itemId && (Date.now() - new Date(lp.listenRecent[0].at).getTime()) < 120000) {
+          lp.listenRecent[0].score = s;
+          lp.listenRecent[0].at = now;
+        } else {
+          lp.listenRecent.unshift({ id: itemId, score: s, isLong: !!item?.isLong, at: now });
+          if (lp.listenRecent.length > 20) lp.listenRecent = lp.listenRecent.slice(0, 20);
+        }
+      } else if (kind === "drill") {
+        lp.drillRecent.unshift({ id: itemId, ok: !!scoreOrOk, at: now });
+        if (lp.drillRecent.length > 40) lp.drillRecent = lp.drillRecent.slice(0, 40);
+      }
+      lp.seeded = true;
+    }
+
     function applyEvaluationOutcome(mode, item, score, isLocal) {
       ensureDailyFresh();
       const wasMissed = !!(state.reviews[item.id] && state.reviews[item.id].missed);
       const isReviewFlow = (mode === "speak" ? state.speakMode : state.listenMode) === "review";
       const passThreshold = mode === "listen" ? 51 : 80;
+      recordLevelAttempt(mode, item, score);
       awardXP(score);
 
       if (score >= passThreshold) {
         markExerciseCompleted(mode, item.id, score);
         if (wasMissed) {
           markReview(item.id, { missed: false, lastScore: score });
-          state.daily.missedDone = (state.daily.missedDone || 0) + 1;
-          if (typeof recordGuidedProgress === "function") recordGuidedProgress("missed");
+          if (isReviewFlow) {
+            state.daily.missedDone = (state.daily.missedDone || 0) + 1;
+            if (typeof recordGuidedProgress === "function") recordGuidedProgress("missed");
+          }
           showToast("✅ Erreur maîtrisée et validée !");
         }
       } else {
@@ -4582,7 +5038,7 @@
         } else if (mode === "listen") {
           if (item.isLong) state.daily.longListenDone = (state.daily.longListenDone || 0) + 1;
           state.daily.listenDone = (state.daily.listenDone || 0) + 1;
-          if (typeof recordGuidedProgress === "function") recordGuidedProgress("listen");
+          if (typeof recordGuidedProgress === "function") recordGuidedProgress("listen", { isLong: !!item.isLong });
         }
       }
 
@@ -4850,6 +5306,13 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
       $("prepa-turn-badge").textContent = session.status === "finished"
         ? `Terminée (${session.rounds.length}/${MAX_PREPA_ROUNDS})`
         : `Tour ${turnNum} / ${MAX_PREPA_ROUNDS}`;
+      const adaptBadge = $("prepa-adaptive-badge");
+      if (adaptBadge) {
+        const det = session.detectedLevel || state.level || "B1";
+        adaptBadge.textContent = session.rounds.length
+          ? `🎯 Niveau détecté : ${det} · Relances adaptées`
+          : `🎯 Cible : ${det} · Relances adaptatives`;
+      }
 
       const feed = $("prepa-discussion-feed");
       feed.innerHTML = "";
@@ -4932,7 +5395,7 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
 
           <div class="kholle-msg kholle-student">
             <div class="kholle-header">
-              <span class="kholle-author" style="color:#86efac;">🎧 Votre réponse</span>
+              <span class="kholle-author" style="color:#86efac;">🎧 Votre réponse${r.detectedLevel ? ` · Niveau ${esc(r.detectedLevel)}` : ""}</span>
               <span class="kholle-score-badge ${scoreTh.bg}">${r.scoreRound}%</span>
             </div>
             <div class="kholle-text">${esc(r.studentText)}</div>
@@ -5050,38 +5513,48 @@ Commentaire colleur : "${r.examinerReaction || ""}"`;
 
         const isLastRound = currentRoundNum >= MAX_PREPA_ROUNDS;
         const prevHookGoal = session.pendingHookGoal || "";
+        const hintLevel = session.detectedLevel || state.level || "B1";
         let steeringDirective = "";
         if (currentRoundNum === 1) {
-          steeringDirective = `TOUR 1 -> RELANCE 2 (Avocat du diable & angle mort) : Repère ce que l'étudiant a oublié ou trop simplifié (coût économique, fracture sociale, liberté individuelle, effet pervers, faisabilité pratique) et formule DANS LE CHAMP "followUpQuestion" UNE nouvelle question directe en anglais (ou langue de travail) qui cherche à l'amener sur CE point précis qu'il n'a pas encore abordé.`;
+          steeringDirective = `TOUR 1 -> RELANCE 2 (Avocat du diable & angle mort) : Repère ce que l'étudiant a oublié ou trop simplifié (coût économique, effet négatif concret, vie quotidienne, limite pratique) et formule DANS LE CHAMP "followUpQuestion" UNE nouvelle question directe adaptée à son niveau oral réel ("detectedLevel") qui l'amène sur CE point précis qu'il n'a pas encore abordé.`;
         } else if (currentRoundNum === 2) {
-          steeringDirective = `TOUR 2 -> RELANCE 3 (Comparaison monde anglo-saxon UK / US & exemple concret) : En vrai colleur d'anglais, formule DANS LE CHAMP "followUpQuestion" UNE nouvelle question directe qui pousse l'étudiant à sortir du cadre franco-français vers un exemple concret britannique, américain ou international (modèles UK/US comparés à l'Europe).`;
+          steeringDirective = `TOUR 2 -> RELANCE 3 (Comparaison monde anglo-saxon UK / US & exemple concret) : En vrai colleur d'anglais, formule DANS LE CHAMP "followUpQuestion" UNE nouvelle question directe adaptée à son niveau oral réel ("detectedLevel") qui pousse l'étudiant à sortir du cadre franco-français vers un exemple concret britannique, américain ou international (ex: en A2, "Do you think the UK or the US has the same problem? Why?").`;
         } else if (currentRoundNum === 3) {
-          steeringDirective = `TOUR 3 -> RELANCE 4 (Nuance finale & prise de position : "Where do you draw the line?") : Formule DANS LE CHAMP "followUpQuestion" UNE ultime question directe et serrée qui oblige l'étudiant à dépasser une vision tranchée, formuler une concession nuancée (Admittedly / Granted... nevertheless...) et conclure.`;
+          steeringDirective = `TOUR 3 -> RELANCE 4 (Nuance finale & compromis) : Formule DANS LE CHAMP "followUpQuestion" UNE ultime question directe adaptée à son niveau oral réel ("detectedLevel") qui oblige l'étudiant à nuancer une vision trop simple et à conclure (en A2 : question claire "What is the best solution for both sides?"; en B2/C1 : "Where do you draw the line to balance both sides?").`;
         } else {
           steeringDirective = `C'est le dernier tour (${MAX_PREPA_ROUNDS}/${MAX_PREPA_ROUNDS}) : laisse "followUpQuestion" et "nextHookGoal" vides ("").`;
         }
 
-        const sysPrompt = `Tu es un VRAI colleur d'anglais angliciste (professeur de CPGE, pas scientifique : Polytechnique, Mines-Ponts, Centrale) : exigeant, fin psychologue, parfois un peu provocateur ("avocat du diable"), mais formateur.
-Tu animes une vraie khôlle orale en ${MAX_PREPA_ROUNDS} questions où tu cherches activement à amener l'étudiant sur des idées précises que tu veux entendre.
+        const sysPrompt = `Tu es un VRAI colleur d'anglais angliciste (professeur de CPGE : Polytechnique, Mines-Ponts, Centrale) : exigeant, fin psychologue, parfois un peu provocateur ("avocat du diable"), mais pédagogue.
+Tu animes une vraie khôlle orale en ${MAX_PREPA_ROUNDS} questions où tu adaptes la difficulté linguistique de TES QUESTIONS au niveau réel détecté chez l'étudiant, TOUT EN GARDANT UN BARÈME DE NOTE CPGE IMPITOYABLE ET STRICT !
 ${langPrompt}
+RÈGLE D'OR D'ADAPTATION DU QUESTIONNEMENT ("detectedLevel") :
+- Commence par évaluer le niveau CECRL RÉELLEMENT parlé dans cette réponse ("detectedLevel" parmi "A2", "B1", "B2", "C1") en regardant la syntaxe, les temps et le lexique employés (sans te fier aveuglément à son niveau déclaré ${hintLevel}).
+- Adapte STRICTEMENT "followUpQuestion" (et "nextHookGoal") à ce "detectedLevel" détecté :
+  * Si "A2" : pose une question COURTE (12 à 20 mots), directe, avec un anglais du quotidien (temps simples, mots courants : good/bad, price, people, young people, work, city, example, why...). INTERDICTION d'utiliser du vocabulaire C1/C2 rare ou des tournures complexes ("curtail", "alleviate", "draw the line", "notwithstanding", "albeit", subjonctifs soutenus) qu'un élève A2 ne peut pas comprendre à l'oral ! L'idée reste intelligente et stimulante, mais la formulation est limpide et accessible A2.
+  * Si "B1" : anglais de presse clair et accessible (phrases bien construites, connecteurs simples, pas d'idiomes obscurs C2).
+  * Si "B2" ou "C1" : vrai registre soutenu et idiomatique de concours CPGE.
+- ⚠️ ADAPTATION ≠ NOTE COMPLAISANTE : adapter tes questions pour qu'il te comprenne NE DOIT JAMAIS adoucir sa note ! Un élève qui parle au niveau A2 avec des fautes reçoit une vraie note stricte de prépa CPGE (ex. 4 à 9/20, scoreRound 25-55).
+
 Consignes pour ce tour (${currentRoundNum}/${MAX_PREPA_ROUNDS}) :
-1. Analyse la réponse de l'étudiant : clarté de la thèse, vocabulaire, grammaire.
-2. Détecte les 6 à 8 fautes grammaticales/lexicales LES PLUS IMPORTANTES uniquement ("badWords": max 8 éléments [{"wrong":"...","right":"...","why":"..."}], inutiles de lister 25 bégaiements d'oral). Évalue cependant la langue globalement sur toute la réponse.
+1. Diagnostique le niveau réel de cette prise de parole dans "detectedLevel" ("A2" | "B1" | "B2" | "C1").
+2. Détecte les 6 à 8 fautes grammaticales/lexicales LES PLUS IMPORTANTES uniquement ("badWords": max 8 éléments [{"wrong":"...","right":"...","why":"..."}]). Évalue la langue globalement sur toute la réponse.
 3. Relève 1 à 3 points forts ou tournures bien trouvées ("goodPoints").
 4. Rédige une réaction directe et courte ("examinerReaction") en 1 ou 2 phrases qui réagit à ses arguments comme un vrai colleur.
 5. ${prevHookGoal ? `L'étudiant vient de répondre à ta relance dont l'intention cachée était : "${prevHookGoal}". Dans "hookFeedback" (en français, 1 à 2 phrases), décode pour lui ce que tu cherchais à lui faire dire derrière ta question, et dis-lui franchement s'il a bien saisi ta perche ou s'il est resté à côté.` : 'Laisse "hookFeedback" vide ("").'}
-6. Propose 2 ou 3 pistes argumentatives ou exemples concrets PERTINENTS que l'étudiant N'A PAS mentionnés ("missedAngles": ["Piste 1 en français...", "Piste 2 en français..."]).
+6. Propose 2 ou 3 pistes argumentatives ou exemples concrets PERTINENTS adaptés à son niveau ("missedAngles": ["Piste 1 en français...", "Piste 2 en français..."]).
 7. ${steeringDirective}
-8. ${isLastRound ? 'Laisse "nextHookGoal" vide ("").' : 'Décris en 1 phrase en français ("nextHookGoal") l\'idée précise ou l\'angle vers lequel ta "followUpQuestion" essaie secrètement d\'amener l\'étudiant (cela lui sera révélé seulement APRÈS sa réponse).'}
-9. Propose 1 ou 2 expressions idiomatiques de concours utiles ("suggestedVocab": [{"en":"...","fr":"..."}]).
-10. Note ce tour sur 100 ("scoreRound") avec un VRAI BARÈME EXIGEANT DE KHÔLLE CPGE (50 % Langue / 50 % Idées & Réactivité) — ne sois PAS complaisant :
-    - Langue (sur 50) : <=1 faute bénigne -> 42-50 ; 2 fautes -> 32-41 ; 3-4 fautes (dont accords, temps, prépositions, calques) -> 18-29 ; >=5 fautes ou syntaxe très hachée -> 5-17. (Avoir de bonnes idées NE COMPENSE PAS une grammaire défaillante.)
-    - Idées, nuance & réactivité à la relance (sur 50) : réponse précise + exemple concret UK/US + perche saisie -> 40-50 ; idées justes mais vagues -> 25-38 ; superficiel ou à côté -> 0-24.
+8. ${isLastRound ? 'Laisse "nextHookGoal" vide ("").' : 'Décris en 1 phrase en français ("nextHookGoal") l\'idée précise vers laquelle ta "followUpQuestion" essaie secrètement d\'amener l\'étudiant.'}
+9. Propose 1 ou 2 expressions utiles et réalistes pour son niveau actuel ou juste au-dessus ("suggestedVocab": [{"en":"...","fr":"..."}]).
+10. Note ce tour sur 100 ("scoreRound") avec un VRAI BARÈME EXIGEANT DE KHÔLLE CPGE (50 % Langue / 50 % Idées & Réactivité) — ZÉRO complaisance :
+    - Langue (sur 50) : niveau B2/C1 <=1 faute bénigne -> 42-50 ; niveau correct 2 fautes -> 30-40 ; niveau A2/B1 ou 3-4 fautes (accords, temps, prépositions, calques) -> 16-28 ; >=5 fautes ou syntaxe très hachée A2 -> 5-16. (Avoir de bonnes idées NE COMPENSE PAS une grammaire faible.)
+    - Idées, nuance & réactivité à la relance (sur 50) : réponse précise + exemple concret UK/US + perche saisie -> 40-50 ; idées justes mais simples/vagues -> 22-37 ; superficiel ou à côté -> 0-21.
     Additionne les deux pour obtenir "scoreRound".
 
 Réponds STRICTEMENT en JSON valide.`;
 
         const userPrompt = `Thème général : ${session.topic}.
+Niveau actif de travail dans l'app : ${state.level} | Dernier niveau oral repéré : ${hintLevel}.
 ${historyText ? `Historique des échanges précédents :\n${historyText}\n\n` : ""}
 [Tour ${currentRoundNum}/${MAX_PREPA_ROUNDS}]
 Question posée par le colleur : "${currentQ}"
@@ -5089,14 +5562,15 @@ ${prevHookGoal ? `Perche cachée attendue par le colleur sur cette question : "$
 
 Retourne l'objet JSON :
 {
-  "scoreRound": 52,
+  "detectedLevel": "A2",
+  "scoreRound": 48,
   "verdictRound": "court commentaire réaliste de niveau prépa",
   "goodPoints": ["point fort 1", "expression 2"],
   "badWords": [{"wrong":"...","right":"...","why":"..."}],
   "examinerReaction": "Réaction naturelle du colleur sur la réponse...",
   "hookFeedback": ${prevHookGoal ? '"Explication directe : ce que le colleur voulait te faire dire et si tu as bien saisi la perche"' : '""'},
   "missedAngles": ["Angle / exemple non abordé 1 qui aurait enrichi la réponse", "Angle / nuance non abordé 2"],
-  "followUpQuestion": ${isLastRound ? '""' : '"Question de relance naturelle en anglais qui tend une perche sans donner la réponse"'},
+  "followUpQuestion": ${isLastRound ? '""' : '"Question de relance naturelle adaptée au detectedLevel (sans vocabulaire C2 si A2/B1)"'},
   "nextHookGoal": ${isLastRound ? '""' : '"Ce que le colleur cherche secrètement à amener comme idée/exemple avec cette relance"'},
   "suggestedVocab": [{"en":"terme EN","fr":"sens FR"}]
 }`;
@@ -5107,9 +5581,13 @@ Retourne l'objet JSON :
         loadEl.classList.add("hidden");
 
         const scoreRound = typeof data.scoreRound === "number" ? Math.max(0, Math.min(100, Math.round(data.scoreRound))) : 55;
+        const detLvlRaw = String(data.detectedLevel || "").trim().toUpperCase();
+        const detectedLevel = ["A2", "B1", "B2", "C1"].includes(detLvlRaw) ? detLvlRaw : hintLevel;
+        session.detectedLevel = detectedLevel;
 
         session.rounds.push({
           roundNum: currentRoundNum,
+          detectedLevel: detectedLevel,
           question: currentQ,
           studentText: finalAnswerText,
           audioUrl: audioPlaybackUrl,
@@ -5137,7 +5615,7 @@ Retourne l'objet JSON :
           return;
         }
 
-        // La prochaine question devient la relance du colleur (anti-doublon & secours distinct par tour)
+        // La prochaine question devient la relance du colleur (adaptée au detectedLevel & anti-doublon)
         const askedNormSet = new Set(
           [currentQ, ...session.rounds.map(r => r.question)]
             .map(q => String(q || "").toLowerCase().replace(/[^a-z0-9]/g, ""))
@@ -5145,15 +5623,21 @@ Retourne l'objet JSON :
         );
         const candidateFollowUp = String(data.followUpQuestion || "").trim();
         const candNorm = candidateFollowUp.toLowerCase().replace(/[^a-z0-9]/g, "");
-        const roundFallbacks = {
+        const roundFallbacksA2 = {
+          1: `What is one big problem or high cost of this idea on ${session.topic} in everyday life?`,
+          2: `Do people in the UK or the US do the same thing as in France on ${session.topic}? Why?`,
+          3: `In the end, what is the best practical solution for everyone on ${session.topic}?`
+        };
+        const roundFallbacksStd = {
           1: `What practical drawbacks, costs, or limits could critics point out regarding your stance on ${session.topic}?`,
           2: `How is this issue approached in English-speaking countries like the UK or the US compared to France or Europe?`,
           3: `In the end, where would you draw the line to balance both sides realistically on ${session.topic}?`
         };
+        const roundFallbacks = detectedLevel === "A2" ? roundFallbacksA2 : roundFallbacksStd;
         const isValidNewFollowUp = candidateFollowUp.length >= 12 && !askedNormSet.has(candNorm);
         session.currentQuestion = isValidNewFollowUp
           ? candidateFollowUp
-          : (roundFallbacks[currentRoundNum] || `Could you offer a nuanced conclusion on ${session.topic}?`);
+          : (roundFallbacks[currentRoundNum] || `Could you give a clear conclusion on ${session.topic}?`);
         if (!isValidNewFollowUp) {
           const goalFallbacks = {
             1: "Identifier les limites pratiques, coûts ou effets pervers de ta proposition.",
@@ -5310,6 +5794,8 @@ Réponds STRICTEMENT en JSON :
             id: `kh-${Date.now()}`,
             date: todayISO(),
             createdAt: new Date().toISOString(),
+            appLevel: state.level,
+            detectedLevel: session.detectedLevel || state.level,
             topic: session.topic,
             grade20: grade,
             avgRoundScore: avgRound,
@@ -5348,9 +5834,14 @@ Réponds STRICTEMENT en JSON :
       btn.textContent = "⏳...";
       const themeHint = state.prepaTheme === "ALL" ? PREPA_THEMES.join(", ") : state.prepaTheme;
       try {
+        const lvlDesc = state.level === "A2"
+          ? "niveau A2 accessible (anglais clair et simple, vocabulaire courant, 12-18 mots, sans jargon C1/C2)"
+          : state.level === "B1"
+          ? "niveau B1 intermédiaire (anglais de presse clair, abordable à l'oral)"
+          : "niveau B2/C1 prépa (anglais soutenu et nuancé)";
         const { data } = await callGroqChat(
           "Tu es un colleur angliciste (professeur d'anglais généraliste, pas scientifique) qui pose des sujets de presse et de société en CPGE. Réponds toujours en objet JSON valide.",
-          `Génère 1 question de débat classique de khôlle d'anglais (accessible à un littéraire, SANS jargon technique pointu : enjeux de société, tourisme, médias, éducation, travail, culture, environnement ou numérique du quotidien, répondable en 2-3 phrases à l'oral) sur le thème : ${themeHint}.
+          `Génère 1 question de débat classique de khôlle d'anglais calibrée au ${lvlDesc} (SANS jargon technique pointu : enjeux de société, tourisme, médias, éducation, travail, culture, environnement ou numérique du quotidien, répondable en 2-3 phrases à l'oral) sur le thème : ${themeHint}.
 Retourne STRICTEMENT en JSON : {"theme":"...","questionEn":"question en anglais","questionFr":"même question en français"}`
         );
         if (data && data.questionEn && data.questionFr) {
@@ -5473,6 +5964,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         currentQuestion: state.prepaLang === "en" ? item.questionEn : item.questionFr,
         questionRevealed: false,
         pendingHookGoal: "",
+        detectedLevel: state.level || "B1",
         status: "ongoing",
         finalReport: null
       };
@@ -5681,6 +6173,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       state.drillSeenIds[getDrillId(currentDrill)] = true;
       state.drillStats.total += 1;
       if (isOk) state.drillStats.correct += 1;
+      recordLevelAttempt("drill", currentDrill, isOk);
       ensureDailyFresh();
       state.daily.drillDone = (state.daily.drillDone || 0) + 1;
       awardXP(isOk ? 15 : 5);
@@ -6742,6 +7235,7 @@ Retourne STRICTEMENT ce JSON :
             id: `es-${Date.now()}`,
             date: todayISO(),
             createdAt: new Date().toISOString(),
+            appLevel: state.level,
             topic: currentEssayPrompt.theme || "Essai B2",
             wordCount: wc,
             grade20: grade,
@@ -6782,6 +7276,7 @@ Retourne STRICTEMENT ce JSON :
         id: `es-${Date.now()}`,
         date: todayISO(),
         createdAt: new Date().toISOString(),
+        appLevel: state.level,
         topic: currentEssayPrompt.theme || "Essai B2",
         wordCount: wc,
         grade20: estGrade,
@@ -6792,6 +7287,199 @@ Retourne STRICTEMENT ce JSON :
       saveState();
       recordGuidedProgress("essay");
       renderDailyPlan();
+    }
+
+    // ==================== INDICE DE NIVEAU /100 ULTRA-PRÉCIS & CALENDRIER TRADER ====================
+    function clampVal(v, lo, hi) {
+      return Math.max(lo, Math.min(hi, v));
+    }
+
+    function weightedDecayAvg(items, valFn, weightFn = null, decay = 0.86) {
+      if (!Array.isArray(items) || !items.length) return 0;
+      let num = 0, den = 0;
+      for (let i = 0; i < items.length; i++) {
+        const w = Math.pow(decay, i) * (weightFn ? weightFn(items[i]) : 1);
+        num += clampVal(Number(valFn(items[i])) || 0, 0, 1) * w;
+        den += w;
+      }
+      return den > 0 ? (num / den) : 0;
+    }
+
+    function formatChrono(totalSec) {
+      const s = Math.max(0, Math.floor(Number(totalSec) || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      if (h > 0) return `${h}h ${String(m).padStart(2, "0")}m ${String(rem).padStart(2, "0")}s`;
+      return `${String(m).padStart(2, "0")}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function formatShortDuration(totalSec) {
+      const s = Math.max(0, Math.floor(Number(totalSec) || 0));
+      const h = Math.floor(s / 3600);
+      const m = Math.floor((s % 3600) / 60);
+      const rem = s % 60;
+      if (h > 0) return `${h}h${String(m).padStart(2, "0")}`;
+      if (m > 0) return `${m}m${rem > 0 ? String(rem).padStart(2, "0") : ""}`;
+      return `${rem}s`;
+    }
+
+    function computeLevelReadiness(targetLevel) {
+      const lvl = ["A2", "B1", "B2"].includes(targetLevel) ? targetLevel : state.level;
+      const nextLevelMap = { A2: "B1", B1: "B2", B2: "C1 (Concours)" };
+      const lp = (state.levelPerf && state.levelPerf[lvl]) || { speakRecent: [], listenRecent: [], drillRecent: [] };
+
+      // 1. ORAL ACTIF FR -> EN (25.00 pts = 16.00 qualité pondérée + 9.00 maîtrise du niveau)
+      const speakPool = getAllItems("speak").filter(x => x.level === lvl);
+      const speakMastered = speakPool.filter(x => state.completed?.speak?.[x.id]).length;
+      const speakSamples = (lp.speakRecent || []).slice(0, 30);
+      const speakConf = Math.min(1, speakSamples.length / 16);
+      const speakQual = speakSamples.length ? weightedDecayAvg(speakSamples, x => (Number(x.score) || 0) / 100, null, 0.86) : 0;
+      const speakTarget = Math.min(speakPool.length || 120, lvl === "A2" ? 120 : lvl === "B1" ? 150 : 160);
+      const speakCov = speakTarget > 0 ? Math.min(1, speakMastered / speakTarget) : 0;
+      const speakQualGate = speakSamples.length ? clampVal(speakQual / 0.88, 0.35, 1) : 1;
+      const pSpeak = clampVal(16.0 * speakQual * speakConf + 9.0 * speakCov * speakQualGate, 0, 25.0);
+
+      // 2. COMPRÉHENSION ORALE (22.00 pts = 14.00 qualité pondérée + 8.00 maîtrise courts + longs)
+      const shortPool = getAllItems("listen").filter(x => x.level === lvl);
+      const longPool = (typeof LONG_LISTEN_BANK !== "undefined" ? LONG_LISTEN_BANK : []).filter(x => x.level === lvl);
+      const shortMastered = shortPool.filter(x => state.completed?.listen?.[x.id]).length;
+      const longMastered = longPool.filter(x => state.completed?.listen?.[x.id]).length;
+      const listenSamples = (lp.listenRecent || []).slice(0, 20);
+      const listenMass = listenSamples.reduce((s, x) => s + (x.isLong ? 1.5 : 1), 0);
+      const listenConf = Math.min(1, listenMass / 6);
+      const listenQual = listenSamples.length
+        ? weightedDecayAvg(listenSamples, x => (Number(x.score) || 0) / 100, x => x.isLong ? 1.4 : 1.0, 0.85)
+        : 0;
+      const shortTarget = Math.min(shortPool.length || 25, 25);
+      const longTarget = Math.min(longPool.length || 25, 25);
+      const listenCov = (0.35 * (shortTarget > 0 ? Math.min(1, shortMastered / shortTarget) : 0))
+        + (0.65 * (longTarget > 0 ? Math.min(1, longMastered / longTarget) : 0));
+      const listenQualGate = listenSamples.length ? clampVal(listenQual / 0.80, 0.35, 1) : 1;
+      const pListen = clampVal(14.0 * listenQual * listenConf + 8.0 * listenCov * listenQualGate, 0, 22.0);
+
+      // 3. GRAMMAIRE & VERBES DRILLS (20.00 pts = 13.00 précision récente + 7.00 couverture pondérée par précision)
+      const drillPool = (typeof DRILL_BANK !== "undefined" ? DRILL_BANK : []).filter(d => d.level === lvl);
+      const drillSeen = drillPool.filter(d => state.drillSeenIds?.[d.id]).length;
+      const drillSamples = (lp.drillRecent || []).slice(0, 40);
+      const drillConf = Math.min(1, drillSamples.length / 20);
+      const drillAcc = drillSamples.length ? weightedDecayAvg(drillSamples, x => x.ok ? 1 : 0, null, 0.90) : 0;
+      const drillTarget = Math.min(drillPool.length || 120, lvl === "A2" ? 120 : lvl === "B1" ? 120 : 100);
+      const drillCov = drillTarget > 0 ? Math.min(1, drillSeen / drillTarget) : 0;
+      const drillAccGate = drillSamples.length ? clampVal(drillAcc / 0.88, 0.25, 1) : 1;
+      const pDrill = clampVal(13.0 * drillAcc * drillConf + 7.0 * drillCov * drillAccGate, 0, 20.0);
+
+      // 4. VOCABULAIRE & RÉTENTION SRS (15.00 pts = 9.00 solidité rétention + 6.00 volume assimilé)
+      const srsPool = (typeof SRS_DECK !== "undefined" ? SRS_DECK : []).filter(c => c.level === lvl);
+      const nowMs = Date.now();
+      let startedSrs = 0, sumMat = 0, healthySrs = 0;
+      srsPool.forEach(c => {
+        const rec = state.srs?.[c.id];
+        if (!rec) return;
+        startedSrs++;
+        const iv = Number(rec.intervalDays) || 0;
+        let mat = iv >= 7 ? 1.0 : iv >= 3 ? 0.85 : iv >= 1 ? 0.50 : 0.12;
+        if (rec.nextDueAt && (nowMs - rec.nextDueAt > 2 * 86400000)) {
+          mat *= 0.78;
+        }
+        sumMat += mat;
+        if (iv >= 1 && (!rec.nextDueAt || rec.nextDueAt > nowMs - 86400000)) healthySrs++;
+      });
+      const srsConf = Math.min(1, startedSrs / 18);
+      const srsAvgMat = startedSrs > 0 ? (sumMat / startedSrs) : 0;
+      const srsHealthyRatio = startedSrs > 0 ? (healthySrs / startedSrs) : 0;
+      const srsRetScore = 0.65 * srsAvgMat + 0.35 * srsHealthyRatio;
+      const srsTarget = Math.min(srsPool.length || 120, 120);
+      const srsCov = srsTarget > 0 ? Math.min(1, sumMat / (srsTarget * 0.85)) : 0;
+      const pSrs = clampVal(9.0 * srsRetScore * srsConf + 6.0 * srsCov, 0, 15.0);
+
+      // 5. FIABILITÉ & PRODUCTION AUTONOME (18.00 pts = 8.00 Zéro-Erreur + 10.00 Khôlle & Essai calibrés)
+      const totalAttemptsL = speakSamples.length + listenSamples.length + drillSamples.length;
+      const discConf = Math.min(1, totalAttemptsL / 20);
+      const missedSpeakL = getMissedItems("speak").filter(x => x.level === lvl).length;
+      const missedListenL = getMissedItems("listen").filter(x => x.level === lvl).length;
+      const missedTotalL = missedSpeakL + missedListenL;
+      const activeErrsL = (state.errorLog || []).filter(e =>
+        e && !isErrorArchived(e, nowMs) && errorDaysAgo(e, nowMs) <= 10 && (!e.level || e.level === lvl)
+      ).length;
+      const recentCleanSpeak = speakSamples.length
+        ? speakSamples.slice(0, 10).filter(x => (Number(x.score) || 0) >= 80).length / Math.min(10, speakSamples.length)
+        : 0;
+      const errPenalty = Math.min(1, missedTotalL * 0.14 + Math.min(10, activeErrsL) * 0.035);
+      const pErrors = 8.0 * discConf * Math.max(0, 0.65 * (1 - errPenalty) + 0.35 * recentCleanSpeak);
+
+      const targetBar20 = lvl === "A2" ? 11.5 : lvl === "B1" ? 13.5 : 15.5;
+      const khList = (state.kholleLog || []).filter(k => k && k.appLevel === lvl).slice(0, 8);
+      const esList = (state.essayLog || []).filter(e => e && e.appLevel === lvl).slice(0, 8);
+      const toBarNorm = g => (Number(g) >= targetBar20 ? 1.0 : clampVal(((Number(g) || 0) - 3) / (targetBar20 - 3), 0, 1));
+      const khNorm = khList.length ? weightedDecayAvg(khList, k => toBarNorm(k.grade20), null, 0.80) : 0;
+      const esNorm = esList.length ? weightedDecayAvg(esList, e => toBarNorm(e.grade20), null, 0.80) : 0;
+      const prodCount = khList.length + esList.length;
+      const prodConf = Math.min(1, prodCount / 3);
+      let prodRatio = 0;
+      if (khList.length && esList.length) prodRatio = 0.60 * khNorm + 0.40 * esNorm;
+      else if (khList.length) prodRatio = 0.60 * khNorm;
+      else if (esList.length) prodRatio = 0.40 * esNorm;
+      const pFreeProd = 10.0 * prodRatio * prodConf;
+      const pProd = clampVal(pErrors + pFreeProd, 0, 18.0);
+
+      const total = Number(clampVal(pSpeak + pListen + pDrill + pSrs + pProd, 0, 100).toFixed(2));
+      const fmt2 = v => Number(v.toFixed(2));
+
+      return {
+        level: lvl,
+        nextLevel: nextLevelMap[lvl] || "C1",
+        total,
+        pillarsSnapshot: {
+          speak: fmt2(pSpeak),
+          listen: fmt2(pListen),
+          drill: fmt2(pDrill),
+          srs: fmt2(pSrs),
+          prod: fmt2(pProd)
+        },
+        pillarsDetail: [
+          {
+            id: "speak",
+            label: "🎙️ Oral Actif (FR → EN)",
+            pts: fmt2(pSpeak),
+            max: 25,
+            pct: fmt2((pSpeak / 25) * 100),
+            detail: `Précision récente : ${speakSamples.length ? Math.round(speakQual * 100) + "%" : "—"} (${speakSamples.length} essais) · Maîtrisées : ${speakMastered}/${speakTarget}`
+          },
+          {
+            id: "listen",
+            label: "🎧 Écoute & Monologues Longs",
+            pts: fmt2(pListen),
+            max: 22,
+            pct: fmt2((pListen / 22) * 100),
+            detail: `Compréhension récente : ${listenSamples.length ? Math.round(listenQual * 100) + "%" : "—"} · Longs : ${longMastered}/${longTarget} · Courts : ${shortMastered}/${shortTarget}`
+          },
+          {
+            id: "drill",
+            label: "⚡ Grammaire & Verbes (Drills)",
+            pts: fmt2(pDrill),
+            max: 20,
+            pct: fmt2((pDrill / 20) * 100),
+            detail: `Justesse récente : ${drillSamples.length ? Math.round(drillAcc * 100) + "%" : "—"} (${drillSamples.length} drills) · Couverts : ${drillSeen}/${drillTarget}`
+          },
+          {
+            id: "srs",
+            label: "🃏 Vocabulaire & Rétention SRS",
+            pts: fmt2(pSrs),
+            max: 15,
+            pct: fmt2((pSrs / 15) * 100),
+            detail: `Rétention saine : ${startedSrs ? Math.round(srsHealthyRatio * 100) + "%" : "—"} · Équiv. matures : ${sumMat.toFixed(1)}/${Math.round(srsTarget * 0.85)}`
+          },
+          {
+            id: "prod",
+            label: "🎓 Fiabilité, Zéro-Erreur & Khôlle/Essai",
+            pts: fmt2(pProd),
+            max: 18,
+            pct: fmt2((pProd / 18) * 100),
+            detail: `Erreurs à revoir : ${missedTotalL} · Fautes 10j : ${activeErrsL} · Khôlles (${khList.length}) & Essais (${esList.length}) cible ${targetBar20}/20`
+          }
+        ]
+      };
     }
 
     // PROGRAMME GUIDÉ PILOTE AUTOMATIQUE (20 / 40 / 60 MIN)
@@ -6817,10 +7505,44 @@ Retourne STRICTEMENT ce JSON :
       return weakest;
     }
 
-    function buildGuidedBlocks(dur) {
+    function getGuidedElapsedMs() {
+      if (!state.guided || !state.guided.active) return 0;
+      const base = Math.max(0, Number(state.guided.elapsedMs) || 0);
+      if (!state.guided.paused && state.guided.lastResumedAt) {
+        return base + Math.max(0, Date.now() - state.guided.lastResumedAt);
+      }
+      return base;
+    }
+
+    function startGuidedClockTick() {
+      if (guidedTimerInterval) clearInterval(guidedTimerInterval);
+      const paint = () => {
+        if (!state.guided || !state.guided.active) return;
+        const secs = Math.floor(getGuidedElapsedMs() / 1000);
+        if ($("guided-elapsed")) {
+          $("guided-elapsed").textContent = (state.guided.paused ? "⏸️ " : "") + formatChrono(secs);
+        }
+      };
+      paint();
+      guidedTimerInterval = setInterval(paint, 500);
+    }
+
+    function getGuidedExpectedTab(blockId) {
+      if (blockId === "drill" || blockId === "srs" || blockId === "essay") return "plan";
+      if (blockId === "speak") return "speak";
+      if (blockId === "listen") return "listen";
+      if (blockId === "prepa") return "prepa";
+      if (blockId === "missed") return "speak|listen";
+      return "";
+    }
+
+    function buildGuidedBlocks(dur, progressOverride = null) {
       const p = getDurationPreset(dur);
+      const prog = progressOverride || (state.guided && state.guided.active ? state.guided.progress : null);
+      const isSess = !!prog;
+      const src = prog || state.daily;
       const missedCount = getMissedItems("speak").length + getMissedItems("listen").length;
-      const missedDone = state.daily.missedDone || 0;
+      const missedDone = src.missed || (isSess ? 0 : (state.daily.missedDone || 0));
       const missedTarget = missedCount === 0 ? missedDone : Math.min(p.missedMax, missedDone + missedCount);
       const weakCat = getWeakestGrammarCategory();
 
@@ -6830,7 +7552,7 @@ Retourne STRICTEMENT ce JSON :
           title: `🔥 Bloc 1 : Verbes & Grammaire (${p.drill} questions)`,
           sub: "Échauffement rapide (~3 min)",
           target: p.drill,
-          done: state.daily.drillDone || 0,
+          done: src.drill || (isSess ? 0 : (state.daily.drillDone || 0)),
           launch: () => { switchTab("plan"); switchPlanSubtab("drill"); renderDrillQuestion(true); }
         },
         {
@@ -6838,7 +7560,7 @@ Retourne STRICTEMENT ce JSON :
           title: `🃏 Bloc 2 : Vocabulaire Prépa (${p.srs} cartes)`,
           sub: "Répétition espacée (~4 min)",
           target: p.srs,
-          done: state.daily.srsDone || 0,
+          done: src.srs || (isSess ? 0 : (state.daily.srsDone || 0)),
           launch: () => { switchTab("plan"); switchPlanSubtab("srs"); renderSrsCard(true); }
         },
         {
@@ -6846,7 +7568,7 @@ Retourne STRICTEMENT ce JSON :
           title: `🎙️ Bloc 3 : Oral FR → EN (${p.speak} phrases)`,
           sub: `Terminer ${p.speak} phrases (${GRAMMAR_LABELS[weakCat]}) — les ratées passent en correction à la fin`,
           target: p.speak,
-          done: state.daily.speakDone || 0,
+          done: src.speak || (isSess ? 0 : (state.daily.speakDone || 0)),
           launch: () => {
             state.speakMode = "normal";
             state.grammarFilter = weakCat;
@@ -6863,12 +7585,13 @@ Retourne STRICTEMENT ce JSON :
             ? (dur >= 60 ? "2 monologues longs + compréhension en français" : "1 monologue long + compréhension en français")
             : "Compréhension orale en français",
           target: p.listen,
-          done: state.daily.listenDone || 0,
+          done: src.listen || (isSess ? 0 : (state.daily.listenDone || 0)),
           launch: () => {
             state.grammarFilter = "ALL";
             if ($("grammar-select")) $("grammar-select").value = "ALL";
             const longTarget = p.useLong ? (dur >= 60 ? 2 : 1) : 0;
-            state.listenMode = (state.daily.longListenDone || 0) < longTarget ? "long" : "normal";
+            const longDoneCount = isSess ? (src.longListen || 0) : (state.daily.longListenDone || 0);
+            state.listenMode = longDoneCount < longTarget ? "long" : "normal";
             updatePracticeModeUI();
             loadListenItem(pickNextItem("listen", null));
             switchTab("listen");
@@ -6883,7 +7606,7 @@ Retourne STRICTEMENT ce JSON :
           title: `✍️ Bloc ${nextNum} : Mini-Essai Prépa (1 écrit)`,
           sub: "110–150 mots structurés (~12 min)",
           target: p.essay,
-          done: state.daily.essayDone || 0,
+          done: src.essay || (isSess ? 0 : (state.daily.essayDone || 0)),
           launch: () => { switchTab("plan"); switchPlanSubtab("essay"); loadEssayPrompt(false); }
         });
         nextNum++;
@@ -6895,7 +7618,7 @@ Retourne STRICTEMENT ce JSON :
           title: `🎓 Bloc ${nextNum} : Khôlle Interactive (${MAX_PREPA_ROUNDS} questions)`,
           sub: `Discussion guidée en ${MAX_PREPA_ROUNDS} tours (~10 min)`,
           target: p.prepa,
-          done: state.daily.prepaDone || 0,
+          done: src.prepa || (isSess ? 0 : (state.daily.prepaDone || 0)),
           launch: () => {
             state.prepaLang = "en";
             document.querySelectorAll("[data-prepa-lang]").forEach(b => b.classList.toggle("active", b.dataset.prepaLang === "en"));
@@ -6908,11 +7631,11 @@ Retourne STRICTEMENT ce JSON :
 
       blocks.push({
         id: "missed",
-        title: missedCount > 0 ? `🔁 Bloc ${nextNum} : Corriger tes erreurs (${missedTarget})` : `🔁 Bloc ${nextNum} : Aucune erreur à corriger ✓`,
-        sub: missedCount > 0 ? "Reprends tes phrases/audios ratés (aujourd'hui ou avant) jusqu'à réussite" : "Tout est maîtrisé !",
+        title: (missedCount > 0 || missedDone > 0) ? `🔁 Bloc ${nextNum} : Corriger tes erreurs (${missedTarget})` : `🔁 Bloc ${nextNum} : Aucune erreur à corriger ✓`,
+        sub: missedCount > 0 ? "Reprends tes phrases/audios ratés jusqu'à réussite" : "Tout est maîtrisé !",
         target: Math.max(missedTarget, 0),
         done: missedDone,
-        autoDone: missedCount === 0,
+        autoDone: missedCount === 0 && missedDone === 0,
         launch: () => {
           const m = getMissedItems("speak").length ? "speak" : "listen";
           if (m === "speak") state.speakMode = "review"; else state.listenMode = "review";
@@ -6938,7 +7661,7 @@ Retourne STRICTEMENT ce JSON :
       }
 
       const g = state.guided;
-      const blocks = buildGuidedBlocks(g.duration);
+      const blocks = buildGuidedBlocks(g.duration, g.progress);
       const cur = blocks[g.idx];
       if (!cur) {
         stopGuidedSession(true);
@@ -6949,8 +7672,15 @@ Retourne STRICTEMENT ce JSON :
       $("guided-duration-lbl").textContent = g.duration;
       $("guided-step-num").textContent = `${g.idx + 1}`;
       $("guided-step-total").textContent = `${blocks.length}`;
-      $("guided-step-title").textContent = cur.title;
+      $("guided-step-title").textContent = g.paused ? `⏸️ EN PAUSE · ${cur.title}` : cur.title;
       $("guided-step-progress").textContent = `${Math.min(g.blockDone, cur.target)} / ${cur.target} fait(s) dans ce bloc`;
+
+      const secs = Math.floor(getGuidedElapsedMs() / 1000);
+      if ($("guided-elapsed")) {
+        $("guided-elapsed").textContent = (g.paused ? "⏸️ " : "") + formatChrono(secs);
+      }
+      if ($("btn-guided-resume")) $("btn-guided-resume").classList.toggle("hidden", !g.paused);
+      if ($("btn-guided-stop")) $("btn-guided-stop").classList.toggle("hidden", !!g.paused);
 
       const bar = $("guided-step-bar");
       bar.style.gridTemplateColumns = `repeat(${blocks.length}, 1fr)`;
@@ -6962,9 +7692,12 @@ Retourne STRICTEMENT ce JSON :
       const isBlockComplete = cur.autoDone || g.blockDone >= cur.target;
       if (nextCard) {
         if (isBlockComplete) {
-          const nextB = blocks[g.idx + 1];
-          $("guided-next-label").textContent = nextB ? `Suivant : ${nextB.title}` : "🏁 Dernier bloc terminé — Clôturer la séance !";
-          $("btn-guided-next-block").textContent = nextB ? "🚀 Étape suivante ➡️" : "🏆 Terminer la séance !";
+          const remaining = blocks.slice(g.idx + 1).some(b => !b.autoDone && (b.done < b.target));
+          const nextB = blocks.slice(g.idx + 1).find(b => !b.autoDone && (b.done < b.target));
+          $("guided-next-label").textContent = remaining && nextB
+            ? `Suivant : ${nextB.title}`
+            : `🏁 Dernier bloc terminé (${formatChrono(secs)}) — Clôturer et enregistrer ta note !`;
+          $("btn-guided-next-block").textContent = (remaining && nextB) ? "🚀 Étape suivante ➡️" : "🏆 Terminer & Noter ma journée !";
           nextCard.classList.remove("hidden");
         } else {
           nextCard.classList.add("hidden");
@@ -6972,54 +7705,147 @@ Retourne STRICTEMENT ce JSON :
       }
     }
 
-    function startGuidedSession() {
+    function pauseGuidedSession(silent = false, switchToDaily = false) {
+      if (!state.guided || !state.guided.active) return;
+      if (!state.guided.paused) {
+        state.guided.elapsedMs = getGuidedElapsedMs();
+        state.guided.lastResumedAt = null;
+        state.guided.paused = true;
+      }
+      if (guidedTimerInterval) {
+        clearInterval(guidedTimerInterval);
+        guidedTimerInterval = null;
+      }
+      saveState();
+      updateGuidedUI();
+      if (typeof renderDailyPlan === "function") renderDailyPlan();
+      if (switchToDaily) {
+        switchTab("plan");
+        switchPlanSubtab("daily");
+      }
+      if (!silent) {
+        const secs = Math.floor(getGuidedElapsedMs() / 1000);
+        showToast(`⏸️ Plan en pause à ${formatChrono(secs)} — tu reprendras ici.`);
+      }
+    }
+
+    function resumeGuidedSession(relaunchBlock = true) {
+      if (!state.guided || !state.guided.active) {
+        startGuidedSession(false);
+        return;
+      }
       ensureDailyFresh();
-      const blocks = buildGuidedBlocks(state.planDuration);
-      let firstIdx = blocks.findIndex(b => !b.autoDone && b.done < b.target);
+      if (!state.guided || !state.guided.active) {
+        startGuidedSession(true);
+        return;
+      }
+      state.guided.paused = false;
+      state.guided.lastResumedAt = Date.now();
+      startGuidedClockTick();
+      saveState();
+      updateGuidedUI();
+      if (typeof renderDailyPlan === "function") renderDailyPlan();
+      if (relaunchBlock) {
+        const blocks = buildGuidedBlocks(state.guided.duration, state.guided.progress);
+        const cur = blocks[state.guided.idx];
+        if (cur) cur.launch();
+      }
+      const secs = Math.floor(getGuidedElapsedMs() / 1000);
+      showToast(`▶️ Séance reprise (${formatChrono(secs)}) !`);
+    }
+
+    function resetGuidedSession() {
+      if (guidedTimerInterval) {
+        clearInterval(guidedTimerInterval);
+        guidedTimerInterval = null;
+      }
+      state.guided = null;
+      state.grammarFilter = "ALL";
+      if ($("grammar-select")) $("grammar-select").value = "ALL";
+      saveState();
+      updateGuidedUI();
+      if (typeof renderDailyPlan === "function") renderDailyPlan();
+      showToast("🔄 Séance réinitialisée à 0 !");
+    }
+
+    function startGuidedSession(forceFresh = false) {
+      ensureDailyFresh();
+      if (!forceFresh && state.guided && state.guided.active) {
+        resumeGuidedSession(true);
+        return;
+      }
+
+      // Tout démarre STRICTEMENT à 0 au lancement d'un nouveau plan guidé !
+      const freshProg = createFreshGuidedProgress();
+      const blocks = buildGuidedBlocks(state.planDuration, freshProg);
+      let firstIdx = blocks.findIndex(b => !b.autoDone && b.target > 0);
       if (firstIdx === -1) firstIdx = 0;
 
       state.guided = {
         active: true,
+        paused: false,
+        date: todayISO(),
         duration: state.planDuration,
-        startedAt: Date.now(),
+        elapsedMs: 0,
+        lastResumedAt: Date.now(),
         idx: firstIdx,
-        blockDone: blocks[firstIdx].done || 0
+        blockDone: 0,
+        progress: freshProg
       };
 
-      if (guidedTimerInterval) clearInterval(guidedTimerInterval);
-      guidedTimerInterval = setInterval(() => {
-        if (!state.guided || !state.guided.active) return;
-        const secs = Math.floor((Date.now() - state.guided.startedAt) / 1000);
-        const m = String(Math.floor(secs / 60)).padStart(2, "0");
-        const s = String(secs % 60).padStart(2, "0");
-        if ($("guided-elapsed")) $("guided-elapsed").textContent = `${m}:${s}`;
-      }, 1000);
-
+      startGuidedClockTick();
+      saveState();
       updateGuidedUI();
+      if (typeof renderDailyPlan === "function") renderDailyPlan();
       blocks[firstIdx].launch();
-      showToast(`🚀 Séance guidée (${state.planDuration} min) lancée !`);
+      showToast(`🚀 Nouveau plan (${state.planDuration} min) démarré à 0 !`);
     }
 
-    function recordGuidedProgress(kind) {
+    function recordGuidedProgress(kind, meta = {}) {
       if (!state.guided || !state.guided.active) return;
-      const blocks = buildGuidedBlocks(state.guided.duration);
-      const cur = blocks[state.guided.idx];
+      const g = state.guided;
+      if (!g.progress) g.progress = createFreshGuidedProgress();
+      g.progress[kind] = (g.progress[kind] || 0) + 1;
+      if (kind === "listen" && meta.isLong) {
+        g.progress.longListen = (g.progress.longListen || 0) + 1;
+      }
+
+      const blocks = buildGuidedBlocks(g.duration, g.progress);
+      const cur = blocks[g.idx];
       if (!cur) return;
       if (cur.id === kind) {
-        state.guided.blockDone += 1;
-        // En mode Écoute 40/60 min : basculer sur les audios courts une fois le quota de monologues longs atteint (1 en 40 min, 2 en 60 min)
-        const longTarget = state.guided.duration >= 60 ? 2 : 1;
-        if (kind === "listen" && state.listenMode === "long" && (state.daily.longListenDone || 0) >= longTarget && state.guided.blockDone < cur.target) {
+        g.blockDone = g.progress[kind] || 0;
+        const preset = getDurationPreset(g.duration);
+        const longTarget = preset.useLong ? (g.duration >= 60 ? 2 : 1) : 0;
+        if (kind === "listen" && state.listenMode === "long" && (g.progress.longListen || 0) >= longTarget && g.blockDone < cur.target) {
           state.listenMode = "normal";
           updatePracticeModeUI();
         }
+        // Si le tout dernier bloc non-vide vient d'être terminé, figer immédiatement le chrono !
+        const hasMoreTodo = blocks.slice(g.idx + 1).some(b => !b.autoDone && b.done < b.target);
+        if (g.blockDone >= cur.target && !hasMoreTodo && !g.paused) {
+          g.elapsedMs = getGuidedElapsedMs();
+          g.lastResumedAt = null;
+          g.paused = true;
+          if (guidedTimerInterval) {
+            clearInterval(guidedTimerInterval);
+            guidedTimerInterval = null;
+          }
+        }
+        saveState();
         updateGuidedUI();
+        if (typeof renderDailyPlan === "function") renderDailyPlan();
       }
     }
 
     function advanceGuidedBlock() {
       if (!state.guided || !state.guided.active) return;
-      const blocks = buildGuidedBlocks(state.guided.duration);
+      if (state.guided.paused) {
+        state.guided.paused = false;
+        state.guided.lastResumedAt = Date.now();
+        startGuidedClockTick();
+      }
+      const blocks = buildGuidedBlocks(state.guided.duration, state.guided.progress);
       let nextIdx = state.guided.idx + 1;
       while (nextIdx < blocks.length && blocks[nextIdx].autoDone) {
         nextIdx++;
@@ -7030,11 +7856,19 @@ Retourne STRICTEMENT ce JSON :
       }
       state.guided.idx = nextIdx;
       state.guided.blockDone = blocks[nextIdx].done || 0;
+      saveState();
       updateGuidedUI();
       blocks[nextIdx].launch();
     }
 
     function stopGuidedSession(completedAll = false) {
+      if (!completedAll) {
+        pauseGuidedSession(false, true);
+        return;
+      }
+
+      const finalElapsedSec = Math.max(1, Math.round(getGuidedElapsedMs() / 1000));
+      const planDurTarget = state.guided ? state.guided.duration : state.planDuration;
       if (guidedTimerInterval) {
         clearInterval(guidedTimerInterval);
         guidedTimerInterval = null;
@@ -7043,14 +7877,79 @@ Retourne STRICTEMENT ce JSON :
       state.grammarFilter = "ALL";
       if ($("grammar-select")) $("grammar-select").value = "ALL";
       updateGuidedUI();
-      if (completedAll) {
-        awardXP(50);
-        switchTab("plan");
-        switchPlanSubtab("daily");
-        showToast("🏆 Séance complète terminée ! +50 XP bonus !");
-      } else {
-        showToast("Séance guidée mise en pause.");
+
+      // Enregistrer la note précise /100 du niveau actif + le temps exact sur le Calendrier
+      ensureDailyFresh();
+      const dateKey = todayISO();
+      const readiness = computeLevelReadiness(state.level);
+      const lvl = readiness.level;
+
+      // Chercher le dernier jour calendrier antérieur à aujourd'hui sur le même niveau pour mesurer amélioration (vert) / régression (rouge)
+      const prevDates = Object.keys(state.history || {})
+        .filter(dt => dt < dateKey)
+        .sort()
+        .reverse();
+      let prevScore = null;
+      for (const dt of prevDates) {
+        const h = state.history[dt];
+        if (!h) continue;
+        if (h.readinessByLevel && h.readinessByLevel[lvl] && typeof h.readinessByLevel[lvl].score === "number") {
+          prevScore = h.readinessByLevel[lvl].score;
+          break;
+        }
+        if (h.planLevel === lvl && typeof h.readinessScore === "number") {
+          prevScore = h.readinessScore;
+          break;
+        }
       }
+      const delta = prevScore !== null ? Number((readiness.total - prevScore).toFixed(2)) : null;
+
+      if (!state.history) state.history = {};
+      const prevToday = state.history[dateKey] || {};
+      const prevByLvl = (prevToday.readinessByLevel && typeof prevToday.readinessByLevel === "object")
+        ? { ...prevToday.readinessByLevel }
+        : {};
+      prevByLvl[lvl] = {
+        score: readiness.total,
+        delta: delta,
+        elapsedSec: finalElapsedSec,
+        durationTarget: planDurTarget,
+        pillars: readiness.pillarsSnapshot
+      };
+
+      state.history[dateKey] = {
+        ...prevToday,
+        planCompleted: true,
+        planCount: (Number(prevToday.planCount) || 0) + 1,
+        planLevel: lvl,
+        planDurationTarget: planDurTarget,
+        planElapsedSec: finalElapsedSec,
+        readinessScore: readiness.total,
+        readinessDelta: delta,
+        pillarScores: readiness.pillarsSnapshot,
+        readinessByLevel: prevByLvl
+      };
+
+      if (!Array.isArray(state.planLog)) state.planLog = [];
+      state.planLog.unshift({
+        id: `pl-${Date.now()}`,
+        date: dateKey,
+        createdAt: new Date().toISOString(),
+        level: lvl,
+        durationTarget: planDurTarget,
+        elapsedSec: finalElapsedSec,
+        score: readiness.total,
+        delta: delta,
+        pillars: readiness.pillarsSnapshot
+      });
+      if (state.planLog.length > 120) state.planLog = state.planLog.slice(0, 120);
+
+      awardXP(50);
+      saveState();
+      if (typeof renderCalendarTab === "function") renderCalendarTab(dateKey);
+      switchTab("calendar");
+      const deltaTxt = delta === null ? "Base J1" : (delta >= 0 ? `+${delta.toFixed(2)}` : delta.toFixed(2));
+      showToast(`🏆 Plan terminé en ${formatChrono(finalElapsedSec)} · Note ${lvl} : ${readiness.total.toFixed(2)}/100 (${deltaTxt}) !`);
     }
 
     // PLAN DU JOUR & PROGRESSION PAR GRAMMAIRE
@@ -7064,19 +7963,28 @@ Retourne STRICTEMENT ce JSON :
       if ($("plan-date-label")) $("plan-date-label").textContent = todayISO();
       if ($("plan-lvl-label")) $("plan-lvl-label").textContent = state.level;
 
+      const hasGuided = !!(state.guided && state.guided.active);
       document.querySelectorAll(".duration-pill").forEach(b => {
-        b.classList.toggle("active", Number(b.dataset.duration) === state.planDuration);
+        b.classList.toggle("active", Number(b.dataset.duration) === (hasGuided ? state.guided.duration : state.planDuration));
       });
-      const startBtn = $("btn-start-guided");
-      if (startBtn) {
-        startBtn.textContent = `🚀 Démarrer ma séance guidée (${state.planDuration} min)`;
-      }
 
-      const missions = buildGuidedBlocks(state.planDuration);
+      const startBtn = $("btn-start-guided");
+      const resetBtn = $("btn-reset-guided");
+      if (startBtn) {
+        if (hasGuided) {
+          const secs = Math.floor(getGuidedElapsedMs() / 1000);
+          startBtn.textContent = `▶️ Reprendre ma séance (${formatChrono(secs)} · Étape ${state.guided.idx + 1})`;
+        } else {
+          startBtn.textContent = `🚀 Démarrer ma séance guidée (${state.planDuration} min)`;
+        }
+      }
+      if (resetBtn) resetBtn.classList.toggle("hidden", !hasGuided);
+
+      const missions = buildGuidedBlocks(hasGuided ? state.guided.duration : state.planDuration);
 
       let completedMissions = 0;
       listEl.innerHTML = "";
-      missions.forEach(m => {
+      missions.forEach((m, mIdx) => {
         const isDone = m.autoDone || (m.target > 0 && m.done >= m.target);
         if (isDone) completedMissions++;
         const card = document.createElement("div");
@@ -7090,7 +7998,16 @@ Retourne STRICTEMENT ce JSON :
             ${isDone ? "✓ Fait" : "▶"}
           </button>
         `;
-        card.querySelector("button").addEventListener("click", m.launch);
+        card.querySelector("button").addEventListener("click", () => {
+          if (state.guided && state.guided.active) {
+            state.guided.idx = mIdx;
+            state.guided.blockDone = m.done || 0;
+            if (state.guided.paused) {
+              resumeGuidedSession(false);
+            }
+          }
+          m.launch();
+        });
         listEl.appendChild(card);
       });
 
@@ -7161,6 +8078,324 @@ Retourne STRICTEMENT ce JSON :
       }
     }
 
+    const calendarRuntime = {
+      year: new Date().getFullYear(),
+      month: new Date().getMonth(), // 0-11
+      selectedDate: todayISO(),
+      viewLevel: null
+    };
+
+    function getDayLevelEntry(h, lvl) {
+      if (!h || typeof h !== "object") return null;
+      if (h.readinessByLevel && h.readinessByLevel[lvl] && typeof h.readinessByLevel[lvl].score === "number") {
+        return {
+          level: lvl,
+          score: Number(h.readinessByLevel[lvl].score),
+          delta: typeof h.readinessByLevel[lvl].delta === "number" ? Number(h.readinessByLevel[lvl].delta) : null,
+          elapsedSec: Number(h.readinessByLevel[lvl].elapsedSec || h.planElapsedSec || 0),
+          durationTarget: Number(h.readinessByLevel[lvl].durationTarget || h.planDurationTarget || 60),
+          pillars: h.readinessByLevel[lvl].pillars || h.pillarScores || null
+        };
+      }
+      if (h.planCompleted && h.planLevel === lvl && typeof h.readinessScore === "number") {
+        return {
+          level: lvl,
+          score: Number(h.readinessScore),
+          delta: typeof h.readinessDelta === "number" ? Number(h.readinessDelta) : null,
+          elapsedSec: Number(h.planElapsedSec || 0),
+          durationTarget: Number(h.planDurationTarget || 60),
+          pillars: h.pillarScores || null
+        };
+      }
+      return null;
+    }
+
+    function buildLevelTimeline(lvl) {
+      const dates = Object.keys(state.history || {}).sort();
+      const map = {};
+      const list = [];
+      let prevScore = null;
+      dates.forEach(dt => {
+        const entry = getDayLevelEntry(state.history[dt], lvl);
+        if (!entry) return;
+        const delta = prevScore !== null ? Number((entry.score - prevScore).toFixed(2)) : null;
+        prevScore = entry.score;
+        const enriched = { ...entry, date: dt, delta };
+        map[dt] = enriched;
+        list.push(enriched);
+      });
+      return { map, list };
+    }
+
+    function renderCalendarEquitySvg(points) {
+      const wrap = $("cal-equity-wrap");
+      if (!wrap) return;
+      if (!points.length) {
+        wrap.innerHTML = `<div style="padding:18px 8px;text-align:center;font-size:12.5px;color:var(--text-muted);font-weight:700;">Termine ton premier plan sur ce niveau pour tracer ta courbe d'évolution /100.</div>`;
+        return;
+      }
+      const w = 520, h = 155, padL = 34, padR = 16, padT = 16, padB = 26;
+      const plotW = w - padL - padR, plotH = h - padT - padB;
+      const xAt = idx => points.length === 1 ? (padL + plotW / 2) : (padL + (idx / (points.length - 1)) * plotW);
+      const yAt = sc => padT + (1 - Math.max(0, Math.min(100, sc)) / 100) * plotH;
+
+      const gridLines = [0, 25, 50, 75, 100].map(val => {
+        const y = yAt(val).toFixed(1);
+        return `<line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="#E6D7C3" stroke-width="1" stroke-dasharray="${val === 100 ? "0" : "3 3"}" />
+                <text x="${padL - 5}" y="${Number(y) + 3}" font-size="9.5" font-weight="700" fill="#7D6252" text-anchor="end">${val}</text>`;
+      }).join("");
+
+      const segs = [];
+      for (let i = 1; i < points.length; i++) {
+        const p0 = points[i - 1], p1 = points[i];
+        const col = p1.score > p0.score ? "#059669" : p1.score < p0.score ? "#DC2626" : "#D97706";
+        segs.push(`<line x1="${xAt(i - 1).toFixed(1)}" y1="${yAt(p0.score).toFixed(1)}" x2="${xAt(i).toFixed(1)}" y2="${yAt(p1.score).toFixed(1)}" stroke="${col}" stroke-width="2.8" stroke-linecap="round" />`);
+      }
+
+      const dots = points.map((p, i) => {
+        const cx = xAt(i).toFixed(1), cy = yAt(p.score).toFixed(1);
+        const col = p.delta === null ? "#D97706" : p.delta > 0 ? "#059669" : p.delta < 0 ? "#DC2626" : "#D97706";
+        const lbl = p.date.slice(5);
+        const showLbl = points.length <= 8 || i === 0 || i === points.length - 1 || i % Math.ceil(points.length / 6) === 0;
+        return `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${col}" stroke="#FFFDF8" stroke-width="1.6"><title>${p.date} : ${p.score.toFixed(2)}/100 (${formatShortDuration(p.elapsedSec)})</title></circle>
+          ${showLbl ? `<text x="${cx}" y="${h - 7}" font-size="9" font-weight="700" fill="#7D6252" text-anchor="middle">${lbl}</text>` : ""}`;
+      }).join("");
+
+      wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;max-height:175px;display:block;">${gridLines}${segs.join("")}${dots}</svg>`;
+    }
+
+    function renderCalendarDayDetail(dateKey, lvl, dayTimelineMap) {
+      const box = $("cal-day-detail");
+      if (!box) return;
+      const h = state.history?.[dateKey] || null;
+      const entry = dayTimelineMap[dateKey] || null;
+      if (!h && !entry) {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      const dObj = new Date(dateKey + "T12:00:00");
+      const datePretty = isNaN(dObj.getTime()) ? dateKey : dObj.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+      if (entry) {
+        const deltaStr = entry.delta === null
+          ? "Base J1 (1re séance)"
+          : (entry.delta > 0 ? `▲ +${entry.delta.toFixed(2)} pts` : entry.delta < 0 ? `▼ ${entry.delta.toFixed(2)} pts` : "0.00 pts (stable)");
+        const deltaCls = entry.delta === null ? "badge-amber" : entry.delta > 0 ? "badge-emerald" : entry.delta < 0 ? "badge-rose" : "badge-muted";
+        const p = entry.pillars || {};
+        box.innerHTML = `
+          <div class="card-header" style="margin-bottom:8px;">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:capitalize;">📅 ${esc(datePretty)}</div>
+              <h3 style="font-size:17px;font-weight:900;margin:2px 0 0;">Note du jour (${esc(entry.level)}) : ${entry.score.toFixed(2)} / 100</h3>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+              <span class="badge ${deltaCls}">${esc(deltaStr)}</span>
+              <span class="badge badge-primary">⏱️ ${esc(formatChrono(entry.elapsedSec))}</span>
+            </div>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;">
+            Plan ${entry.durationTarget || 60} min terminé · ⚡ ${h?.xpEarned || 0} XP · 🗣️ ${h?.speakDone || 0} · 🎧 ${h?.listenDone || 0} · ⚡ ${h?.drillDone || 0} verbes · 🃏 ${h?.srsDone || 0} SRS · 🎓 ${h?.prepaDone || 0} khôlle
+          </div>
+          ${entry.pillars ? `<div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <span class="badge badge-muted">🎙️ Oral ${Number(p.speak || 0).toFixed(2)}/25</span>
+            <span class="badge badge-muted">🎧 Écoute ${Number(p.listen || 0).toFixed(2)}/22</span>
+            <span class="badge badge-muted">⚡ Drills ${Number(p.drill || 0).toFixed(2)}/20</span>
+            <span class="badge badge-muted">🃏 SRS ${Number(p.srs || 0).toFixed(2)}/15</span>
+            <span class="badge badge-muted">🎓 Fiabilité/Prépa ${Number(p.prod || 0).toFixed(2)}/18</span>
+          </div>` : ""}
+        `;
+      } else {
+        const exos = (h.speakDone || 0) + (h.listenDone || 0) + (h.drillDone || 0) + (h.srsDone || 0);
+        box.innerHTML = `
+          <div class="card-header" style="margin-bottom:6px;">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:capitalize;">📅 ${esc(datePretty)}</div>
+              <h3 style="font-size:15px;font-weight:900;margin:2px 0 0;">Séance partielle (plan non clôturé sur ${esc(lvl)})</h3>
+            </div>
+            <span class="badge badge-amber">⚡ ${h.xpEarned || 0} XP</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">
+            Exercices réalisés : ${exos} (🗣️ ${h.speakDone || 0} · 🎧 ${h.listenDone || 0} · ⚡ ${h.drillDone || 0} · 🃏 ${h.srsDone || 0} · 🎓 ${h.prepaDone || 0}). Termine le plan guidé pour fixer la note /100 du jour.
+          </div>
+        `;
+      }
+    }
+
+    function renderCalendarTab(forceSelectDate = null) {
+      if (!$("cal-grid")) return;
+      const lvl = ["A2", "B1", "B2"].includes(calendarRuntime.viewLevel) ? calendarRuntime.viewLevel : state.level;
+      calendarRuntime.viewLevel = lvl;
+      if (forceSelectDate) {
+        calendarRuntime.selectedDate = forceSelectDate;
+        const p = forceSelectDate.split("-");
+        if (p.length === 3) {
+          calendarRuntime.year = Number(p[0]);
+          calendarRuntime.month = Number(p[1]) - 1;
+        }
+      }
+
+      document.querySelectorAll(".cal-lvl-btn").forEach(b => b.classList.toggle("active", b.dataset.calLevel === lvl));
+      const readiness = computeLevelReadiness(lvl);
+      const { map: timelineMap, list: timelineList } = buildLevelTimeline(lvl);
+      const lastClosed = timelineList.length ? timelineList[timelineList.length - 1] : null;
+      const prevBeforeLast = timelineList.length >= 2 ? timelineList[timelineList.length - 2] : null;
+
+      if ($("cal-active-lvl")) $("cal-active-lvl").textContent = lvl;
+      if ($("cal-next-lvl")) $("cal-next-lvl").textContent = readiness.nextLevel;
+      if ($("cal-curve-lvl")) $("cal-curve-lvl").textContent = lvl;
+      if ($("cal-hero-score")) $("cal-hero-score").textContent = readiness.total.toFixed(2);
+      if ($("cal-live-total")) $("cal-live-total").textContent = readiness.total.toFixed(2);
+      if ($("cal-hero-bar")) $("cal-hero-bar").style.width = `${Math.min(100, readiness.total).toFixed(1)}%`;
+
+      const deltaPill = $("cal-hero-delta");
+      if (deltaPill) {
+        if (!lastClosed) {
+          deltaPill.className = "cal-delta-pill flat";
+          deltaPill.textContent = "En attente 1er plan";
+        } else {
+          const refDelta = lastClosed.date === todayISO()
+            ? lastClosed.delta
+            : Number((readiness.total - lastClosed.score).toFixed(2));
+          if (refDelta === null) {
+            deltaPill.className = "cal-delta-pill flat";
+            deltaPill.textContent = "Base J1";
+          } else if (refDelta > 0) {
+            deltaPill.className = "cal-delta-pill up";
+            deltaPill.textContent = `▲ +${refDelta.toFixed(2)} pts`;
+          } else if (refDelta < 0) {
+            deltaPill.className = "cal-delta-pill down";
+            deltaPill.textContent = `▼ ${refDelta.toFixed(2)} pts`;
+          } else {
+            deltaPill.className = "cal-delta-pill flat";
+            deltaPill.textContent = "0.00 stable";
+          }
+        }
+      }
+
+      const heroStatus = $("cal-hero-status");
+      if (heroStatus) {
+        if (readiness.total >= 98) {
+          heroStatus.textContent = `🎉 Bravo ! Ton indice ${lvl} atteint ${readiness.total.toFixed(2)}/100 : tu es prêt à passer au niveau ${readiness.nextLevel} !`;
+        } else if (lastClosed) {
+          heroStatus.textContent = `Dernière clôture le ${lastClosed.date} : ${lastClosed.score.toFixed(2)}/100 · Indice en direct : ${readiness.total.toFixed(2)}/100 (100 = prêt pour ${readiness.nextLevel}).`;
+        } else {
+          heroStatus.textContent = `Termine ton plan guidé du jour pour graver ta note officielle et ton temps sur le calendrier (100 = prêt pour ${readiness.nextLevel}).`;
+        }
+      }
+
+      if ($("cal-last-time-pill")) {
+        $("cal-last-time-pill").textContent = lastClosed && lastClosed.elapsedSec
+          ? `⏱️ Dernier plan : ${formatChrono(lastClosed.elapsedSec)}`
+          : "⏱️ Dernier plan : --";
+      }
+
+      // Mois affiché
+      const yr = calendarRuntime.year;
+      const mo = calendarRuntime.month;
+      const monthTitle = new Date(yr, mo, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+      if ($("cal-month-title")) $("cal-month-title").textContent = monthTitle;
+
+      const monthPrefix = `${yr}-${String(mo + 1).padStart(2, "0")}`;
+      const monthEntries = timelineList.filter(e => e.date.startsWith(monthPrefix));
+      const upDays = monthEntries.filter(e => e.delta !== null && e.delta > 0).length;
+      const downDays = monthEntries.filter(e => e.delta !== null && e.delta < 0).length;
+      const netMonthDelta = monthEntries.reduce((s, e) => s + (e.delta !== null ? e.delta : 0), 0);
+      const totalMonthSec = monthEntries.reduce((s, e) => s + (Number(e.elapsedSec) || 0), 0);
+      const avgSec = monthEntries.length ? Math.round(totalMonthSec / monthEntries.length) : 0;
+      const bestMonth = monthEntries.length ? Math.max(...monthEntries.map(e => e.score)) : (lastClosed ? lastClosed.score : readiness.total);
+
+      const netEl = $("cal-kpi-net");
+      if (netEl) {
+        netEl.textContent = `${netMonthDelta >= 0 ? "+" : ""}${netMonthDelta.toFixed(2)} pts`;
+        netEl.style.color = netMonthDelta > 0 ? "#059669" : netMonthDelta < 0 ? "#DC2626" : "var(--text)";
+      }
+      if ($("cal-kpi-days")) $("cal-kpi-days").textContent = `${monthEntries.length} jour${monthEntries.length > 1 ? "s" : ""}`;
+      if ($("cal-kpi-hl")) $("cal-kpi-hl").textContent = `🟢 ${upDays} hausse · 🔴 ${downDays} baisse`;
+      if ($("cal-kpi-time")) $("cal-kpi-time").textContent = formatShortDuration(totalMonthSec) || "0s";
+      if ($("cal-kpi-avgtime")) $("cal-kpi-avgtime").textContent = monthEntries.length ? `Moy. ${formatShortDuration(avgSec)} / plan` : "Moy. -- / plan";
+      if ($("cal-kpi-best")) $("cal-kpi-best").textContent = `${Number(bestMonth || 0).toFixed(2)} / 100`;
+
+      // Grille du calendrier (Lundi -> Dimanche)
+      const firstDay = new Date(yr, mo, 1);
+      const leadEmpty = (firstDay.getDay() + 6) % 7;
+      const daysInMonth = new Date(yr, mo + 1, 0).getDate();
+      const todayKey = todayISO();
+      const grid = $("cal-grid");
+      grid.innerHTML = "";
+
+      for (let i = 0; i < leadEmpty; i++) {
+        const blank = document.createElement("div");
+        blank.className = "cal-cell empty";
+        grid.appendChild(blank);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dt = `${yr}-${String(mo + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const entry = timelineMap[dt] || null;
+        const h = state.history?.[dt] || null;
+        const cell = document.createElement("button");
+        cell.type = "button";
+        cell.dataset.calDate = dt;
+
+        let cls = "cal-cell";
+        if (dt === todayKey) cls += " is-today";
+        if (dt === calendarRuntime.selectedDate) cls += " selected";
+
+        if (entry) {
+          if (entry.delta === null || entry.delta === 0) cls += " base";
+          else if (entry.delta >= 3) cls += " gain-strong";
+          else if (entry.delta > 0) cls += " gain";
+          else if (entry.delta <= -3) cls += " loss-strong";
+          else cls += " loss";
+
+          const dStr = entry.delta === null
+            ? "Base"
+            : `${entry.delta > 0 ? "+" : ""}${entry.delta.toFixed(2)}`;
+          const sStr = entry.score >= 99.995 ? "100" : entry.score.toFixed(2);
+          cell.className = cls;
+          cell.innerHTML = `
+            <div class="cal-cell-top"><span>${day}</span><span class="cal-cell-lvl">${esc(entry.level)}</span></div>
+            <div class="cal-cell-score">${sStr}</div>
+            <div class="cal-cell-delta">${dStr}</div>
+            <div class="cal-cell-time">⏱${esc(formatShortDuration(entry.elapsedSec))}</div>
+          `;
+        } else if (h && ((h.speakDone || 0) + (h.listenDone || 0) + (h.drillDone || 0) + (h.srsDone || 0) > 0)) {
+          cls += " partial";
+          cell.className = cls;
+          cell.innerHTML = `
+            <div class="cal-cell-top"><span>${day}</span></div>
+            <div class="cal-cell-score" style="font-size:10px;color:#B45309;">⏳</div>
+            <div class="cal-cell-time">${h.xpEarned || 0}xp</div>
+          `;
+        } else {
+          cell.className = cls;
+          cell.innerHTML = `<div class="cal-cell-top"><span>${day}</span></div>`;
+        }
+        grid.appendChild(cell);
+      }
+
+      renderCalendarDayDetail(calendarRuntime.selectedDate, lvl, timelineMap);
+      renderCalendarEquitySvg(timelineList.slice(-28));
+
+      // Décomposition des 5 piliers
+      const pWrap = $("cal-pillars-list");
+      if (pWrap) {
+        pWrap.innerHTML = readiness.pillarsDetail.map(p => `
+          <div class="pillar-row">
+            <div class="pillar-row-top">
+              <span>${esc(p.label)}</span>
+              <span><strong>${p.pts.toFixed(2)}</strong> / ${p.max} pts (${p.pct.toFixed(1)}%)</span>
+            </div>
+            <div class="mission-bar" style="max-width:none;margin-top:5px;">
+              <div class="mission-bar-fill" style="width:${Math.min(100, p.pct).toFixed(1)}%"></div>
+            </div>
+            <div class="pillar-row-sub">${esc(p.detail)}</div>
+          </div>
+        `).join("");
+      }
+    }
+
     // ==================== SYNCHRO CLOUD GITHUB PRIVÉ (BASTIEN & MATHYS) ====================
     const CLOUD_SYNC_OWNER = "bastienjean2604-crypto";
     const CLOUD_SYNC_REPO = "english-coach-progress";
@@ -7190,6 +8425,8 @@ Retourne STRICTEMENT ce JSON :
         feedSeenByLevel: state.feedSeenByLevel,
         daily: state.daily,
         history: pruneHistory(state.history),
+        planLog: (state.planLog || []).slice(0, 120),
+        levelPerf: state.levelPerf,
         kholleLog: (state.kholleLog || []).slice(0, 50),
         essayLog: (state.essayLog || []).slice(0, 50),
         completed: state.completed,
@@ -7297,19 +8534,66 @@ Retourne STRICTEMENT ce JSON :
         Object.keys(remote.history).forEach(dt => {
           const rh = remote.history[dt] || {};
           const lh = state.history[dt] || {};
-          const merged = { ...lh };
+          const merged = { ...rh, ...lh };
           let diff = false;
-          ["drillDone","missedDone","srsDone","speakDone","listenDone","longListenDone","essayDone","prepaDone","xpEarned"].forEach(k => {
+          ["drillDone","missedDone","srsDone","speakDone","listenDone","longListenDone","essayDone","prepaDone","xpEarned","planCount"].forEach(k => {
             const mv = Math.max(Number(lh[k]) || 0, Number(rh[k]) || 0);
             if (mv !== (Number(lh[k]) || 0)) diff = true;
             merged[k] = mv;
           });
+          if (rh.planCompleted && !lh.planCompleted) {
+            merged.planCompleted = true;
+            merged.planLevel = rh.planLevel;
+            merged.planDurationTarget = rh.planDurationTarget;
+            merged.planElapsedSec = rh.planElapsedSec;
+            merged.readinessScore = rh.readinessScore;
+            merged.readinessDelta = rh.readinessDelta;
+            merged.pillarScores = rh.pillarScores;
+            diff = true;
+          }
+          if (rh.readinessByLevel && typeof rh.readinessByLevel === "object") {
+            merged.readinessByLevel = { ...(rh.readinessByLevel || {}), ...(lh.readinessByLevel || {}) };
+            if (!lh.readinessByLevel) diff = true;
+          }
           if (diff || !state.history[dt]) {
             state.history[dt] = merged;
             changed = true;
           }
         });
         state.history = pruneHistory(state.history);
+      }
+
+      if (Array.isArray(remote.planLog)) {
+        const pMap = new Map((state.planLog || []).map(x => [x.id || `${x.date}-${x.level}`, x]));
+        remote.planLog.forEach(x => {
+          const k = x.id || `${x.date}-${x.level}`;
+          if (!pMap.has(k)) { pMap.set(k, x); changed = true; }
+        });
+        state.planLog = Array.from(pMap.values()).sort((a, b) => (b.createdAt || b.date || "").localeCompare(a.createdAt || a.date || "")).slice(0, 120);
+      }
+
+      if (remote.levelPerf && typeof remote.levelPerf === "object") {
+        if (!state.levelPerf || typeof state.levelPerf !== "object") state.levelPerf = createEmptyLevelPerf();
+        ["A2", "B1", "B2"].forEach(lvl => {
+          const rp = remote.levelPerf[lvl];
+          if (!rp || typeof rp !== "object") return;
+          if (!state.levelPerf[lvl]) state.levelPerf[lvl] = { speakRecent: [], listenRecent: [], drillRecent: [], seeded: true };
+          const lp = state.levelPerf[lvl];
+          [["speakRecent", 30], ["listenRecent", 20], ["drillRecent", 40]].forEach(([field, cap]) => {
+            if (!Array.isArray(rp[field]) || !rp[field].length) return;
+            const seen = new Set((lp[field] || []).map(e => `${e.id}|${e.at}`));
+            rp[field].forEach(e => {
+              const sig = `${e.id}|${e.at}`;
+              if (!seen.has(sig)) {
+                lp[field].push(e);
+                seen.add(sig);
+                changed = true;
+              }
+            });
+            lp[field].sort((a, b) => String(b.at || "").localeCompare(String(a.at || "")));
+            lp[field] = lp[field].slice(0, cap);
+          });
+        });
       }
 
       if (remote.daily && remote.daily.date === todayISO()) {
@@ -7478,6 +8762,7 @@ Retourne STRICTEMENT ce JSON :
         saveState(true);
         updateHeader();
         renderErrorNotebook();
+        renderCalendarTab();
         if (state.tab === "bank") renderBank();
         updateSyncUIState();
         if (!silent) showToast(`☁️ Espace ${PROFILES[pid].name} synchronisé !`);
@@ -7665,10 +8950,14 @@ ${errs}`;
 
     function switchProfile(pid) {
       if (!PROFILES[pid]) return;
+      if (state.guided && state.guided.active && !state.guided.paused) {
+        pauseGuidedSession(true, false);
+      }
       saveState();
       stopSpeech();
       if (guidedTimerInterval) { clearInterval(guidedTimerInterval); guidedTimerInterval = null; }
       loadProfileState(pid);
+      calendarRuntime.viewLevel = state.level;
       if (typeof resetFeedDeck === "function") resetFeedDeck(false);
       updateGuidedUI();
       currentSrsCard = null;
@@ -7682,6 +8971,7 @@ ${errs}`;
       loadPrepaItem(pickNextPrepa(null));
       renderDailyPlan();
       renderErrorNotebook();
+      renderCalendarTab();
       if (state.tab === "bank") renderBank();
       $("profile-modal").classList.add("hidden");
       syncBodyModalLock();
@@ -8046,14 +9336,15 @@ ${errs}`;
       stopSpeech();
       state.tab = tab;
       document.body.classList.toggle("feed-tab-active", tab === "feed");
-      ["plan", "feed", "speak", "listen", "prepa", "bank"].forEach(t => {
+      ["plan", "feed", "speak", "listen", "prepa", "calendar", "bank"].forEach(t => {
         const el = $(`tab-${t}`);
         if (el) el.classList.toggle("active", t === tab);
       });
       document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      $("global-filters-bar").classList.toggle("hidden", tab === "prepa" || tab === "bank" || tab === "plan" || tab === "feed");
+      $("global-filters-bar").classList.toggle("hidden", tab === "prepa" || tab === "bank" || tab === "plan" || tab === "feed" || tab === "calendar");
       if (tab === "plan") switchPlanSubtab(state.subtab || "daily");
       if (tab === "feed") { window.scrollTo(0, 0); initFeedTab(); }
+      if (tab === "calendar") renderCalendarTab();
       if (tab === "bank") renderBank();
       if (tab === "prepa") {
         if (!state.prepaSession) loadPrepaItem(pickNextPrepa(null));
@@ -8063,6 +9354,7 @@ ${errs}`;
     function setLevel(lvl) {
       stopSpeech();
       state.level = lvl;
+      calendarRuntime.viewLevel = lvl;
       saveState();
       document.querySelectorAll(".lvl-btn").forEach(b => b.classList.toggle("active", b.dataset.level === lvl));
       updateHeader();
@@ -8072,6 +9364,7 @@ ${errs}`;
       if (state.subtab === "srs") renderSrsCard(true);
       if (state.subtab === "drill") renderDrillQuestion(true);
       if (typeof resetFeedDeck === "function") resetFeedDeck(state.tab === "feed");
+      if (state.tab === "calendar") renderCalendarTab();
       if (state.tab === "bank") renderBank();
     }
 
@@ -8104,15 +9397,18 @@ ${errs}`;
       }
 
       document.querySelectorAll(".lvl-btn").forEach(b => b.classList.toggle("active", b.dataset.level === state.level));
+      calendarRuntime.viewLevel = state.level;
       updateHeader();
       updateAccentButtons();
       updateVoiceUIState();
+      updateGuidedUI();
 
       loadSpeakItem(pickNextItem("speak", null));
       loadListenItem(pickNextItem("listen", null));
       loadPrepaItem(pickNextPrepa(null));
       renderDailyPlan();
       renderErrorNotebook();
+      renderCalendarTab();
       switchTab("plan");
       if (state.syncToken) pullCloudProgress(true);
 
@@ -8128,9 +9424,19 @@ ${errs}`;
       $("btn-select-bastien").addEventListener("click", () => switchProfile("bastien"));
       $("btn-select-mathys").addEventListener("click", () => switchProfile("mathys"));
 
-      // Sous-onglets Plan / SRS / Drill / Carnet d'erreurs
+      // Sous-onglets Plan / SRS / Drill / Carnet d'erreurs (pause auto du chrono si on sort de l'exercice actif du plan)
       document.querySelectorAll(".subtab-btn").forEach(btn => {
-        btn.addEventListener("click", () => switchPlanSubtab(btn.dataset.subtab));
+        btn.addEventListener("click", () => {
+          const nextSub = btn.dataset.subtab;
+          if (state.guided && state.guided.active && !state.guided.paused) {
+            const blocks = buildGuidedBlocks(state.guided.duration, state.guided.progress);
+            const cur = blocks[state.guided.idx];
+            if (cur && cur.id !== nextSub) {
+              pauseGuidedSession(false, false);
+            }
+          }
+          switchPlanSubtab(nextSub);
+        });
       });
 
       // SRS Flashcards
@@ -8240,10 +9546,53 @@ ${errs}`;
           renderDailyPlan();
         });
       });
-      $("btn-start-guided").addEventListener("click", startGuidedSession);
+      $("btn-start-guided").addEventListener("click", () => startGuidedSession(false));
+      $("btn-reset-guided").addEventListener("click", resetGuidedSession);
+      $("btn-guided-resume").addEventListener("click", () => resumeGuidedSession(true));
       $("btn-guided-next-block").addEventListener("click", advanceGuidedBlock);
       $("btn-guided-skip").addEventListener("click", advanceGuidedBlock);
-      $("btn-guided-stop").addEventListener("click", () => stopGuidedSession(false));
+      $("btn-guided-stop").addEventListener("click", () => pauseGuidedSession(false, true));
+
+      // Pause automatique du chrono quand l'utilisateur quitte l'onglet ou ferme l'application
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden && state.guided && state.guided.active && !state.guided.paused) {
+          pauseGuidedSession(true, false);
+        }
+      });
+      window.addEventListener("pagehide", () => {
+        if (state.guided && state.guided.active && !state.guided.paused) {
+          pauseGuidedSession(true, false);
+        }
+      });
+      window.addEventListener("beforeunload", () => {
+        if (state.guided && state.guided.active && !state.guided.paused) {
+          pauseGuidedSession(true, false);
+        }
+      });
+
+      // Onglet Calendrier Trader & Progression /100
+      $("btn-cal-prev").addEventListener("click", () => {
+        calendarRuntime.month -= 1;
+        if (calendarRuntime.month < 0) { calendarRuntime.month = 11; calendarRuntime.year -= 1; }
+        renderCalendarTab();
+      });
+      $("btn-cal-next").addEventListener("click", () => {
+        calendarRuntime.month += 1;
+        if (calendarRuntime.month > 11) { calendarRuntime.month = 0; calendarRuntime.year += 1; }
+        renderCalendarTab();
+      });
+      document.querySelectorAll(".cal-lvl-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          calendarRuntime.viewLevel = btn.dataset.calLevel;
+          renderCalendarTab();
+        });
+      });
+      $("cal-grid").addEventListener("click", e => {
+        const cell = e.target.closest("[data-cal-date]");
+        if (!cell) return;
+        calendarRuntime.selectedDate = cell.dataset.calDate;
+        renderCalendarTab();
+      });
 
       // Essai B2
       $("essay-textarea").addEventListener("input", updateEssayWordCount);
@@ -8352,7 +9701,27 @@ ${errs}`;
       });
 
       document.querySelectorAll(".nav-btn").forEach(btn => {
-        btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+        btn.addEventListener("click", () => {
+          const nextTab = btn.dataset.tab;
+          const clickingPlanHome = (nextTab === "plan" && state.tab === "plan" && state.subtab !== "daily");
+          if (state.guided && state.guided.active && !state.guided.paused) {
+            const blocks = buildGuidedBlocks(state.guided.duration, state.guided.progress);
+            const cur = blocks[state.guided.idx];
+            if (cur) {
+              const exp = getGuidedExpectedTab(cur.id);
+              const allowed = exp.split("|").includes(nextTab);
+              const targetSub = nextTab === "plan" ? (clickingPlanHome ? "daily" : (state.subtab || "daily")) : "";
+              const planSubMismatch = nextTab === "plan" && targetSub !== cur.id;
+              if (!allowed || planSubMismatch || clickingPlanHome) {
+                pauseGuidedSession(false, false);
+              }
+            }
+          }
+          if (clickingPlanHome) {
+            state.subtab = "daily";
+          }
+          switchTab(nextTab);
+        });
       });
 
       $("btn-speak-hint").addEventListener("click", () => $("speak-hint-box").classList.toggle("hidden"));
