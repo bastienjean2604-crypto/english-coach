@@ -19811,7 +19811,7 @@ window.EC_DRILL_BANK = [
     "level": "A2",
     "cat": "Temps & Conjugaison",
     "q": "Look! It ___ heavily right now, take an umbrella.",
-    "fr": "Regarde ! Il pleut fort en ce moment, prends un parapluie.",
+    "fr": "Regarde ! Il est en train de pleuvoir fort en ce moment, prends un parapluie.",
     "opts": [
       "rain",
       "rained",
@@ -19826,7 +19826,7 @@ window.EC_DRILL_BANK = [
     "level": "A2",
     "cat": "Temps & Conjugaison",
     "q": "Be quiet please, I ___ to finish this paragraph.",
-    "fr": "Silence s'il te plaît, j'essaie de finir ce paragraphe.",
+    "fr": "Silence s'il te plaît, je suis en train d'essayer de finir ce paragraphe.",
     "opts": [
       "tries",
       "tried",
@@ -19841,7 +19841,7 @@ window.EC_DRILL_BANK = [
     "level": "A2",
     "cat": "Temps & Conjugaison",
     "q": "Who ___ on the front door at this hour?",
-    "fr": "Qui frappe à la porte d'entrée à cette heure-ci ?",
+    "fr": "Qui est en train de frapper à la porte d'entrée à cette heure-ci ?",
     "opts": [
       "knocked",
       "is knocking",
@@ -19856,7 +19856,7 @@ window.EC_DRILL_BANK = [
     "level": "A2",
     "cat": "Temps & Conjugaison",
     "q": "We ___ for the bus right now because my car broke down.",
-    "fr": "Nous attendons le bus en ce moment car ma voiture est en panne.",
+    "fr": "Nous sommes en train d'attendre le bus en ce moment car ma voiture est en panne.",
     "opts": [
       "waits",
       "waiting",
@@ -19871,7 +19871,7 @@ window.EC_DRILL_BANK = [
     "level": "A2",
     "cat": "Temps & Conjugaison",
     "q": "Listen! Someone ___ the piano upstairs.",
-    "fr": "Écoute ! Quelqu'un joue du piano à l'étage.",
+    "fr": "Écoute ! Quelqu'un est en train de jouer du piano à l'étage.",
     "opts": [
       "playing",
       "play",
@@ -20365,7 +20365,7 @@ window.EC_DRILL_BANK = [
     "id": "d-a2-58",
     "level": "A2",
     "cat": "Temps & Conjugaison",
-    "q": "I ___ all day waiting for the parcel.",
+    "q": "I ___ all day for the parcel.",
     "fr": "J'ai attendu toute la journée que le colis arrive.",
     "opts": [
       "am waiting",
@@ -20561,7 +20561,7 @@ window.EC_DRILL_BANK = [
     "level": "A2",
     "cat": "Temps & Conjugaison",
     "q": "Don't worry, I ___ you carry those heavy bags.",
-    "fr": "Ne t'inquiète pas, je vais t'aider à porter ces sacs lourds.",
+    "fr": "Ne t'inquiète pas, je t'aiderai à porter ces sacs lourds (décision spontanée).",
     "opts": [
       "help",
       "will help",
@@ -20576,7 +20576,7 @@ window.EC_DRILL_BANK = [
     "level": "A2",
     "cat": "Temps & Conjugaison",
     "q": "We ___ to Madrid next Friday; our tickets are already booked.",
-    "fr": "Nous partons à Madrid vendredi prochain ; nos billets sont déjà réservés.",
+    "fr": "Nous prenons l'avion pour Madrid vendredi prochain ; nos billets sont déjà réservés.",
     "opts": [
       "flew",
       "fly",
@@ -20666,7 +20666,7 @@ window.EC_DRILL_BANK = [
     "level": "A2",
     "cat": "Temps & Conjugaison",
     "q": "If you don't practice daily, your vocabulary ___ quickly.",
-    "fr": "Si tu ne pratiques pas chaque jour, ton vocabulaire va vite régresser.",
+    "fr": "Si tu ne pratiques pas chaque jour, ton vocabulaire régressera vite.",
     "opts": [
       "drop",
       "drops",
@@ -20950,8 +20950,8 @@ window.EC_DRILL_BANK = [
     "id": "d-a2-97",
     "level": "A2",
     "cat": "Modaux & Obligations",
-    "q": "You ___ better check your spelling before handing in the copy.",
-    "fr": "Tu ferais mieux de vérifier ton orthographe avant de rendre la copie.",
+    "q": "You ___ better check your spelling before handing in your paper.",
+    "fr": "Tu ferais mieux de vérifier ton orthographe avant de rendre ta copie.",
     "opts": [
       "would",
       "did",
@@ -21370,7 +21370,7 @@ window.EC_DRILL_BANK = [
     "id": "d-a2-125",
     "level": "A2",
     "cat": "Généralités & Articles",
-    "q": "Turn left after the bridge; you will see ___ big hotel.",
+    "q": "Turn left after the bridge; you will see ___.",
     "fr": "Tourne à gauche après le pont ; tu verras un grand hôtel.",
     "opts": [
       "an big hotel",
@@ -21685,8 +21685,8 @@ window.EC_DRILL_BANK = [
     "id": "d-a2-146",
     "level": "A2",
     "cat": "Pronoms & Déterminants",
-    "q": "Would you like ___ cup of tea before studying?",
-    "fr": "Voudrais-tu une tasse de thé avant d'étudier ?",
+    "q": "Would you like ___ tea before studying?",
+    "fr": "Voudrais-tu du thé avant d'étudier ?",
     "opts": [
       "an",
       "any",
@@ -21694,7 +21694,7 @@ window.EC_DRILL_BANK = [
       "much"
     ],
     "ans": 2,
-    "rule": "Dans une offre polie ('Would you like...?'), on utilise 'some' (ou 'a')."
+    "rule": "Dans une offre polie ('Would you like...?'), on utilise 'some' devant un indénombrable."
   },
   {
     "id": "d-a2-147",
@@ -21866,7 +21866,7 @@ window.EC_DRILL_BANK = [
     "level": "A2",
     "cat": "Syntaxe verbale",
     "q": "She went upstairs ___ a quiet place to study.",
-    "fr": "Elle est monté à l'étage pour trouver un endroit calme pour réviser.",
+    "fr": "Elle est montée à l'étage pour trouver un endroit calme pour réviser.",
     "opts": [
       "for find",
       "to find",
@@ -22090,16 +22090,16 @@ window.EC_DRILL_BANK = [
     "id": "d-a2-173",
     "level": "A2",
     "cat": "Prépositions",
-    "q": "The meeting starts ___ nine o'clock ___ Monday morning.",
+    "q": "The meeting starts ___ nine o'clock on Monday morning.",
     "fr": "La réunion commence à neuf heures lundi matin.",
     "opts": [
-      "on / at",
-      "at / on",
-      "in / on",
-      "at / in"
+      "to",
+      "at",
+      "on",
+      "in"
     ],
     "ans": 1,
-    "rule": "'at' + heure ('at 9:00'), 'on' + jour précis ('on Monday morning')."
+    "rule": "'at' + heure précise ('at nine o'clock'), 'on' + jour ('on Monday morning')."
   },
   {
     "id": "d-a2-174",
@@ -22976,7 +22976,7 @@ window.EC_DRILL_BANK = [
     "level": "B1",
     "cat": "Present Perfect vs Past",
     "q": "Everything ___ fine until the algorithm began amplifying false claims.",
-    "fr": "Tout allait bien jusqu'à ce que l'algorithme se mette à amplifier de fausses informations.",
+    "fr": "Tout s'était bien passé jusqu'à ce que l'algorithme se mette à amplifier de fausses informations.",
     "opts": [
       "went",
       "had gone",
@@ -22984,7 +22984,7 @@ window.EC_DRILL_BANK = [
       "is going"
     ],
     "ans": 1,
-    "rule": "Situation antérieure rompue par 'until... began' -> Past Perfect ('had gone') ou contexte antérieur."
+    "rule": "Situation antérieure rompue par 'until... began' -> Past Perfect ('had gone')."
   },
   {
     "id": "d-b1-33",
@@ -23185,7 +23185,7 @@ window.EC_DRILL_BANK = [
     "id": "d-b1-46",
     "level": "B1",
     "cat": "Voix Passive",
-    "q": "In his copy, the solution ___ in the third paragraph.",
+    "q": "In his paper, the solution ___ in the third paragraph.",
     "fr": "Dans sa copie, la solution sera abordée dans le troisième paragraphe.",
     "opts": [
       "will addressing",
@@ -23194,7 +23194,7 @@ window.EC_DRILL_BANK = [
       "is address"
     ],
     "ans": 2,
-    "rule": "Une solution est abordée par l'auteur -> passif futur : 'will be addressed' (correction exacte de ta copie PC* !)."
+    "rule": "Une solution est abordée par l'auteur -> passif futur : 'will be addressed' (attention : 'copie d'examen' = 'paper', jamais 'copy' !)."
   },
   {
     "id": "d-b1-47",
@@ -24325,7 +24325,7 @@ window.EC_DRILL_BANK = [
     "id": "d-b1-122",
     "level": "B1",
     "cat": "Gérondif & Infinitif",
-    "q": "Before ___ your copy, spend three minutes checking subject-verb agreement.",
+    "q": "Before ___ your paper, spend three minutes checking subject-verb agreement.",
     "fr": "Avant de rendre ta copie, passe trois minutes à vérifier l'accord sujet-verbe.",
     "opts": [
       "handing in",
@@ -24401,7 +24401,7 @@ window.EC_DRILL_BANK = [
     "level": "B1",
     "cat": "Faux-amis FR → EN",
     "q": "Although the reform started slowly, it ___ reduced inequality.",
-    "fr": "Bien que la réforme ait commencé lentement, elle a fini par / au bout du compte réduit les inégalités.",
+    "fr": "Bien que la réforme ait commencé lentement, elle a fini par réduire les inégalités (au bout du compte).",
     "opts": [
       "actually",
       "currently",
@@ -24461,7 +24461,7 @@ window.EC_DRILL_BANK = [
     "level": "B1",
     "cat": "Faux-amis FR → EN",
     "q": "Nearly three hundred students ___ the guest lecture on climate policy.",
-    "fr": "Près de trois cents étudiants ont assisté à la conférence invitée sur le climat.",
+    "fr": "Près de trois cents étudiants ont assisté à la conférence sur la politique climatique.",
     "opts": [
       "attending",
       "assisted to",
@@ -24746,7 +24746,7 @@ window.EC_DRILL_BANK = [
     "level": "B1",
     "cat": "Faux-amis FR → EN",
     "q": "Good luck with the oral exam! You definitely have a great ___ of succeeding.",
-    "fr": "Bonne chance pour l'oral ! Tu as vraiment une belle occasion / chance de réussir.",
+    "fr": "Bonne chance pour l'oral ! Tu as vraiment de grandes chances de réussir.",
     "opts": [
       "hazard",
       "chance",
@@ -25225,7 +25225,7 @@ window.EC_DRILL_BANK = [
     "id": "d-b2-2",
     "level": "B2",
     "cat": "Inversions CPGE",
-    "q": "Not only ___ misinformation faster, but it also amplifies political polarization.",
+    "q": "Not only ___ misinformation faster, but they also amplify political polarization.",
     "fr": "Non seulement les algorithmes propagent la désinformation plus vite, mais ils amplifient aussi la polarisation.",
     "opts": [
       "are algorithms spread",
@@ -25315,7 +25315,7 @@ window.EC_DRILL_BANK = [
     "id": "d-b2-8",
     "level": "B2",
     "cat": "Inversions CPGE",
-    "q": "At no time ___ the ministry acknowledge any breach of citizen privacy.",
+    "q": "At no time ___ acknowledge any breach of citizen privacy.",
     "fr": "À aucun moment le ministère n'a reconnu d'atteinte à la vie privée des citoyens.",
     "opts": [
       "the ministry did",
@@ -25331,7 +25331,7 @@ window.EC_DRILL_BANK = [
     "level": "B2",
     "cat": "Inversions CPGE",
     "q": "Never before ___ technological disruption reshaped labor markets at such speed.",
-    "fr": "Jamais auparavant une rupture technologique n'avait remodelé le marché du travail à une telle vitesse.",
+    "fr": "Jamais auparavant une rupture technologique n'a remodelé le marché du travail à une telle vitesse.",
     "opts": [
       "was",
       "has",
@@ -25421,7 +25421,7 @@ window.EC_DRILL_BANK = [
     "level": "B2",
     "cat": "Inversions CPGE",
     "q": "Only by enforcing algorithmic transparency ___ restore long-term public trust.",
-    "fr": "Ce n'est qu'en imposant la transparence algorithmique que les plateformes pourront restaurer la confiance.",
+    "fr": "Ce n'est qu'en imposant la transparence algorithmique que les plateformes peuvent restaurer la confiance.",
     "opts": [
       "do platforms can",
       "can platforms",
@@ -25556,7 +25556,7 @@ window.EC_DRILL_BANK = [
     "level": "B2",
     "cat": "Inversions CPGE",
     "q": "Never ___ so much capital been concentrated in just five tech monopolies.",
-    "fr": "Jamais autant de capital n'avait été concentré entre les mains de seulement cinq monopoles tech.",
+    "fr": "Jamais autant de capital n'a été concentré entre les mains de seulement cinq monopoles tech.",
     "opts": [
       "has",
       "have",
@@ -25796,7 +25796,7 @@ window.EC_DRILL_BANK = [
     "level": "B2",
     "cat": "Conditionnels Avancés",
     "q": "Should the prime minister fail to secure a majority, fresh elections ___ inevitably follow.",
-    "fr": "Si le Premier ministre ne parvenait pas à obtenir une majorité, de nouvelles élections suivraient inévitablement.",
+    "fr": "Si le Premier ministre ne parvient pas à obtenir une majorité, de nouvelles élections suivront inévitablement.",
     "opts": [
       "will",
       "did",
@@ -26095,7 +26095,7 @@ window.EC_DRILL_BANK = [
     "id": "d-b2-60",
     "level": "B2",
     "cat": "Subjonctif & Prétérit Modal",
-    "q": "Wait—the judge urged that lawmakers ___ haste before voting on the AI tax.",
+    "q": "The judge urged that lawmakers ___ haste before voting on the AI tax.",
     "fr": "Le juge a exhorté les législateurs à ne pas agir avec précipitation avant de voter la taxe IA.",
     "opts": [
       "not act in",
@@ -26231,7 +26231,7 @@ window.EC_DRILL_BANK = [
     "level": "B2",
     "cat": "Modaux Avancés",
     "q": "___ the summit fail to yield binding targets, island nations face rising sea levels.",
-    "fr": "Si le sommet venait à ne pas aboutir à des objectifs contraignants, les nations insulaires seraient menacées.",
+    "fr": "Si le sommet n'aboutit pas à des objectifs contraignants, les nations insulaires font face à la montée des eaux.",
     "opts": [
       "Would",
       "May",
@@ -26426,7 +26426,7 @@ window.EC_DRILL_BANK = [
     "level": "B2",
     "cat": "Concession & Emphase",
     "q": "Smart as the chatbot appears, it ___ still cannot grasp genuine human irony.",
-    "fr": "Aussi intelligent que paraisse le chatbot, il ne sait toujours pas saisir la véritable ironie humaine.",
+    "fr": "Aussi intelligent que paraisse le chatbot, il ne sait néanmoins toujours pas saisir la véritable ironie humaine.",
     "opts": [
       "so",
       "does",
