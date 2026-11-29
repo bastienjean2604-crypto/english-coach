@@ -3002,13 +3002,21 @@
             <div>
               <label for="select-jenny-voice" class="prompt-label" style="color:var(--text);">Voix sélectionnée (selon accent actif)</label>
               <select id="select-jenny-voice" class="select-input" style="width:100%;">
-                <optgroup label="🚀 Ultra-Rapide (&lt; 1s même sur 5 phrases) — Deepgram Aura-2 (200 $ gratuit)">
-                  <option value="dg:aura-2-draco-en">🇬🇧 Draco Aura-2 (Homme, British chaleureux &lt;1s) ⭐</option>
-                  <option value="dg:aura-2-pandora-en">🇬🇧 Pandora Aura-2 (Femme, British fluide &lt;1s) ⭐</option>
-                  <option value="dg:aura-2-thalia-en">🇺🇸 Thalia Aura-2 (Femme, US claire &lt;1s) ⭐</option>
-                  <option value="dg:aura-2-apollo-en">🇺🇸 Apollo Aura-2 (Homme, US naturel &lt;1s) ⭐</option>
-                  <option value="dg:aura-2-athena-en">🇺🇸 Athena Aura-2 (Femme, US posée &lt;1s)</option>
-                  <option value="dg:aura-2-odysseus-en">🇺🇸 Odysseus Aura-2 (Homme, narrateur &lt;1s)</option>
+                <optgroup label="⚡ Ultra-Rapide (1–2s tout le monologue) — Deepgram Aura-1 (200 $ gratuit)">
+                  <option value="dg:aura-helios-en">🇬🇧 Helios Aura-1 (Homme, British rapide ~2s) ⭐</option>
+                  <option value="dg:aura-athena-en">🇬🇧 Athena Aura-1 (Femme, fluide ~1.6s) ⭐</option>
+                  <option value="dg:aura-luna-en">🇺🇸 Luna Aura-1 (Femme, US naturelle ~1.3s) ⭐</option>
+                  <option value="dg:aura-orion-en">🇺🇸 Orion Aura-1 (Homme, US fluide ~1.4s) ⭐</option>
+                  <option value="dg:aura-asteria-en">🇺🇸 Asteria Aura-1 (Femme, US vive ~1.6s)</option>
+                  <option value="dg:aura-arcas-en">🇺🇸 Arcas Aura-1 (Homme, US posé ~2.3s)</option>
+                </optgroup>
+                <optgroup label="🎙️ Studio continu (flux phrase par phrase) — Deepgram Aura-2">
+                  <option value="dg:aura-2-draco-en">🇬🇧 Draco Aura-2 (Homme, British chaleureux)</option>
+                  <option value="dg:aura-2-pandora-en">🇬🇧 Pandora Aura-2 (Femme, British fluide)</option>
+                  <option value="dg:aura-2-thalia-en">🇺🇸 Thalia Aura-2 (Femme, US claire)</option>
+                  <option value="dg:aura-2-apollo-en">🇺🇸 Apollo Aura-2 (Homme, US naturel)</option>
+                  <option value="dg:aura-2-athena-en">🇺🇸 Athena Aura-2 (Femme, US posée)</option>
+                  <option value="dg:aura-2-odysseus-en">🇺🇸 Odysseus Aura-2 (Homme, narrateur)</option>
                 </optgroup>
                 <optgroup label="💎 Ultra-Naturel (&lt; 1s) — ElevenLabs Flash v2.5 (Pool multi-clés)">
                   <option value="el:JBFqnCBsd6RMkjVDRZzb">🇬🇧 George ElevenLabs (Homme, British BBC)</option>
@@ -3071,7 +3079,7 @@
                   <strong>Bon plan 200 $ gratuit sans CB :</strong> crée un compte sur <a href="https://console.deepgram.com/signup" target="_blank" rel="noopener" style="color:var(--primary);font-weight:700;">console.deepgram.com</a> → ~6,6 millions de caractères offerts (~10 000 monologues longs par clé !). Colle 1 ou plusieurs clés (<strong>1 par ligne</strong>) pour bascule automatique.
                 </p>
                 <div>
-                  <label for="input-deepgram-keys" class="prompt-label" style="font-size:11px;color:var(--text);">Clés Deepgram Aura-2 (1 par ligne, &lt; 0,7s) :</label>
+                  <label for="input-deepgram-keys" class="prompt-label" style="font-size:11px;color:var(--text);">Clés Deepgram Aura (1 par ligne, ~1–2s tout le monologue) :</label>
                   <textarea id="input-deepgram-keys" class="textarea-input" rows="2" style="min-height:52px;font-size:12px;font-family:monospace;" placeholder="Colle une ou plusieurs clés Deepgram (1 par ligne)..."></textarea>
                 </div>
                 <div>
@@ -3470,13 +3478,19 @@
       state.voiceEngine = d.voiceEngine === "browser" ? "browser" : "jenny";
       const legacyUS = !d.jennyVoiceUS || (!d.voiceUpgradedV10 && d.jennyVoiceUS === "en-US-JennyNeural - en-US (Female)");
       const legacyUK = !d.jennyVoiceUK || (!d.voiceUpgradedV10 && d.jennyVoiceUK === "en-GB-SoniaNeural - en-GB (Female)");
-      state.jennyVoiceUS = legacyUS ? "kokoro:af_heart" : d.jennyVoiceUS;
-      state.jennyVoiceUK = legacyUK ? "kokoro:bm_george" : d.jennyVoiceUK;
+      const aura1Migrate = !d.voiceUpgradedAura1;
+      const toAura1US = { "dg:aura-2-thalia-en": "dg:aura-luna-en", "dg:aura-2-athena-en": "dg:aura-luna-en", "dg:aura-2-apollo-en": "dg:aura-orion-en", "dg:aura-2-odysseus-en": "dg:aura-orion-en" };
+      const toAura1UK = { "dg:aura-2-draco-en": "dg:aura-helios-en", "dg:aura-2-pandora-en": "dg:aura-athena-en" };
+      const rawUS = legacyUS ? "kokoro:af_heart" : d.jennyVoiceUS;
+      const rawUK = legacyUK ? "kokoro:bm_george" : d.jennyVoiceUK;
+      state.jennyVoiceUS = (aura1Migrate && toAura1US[rawUS]) ? toAura1US[rawUS] : rawUS;
+      state.jennyVoiceUK = (aura1Migrate && toAura1UK[rawUK]) ? toAura1UK[rawUK] : rawUK;
       state.voiceMix = !!d.voiceMix;
       state.ttsFastStream = d.ttsFastStream !== false;
       state.ttsDeepgramKeys = Array.isArray(d.ttsDeepgramKeys) ? d.ttsDeepgramKeys.map(k => String(k).trim()).filter(Boolean) : [];
       state.ttsElevenKeys = Array.isArray(d.ttsElevenKeys) ? d.ttsElevenKeys.map(k => String(k).trim()).filter(Boolean) : [];
       state.voiceUpgradedV10 = true;
+      state.voiceUpgradedAura1 = true;
       state.groqModel = (typeof d.groqModel === "string" && d.groqModel) ? d.groqModel : "llama-3.3-70b-versatile";
       state.aiItems = Array.isArray(d.aiItems) ? d.aiItems : [];
       state.reviews = (d.reviews && typeof d.reviews === "object") ? d.reviews : {};
@@ -3623,6 +3637,7 @@
         ttsDeepgramKeys: state.ttsDeepgramKeys || [],
         ttsElevenKeys: state.ttsElevenKeys || [],
         voiceUpgradedV10: true,
+        voiceUpgradedAura1: true,
         aiItems: state.aiItems,
         reviews: state.reviews,
         stats: state.stats,
@@ -4088,13 +4103,14 @@
       }
 
       const isDg = curVoice.startsWith("dg:") || (!curVoice.startsWith("el:") && dg > 0);
+      const isDgAura2 = isDg && mapVoiceForAccentAndGender(curVoice, "dg").startsWith("aura-2-");
       const isEl = curVoice.startsWith("el:") || (!isDg && el > 0);
       const isKokoro = curVoice.startsWith("kokoro:");
-      const shortTag = state.voiceMix ? "Mix IA ✨" : isDg ? "Aura-2 🚀" : isEl ? "11Labs 💎" : isKokoro ? "Kokoro ✨" : "Edge HD ✨";
+      const shortTag = state.voiceMix ? "Mix IA ✨" : isDg ? (isDgAura2 ? "Aura-2 🎙️" : "Aura-1 ⚡") : isEl ? "11Labs 💎" : isKokoro ? "Kokoro ✨" : "Edge HD ✨";
 
       if (badge) {
         if (mode === "jenny") {
-          badge.textContent = state.voiceMix ? "Mix Accents IA ✨" : isDg ? "Deepgram Aura-2 🚀" : isEl ? "ElevenLabs Flash 💎" : isKokoro ? "Kokoro Studio ✨" : "Azure Edge HD ✨";
+          badge.textContent = state.voiceMix ? "Mix Accents IA ✨" : isDg ? (isDgAura2 ? "Deepgram Aura-2 🎙️" : "Deepgram Aura-1 ⚡") : isEl ? "ElevenLabs Flash 💎" : isKokoro ? "Kokoro Studio ✨" : "Azure Edge HD ✨";
           badge.className = "badge badge-emerald";
         } else {
           badge.textContent = "Navigateur 💻";
@@ -4114,16 +4130,33 @@
       return (parts || [clean]).map(s => s.trim()).filter(Boolean);
     }
 
+    function willUseFastWholeAudio(voice) {
+      const v = String(voice || "");
+      const dgKeys = state.ttsDeepgramKeys || [];
+      const elKeys = state.ttsElevenKeys || [];
+      if (dgKeys.length > 0 && (v.startsWith("dg:") || !v.startsWith("el:"))) {
+        const dgModel = mapVoiceForAccentAndGender(v, "dg");
+        return !dgModel.startsWith("aura-2-");
+      }
+      if (elKeys.length > 0) return true;
+      return false;
+    }
+
+    function shouldUseChunkedStream(cleanText, voice) {
+      if (state.ttsFastStream === false || !cleanText || cleanText.length <= 220) return false;
+      return !willUseFastWholeAudio(voice);
+    }
+
     function mapVoiceForAccentAndGender(baseVoice, targetProvider) {
       const v = String(baseVoice || "");
-      const isExplicitUK = v.includes("en-GB") || v.includes(":bf_") || v.includes(":bm_") || v.includes("draco") || v.includes("pandora") || v.includes("JBFqnCBsd6RMkjVDRZzb") || v.includes("Xb7hH8MSUJpSbSDYk0k2");
-      const isExplicitUS = v.includes("en-US") || v.includes(":af_") || v.includes(":am_") || v.includes("thalia") || v.includes("apollo") || v.includes("athena") || v.includes("odysseus") || v.includes("21m00Tcm4TlvDq8ikWAM") || v.includes("iP95p4xoKVk53GoZ742B") || v.includes("pNInz6obpgDQGcFmaJgB");
+      const isExplicitUK = v.includes("en-GB") || v.includes(":bf_") || v.includes(":bm_") || v.includes("helios") || v.includes("draco") || v.includes("pandora") || v.includes("JBFqnCBsd6RMkjVDRZzb") || v.includes("Xb7hH8MSUJpSbSDYk0k2");
+      const isExplicitUS = v.includes("en-US") || v.includes(":af_") || v.includes(":am_") || v.includes("luna") || v.includes("orion") || v.includes("asteria") || v.includes("arcas") || v.includes("thalia") || v.includes("apollo") || v.includes("aura-2-athena") || v.includes("odysseus") || v.includes("21m00Tcm4TlvDq8ikWAM") || v.includes("iP95p4xoKVk53GoZ742B") || v.includes("pNInz6obpgDQGcFmaJgB");
       const isUK = isExplicitUK || (!isExplicitUS && state.accent === "en-GB");
-      const isMale = v.includes("Male") || v.includes(":bm_") || v.includes(":am_") || v.includes("draco") || v.includes("apollo") || v.includes("odysseus") || v.includes("JBFqnCBsd6RMkjVDRZzb") || v.includes("iP95p4xoKVk53GoZ742B") || v.includes("pNInz6obpgDQGcFmaJgB");
+      const isMale = v.includes("Male") || v.includes(":bm_") || v.includes(":am_") || v.includes("helios") || v.includes("orion") || v.includes("arcas") || v.includes("draco") || v.includes("apollo") || v.includes("odysseus") || v.includes("JBFqnCBsd6RMkjVDRZzb") || v.includes("iP95p4xoKVk53GoZ742B") || v.includes("pNInz6obpgDQGcFmaJgB");
       if (targetProvider === "dg") {
         if (v.startsWith("dg:")) return v.slice(3);
-        if (isUK) return isMale ? "aura-2-draco-en" : "aura-2-pandora-en";
-        return isMale ? "aura-2-apollo-en" : "aura-2-thalia-en";
+        if (isUK) return isMale ? "aura-helios-en" : "aura-athena-en";
+        return isMale ? "aura-orion-en" : "aura-luna-en";
       }
       if (targetProvider === "el") {
         if (v.startsWith("el:")) return v.slice(3);
@@ -4339,10 +4372,10 @@
       if (!bypassCache && audioCache.has(cacheKey)) return audioCache.get(cacheKey);
       if (pendingAudioRequests.has(cacheKey)) return await pendingAudioRequests.get(cacheKey);
 
-      const isUK = String(actualVoice).includes("en-GB") || String(actualVoice).includes(":bf_") || String(actualVoice).includes(":bm_") || String(actualVoice).includes("draco") || String(actualVoice).includes("pandora") || state.accent === "en-GB";
+      const isUK = String(actualVoice).includes("en-GB") || String(actualVoice).includes(":bf_") || String(actualVoice).includes(":bm_") || String(actualVoice).includes("helios") || String(actualVoice).includes("draco") || String(actualVoice).includes("pandora") || state.accent === "en-GB";
 
       const run = (async () => {
-        // 1. Deepgram Aura-2 Pool (< 0.7s, ~6.6M car. / clé $200 gratuit)
+        // 1. Deepgram Aura Pool (~1–2s tout le monologue avec Aura-1, ~6.6M car. / clé $200 gratuit)
         if (dgKeys.length > 0 && (actualVoice.startsWith("dg:") || !actualVoice.startsWith("el:"))) {
           try {
             const dgModel = mapVoiceForAccentAndGender(actualVoice, "dg");
@@ -4399,7 +4432,7 @@
       const spd = Number(speed) || 1.0;
       const voice = resolveActiveNeuralVoice(cleanText, langCode || state.accent);
       let targetText = cleanText;
-      if (state.ttsFastStream !== false && cleanText.length > 220) {
+      if (shouldUseChunkedStream(cleanText, voice)) {
         const sents = splitTextIntoSentences(cleanText);
         if (sents.length >= 2) targetText = sents[0];
       }
@@ -4651,8 +4684,8 @@
       if (state.voiceEngine === "jenny" && isEnglish) {
         const voice = resolveActiveNeuralVoice(cleanText, targetLang);
 
-        // Long texte (>220 car.) : lire phrase 1 immédiatement en 1–2s et enchaîner la suite en streaming
-        const sents = (state.ttsFastStream !== false && cleanText.length > 220) ? splitTextIntoSentences(cleanText) : null;
+        // Streaming phrase par phrase uniquement si le moteur actif n'est pas en mode rapide global (Aura-1 / ElevenLabs)
+        const sents = shouldUseChunkedStream(cleanText, voice) ? splitTextIntoSentences(cleanText) : null;
         if (sents && sents.length >= 2) {
           isAudioGenerating = true;
           const eq = $("listen-eq");
@@ -4924,8 +4957,8 @@
       syncListenPlayerUI();
       try {
         const sents = splitTextIntoSentences(cleanText);
-        // Mode Streaming rapide sur longs monologues : phrase 1 prête en 1–2s même avec Deepgram/ElevenLabs ou sans clé !
-        if (fastFlag && cleanText.length > 220 && sents.length >= 2) {
+        // Mode Streaming phrase par phrase uniquement si le moteur nécessite du découpage (Kokoro/Edge ou Aura-2 flux) ; Aura-1 télécharge tout le monologue en 1–2s !
+        if (shouldUseChunkedStream(cleanText, voice) && sents.length >= 2) {
           if (listenPlayer.audio && typeof listenPlayer.audio.destroy === "function") {
             listenPlayer.audio.destroy();
           }
@@ -8981,7 +9014,11 @@ Retourne STRICTEMENT ce JSON :
         completed: state.completed,
         errorLog: (state.errorLog || []).slice(0, 200),
         reviews: state.reviews,
-        srs: state.srs
+        srs: state.srs,
+        ttsDeepgramKeys: state.ttsDeepgramKeys || [],
+        ttsElevenKeys: state.ttsElevenKeys || [],
+        jennyVoiceUS: state.jennyVoiceUS,
+        jennyVoiceUK: state.jennyVoiceUK
       };
     }
 
@@ -9241,6 +9278,25 @@ Retourne STRICTEMENT ce JSON :
         });
       }
 
+      if (Array.isArray(remote.ttsDeepgramKeys) && remote.ttsDeepgramKeys.length) {
+        const mergedDg = Array.from(new Set([...(state.ttsDeepgramKeys || []), ...remote.ttsDeepgramKeys.map(k => String(k).trim()).filter(Boolean)]));
+        if (JSON.stringify(mergedDg) !== JSON.stringify(state.ttsDeepgramKeys || [])) {
+          state.ttsDeepgramKeys = mergedDg;
+          if (typeof ttsKeyCooldownUntil !== "undefined") ttsKeyCooldownUntil.clear();
+          if (typeof audioCache !== "undefined") audioCache.clear();
+          changed = true;
+        }
+      }
+      if (Array.isArray(remote.ttsElevenKeys) && remote.ttsElevenKeys.length) {
+        const mergedEl = Array.from(new Set([...(state.ttsElevenKeys || []), ...remote.ttsElevenKeys.map(k => String(k).trim()).filter(Boolean)]));
+        if (JSON.stringify(mergedEl) !== JSON.stringify(state.ttsElevenKeys || [])) {
+          state.ttsElevenKeys = mergedEl;
+          if (typeof ttsKeyCooldownUntil !== "undefined") ttsKeyCooldownUntil.clear();
+          if (typeof audioCache !== "undefined") audioCache.clear();
+          changed = true;
+        }
+      }
+
       return changed;
     }
 
@@ -9303,12 +9359,18 @@ Retourne STRICTEMENT ce JSON :
       const token = state.syncToken;
       if (!silent) updateSyncUIState("⏳ Récupération & fusion depuis GitHub...");
       try {
+        const prevVoiceKeys = `${(state.ttsDeepgramKeys || []).join(",")}|${(state.ttsElevenKeys || []).join(",")}`;
         const { sha, data } = await fetchRemoteProfileFile(pid, token);
         if (pid !== state.profileId) return false;
         if (data) mergeRemoteIntoLocal(data);
+        const nextVoiceKeys = `${(state.ttsDeepgramKeys || []).join(",")}|${(state.ttsElevenKeys || []).join(",")}`;
+        if (nextVoiceKeys !== prevVoiceKeys && typeof resetListenPlayer === "function") resetListenPlayer();
         await putRemoteProfileFile(pid, token, buildRemoteSyncPayload(), sha, 1);
         state.lastSyncAt = new Date().toISOString();
         saveState(true);
+        if ($("input-deepgram-keys")) $("input-deepgram-keys").value = (state.ttsDeepgramKeys || []).join("\n");
+        if ($("input-eleven-keys")) $("input-eleven-keys").value = (state.ttsElevenKeys || []).join("\n");
+        if (typeof updateVoiceUIState === "function") updateVoiceUIState();
         updateHeader();
         renderErrorNotebook();
         renderCalendarTab();
@@ -10556,14 +10618,15 @@ ${errs}`;
 
       $("btn-test-jenny-voice-modal").addEventListener("click", async () => {
         const voice = $("select-jenny-voice").value || resolveActiveNeuralVoice("test", state.accent);
-        const isBritish = String(voice).includes("en-GB") || String(voice).includes(":bf_") || String(voice).includes(":bm_") || String(voice).includes("draco") || String(voice).includes("pandora") || String(voice).includes("JBFqnCBsd6RMkjVDRZzb") || String(voice).includes("Xb7hH8MSUJpSbSDYk0k2");
+        const isBritish = String(voice).includes("en-GB") || String(voice).includes(":bf_") || String(voice).includes(":bm_") || String(voice).includes("helios") || String(voice).includes("draco") || String(voice).includes("pandora") || String(voice).includes("JBFqnCBsd6RMkjVDRZzb") || String(voice).includes("Xb7hH8MSUJpSbSDYk0k2");
         const statusEl = $("jenny-voice-status-text");
         statusEl.classList.remove("hidden");
         statusEl.style.color = "var(--violet)";
         const hasDg = (state.ttsDeepgramKeys?.length || 0) > 0;
         const hasEl = (state.ttsElevenKeys?.length || 0) > 0;
+        const isAura2Voice = String(voice).includes("aura-2-");
         statusEl.textContent = (hasDg || voice.startsWith("dg:"))
-          ? "⏳ Synthèse Deepgram Aura-2 en cours..."
+          ? (isAura2Voice ? "⏳ Synthèse Deepgram Aura-2 (flux) en cours..." : "⏳ Synthèse Deepgram Aura-1 (~1–2s) en cours...")
           : (hasEl || voice.startsWith("el:"))
           ? "⏳ Synthèse ElevenLabs Flash en cours..."
           : voice.startsWith("kokoro:")
