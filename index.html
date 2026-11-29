@@ -4175,6 +4175,7 @@
 
     async function fetchDeepgramAudioUrl(cleanText, modelId, apiKey) {
       const url = `https://api.deepgram.com/v1/speak?model=${encodeURIComponent(modelId)}&encoding=mp3`;
+      const timeoutMs = cleanText.length > 220 ? 38000 : 18000;
       const res = await fetchWithTimeout(url, {
         method: "POST",
         headers: {
@@ -4182,7 +4183,7 @@
           "Content-Type": "application/json"
         },
         body: JSON.stringify({ text: cleanText })
-      }, 12000);
+      }, timeoutMs);
       if (!res.ok) {
         const errTxt = await res.text().catch(() => "");
         const err = new Error(`Deepgram (${res.status}): ${errTxt.slice(0, 80)}`);
@@ -4197,6 +4198,7 @@
 
     async function fetchElevenLabsAudioUrl(cleanText, voiceId, apiKey) {
       const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}?output_format=mp3_44100_128`;
+      const timeoutMs = cleanText.length > 220 ? 38000 : 18000;
       const res = await fetchWithTimeout(url, {
         method: "POST",
         headers: {
@@ -4208,7 +4210,7 @@
           model_id: "eleven_flash_v2_5",
           voice_settings: { stability: 0.5, similarity_boost: 0.75 }
         })
-      }, 12000);
+      }, timeoutMs);
       if (!res.ok) {
         const errTxt = await res.text().catch(() => "");
         const err = new Error(`ElevenLabs (${res.status}): ${errTxt.slice(0, 80)}`);
@@ -4390,15 +4392,14 @@
       }
     }
 
-    // Préchargement anticipé silencieux : complet (<1s) si clé rapide, phrase 1 seulement (~2s) si sans clé sur long texte
+    // Préchargement anticipé silencieux : sur longs textes (>220 car.) précharge la phrase 1 (~1-2s) pour démarrage instantané
     function preloadAudio(text, langCode, speed = 1.0) {
       if (!text || state.voiceEngine !== "jenny") return;
       const cleanText = text.trim();
       const spd = Number(speed) || 1.0;
       const voice = resolveActiveNeuralVoice(cleanText, langCode || state.accent);
-      const hasFastKey = (state.ttsDeepgramKeys?.length || 0) > 0 || (state.ttsElevenKeys?.length || 0) > 0;
       let targetText = cleanText;
-      if (!hasFastKey && cleanText.length > 220) {
+      if (state.ttsFastStream !== false && cleanText.length > 220) {
         const sents = splitTextIntoSentences(cleanText);
         if (sents.length >= 2) targetText = sents[0];
       }
@@ -4650,9 +4651,8 @@
       if (state.voiceEngine === "jenny" && isEnglish) {
         const voice = resolveActiveNeuralVoice(cleanText, targetLang);
 
-        // Sans clé rapide et texte long (>220 car.) : lire phrase 1 en ~2s et enchaîner sans attente
-        const hasFastKey = (state.ttsDeepgramKeys?.length || 0) > 0 || (state.ttsElevenKeys?.length || 0) > 0;
-        const sents = (!hasFastKey && state.ttsFastStream !== false && cleanText.length > 220) ? splitTextIntoSentences(cleanText) : null;
+        // Long texte (>220 car.) : lire phrase 1 immédiatement en 1–2s et enchaîner la suite en streaming
+        const sents = (state.ttsFastStream !== false && cleanText.length > 220) ? splitTextIntoSentences(cleanText) : null;
         if (sents && sents.length >= 2) {
           isAudioGenerating = true;
           const eq = $("listen-eq");
@@ -4924,8 +4924,8 @@
       syncListenPlayerUI();
       try {
         const sents = splitTextIntoSentences(cleanText);
-        // Mode Streaming sans clé pour longs monologues : phrase 1 prête en ~2s au lieu d'attendre 20s !
-        if (!hasFastKey && fastFlag && cleanText.length > 220 && sents.length >= 2) {
+        // Mode Streaming rapide sur longs monologues : phrase 1 prête en 1–2s même avec Deepgram/ElevenLabs ou sans clé !
+        if (fastFlag && cleanText.length > 220 && sents.length >= 2) {
           if (listenPlayer.audio && typeof listenPlayer.audio.destroy === "function") {
             listenPlayer.audio.destroy();
           }
