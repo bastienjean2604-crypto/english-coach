@@ -2745,8 +2745,9 @@
       <div class="cal-hero">
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
           <div>
-            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;opacity:0.86;">
-              📊 Indice de Maîtrise · Niveau <span id="cal-active-lvl">A2</span> → Passage <span id="cal-next-lvl">B1</span>
+            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;opacity:0.86;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+              <span>📊 Indice de Maîtrise · Niveau <span id="cal-active-lvl">A2</span> → Passage <span id="cal-next-lvl">B1</span></span>
+              <span id="cal-hero-date-pill" class="badge" style="background:rgba(255,253,248,0.18);color:#FFF8EE;font-size:10.5px;">📅 Aujourd'hui</span>
             </div>
             <div style="display:flex;align-items:baseline;gap:8px;margin-top:6px;">
               <span id="cal-hero-score" class="cal-hero-score">0.00</span>
@@ -2758,10 +2759,13 @@
             </p>
           </div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
-            <div class="level-group" role="group" aria-label="Niveau analysé" style="background:rgba(255,253,248,0.14);border-color:rgba(255,253,248,0.28);">
-              <button type="button" class="cal-lvl-btn active" data-cal-level="A2">A2</button>
-              <button type="button" class="cal-lvl-btn" data-cal-level="B1">B1</button>
-              <button type="button" class="cal-lvl-btn" data-cal-level="B2">B2</button>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
+              <button id="btn-cal-today" type="button" class="tool-btn hidden" style="background:rgba(255,253,248,0.18);color:#FFFDF8;border-color:rgba(255,253,248,0.35);font-size:11px;padding:4px 9px;">↩️ Aujourd'hui</button>
+              <div class="level-group" role="group" aria-label="Niveau analysé" style="background:rgba(255,253,248,0.14);border-color:rgba(255,253,248,0.28);">
+                <button type="button" class="cal-lvl-btn active" data-cal-level="A2">A2</button>
+                <button type="button" class="cal-lvl-btn" data-cal-level="B1">B1</button>
+                <button type="button" class="cal-lvl-btn" data-cal-level="B2">B2</button>
+              </div>
             </div>
             <span id="cal-last-time-pill" class="badge" style="background:rgba(255,253,248,0.16);color:#FFF8EE;">⏱️ Dernier plan : --</span>
           </div>
@@ -2829,7 +2833,7 @@
         <div class="card-header" style="margin-bottom:8px;">
           <div>
             <h3 style="font-size:15px;font-weight:900;margin:0;">🧮 Décomposition exacte de ta note (<span id="cal-live-total">0.00</span> / 100)</h3>
-            <p style="font-size:11.5px;color:var(--text-muted);margin:2px 0 0;">Calcul 100 % isolé sur le niveau actif : qualité récente + rétention + couverture réelle.</p>
+            <p id="cal-pillars-sub" style="font-size:11.5px;color:var(--text-muted);margin:2px 0 0;">Calcul 100 % isolé sur le niveau actif : qualité récente + rétention + couverture réelle.</p>
           </div>
         </div>
         <div id="cal-pillars-list"></div>
@@ -8894,8 +8898,69 @@ Retourne STRICTEMENT ce JSON :
       year: new Date().getFullYear(),
       month: new Date().getMonth(), // 0-11
       selectedDate: todayISO(),
+      lastTodayKey: todayISO(),
       viewLevel: null
     };
+
+    const CAL_PILLAR_META = [
+      { id: "speak", label: "🎙️ Oral Actif (FR → EN)", max: 25 },
+      { id: "listen", label: "🎧 Écoute & Monologues Longs", max: 22 },
+      { id: "drill", label: "⚡ Grammaire & Verbes (Drills)", max: 20 },
+      { id: "srs", label: "🃏 Vocabulaire & Rétention SRS", max: 15 },
+      { id: "prod", label: "🎓 Fiabilité, Zéro-Erreur & Khôlle/Essai", max: 18 }
+    ];
+
+    function formatCalShortDate(dateKey) {
+      if (!dateKey || typeof dateKey !== "string") return "--";
+      const p = dateKey.split("-");
+      return p.length === 3 ? `${p[2]}/${p[1]}` : dateKey;
+    }
+
+    function formatCalFullDate(dateKey) {
+      if (!dateKey || typeof dateKey !== "string") return "--";
+      const p = dateKey.split("-");
+      return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : dateKey;
+    }
+
+    function getDayActivityStats(h) {
+      if (!h || typeof h !== "object") return { exos: 0, hasAny: false };
+      const exos = (Number(h.speakDone) || 0)
+        + (Number(h.listenDone) || 0)
+        + (Number(h.drillDone) || 0)
+        + (Number(h.srsDone) || 0)
+        + (Number(h.essayDone) || 0)
+        + (Number(h.prepaDone) || 0);
+      const hasAny = exos > 0 || (Number(h.xpEarned) || 0) > 0;
+      return { exos, hasAny };
+    }
+
+    function getOtherLevelEntriesForDate(h, activeLvl) {
+      if (!h || typeof h !== "object") return [];
+      const out = [];
+      ["A2", "B1", "B2"].forEach(other => {
+        if (other === activeLvl) return;
+        const e = getDayLevelEntry(h, other);
+        if (e) out.push(e);
+      });
+      return out;
+    }
+
+    function applyDeltaPillUI(pillEl, deltaVal, emptyLabel = "Base J1") {
+      if (!pillEl) return;
+      if (deltaVal === null || deltaVal === undefined) {
+        pillEl.className = "cal-delta-pill flat";
+        pillEl.textContent = emptyLabel;
+      } else if (deltaVal > 0) {
+        pillEl.className = "cal-delta-pill up";
+        pillEl.textContent = `▲ +${deltaVal.toFixed(2)} pts`;
+      } else if (deltaVal < 0) {
+        pillEl.className = "cal-delta-pill down";
+        pillEl.textContent = `▼ ${deltaVal.toFixed(2)} pts`;
+      } else {
+        pillEl.className = "cal-delta-pill flat";
+        pillEl.textContent = "0.00 stable";
+      }
+    }
 
     function getDayLevelEntry(h, lvl) {
       if (!h || typeof h !== "object") return null;
@@ -8939,7 +9004,7 @@ Retourne STRICTEMENT ce JSON :
       return { map, list };
     }
 
-    function renderCalendarEquitySvg(points) {
+    function renderCalendarEquitySvg(points, selectedDate = null) {
       const wrap = $("cal-equity-wrap");
       if (!wrap) return;
       if (!points.length) {
@@ -8967,10 +9032,15 @@ Retourne STRICTEMENT ce JSON :
       const dots = points.map((p, i) => {
         const cx = xAt(i).toFixed(1), cy = yAt(p.score).toFixed(1);
         const col = p.delta === null ? "#D97706" : p.delta > 0 ? "#059669" : p.delta < 0 ? "#DC2626" : "#D97706";
+        const isSel = selectedDate && p.date === selectedDate;
         const lbl = p.date.slice(5);
-        const showLbl = points.length <= 8 || i === 0 || i === points.length - 1 || i % Math.ceil(points.length / 6) === 0;
-        return `<circle cx="${cx}" cy="${cy}" r="4.5" fill="${col}" stroke="#FFFDF8" stroke-width="1.6"><title>${p.date} : ${p.score.toFixed(2)}/100 (${formatShortDuration(p.elapsedSec)})</title></circle>
-          ${showLbl ? `<text x="${cx}" y="${h - 7}" font-size="9" font-weight="700" fill="#7D6252" text-anchor="middle">${lbl}</text>` : ""}`;
+        const showLbl = isSel || points.length <= 8 || i === 0 || i === points.length - 1 || i % Math.ceil(points.length / 6) === 0;
+        const selGuide = isSel
+          ? `<line x1="${cx}" y1="${padT}" x2="${cx}" y2="${h - padB}" stroke="#A65C43" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.6" />
+             <circle cx="${cx}" cy="${cy}" r="8" fill="none" stroke="#A65C43" stroke-width="2" />`
+          : "";
+        return `${selGuide}<circle data-cal-date="${p.date}" cx="${cx}" cy="${cy}" r="${isSel ? 5.5 : 4.5}" fill="${col}" stroke="#FFFDF8" stroke-width="1.6" style="cursor:pointer;"><title>${p.date} : ${p.score.toFixed(2)}/100 (${formatShortDuration(p.elapsedSec)})</title></circle>
+          ${showLbl ? `<text x="${cx}" y="${h - 7}" font-size="9" font-weight="${isSel ? 900 : 700}" fill="${isSel ? "#A65C43" : "#7D6252"}" text-anchor="middle">${lbl}</text>` : ""}`;
       }).join("");
 
       wrap.innerHTML = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;max-height:175px;display:block;">${gridLines}${segs.join("")}${dots}</svg>`;
@@ -8979,15 +9049,52 @@ Retourne STRICTEMENT ce JSON :
     function renderCalendarDayDetail(dateKey, lvl, dayTimelineMap) {
       const box = $("cal-day-detail");
       if (!box) return;
+      const todayKey = todayISO();
       const h = state.history?.[dateKey] || null;
       const entry = dayTimelineMap[dateKey] || null;
-      if (!h && !entry) {
-        box.classList.add("hidden");
+      const otherEntries = getOtherLevelEntriesForDate(h, lvl);
+      const dayKholles = (state.kholleLog || []).filter(k => k && k.date === dateKey);
+      const dayEssays = (state.essayLog || []).filter(e => e && e.date === dateKey);
+      const act = getDayActivityStats(h);
+
+      if (!h && !entry && !dayKholles.length && !dayEssays.length) {
+        if (dateKey === todayKey) {
+          box.classList.add("hidden");
+          return;
+        }
+        box.classList.remove("hidden");
+        const dObjEmpty = new Date(dateKey + "T12:00:00");
+        const emptyPretty = isNaN(dObjEmpty.getTime()) ? dateKey : dObjEmpty.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        box.innerHTML = `
+          <div class="card-header" style="margin-bottom:4px;">
+            <div>
+              <div style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:capitalize;">📅 ${esc(emptyPretty)}</div>
+              <h3 style="font-size:15px;font-weight:900;margin:2px 0 0;">Aucune séance enregistrée (${esc(lvl)})</h3>
+            </div>
+            <span class="badge badge-muted">${dateKey > todayKey ? "À venir" : "Repos"}</span>
+          </div>
+          <div style="font-size:12.5px;color:var(--text-muted);">
+            ${dateKey > todayKey ? "Date future : aucune progression enregistrée pour l'instant." : "Aucun exercice ni plan validé ce jour-là."}
+          </div>
+        `;
         return;
       }
+
       box.classList.remove("hidden");
       const dObj = new Date(dateKey + "T12:00:00");
       const datePretty = isNaN(dObj.getTime()) ? dateKey : dObj.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+      const extraLogsHtml = [
+        ...dayKholles.map(k => `<span class="badge ${k.grade20 >= 14 ? "badge-emerald" : k.grade20 >= 10 ? "badge-amber" : "badge-rose"}">🎓 Khôlle (${esc(k.appLevel || lvl)}) : ${k.grade20}/20 · ${esc(k.topic || "Sujet")}</span>`),
+        ...dayEssays.map(e => `<span class="badge badge-primary">✍️ Essai (${esc(e.appLevel || lvl)}) : ${e.grade20}/20 (${e.wordCount || 0} mots)</span>`)
+      ].join(" ");
+
+      const otherLvlsHtml = otherEntries.length
+        ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;">
+            <span style="font-size:11.5px;font-weight:700;color:var(--text-muted);">Autre niveau validé ce jour :</span>
+            ${otherEntries.map(oe => `<button type="button" class="tool-btn" data-switch-cal-level="${esc(oe.level)}" style="font-size:11px;padding:3px 9px;">Voir ${esc(oe.level)} : ${oe.score.toFixed(2)}/100</button>`).join("")}
+          </div>`
+        : "";
 
       if (entry) {
         const deltaStr = entry.delta === null
@@ -9007,7 +9114,7 @@ Retourne STRICTEMENT ce JSON :
             </div>
           </div>
           <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;">
-            Plan ${entry.durationTarget || 60} min terminé · ⚡ ${h?.xpEarned || 0} XP · 🗣️ ${h?.speakDone || 0} · 🎧 ${h?.listenDone || 0} · ⚡ ${h?.drillDone || 0} verbes · 🃏 ${h?.srsDone || 0} SRS · 🎓 ${h?.prepaDone || 0} khôlle
+            Plan ${entry.durationTarget || 60} min terminé · ⚡ ${h?.xpEarned || 0} XP · 🗣️ ${h?.speakDone || 0} · 🎧 ${h?.listenDone || 0} · ⚡ ${h?.drillDone || 0} verbes · 🃏 ${h?.srsDone || 0} SRS · ✍️ ${h?.essayDone || 0} essai · 🎓 ${h?.prepaDone || 0} khôlle
           </div>
           ${entry.pillars ? `<div style="display:flex;flex-wrap:wrap;gap:6px;">
             <span class="badge badge-muted">🎙️ Oral ${Number(p.speak || 0).toFixed(2)}/25</span>
@@ -9016,20 +9123,23 @@ Retourne STRICTEMENT ce JSON :
             <span class="badge badge-muted">🃏 SRS ${Number(p.srs || 0).toFixed(2)}/15</span>
             <span class="badge badge-muted">🎓 Fiabilité/Prépa ${Number(p.prod || 0).toFixed(2)}/18</span>
           </div>` : ""}
+          ${extraLogsHtml ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">${extraLogsHtml}</div>` : ""}
+          ${otherLvlsHtml}
         `;
       } else {
-        const exos = (h.speakDone || 0) + (h.listenDone || 0) + (h.drillDone || 0) + (h.srsDone || 0);
         box.innerHTML = `
           <div class="card-header" style="margin-bottom:6px;">
             <div>
               <div style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:capitalize;">📅 ${esc(datePretty)}</div>
               <h3 style="font-size:15px;font-weight:900;margin:2px 0 0;">Séance sans clôture archivée (${esc(lvl)})</h3>
             </div>
-            <span class="badge badge-amber">⚡ ${h.xpEarned || 0} XP</span>
+            <span class="badge badge-amber">⚡ ${h?.xpEarned || 0} XP</span>
           </div>
           <div style="font-size:12.5px;color:var(--text-muted);">
-            Exercices réalisés ce jour-là : ${exos} (🗣️ ${h.speakDone || 0} · 🎧 ${h.listenDone || 0} · ⚡ ${h.drillDone || 0} · 🃏 ${h.srsDone || 0} · 🎓 ${h.prepaDone || 0}). Aucune note /100 n'avait été figée ce jour-là — l'indice affiché en haut reste ton niveau en direct. Désormais la validation est 100 % automatique dès que tous les blocs du plan du jour sont finis.
+            Exercices réalisés ce jour-là : ${act.exos} (🗣️ ${h?.speakDone || 0} · 🎧 ${h?.listenDone || 0} · ⚡ ${h?.drillDone || 0} · 🃏 ${h?.srsDone || 0} · ✍️ ${h?.essayDone || 0} · 🎓 ${h?.prepaDone || 0}). ${dateKey === todayKey ? "Termine les blocs du plan du jour pour graver ta note /100 officielle." : "Aucune note /100 n'avait été figée sur ce niveau ce jour-là."}
           </div>
+          ${extraLogsHtml ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">${extraLogsHtml}</div>` : ""}
+          ${otherLvlsHtml}
         `;
       }
     }
@@ -9037,6 +9147,17 @@ Retourne STRICTEMENT ce JSON :
     function renderCalendarTab(forceSelectDate = null) {
       if (!$("cal-grid")) return;
       if (typeof maybeAutoCloseDailyPlan === "function") maybeAutoCloseDailyPlan(true, true);
+      const todayKey = todayISO();
+      if (calendarRuntime.lastTodayKey && calendarRuntime.lastTodayKey !== todayKey) {
+        if (calendarRuntime.selectedDate === calendarRuntime.lastTodayKey) {
+          calendarRuntime.selectedDate = todayKey;
+          const tp = todayKey.split("-");
+          calendarRuntime.year = Number(tp[0]);
+          calendarRuntime.month = Number(tp[1]) - 1;
+        }
+        calendarRuntime.lastTodayKey = todayKey;
+      }
+
       const lvl = ["A2", "B1", "B2"].includes(calendarRuntime.viewLevel) ? calendarRuntime.viewLevel : state.level;
       calendarRuntime.viewLevel = lvl;
       if (forceSelectDate) {
@@ -9047,60 +9168,112 @@ Retourne STRICTEMENT ce JSON :
           calendarRuntime.month = Number(p[1]) - 1;
         }
       }
+      if (!calendarRuntime.selectedDate) calendarRuntime.selectedDate = todayKey;
+      const selDate = calendarRuntime.selectedDate;
+      const isToday = selDate === todayKey;
 
       document.querySelectorAll(".cal-lvl-btn").forEach(b => b.classList.toggle("active", b.dataset.calLevel === lvl));
       const readiness = computeLevelReadiness(lvl);
       const { map: timelineMap, list: timelineList } = buildLevelTimeline(lvl);
       const lastClosed = timelineList.length ? timelineList[timelineList.length - 1] : null;
-      const prevBeforeLast = timelineList.length >= 2 ? timelineList[timelineList.length - 2] : null;
+      const selEntry = timelineMap[selDate] || null;
+      const selHist = state.history?.[selDate] || null;
+      const selAct = getDayActivityStats(selHist);
+      const otherLvls = getOtherLevelEntriesForDate(selHist, lvl);
+      const priorEntry = timelineList.filter(e => e.date < selDate).slice(-1)[0] || null;
 
       if ($("cal-active-lvl")) $("cal-active-lvl").textContent = lvl;
       if ($("cal-next-lvl")) $("cal-next-lvl").textContent = readiness.nextLevel;
       if ($("cal-curve-lvl")) $("cal-curve-lvl").textContent = lvl;
-      if ($("cal-hero-score")) $("cal-hero-score").textContent = readiness.total.toFixed(2);
-      if ($("cal-live-total")) $("cal-live-total").textContent = readiness.total.toFixed(2);
-      if ($("cal-hero-bar")) $("cal-hero-bar").style.width = `${Math.min(100, readiness.total).toFixed(1)}%`;
+      if ($("cal-kpi-promote")) $("cal-kpi-promote").textContent = `100.00 = prêt ${readiness.nextLevel}`;
 
+      if ($("btn-cal-today")) $("btn-cal-today").classList.toggle("hidden", isToday);
+      if ($("cal-hero-date-pill")) {
+        $("cal-hero-date-pill").textContent = isToday
+          ? (selEntry ? "📅 Aujourd'hui · Validé" : "📅 Aujourd'hui · En direct")
+          : `📅 ${formatCalFullDate(selDate)}${selEntry ? " · Archivé" : ""}`;
+      }
+
+      // Cohérence complète du bandeau supérieur (score, barre, delta, durée, statut) selon le jour sélectionné
+      const heroScoreEl = $("cal-hero-score");
+      const heroBarEl = $("cal-hero-bar");
       const deltaPill = $("cal-hero-delta");
-      if (deltaPill) {
-        if (!lastClosed) {
-          deltaPill.className = "cal-delta-pill flat";
-          deltaPill.textContent = "En attente 1er plan";
+      const heroStatus = $("cal-hero-status");
+      const timePill = $("cal-last-time-pill");
+
+      let displayScoreNum = null;
+      if (isToday) {
+        displayScoreNum = readiness.total;
+      } else if (selEntry) {
+        displayScoreNum = selEntry.score;
+      }
+
+      if (heroScoreEl) heroScoreEl.textContent = displayScoreNum !== null ? displayScoreNum.toFixed(2) : "--";
+      if (heroBarEl) heroBarEl.style.width = `${displayScoreNum !== null ? Math.min(100, displayScoreNum).toFixed(1) : 0}%`;
+
+      if (isToday) {
+        if (selEntry) {
+          applyDeltaPillUI(deltaPill, selEntry.delta, "Base J1");
+        } else if (!lastClosed) {
+          applyDeltaPillUI(deltaPill, null, "En attente 1er plan");
         } else {
-          const refDelta = lastClosed.date === todayISO()
-            ? lastClosed.delta
-            : Number((readiness.total - lastClosed.score).toFixed(2));
-          if (refDelta === null) {
-            deltaPill.className = "cal-delta-pill flat";
-            deltaPill.textContent = "Base J1";
-          } else if (refDelta > 0) {
-            deltaPill.className = "cal-delta-pill up";
-            deltaPill.textContent = `▲ +${refDelta.toFixed(2)} pts`;
-          } else if (refDelta < 0) {
-            deltaPill.className = "cal-delta-pill down";
-            deltaPill.textContent = `▼ ${refDelta.toFixed(2)} pts`;
+          const refDelta = Number((readiness.total - lastClosed.score).toFixed(2));
+          applyDeltaPillUI(deltaPill, refDelta, "Base J1");
+        }
+
+        if (timePill) {
+          if (selEntry && selEntry.elapsedSec) {
+            timePill.textContent = `⏱️ Plan du jour : ${formatChrono(selEntry.elapsedSec)}`;
+          } else if (state.guided && state.guided.active) {
+            timePill.textContent = `⏱️ En cours : ${formatChrono(Math.floor(getGuidedElapsedMs() / 1000))}`;
+          } else if (lastClosed && lastClosed.elapsedSec) {
+            timePill.textContent = `⏱️ Dernier plan : ${formatChrono(lastClosed.elapsedSec)}`;
           } else {
-            deltaPill.className = "cal-delta-pill flat";
-            deltaPill.textContent = "0.00 stable";
+            timePill.textContent = "⏱️ Dernier plan : --";
           }
         }
-      }
 
-      const heroStatus = $("cal-hero-status");
-      if (heroStatus) {
-        if (readiness.total >= 98) {
-          heroStatus.textContent = `🎉 Bravo ! Ton indice ${lvl} atteint ${readiness.total.toFixed(2)}/100 : tu es prêt à passer au niveau ${readiness.nextLevel} !`;
-        } else if (lastClosed) {
-          heroStatus.textContent = `Dernière clôture le ${lastClosed.date} : ${lastClosed.score.toFixed(2)}/100 · Indice en direct : ${readiness.total.toFixed(2)}/100 (100 = prêt pour ${readiness.nextLevel}).`;
-        } else {
-          heroStatus.textContent = `Termine ton plan guidé du jour pour graver ta note officielle et ton temps sur le calendrier (100 = prêt pour ${readiness.nextLevel}).`;
+        if (heroStatus) {
+          if (readiness.total >= 98) {
+            heroStatus.textContent = `🎉 Bravo ! Ton indice ${lvl} atteint ${readiness.total.toFixed(2)}/100 : tu es prêt à passer au niveau ${readiness.nextLevel} !`;
+          } else if (selEntry) {
+            heroStatus.textContent = `✅ Plan du jour validé (${formatCalFullDate(selDate)}) : ${readiness.total.toFixed(2)}/100 (100 = prêt pour ${readiness.nextLevel}).`;
+          } else if (lastClosed) {
+            heroStatus.textContent = `Indice en direct : ${readiness.total.toFixed(2)}/100 · Dernière clôture le ${formatCalFullDate(lastClosed.date)} : ${lastClosed.score.toFixed(2)}/100.`;
+          } else {
+            heroStatus.textContent = `Termine ton plan guidé du jour pour graver ta note officielle et ton temps sur le calendrier (100 = prêt pour ${readiness.nextLevel}).`;
+          }
         }
-      }
-
-      if ($("cal-last-time-pill")) {
-        $("cal-last-time-pill").textContent = lastClosed && lastClosed.elapsedSec
-          ? `⏱️ Dernier plan : ${formatChrono(lastClosed.elapsedSec)}`
-          : "⏱️ Dernier plan : --";
+      } else if (selEntry) {
+        applyDeltaPillUI(deltaPill, selEntry.delta, "Base J1");
+        if (timePill) {
+          timePill.textContent = selEntry.elapsedSec
+            ? `⏱️ Plan du ${formatCalShortDate(selDate)} : ${formatChrono(selEntry.elapsedSec)}`
+            : "⏱️ Plan : --";
+        }
+        if (heroStatus) {
+          heroStatus.textContent = `📅 Bilan figé du ${formatCalFullDate(selDate)} : ${selEntry.score.toFixed(2)}/100 · Indice en direct aujourd'hui : ${readiness.total.toFixed(2)}/100.`;
+        }
+      } else {
+        const isFuture = selDate > todayKey;
+        const emptyPill = isFuture ? "À venir" : (selAct.hasAny ? "Plan non clôturé" : "Aucune séance");
+        applyDeltaPillUI(deltaPill, null, emptyPill);
+        if (timePill) timePill.textContent = "⏱️ Plan : --";
+        if (heroStatus) {
+          const otherTxt = otherLvls.length
+            ? ` (validé en ${otherLvls.map(o => `${o.level} : ${o.score.toFixed(2)}/100`).join(", ")})`
+            : "";
+          const priorTxt = priorEntry
+            ? ` Dernier indice connu avant cette date : ${priorEntry.score.toFixed(2)}/100 (le ${formatCalShortDate(priorEntry.date)}).`
+            : "";
+          if (isFuture) {
+            heroStatus.textContent = `Date future (${formatCalFullDate(selDate)}) · Indice en direct aujourd'hui : ${readiness.total.toFixed(2)}/100.`;
+          } else if (selAct.hasAny) {
+            heroStatus.textContent = `Séance partielle le ${formatCalFullDate(selDate)} (${selAct.exos} exos · ${selHist?.xpEarned || 0} XP) sans plan clôturé sur ${lvl}${otherTxt}.${priorTxt} Indice actuel : ${readiness.total.toFixed(2)}/100.`;
+          } else {
+            heroStatus.textContent = `Aucune séance enregistrée le ${formatCalFullDate(selDate)} sur ${lvl}${otherTxt}.${priorTxt} Indice actuel : ${readiness.total.toFixed(2)}/100.`;
+          }
+        }
       }
 
       // Mois affiché
@@ -9116,7 +9289,7 @@ Retourne STRICTEMENT ce JSON :
       const netMonthDelta = monthEntries.reduce((s, e) => s + (e.delta !== null ? e.delta : 0), 0);
       const totalMonthSec = monthEntries.reduce((s, e) => s + (Number(e.elapsedSec) || 0), 0);
       const avgSec = monthEntries.length ? Math.round(totalMonthSec / monthEntries.length) : 0;
-      const bestMonth = monthEntries.length ? Math.max(...monthEntries.map(e => e.score)) : (lastClosed ? lastClosed.score : readiness.total);
+      const bestMonth = monthEntries.length ? Math.max(...monthEntries.map(e => e.score)) : 0;
 
       const netEl = $("cal-kpi-net");
       if (netEl) {
@@ -9133,7 +9306,6 @@ Retourne STRICTEMENT ce JSON :
       const firstDay = new Date(yr, mo, 1);
       const leadEmpty = (firstDay.getDay() + 6) % 7;
       const daysInMonth = new Date(yr, mo + 1, 0).getDate();
-      const todayKey = todayISO();
       const grid = $("cal-grid");
       grid.innerHTML = "";
 
@@ -9147,13 +9319,14 @@ Retourne STRICTEMENT ce JSON :
         const dt = `${yr}-${String(mo + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
         const entry = timelineMap[dt] || null;
         const h = state.history?.[dt] || null;
+        const act = getDayActivityStats(h);
         const cell = document.createElement("button");
         cell.type = "button";
         cell.dataset.calDate = dt;
 
         let cls = "cal-cell";
         if (dt === todayKey) cls += " is-today";
-        if (dt === calendarRuntime.selectedDate) cls += " selected";
+        if (dt === selDate) cls += " selected";
 
         if (entry) {
           if (entry.delta === null || entry.delta === 0) cls += " base";
@@ -9173,13 +9346,13 @@ Retourne STRICTEMENT ce JSON :
             <div class="cal-cell-delta">${dStr}</div>
             <div class="cal-cell-time">⏱${esc(formatShortDuration(entry.elapsedSec))}</div>
           `;
-        } else if (h && ((h.speakDone || 0) + (h.listenDone || 0) + (h.drillDone || 0) + (h.srsDone || 0) > 0)) {
+        } else if (act.hasAny) {
           cls += " partial";
           cell.className = cls;
           cell.innerHTML = `
             <div class="cal-cell-top"><span>${day}</span></div>
             <div class="cal-cell-score" style="font-size:10px;color:#B45309;">⏳</div>
-            <div class="cal-cell-time">${h.xpEarned || 0}xp</div>
+            <div class="cal-cell-time">${h?.xpEarned || 0}xp</div>
           `;
         } else {
           cell.className = cls;
@@ -9188,24 +9361,71 @@ Retourne STRICTEMENT ce JSON :
         grid.appendChild(cell);
       }
 
-      renderCalendarDayDetail(calendarRuntime.selectedDate, lvl, timelineMap);
-      renderCalendarEquitySvg(timelineList.slice(-28));
+      renderCalendarDayDetail(selDate, lvl, timelineMap);
+      renderCalendarEquitySvg(timelineList.slice(-28), selDate);
 
-      // Décomposition des 5 piliers
+      // Décomposition des 5 piliers (cohérente avec le jour sélectionné)
       const pWrap = $("cal-pillars-list");
-      if (pWrap) {
-        pWrap.innerHTML = readiness.pillarsDetail.map(p => `
-          <div class="pillar-row">
-            <div class="pillar-row-top">
-              <span>${esc(p.label)}</span>
-              <span><strong>${p.pts.toFixed(2)}</strong> / ${p.max} pts (${p.pct.toFixed(1)}%)</span>
-            </div>
-            <div class="mission-bar" style="max-width:none;margin-top:5px;">
-              <div class="mission-bar-fill" style="width:${Math.min(100, p.pct).toFixed(1)}%"></div>
-            </div>
-            <div class="pillar-row-sub">${esc(p.detail)}</div>
+      const liveTotalEl = $("cal-live-total");
+      const pillarsSubEl = $("cal-pillars-sub");
+      if (liveTotalEl) {
+        liveTotalEl.textContent = displayScoreNum !== null ? displayScoreNum.toFixed(2) : "--";
+      }
+
+      const renderPillarRows = items => items.map(p => `
+        <div class="pillar-row">
+          <div class="pillar-row-top">
+            <span>${esc(p.label)}</span>
+            <span><strong>${p.pts.toFixed(2)}</strong> / ${p.max} pts (${p.pct.toFixed(1)}%)</span>
           </div>
-        `).join("");
+          <div class="mission-bar" style="max-width:none;margin-top:5px;">
+            <div class="mission-bar-fill" style="width:${Math.min(100, p.pct).toFixed(1)}%"></div>
+          </div>
+          <div class="pillar-row-sub">${esc(p.detail)}</div>
+        </div>
+      `).join("");
+
+      if (pWrap) {
+        if (isToday) {
+          if (pillarsSubEl) {
+            pillarsSubEl.textContent = `Calcul en direct du jour (${formatCalFullDate(selDate)}) sur le niveau ${lvl} : qualité récente + rétention + couverture réelle.`;
+          }
+          pWrap.innerHTML = renderPillarRows(readiness.pillarsDetail);
+        } else if (selEntry) {
+          if (pillarsSubEl) {
+            pillarsSubEl.textContent = `Décomposition archivée le ${formatCalFullDate(selDate)} sur le niveau ${lvl}.`;
+          }
+          if (selEntry.pillars) {
+            const archivedPillars = CAL_PILLAR_META.map(m => {
+              const pts = Number(selEntry.pillars[m.id] || 0);
+              return {
+                id: m.id,
+                label: m.label,
+                pts,
+                max: m.max,
+                pct: (pts / m.max) * 100,
+                detail: `Score figé le ${formatCalFullDate(selDate)} · ${((pts / m.max) * 100).toFixed(1)} % du pilier`
+              };
+            });
+            pWrap.innerHTML = renderPillarRows(archivedPillars);
+          } else {
+            pWrap.innerHTML = `<div class="pillar-row"><div class="pillar-row-sub">Le détail des 5 piliers n'avait pas été archivé pour cette ancienne séance.</div></div>`;
+          }
+        } else {
+          if (pillarsSubEl) {
+            pillarsSubEl.textContent = `Aucune note /100 figée le ${formatCalFullDate(selDate)} sur le niveau ${lvl}.`;
+          }
+          pWrap.innerHTML = `
+            <div class="pillar-row" style="text-align:center;padding:14px 12px;">
+              <div style="font-size:12.5px;font-weight:700;color:var(--text-muted);margin-bottom:8px;">
+                Aucune décomposition archivée pour le ${esc(formatCalFullDate(selDate))} sur le niveau ${esc(lvl)}.
+              </div>
+              <button type="button" class="tool-btn" data-cal-jump-today="1" style="font-size:12px;">
+                ↩️ Revenir à aujourd'hui (${readiness.total.toFixed(2)}/100)
+              </button>
+            </div>
+          `;
+        }
       }
     }
 
@@ -9833,7 +10053,13 @@ ${errs}`;
       else stopSpeech();
       if (guidedTimerInterval) { clearInterval(guidedTimerInterval); guidedTimerInterval = null; }
       loadProfileState(pid);
+      const tIso = todayISO();
+      const tParts = tIso.split("-");
       calendarRuntime.viewLevel = state.level;
+      calendarRuntime.selectedDate = tIso;
+      calendarRuntime.lastTodayKey = tIso;
+      calendarRuntime.year = Number(tParts[0]);
+      calendarRuntime.month = Number(tParts[1]) - 1;
       if (typeof resetFeedDeck === "function") resetFeedDeck(false);
       updateGuidedUI();
       currentSrsCard = null;
@@ -10453,6 +10679,11 @@ ${errs}`;
       });
 
       // Onglet Calendrier Trader & Progression /100
+      if ($("btn-cal-today")) {
+        $("btn-cal-today").addEventListener("click", () => {
+          renderCalendarTab(todayISO());
+        });
+      }
       $("btn-cal-prev").addEventListener("click", () => {
         calendarRuntime.month -= 1;
         if (calendarRuntime.month < 0) { calendarRuntime.month = 11; calendarRuntime.year -= 1; }
@@ -10475,6 +10706,28 @@ ${errs}`;
         calendarRuntime.selectedDate = cell.dataset.calDate;
         renderCalendarTab();
       });
+      if ($("cal-equity-wrap")) {
+        $("cal-equity-wrap").addEventListener("click", e => {
+          const dot = e.target.closest("[data-cal-date]");
+          if (!dot) return;
+          renderCalendarTab(dot.dataset.calDate);
+        });
+      }
+      if ($("cal-day-detail")) {
+        $("cal-day-detail").addEventListener("click", e => {
+          const btn = e.target.closest("[data-switch-cal-level]");
+          if (!btn) return;
+          calendarRuntime.viewLevel = btn.dataset.switchCalLevel;
+          renderCalendarTab();
+        });
+      }
+      if ($("cal-pillars-list")) {
+        $("cal-pillars-list").addEventListener("click", e => {
+          const btn = e.target.closest("[data-cal-jump-today]");
+          if (!btn) return;
+          renderCalendarTab(todayISO());
+        });
+      }
 
       // Essai B2
       $("essay-textarea").addEventListener("input", updateEssayWordCount);
