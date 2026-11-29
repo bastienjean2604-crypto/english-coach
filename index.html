@@ -6859,13 +6859,16 @@ Retourne STRICTEMENT ce JSON :
         {
           id: "listen",
           title: `🎧 Bloc 4 : Écoute & Résumé (${p.listen} audio${p.listen > 1 ? "s" : ""})`,
-          sub: p.useLong ? "1 monologue long + compréhension en français" : "Compréhension orale en français",
+          sub: p.useLong
+            ? (dur >= 60 ? "2 monologues longs + compréhension en français" : "1 monologue long + compréhension en français")
+            : "Compréhension orale en français",
           target: p.listen,
           done: state.daily.listenDone || 0,
           launch: () => {
             state.grammarFilter = "ALL";
             if ($("grammar-select")) $("grammar-select").value = "ALL";
-            state.listenMode = p.useLong && (state.daily.longListenDone || 0) === 0 ? "long" : "normal";
+            const longTarget = p.useLong ? (dur >= 60 ? 2 : 1) : 0;
+            state.listenMode = (state.daily.longListenDone || 0) < longTarget ? "long" : "normal";
             updatePracticeModeUI();
             loadListenItem(pickNextItem("listen", null));
             switchTab("listen");
@@ -7004,8 +7007,9 @@ Retourne STRICTEMENT ce JSON :
       if (!cur) return;
       if (cur.id === kind) {
         state.guided.blockDone += 1;
-        // En mode Écoute 60/40 min, après 1 monologue long réussi, basculer automatiquement sur les audios courts
-        if (kind === "listen" && state.listenMode === "long" && state.guided.blockDone < cur.target) {
+        // En mode Écoute 40/60 min : basculer sur les audios courts une fois le quota de monologues longs atteint (1 en 40 min, 2 en 60 min)
+        const longTarget = state.guided.duration >= 60 ? 2 : 1;
+        if (kind === "listen" && state.listenMode === "long" && (state.daily.longListenDone || 0) >= longTarget && state.guided.blockDone < cur.target) {
           state.listenMode = "normal";
           updatePracticeModeUI();
         }
