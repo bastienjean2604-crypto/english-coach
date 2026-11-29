@@ -775,7 +775,7 @@
     }
 
     .chip-ok { background: #D7EFE0; color: #1E593B; padding: 3px 8px; border-radius: 8px; }
-    .chip-wrong { background: #F9D9DB; color: #962732; padding: 3px 8px; border-radius: 8px; text-decoration: line-through; }
+    .chip-wrong { background: #F9D9DB; color: #962732; padding: 3px 8px; border-radius: 8px; }
     .chip-miss { background: #FCE9C7; color: #8A4D0F; padding: 3px 8px; border-radius: 8px; border: 1px solid #EBC687; }
 
     .diff-legend {
@@ -2060,6 +2060,92 @@
       color: var(--primary);
       box-shadow: 0 2px 6px rgba(45, 27, 18, 0.25);
     }
+
+    /* ===== FICHE ERREUR FORMAT 9:16 ===== */
+    .err-clickable {
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
+    }
+    .err-clickable:hover {
+      transform: translateY(-1px);
+      border-color: var(--primary) !important;
+      box-shadow: 0 4px 12px rgba(45, 27, 18, 0.10);
+    }
+    .err-story-sheet {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      width: min(94vw, calc(90dvh * 9 / 16), 410px);
+      aspect-ratio: 9 / 16;
+      max-height: 92vh;
+      max-height: 92dvh;
+      border-radius: 26px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(24, 13, 8, 0.42);
+    }
+    @media (max-width: 420px) {
+      .err-story-sheet {
+        width: 94vw;
+        min-height: min(86dvh, calc(94vw * 16 / 9));
+        max-height: 92dvh;
+      }
+    }
+    .err-story-head {
+      background: linear-gradient(135deg, #2D1B12 0%, #4A2B1D 55%, #7E432E 100%);
+      color: #FFFDF8;
+      padding: 15px 16px 13px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .err-story-body {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg);
+    }
+    .err-story-box {
+      border-radius: 15px;
+      padding: 11px 13px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+    }
+    .err-story-box.wrong {
+      background: #FFF2F3;
+      border-color: #F3BFC4;
+    }
+    .err-story-box.right {
+      background: #ECF8F1;
+      border-color: #A6DEC0;
+    }
+    .err-story-box.tip {
+      background: #FFF9EC;
+      border-color: #F3D19C;
+    }
+    .err-story-lbl {
+      font-size: 10.5px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 5px;
+    }
+    .err-story-foot {
+      padding: 10px 14px;
+      border-top: 1.5px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -3195,6 +3281,26 @@
             <div id="profile-summary-mathys" style="font-size:12px;color:var(--text-muted);margin-top:4px;">Chargement...</div>
           </button>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODALE FICHE ERREUR FORMAT 9:16 -->
+  <div id="error-story-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" style="align-items:center;padding:12px;">
+    <div class="err-story-sheet">
+      <div class="err-story-head">
+        <div style="min-width:0;flex:1;">
+          <div id="err-story-badges" style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px;"></div>
+          <div id="err-story-title" style="font-size:15px;font-weight:900;line-height:1.25;">Fiche correction &amp; conseil</div>
+          <div id="err-story-sub" style="font-size:11.5px;opacity:0.86;margin-top:2px;"></div>
+        </div>
+        <button id="btn-close-err-story" type="button" class="icon-btn" aria-label="Fermer" style="background:rgba(255,253,248,0.16);color:#FFFDF8;border-color:rgba(255,253,248,0.28);">✕</button>
+      </div>
+      <div id="err-story-body" class="err-story-body modal-body"></div>
+      <div class="err-story-foot">
+        <button id="btn-err-story-prev" type="button" class="tool-btn">◀ Préc.</button>
+        <span id="err-story-pager" style="font-size:12px;font-weight:800;color:var(--text-muted);">1 / 1</span>
+        <button id="btn-err-story-next" type="button" class="tool-btn">Suiv. ▶</button>
       </div>
     </div>
   </div>
@@ -7824,7 +7930,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
           ? `<button type="button" class="tool-btn" style="color:var(--emerald);" data-archive-err="${esc(err.key)}">✓ Maîtrisée</button>`
           : `<button type="button" class="tool-btn" data-restore-err="${esc(err.key)}">↩️ Réactiver</button>`;
         return `
-        <div class="err-notebook-item">
+        <div class="err-notebook-item err-clickable" data-open-nb-err="${esc(err.key)}">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
             <div class="badge-row">
               <span class="badge badge-amber">×${err.count || 1} fois</span>
@@ -9249,9 +9355,130 @@ Retourne STRICTEMENT ce JSON :
       `;
     }
 
+    const errorStoryRuntime = {
+      items: [],
+      index: 0,
+      dateKey: ""
+    };
+
+    function buildErrorCoachTip(item) {
+      const e = item?.err || {};
+      const cat = item?.category || "";
+      const txt = `${e.wrong || ""} ${e.right || ""} ${e.why || ""}`.toLowerCase();
+      const tips = [];
+
+      if (/without\s+[a-z]+/.test(txt) || /gérondif|v-ing/.test(txt)) {
+        tips.push("Après une préposition (without, before, after, by, instead of), le verbe est TOUJOURS en -ING (ex. without taking, by using).");
+      } else if (/3e pers|sujet.?verbe|accord/.test(txt)) {
+        tips.push("Réflexe contrôle avant de valider : isole le sujet. Au présent simple avec he/she/it ou un nom singulier (AI, the UK, the number of...), ajoute -s / -es au verbe.");
+      } else if (/invariable|differents|adjectif/.test(txt)) {
+        tips.push("En anglais l'adjectif est TOUJOURS invariable (never 'differents', 'importants') et se place avant le nom. Pense aussi à accorder this + singulier / these + pluriel.");
+      } else if (/article|généralité|générique|dénombrable|non comptable|indénombrable/.test(txt)) {
+        tips.push("Zéro 'the' devant les généralités ou notions abstraites (AI, electricity, fake news, consumers en général). En revanche, un nom singulier comptable exige a / an / the.");
+      } else if (/syntaxe|ordre des mots|confuse|structure|formulation|construction/.test(txt)) {
+        tips.push("Règle Prépa : coupe les phrases longues en blocs courts de 12 à 18 mots (Sujet + Verbe + Complément). Une phrase simple et juste rapporte plus qu'une phrase complexe cassée.");
+      } else if (/préposition|faux.?ami|idiomatique|inapproprié|expression/.test(txt)) {
+        tips.push("Méfie-toi des calques du français : ancre le bloc complet (verbe + préposition / collocation) en le réécoutant 2 fois à voix haute.");
+      }
+
+      if (!tips.length) {
+        if (cat.includes("Conjugaison")) {
+          tips.push("Vérifie systématiquement : 1) Temps du contexte (présent/prétérit) · 2) Accord sujet-verbe · 3) Forme après to/auxiliaire (base verbale).");
+        } else if (cat.includes("Syntaxe")) {
+          tips.push("Reconstruis mentalement la phrase dans l'ordre anglais strict : Sujet + Verbe + Objet + Lieu/Temps, sans traduire mot à mot depuis le français.");
+        } else {
+          tips.push("Répète la version rectifiée à voix haute 2 fois pour remplacer l'ancien automatisme avant la prochaine séance.");
+        }
+      }
+
+      if (item?.totalCount > 1) {
+        tips.push(`Erreur répétée ${item.totalCount} fois : la corriger définitivement est l'un des moyens les plus rapides de gagner des points.`);
+      } else if (item?.mode === "prepa" || item?.mode === "essay") {
+        tips.push("En Khôlle comme en Essai, éliminer ces fautes de base fait passer directement le barème au-dessus de 12–14/20.");
+      }
+      return tips.join(" ");
+    }
+
+    function renderErrorStoryModal() {
+      const item = errorStoryRuntime.items[errorStoryRuntime.index];
+      if (!item) return;
+      const e = item.err || {};
+      const total = errorStoryRuntime.items.length;
+      const idx = errorStoryRuntime.index;
+
+      if ($("err-story-badges")) {
+        $("err-story-badges").innerHTML = `
+          <span class="badge ${item.severityCls}" style="font-weight:900;">#${idx + 1} · ${esc(item.severityLabel)}</span>
+          <span class="badge" style="background:rgba(255,253,248,0.18);color:#FFFDF8;">${esc(item.modeLabel)}</span>
+          <span class="badge" style="background:rgba(255,253,248,0.16);color:#FDE68A;">${esc(item.category)}</span>
+          ${item.totalCount > 1 ? `<span class="badge badge-amber">🔁 x${item.totalCount}</span>` : ""}
+        `;
+      }
+      if ($("err-story-sub")) {
+        $("err-story-sub").textContent = errorStoryRuntime.dateKey
+          ? `Séance du ${formatCalFullDate(errorStoryRuntime.dateKey)} · Analyse & rectification`
+          : "Analyse & rectification";
+      }
+
+      const tipText = buildErrorCoachTip(item);
+      if ($("err-story-body")) {
+        $("err-story-body").innerHTML = `
+          <div class="err-story-box wrong">
+            <div class="err-story-lbl" style="color:var(--rose);">❌ Ce que tu as dit / écrit</div>
+            <div style="font-size:15px;font-weight:800;line-height:1.45;color:#962732;">${esc(e.wrong)}</div>
+          </div>
+
+          <div class="err-story-box right">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;">
+              <div class="err-story-lbl" style="color:var(--emerald);margin-bottom:0;">✅ Rectification</div>
+              <button id="btn-err-story-listen" type="button" class="tool-btn" style="font-size:11.5px;padding:4px 10px;background:#fff;">🔊 Écouter</button>
+            </div>
+            <div style="font-size:15.5px;font-weight:900;line-height:1.45;color:#1E593B;">${esc(e.right)}</div>
+          </div>
+
+          ${e.why ? `
+          <div class="err-story-box">
+            <div class="err-story-lbl" style="color:var(--text-muted);">💡 Pourquoi c'est faux</div>
+            <div style="font-size:13px;font-weight:700;line-height:1.5;color:var(--text);">${esc(e.why)}</div>
+          </div>` : ""}
+
+          <div class="err-story-box tip">
+            <div class="err-story-lbl" style="color:#9A5208;">🎯 Conseil pour ne plus perdre ces points</div>
+            <div style="font-size:13px;font-weight:700;line-height:1.52;color:#4B2F21;">${esc(tipText)}</div>
+          </div>
+        `;
+        const listenBtn = $("btn-err-story-listen");
+        if (listenBtn) {
+          listenBtn.addEventListener("click", () => speakEnglish(e.right, 0.92));
+        }
+      }
+
+      if ($("err-story-pager")) $("err-story-pager").textContent = `${idx + 1} / ${total}`;
+      if ($("btn-err-story-prev")) $("btn-err-story-prev").disabled = idx <= 0;
+      if ($("btn-err-story-next")) $("btn-err-story-next").disabled = idx >= total - 1;
+    }
+
+    function openErrorStoryModal(scoredList, startIdx = 0, dateKey = "") {
+      if (!Array.isArray(scoredList) || !scoredList.length) return;
+      errorStoryRuntime.items = scoredList;
+      errorStoryRuntime.index = Math.max(0, Math.min(scoredList.length - 1, Number(startIdx) || 0));
+      errorStoryRuntime.dateKey = dateKey || "";
+      renderErrorStoryModal();
+      const modal = $("error-story-modal");
+      if (modal) modal.classList.remove("hidden");
+      syncBodyModalLock();
+    }
+
+    function closeErrorStoryModal() {
+      const modal = $("error-story-modal");
+      if (modal) modal.classList.add("hidden");
+      syncBodyModalLock();
+    }
+
     function renderDayTopErrorsHtml(dateKey, errorStats) {
       const todayKey = todayISO();
       const scopeLbl = dateKey === todayKey ? "de la session / journée" : `du ${formatCalFullDate(dateKey)}`;
+      calendarRuntime.dayTopErrors = errorStats.topErrors || [];
       if (!errorStats.topErrors.length) {
         return `
           <div style="margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--surface-soft);border:1px solid var(--border);font-size:12px;color:var(--text-muted);">
@@ -9263,7 +9490,7 @@ Retourne STRICTEMENT ce JSON :
       const rowsHtml = errorStats.topErrors.map((item, idx) => {
         const e = item.err;
         return `
-          <div class="error-item" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:9px 11px;margin-bottom:7px;">
+          <div class="error-item err-clickable" role="button" tabindex="0" data-open-err-idx="${idx}" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:9px 11px;margin-bottom:7px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:5px;">
               <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
                 <span class="badge ${item.severityCls}" style="font-weight:900;">#${idx + 1} · ${esc(item.severityLabel)}</span>
@@ -9271,7 +9498,10 @@ Retourne STRICTEMENT ce JSON :
                 <span class="badge badge-primary">${esc(item.category)}</span>
                 ${item.totalCount > 1 ? `<span class="badge badge-amber">🔁 x${item.totalCount}</span>` : ""}
               </div>
-              <button type="button" class="tool-btn" data-speak-err-right="${esc(e.right)}" title="Écouter la version correcte" style="font-size:11px;padding:2px 8px;">🔊</button>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <span style="font-size:10.5px;font-weight:800;color:var(--primary);">👆 Fiche 9:16</span>
+                <button type="button" class="tool-btn" data-speak-err-right="${esc(e.right)}" title="Écouter la version correcte" style="font-size:11px;padding:2px 8px;">🔊</button>
+              </div>
             </div>
             <div class="error-pair" style="font-size:12.5px;line-height:1.45;">
               <span class="chip-wrong">${esc(e.wrong)}</span> → <span class="chip-ok">${esc(e.right)}</span>
@@ -9285,7 +9515,7 @@ Retourne STRICTEMENT ce JSON :
         <div style="margin-top:12px;">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:7px;">
             <div style="font-size:13px;font-weight:900;color:var(--text);">🚨 Top ${errorStats.topErrors.length} des fautes qui coûtent le plus de points (${esc(scopeLbl)})</div>
-            <span class="badge badge-muted">${errorStats.totalErrors} faute(s) au total ce jour</span>
+            <span class="badge badge-muted">${errorStats.totalErrors} faute(s) au total · cliquer pour conseil</span>
           </div>
           ${rowsHtml}
         </div>
@@ -10269,7 +10499,7 @@ ${errs}`;
     let lockedScrollY = 0;
 
     function syncBodyModalLock() {
-      const anyOpen = ["profile-modal", "record-modal", "settings-modal"].some(id => {
+      const anyOpen = ["profile-modal", "record-modal", "settings-modal", "error-story-modal"].some(id => {
         const el = $(id);
         return el && !el.classList.contains("hidden");
       });
@@ -10978,7 +11208,14 @@ ${errs}`;
         $("cal-day-detail").addEventListener("click", e => {
           const speakBtn = e.target.closest("[data-speak-err-right]");
           if (speakBtn) {
+            e.stopPropagation();
             speakEnglish(speakBtn.dataset.speakErrRight, 0.95);
+            return;
+          }
+          const errCard = e.target.closest("[data-open-err-idx]");
+          if (errCard) {
+            const idx = Number(errCard.dataset.openErrIdx) || 0;
+            openErrorStoryModal(calendarRuntime.dayTopErrors || [], idx, calendarRuntime.selectedDate);
             return;
           }
           const btn = e.target.closest("[data-switch-cal-level]");
@@ -10987,6 +11224,54 @@ ${errs}`;
           renderCalendarTab();
         });
       }
+      if ($("error-notebook-list")) {
+        $("error-notebook-list").addEventListener("click", e => {
+          if (e.target.closest("button")) return;
+          const card = e.target.closest("[data-open-nb-err]");
+          if (!card) return;
+          const errKey = card.dataset.openNbErr;
+          const nbErrs = (state.errorLog || []).filter(Boolean);
+          const scored = nbErrs.map(er => classifyAndScoreError(er, (er.lastAt || "").slice(0, 10), state.level));
+          const idx = scored.findIndex(s => s.err.key === errKey);
+          if (idx >= 0) {
+            openErrorStoryModal(scored, idx, (scored[idx].err.lastAt || "").slice(0, 10));
+          }
+        });
+      }
+      if ($("btn-close-err-story")) $("btn-close-err-story").addEventListener("click", closeErrorStoryModal);
+      if ($("error-story-modal")) {
+        $("error-story-modal").addEventListener("click", e => {
+          if (e.target === $("error-story-modal")) closeErrorStoryModal();
+        });
+      }
+      if ($("btn-err-story-prev")) {
+        $("btn-err-story-prev").addEventListener("click", () => {
+          if (errorStoryRuntime.index > 0) {
+            errorStoryRuntime.index -= 1;
+            renderErrorStoryModal();
+          }
+        });
+      }
+      if ($("btn-err-story-next")) {
+        $("btn-err-story-next").addEventListener("click", () => {
+          if (errorStoryRuntime.index < errorStoryRuntime.items.length - 1) {
+            errorStoryRuntime.index += 1;
+            renderErrorStoryModal();
+          }
+        });
+      }
+      document.addEventListener("keydown", e => {
+        const modal = $("error-story-modal");
+        if (!modal || modal.classList.contains("hidden")) return;
+        if (e.key === "Escape") closeErrorStoryModal();
+        else if (e.key === "ArrowLeft" && errorStoryRuntime.index > 0) {
+          errorStoryRuntime.index -= 1;
+          renderErrorStoryModal();
+        } else if (e.key === "ArrowRight" && errorStoryRuntime.index < errorStoryRuntime.items.length - 1) {
+          errorStoryRuntime.index += 1;
+          renderErrorStoryModal();
+        }
+      });
       if ($("cal-pillars-list")) {
         $("cal-pillars-list").addEventListener("click", e => {
           const btn = e.target.closest("[data-cal-jump-today]");
