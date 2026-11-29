@@ -3258,8 +3258,24 @@
         srsDone: 0,
         drillDone: 0,
         essayDone: 0,
-        prepaDone: 0
+        prepaDone: 0,
+        activeSec: 0,
+        lastTouchAt: 0
       };
+    }
+
+    function touchDailyPracticeActivity() {
+      if (!state.daily || state.daily.date !== todayISO()) return;
+      const now = Date.now();
+      const prev = Number(state.daily.lastTouchAt) || 0;
+      if (prev > 0 && now > prev) {
+        const deltaSec = Math.round((now - prev) / 1000);
+        // Comptabiliser jusqu'à 8 min entre deux exercices actifs sans compter une pause prolongée
+        if (deltaSec > 0 && deltaSec <= 480) {
+          state.daily.activeSec = (Number(state.daily.activeSec) || 0) + deltaSec;
+        }
+      }
+      state.daily.lastTouchAt = now;
     }
 
     function createEmptyLevelPerf() {
@@ -4023,6 +4039,7 @@
     }
 
     function awardXP(score) {
+      if (typeof touchDailyPracticeActivity === "function") touchDailyPracticeActivity();
       const gained = score >= 80 ? 20 : score >= 50 ? 12 : 6;
       state.stats.xp += gained;
       const today = todayISO();
@@ -8071,7 +8088,9 @@ Retourne STRICTEMENT ce JSON :
       const recentCleanSpeak = speakSamples.length
         ? speakSamples.slice(0, 10).filter(x => (Number(x.score) || 0) >= 80).length / Math.min(10, speakSamples.length)
         : 0;
-      const errPenalty = Math.min(1, missedTotalL * 0.14 + Math.min(10, activeErrsL) * 0.035);
+      const missedPen = 0.72 * (1 - Math.exp(-missedTotalL / 9));
+      const activeErrPen = 0.28 * (1 - Math.exp(-activeErrsL / 45));
+      const errPenalty = Math.min(1, missedPen + activeErrPen);
       const pErrors = 8.0 * discConf * Math.max(0, 0.65 * (1 - errPenalty) + 0.35 * recentCleanSpeak);
 
       const targetBar20 = lvl === "A2" ? 11.5 : lvl === "B1" ? 13.5 : 15.5;
@@ -8468,7 +8487,10 @@ Retourne STRICTEMENT ce JSON :
     }
 
     function recordGuidedProgress(kind, meta = {}) {
-      if (!state.guided || !state.guided.active) return;
+      if (!state.guided || !state.guided.active) {
+        if (typeof maybeAutoCloseDailyPlan === "function") maybeAutoCloseDailyPlan(false);
+        return;
+      }
       const g = state.guided;
       if (!g.progress) g.progress = createFreshGuidedProgress();
       g.progress[kind] = (g.progress[kind] || 0) + 1;
@@ -8478,18 +8500,20 @@ Retourne STRICTEMENT ce JSON :
 
       const blocks = buildGuidedBlocks(g.duration, g.progress);
       const cur = blocks[g.idx];
-      if (!cur) return;
-      if (cur.id === kind) {
-        g.blockDone = g.progress[kind] || 0;
+      if (cur) {
+        g.blockDone = g.progress[cur.id] || 0;
         const preset = getDurationPreset(g.duration);
         const longTarget = preset.useLong ? (g.duration >= 60 ? 2 : 1) : 0;
-        if (kind === "listen" && state.listenMode === "long" && (g.progress.longListen || 0) >= longTarget && g.blockDone < cur.target) {
+        if (kind === "listen" && state.listenMode === "long" && (g.progress.longListen || 0) >= longTarget && (g.progress.listen || 0) < (blocks.find(b => b.id === "listen")?.target || 2)) {
           state.listenMode = "normal";
           updatePracticeModeUI();
         }
-        // Si le tout dernier bloc non-vide vient d'être terminé, figer immédiatement le chrono !
-        const hasMoreTodo = blocks.slice(g.idx + 1).some(b => !b.autoDone && b.done < b.target);
-        if (g.blockDone >= cur.target && !hasMoreTodo && !g.paused) {
+      }
+
+      const hasMoreTodo = blocks.some(b => !b.autoDone && b.done < b.target);
+      if (!hasMoreTodo) {
+        const finalSec = Math.max(1, Math.round(getGuidedElapsedMs() / 1000));
+        if (!g.paused) {
           g.elapsedMs = getGuidedElapsedMs();
           g.lastResumedAt = null;
           g.paused = true;
@@ -8498,10 +8522,19 @@ Retourne STRICTEMENT ce JSON :
             guidedTimerInterval = null;
           }
         }
-        saveState();
-        updateGuidedUI();
-        if (typeof renderDailyPlan === "function") renderDailyPlan();
+        if (!g.autoClosedToday && typeof saveTodayReadinessEntry === "function") {
+          g.autoClosedToday = true;
+          saveTodayReadinessEntry(finalSec, g.duration, {
+            incrementCount: true,
+            allowAwardXp: true,
+            notify: true,
+            exactGuided: true
+          });
+        }
       }
+      saveState();
+      updateGuidedUI();
+      if (typeof renderDailyPlan === "function") renderDailyPlan();
     }
 
     function advanceGuidedBlock() {
@@ -8527,30 +8560,15 @@ Retourne STRICTEMENT ce JSON :
       blocks[nextIdx].launch();
     }
 
-    function stopGuidedSession(completedAll = false) {
-      if (!completedAll) {
-        pauseGuidedSession(false, true);
-        return;
-      }
+    let autoClosingDailyPlan = false;
 
-      const finalElapsedSec = Math.max(1, Math.round(getGuidedElapsedMs() / 1000));
-      const planDurTarget = state.guided ? state.guided.duration : state.planDuration;
-      if (guidedTimerInterval) {
-        clearInterval(guidedTimerInterval);
-        guidedTimerInterval = null;
-      }
-      state.guided = null;
-      state.grammarFilter = "ALL";
-      if ($("grammar-select")) $("grammar-select").value = "ALL";
-      updateGuidedUI();
-
-      // Enregistrer la note précise /100 du niveau actif + le temps exact sur le Calendrier
+    function saveTodayReadinessEntry(elapsedSec, durationTarget, opts = {}) {
+      const { incrementCount = false, allowAwardXp = false, notify = false, switchToCalendar = false, exactGuided = false, skipCalendarRender = false } = opts;
       ensureDailyFresh();
       const dateKey = todayISO();
       const readiness = computeLevelReadiness(state.level);
       const lvl = readiness.level;
 
-      // Chercher le dernier jour calendrier antérieur à aujourd'hui sur le même niveau pour mesurer amélioration (vert) / régression (rouge)
       const prevDates = Object.keys(state.history || {})
         .filter(dt => dt < dateKey)
         .sort()
@@ -8575,21 +8593,31 @@ Retourne STRICTEMENT ce JSON :
       const prevByLvl = (prevToday.readinessByLevel && typeof prevToday.readinessByLevel === "object")
         ? { ...prevToday.readinessByLevel }
         : {};
+      const existingLvl = prevByLvl[lvl] || {};
+      const keptSec = exactGuided
+        ? Math.max(1, Number(elapsedSec) || 1)
+        : Math.max(Number(elapsedSec) || 0, Number(existingLvl.elapsedSec) || Number(prevToday.planElapsedSec) || 1);
+      const durTgt = Number(durationTarget) || Number(prevToday.planDurationTarget) || Number(state.planDuration) || 60;
+
       prevByLvl[lvl] = {
         score: readiness.total,
         delta: delta,
-        elapsedSec: finalElapsedSec,
-        durationTarget: planDurTarget,
+        elapsedSec: keptSec,
+        durationTarget: durTgt,
         pillars: readiness.pillarsSnapshot
       };
+
+      const nextPlanCount = incrementCount
+        ? Math.max(1, (Number(prevToday.planCount) || 0) + 1)
+        : Math.max(1, Number(prevToday.planCount) || 0);
 
       state.history[dateKey] = {
         ...prevToday,
         planCompleted: true,
-        planCount: (Number(prevToday.planCount) || 0) + 1,
+        planCount: nextPlanCount,
         planLevel: lvl,
-        planDurationTarget: planDurTarget,
-        planElapsedSec: finalElapsedSec,
+        planDurationTarget: durTgt,
+        planElapsedSec: keptSec,
         readinessScore: readiness.total,
         readinessDelta: delta,
         pillarScores: readiness.pillarsSnapshot,
@@ -8597,25 +8625,116 @@ Retourne STRICTEMENT ce JSON :
       };
 
       if (!Array.isArray(state.planLog)) state.planLog = [];
-      state.planLog.unshift({
-        id: `pl-${Date.now()}`,
+      const existingIdx = state.planLog.findIndex(p => p && p.date === dateKey && p.level === lvl);
+      const logObj = {
+        id: existingIdx >= 0 ? state.planLog[existingIdx].id : `pl-${Date.now()}`,
         date: dateKey,
         createdAt: new Date().toISOString(),
         level: lvl,
-        durationTarget: planDurTarget,
-        elapsedSec: finalElapsedSec,
+        durationTarget: durTgt,
+        elapsedSec: keptSec,
         score: readiness.total,
         delta: delta,
         pillars: readiness.pillarsSnapshot
-      });
+      };
+      if (existingIdx >= 0 && (!incrementCount || prevToday.planCompleted)) {
+        state.planLog[existingIdx] = logObj;
+      } else {
+        state.planLog.unshift(logObj);
+      }
       if (state.planLog.length > 120) state.planLog = state.planLog.slice(0, 120);
 
-      awardXP(50);
-      saveState();
-      if (typeof renderCalendarTab === "function") renderCalendarTab(dateKey);
-      switchTab("calendar");
-      const deltaTxt = delta === null ? "Base J1" : (delta >= 0 ? `+${delta.toFixed(2)}` : delta.toFixed(2));
-      showToast(`🏆 Plan terminé en ${formatChrono(finalElapsedSec)} · Note ${lvl} : ${readiness.total.toFixed(2)}/100 (${deltaTxt}) !`);
+      if (allowAwardXp) awardXP(50);
+      else saveState();
+
+      if (!skipCalendarRender && typeof renderCalendarTab === "function") renderCalendarTab(dateKey);
+      if (switchToCalendar) switchTab("calendar");
+      if (notify) {
+        const deltaTxt = delta === null ? "Base J1" : (delta >= 0 ? `+${delta.toFixed(2)}` : delta.toFixed(2));
+        showToast(`🏆 Plan validé (${formatChrono(keptSec)}) · Note ${lvl} : ${readiness.total.toFixed(2)}/100 (${deltaTxt}) !`);
+      }
+      return readiness;
+    }
+
+    function maybeAutoCloseDailyPlan(silent = true, skipCalendarRender = false) {
+      if (autoClosingDailyPlan) return false;
+      autoClosingDailyPlan = true;
+      try {
+        ensureDailyFresh();
+        const dateKey = todayISO();
+        const d = state.daily || {};
+        const todayHist = state.history?.[dateKey] || null;
+        const lvl = ["A2", "B1", "B2"].includes(state.level) ? state.level : "A2";
+        const alreadyClosedOnLvl = !!(todayHist && todayHist.planCompleted && ((todayHist.readinessByLevel && todayHist.readinessByLevel[lvl]) || todayHist.planLevel === lvl));
+
+        const dailyBlocks = buildGuidedBlocks(state.planDuration, null);
+        const allDailyDone = dailyBlocks.length > 0 && dailyBlocks.every(b => b.autoDone || (b.done >= b.target));
+
+        if (!alreadyClosedOnLvl && allDailyDone) {
+          let sec = 0;
+          if (state.guided && state.guided.active) {
+            sec = Math.max(1, Math.round(getGuidedElapsedMs() / 1000));
+          } else if (Number(d.activeSec) > 0) {
+            sec = Math.round(Number(d.activeSec));
+          } else {
+            const est = (d.speakDone || 0) * 45 + (d.listenDone || 0) * 90 + (d.drillDone || 0) * 15 + (d.srsDone || 0) * 15 + (d.missedDone || 0) * 45 + (d.essayDone || 0) * 420 + (d.prepaDone || 0) * 360;
+            sec = Math.min((Number(state.planDuration) || 60) * 60, Math.max(120, est));
+          }
+          saveTodayReadinessEntry(sec, state.planDuration, {
+            incrementCount: !todayHist?.planCompleted,
+            allowAwardXp: !silent,
+            notify: !silent,
+            exactGuided: !!(state.guided && state.guided.active),
+            skipCalendarRender
+          });
+          return true;
+        }
+
+        if (alreadyClosedOnLvl) {
+          const live = computeLevelReadiness(lvl);
+          const closedScore = Number(todayHist.readinessByLevel?.[lvl]?.score ?? todayHist.readinessScore);
+          const existingSec = Number(todayHist.readinessByLevel?.[lvl]?.elapsedSec ?? todayHist.planElapsedSec ?? 0);
+          if (!Number.isFinite(closedScore) || Math.abs(live.total - closedScore) >= 0.005) {
+            saveTodayReadinessEntry(existingSec, todayHist.planDurationTarget || state.planDuration, {
+              incrementCount: false,
+              allowAwardXp: false,
+              notify: false,
+              skipCalendarRender
+            });
+            return true;
+          }
+        }
+        return false;
+      } finally {
+        autoClosingDailyPlan = false;
+      }
+    }
+
+    function stopGuidedSession(completedAll = false) {
+      if (!completedAll) {
+        pauseGuidedSession(false, true);
+        return;
+      }
+
+      const finalElapsedSec = Math.max(1, Math.round(getGuidedElapsedMs() / 1000));
+      const planDurTarget = state.guided ? state.guided.duration : state.planDuration;
+      const alreadyAwarded = !!(state.guided && state.guided.autoClosedToday);
+      if (guidedTimerInterval) {
+        clearInterval(guidedTimerInterval);
+        guidedTimerInterval = null;
+      }
+      state.guided = null;
+      state.grammarFilter = "ALL";
+      if ($("grammar-select")) $("grammar-select").value = "ALL";
+      updateGuidedUI();
+
+      saveTodayReadinessEntry(finalElapsedSec, planDurTarget, {
+        incrementCount: !alreadyAwarded,
+        allowAwardXp: !alreadyAwarded,
+        notify: true,
+        switchToCalendar: true,
+        exactGuided: true
+      });
     }
 
     // PLAN DU JOUR & PROGRESSION PAR GRAMMAIRE
@@ -8623,6 +8742,7 @@ Retourne STRICTEMENT ce JSON :
       const listEl = $("plan-missions-list");
       if (!listEl) return;
       ensureDailyFresh();
+      if (typeof maybeAutoCloseDailyPlan === "function") maybeAutoCloseDailyPlan(true, false);
 
       const prof = PROFILES[state.profileId] || PROFILES.bastien;
       if ($("plan-profile-label")) $("plan-profile-label").textContent = prof.name;
@@ -8877,12 +8997,12 @@ Retourne STRICTEMENT ce JSON :
           <div class="card-header" style="margin-bottom:6px;">
             <div>
               <div style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:capitalize;">📅 ${esc(datePretty)}</div>
-              <h3 style="font-size:15px;font-weight:900;margin:2px 0 0;">Séance partielle (plan non clôturé sur ${esc(lvl)})</h3>
+              <h3 style="font-size:15px;font-weight:900;margin:2px 0 0;">Séance sans clôture archivée (${esc(lvl)})</h3>
             </div>
             <span class="badge badge-amber">⚡ ${h.xpEarned || 0} XP</span>
           </div>
           <div style="font-size:12.5px;color:var(--text-muted);">
-            Exercices réalisés : ${exos} (🗣️ ${h.speakDone || 0} · 🎧 ${h.listenDone || 0} · ⚡ ${h.drillDone || 0} · 🃏 ${h.srsDone || 0} · 🎓 ${h.prepaDone || 0}). Termine le plan guidé pour fixer la note /100 du jour.
+            Exercices réalisés ce jour-là : ${exos} (🗣️ ${h.speakDone || 0} · 🎧 ${h.listenDone || 0} · ⚡ ${h.drillDone || 0} · 🃏 ${h.srsDone || 0} · 🎓 ${h.prepaDone || 0}). Aucune note /100 n'avait été figée ce jour-là — l'indice affiché en haut reste ton niveau en direct. Désormais la validation est 100 % automatique dès que tous les blocs du plan du jour sont finis.
           </div>
         `;
       }
@@ -8890,6 +9010,7 @@ Retourne STRICTEMENT ce JSON :
 
     function renderCalendarTab(forceSelectDate = null) {
       if (!$("cal-grid")) return;
+      if (typeof maybeAutoCloseDailyPlan === "function") maybeAutoCloseDailyPlan(true, true);
       const lvl = ["A2", "B1", "B2"].includes(calendarRuntime.viewLevel) ? calendarRuntime.viewLevel : state.level;
       calendarRuntime.viewLevel = lvl;
       if (forceSelectDate) {
