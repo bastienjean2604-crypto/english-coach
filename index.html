@@ -2144,7 +2144,8 @@
           <span id="guided-elapsed-pill" class="badge" style="background:rgba(255,248,238,0.16);color:#FFF8EE;font-size:12px;">⏱️ <span id="guided-elapsed">00:00</span></span>
           <button id="btn-guided-resume" type="button" class="tool-btn hidden" style="background:#10B981;color:#fff;border-color:#059669;font-weight:800;">▶️ Reprendre</button>
           <button id="btn-guided-skip" type="button" class="tool-btn" style="background:rgba(255,248,238,0.14);color:#FFF8EE;border-color:rgba(255,248,238,0.28);">⏭️ Passer</button>
-          <button id="btn-guided-stop" type="button" class="tool-btn" style="background:rgba(184,58,69,0.28);color:#FFD6DA;border-color:rgba(255,214,218,0.35);">⏸️ Pause</button>
+          <button id="btn-guided-stop" type="button" class="tool-btn" style="background:rgba(217,119,6,0.28);color:#FEF3C7;border-color:rgba(253,230,138,0.4);">⏸️ Pause</button>
+          <button id="btn-guided-cut" type="button" class="tool-btn" style="background:rgba(184,58,69,0.34);color:#FFD6DA;border-color:rgba(255,214,218,0.45);" title="Couper / arrêter la séance guidée">🛑 Couper</button>
         </div>
       </div>
       <div id="guided-step-bar" class="guided-step-bar"></div>
@@ -2197,9 +2198,14 @@
           <button id="btn-start-guided" type="button" class="btn" style="width:100%;padding:13px 16px;background:#FFFDF8;color:var(--primary);font-size:15px;box-shadow:0 4px 14px rgba(45,27,18,0.18);">
             🚀 Démarrer ma séance guidée (1h)
           </button>
-          <button id="btn-reset-guided" type="button" class="tool-btn hidden" style="width:100%;margin-top:8px;background:rgba(255,253,248,0.16);color:#FFFDF8;border-color:rgba(255,253,248,0.35);justify-content:center;">
-            🔄 Recommencer un plan neuf à 0 (chrono remis à 00:00)
-          </button>
+          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
+            <button id="btn-cut-guided" type="button" class="tool-btn hidden" style="flex:1;background:rgba(184,58,69,0.28);color:#FFD6DA;border-color:rgba(255,214,218,0.4);justify-content:center;">
+              🛑 Couper la séance
+            </button>
+            <button id="btn-reset-guided" type="button" class="tool-btn hidden" style="flex:1;background:rgba(255,253,248,0.16);color:#FFFDF8;border-color:rgba(255,253,248,0.35);justify-content:center;">
+              🔄 Recommencer à 0
+            </button>
+          </div>
 
           <div class="plan-progress-track">
             <div id="plan-progress-fill" class="plan-progress-fill" style="width:0%;"></div>
@@ -8439,7 +8445,7 @@ Retourne STRICTEMENT ce JSON :
       showToast(`▶️ Séance reprise (${formatChrono(secs)}) !`);
     }
 
-    function resetGuidedSession() {
+    function cutGuidedSession(switchToDaily = true) {
       if (guidedTimerInterval) {
         clearInterval(guidedTimerInterval);
         guidedTimerInterval = null;
@@ -8450,7 +8456,24 @@ Retourne STRICTEMENT ce JSON :
       saveState();
       updateGuidedUI();
       if (typeof renderDailyPlan === "function") renderDailyPlan();
-      showToast("🔄 Séance réinitialisée à 0 !");
+      if (switchToDaily) {
+        switchTab("plan");
+        switchPlanSubtab("daily");
+      }
+      showToast("🛑 Séance guidée arrêtée et coupée ! Tes progrès restent enregistrés.");
+    }
+
+    function resetGuidedSession() {
+      if (guidedTimerInterval) {
+        clearInterval(guidedTimerInterval);
+        guidedTimerInterval = null;
+      }
+      state.guided = null;
+      state.grammarFilter = "ALL";
+      if ($("grammar-select")) $("grammar-select").value = "ALL";
+      saveState();
+      startGuidedSession(true);
+      showToast("🔄 Nouveau plan relancé à 0 (00:00 · 0/7) !");
     }
 
     function startGuidedSession(forceFresh = false) {
@@ -8755,6 +8778,7 @@ Retourne STRICTEMENT ce JSON :
       });
 
       const startBtn = $("btn-start-guided");
+      const cutBtn = $("btn-cut-guided");
       const resetBtn = $("btn-reset-guided");
       if (startBtn) {
         if (hasGuided) {
@@ -8764,9 +8788,11 @@ Retourne STRICTEMENT ce JSON :
           startBtn.textContent = `🚀 Démarrer ma séance guidée (${state.planDuration} min)`;
         }
       }
-      if (resetBtn) resetBtn.classList.toggle("hidden", !hasGuided);
 
       const missions = buildGuidedBlocks(hasGuided ? state.guided.duration : state.planDuration);
+      const anyProgressToday = missions.some(m => !m.autoDone && (Number(m.done) || 0) > 0);
+      if (cutBtn) cutBtn.classList.toggle("hidden", !hasGuided);
+      if (resetBtn) resetBtn.classList.toggle("hidden", !(hasGuided || anyProgressToday));
 
       let completedMissions = 0;
       listEl.innerHTML = "";
@@ -9335,7 +9361,9 @@ Retourne STRICTEMENT ce JSON :
             if (mv !== (Number(lh[k]) || 0)) diff = true;
             merged[k] = mv;
           });
-          if (rh.planCompleted && !lh.planCompleted) {
+          const rCal = Number(rh.calibratedRev) || 0;
+          const lCal = Number(lh.calibratedRev) || 0;
+          if ((rh.planCompleted && !lh.planCompleted) || (rh.planCompleted && rCal > lCal)) {
             merged.planCompleted = true;
             merged.planLevel = rh.planLevel;
             merged.planDurationTarget = rh.planDurationTarget;
@@ -9343,11 +9371,14 @@ Retourne STRICTEMENT ce JSON :
             merged.readinessScore = rh.readinessScore;
             merged.readinessDelta = rh.readinessDelta;
             merged.pillarScores = rh.pillarScores;
+            if (rCal > lCal) merged.calibratedRev = rCal;
             diff = true;
           }
           if (rh.readinessByLevel && typeof rh.readinessByLevel === "object") {
-            merged.readinessByLevel = { ...(rh.readinessByLevel || {}), ...(lh.readinessByLevel || {}) };
-            if (!lh.readinessByLevel) diff = true;
+            merged.readinessByLevel = (rCal > lCal)
+              ? { ...(lh.readinessByLevel || {}), ...(rh.readinessByLevel || {}) }
+              : { ...(rh.readinessByLevel || {}), ...(lh.readinessByLevel || {}) };
+            if (!lh.readinessByLevel || rCal > lCal) diff = true;
           }
           if (diff || !state.history[dt]) {
             state.history[dt] = merged;
@@ -9358,10 +9389,14 @@ Retourne STRICTEMENT ce JSON :
       }
 
       if (Array.isArray(remote.planLog)) {
-        const pMap = new Map((state.planLog || []).map(x => [x.id || `${x.date}-${x.level}`, x]));
+        const pMap = new Map((state.planLog || []).map(x => [`${x.date}-${x.level}`, x]));
         remote.planLog.forEach(x => {
-          const k = x.id || `${x.date}-${x.level}`;
-          if (!pMap.has(k)) { pMap.set(k, x); changed = true; }
+          const k = `${x.date}-${x.level}`;
+          const prev = pMap.get(k);
+          if (!prev || Number(x.calibratedRev || 0) > Number(prev.calibratedRev || 0)) {
+            pMap.set(k, x);
+            changed = true;
+          }
         });
         state.planLog = Array.from(pMap.values()).sort((a, b) => (b.createdAt || b.date || "").localeCompare(a.createdAt || a.date || "")).slice(0, 120);
       }
@@ -9401,7 +9436,11 @@ Retourne STRICTEMENT ce JSON :
         const map = new Map((state.kholleLog || []).map(x => [x.id || `${x.date}-${x.topic}-${x.grade20}`, x]));
         remote.kholleLog.forEach(x => {
           const k = x.id || `${x.date}-${x.topic}-${x.grade20}`;
-          if (!map.has(k)) { map.set(k, x); changed = true; }
+          const prev = map.get(k);
+          if (!prev || Number(x.calibratedRev || 0) > Number(prev.calibratedRev || 0)) {
+            map.set(k, x);
+            changed = true;
+          }
         });
         state.kholleLog = Array.from(map.values()).sort((a, b) => (b.createdAt || b.date || "").localeCompare(a.createdAt || a.date || "")).slice(0, 50);
       }
@@ -10388,11 +10427,13 @@ ${errs}`;
         });
       });
       $("btn-start-guided").addEventListener("click", () => startGuidedSession(false));
+      if ($("btn-cut-guided")) $("btn-cut-guided").addEventListener("click", () => cutGuidedSession(true));
       $("btn-reset-guided").addEventListener("click", resetGuidedSession);
       $("btn-guided-resume").addEventListener("click", () => resumeGuidedSession(true));
       $("btn-guided-next-block").addEventListener("click", advanceGuidedBlock);
       $("btn-guided-skip").addEventListener("click", advanceGuidedBlock);
       $("btn-guided-stop").addEventListener("click", () => pauseGuidedSession(false, true));
+      if ($("btn-guided-cut")) $("btn-guided-cut").addEventListener("click", () => cutGuidedSession(true));
 
       // Pause automatique du chrono quand l'utilisateur quitte l'onglet ou ferme l'application
       document.addEventListener("visibilitychange", () => {
