@@ -3000,7 +3000,7 @@
 
             <div id="jenny-voice-settings-group" style="margin-top:8px;">
             <div>
-              <label for="select-jenny-voice" class="prompt-label" style="color:var(--text);">Voix sélectionnée (selon accent actif)</label>
+              <label for="select-jenny-voice" class="prompt-label" style="color:var(--text);">Voix sélectionnée (appliquée partout)</label>
               <select id="select-jenny-voice" class="select-input" style="width:100%;">
                 <optgroup label="⚡ Ultra-Rapide (1–2s tout le monologue) — Deepgram Aura-1 (200 $ gratuit)">
                   <option value="dg:aura-helios-en">🇬🇧 Helios Aura-1 (Homme, British rapide ~2s) ⭐</option>
@@ -3062,7 +3062,7 @@
             </div>
             <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:12px;font-weight:700;color:var(--text);cursor:pointer;">
               <input id="chk-voice-mix" type="checkbox" style="width:15px;height:15px;accent-color:var(--primary);">
-              <span>🔀 Mix Accents (alterne US / BBC / AU / IE à chaque extrait)</span>
+              <span>🔀 Mix Accents (remplace la voix ci-dessus par une voix aléatoire à chaque extrait)</span>
             </label>
             <label style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;font-weight:700;color:var(--text);cursor:pointer;">
               <input id="chk-fast-stream-long" type="checkbox" checked style="width:15px;height:15px;accent-color:var(--emerald);">
@@ -3485,12 +3485,25 @@
       const rawUK = legacyUK ? "kokoro:bm_george" : d.jennyVoiceUK;
       state.jennyVoiceUS = (aura1Migrate && toAura1US[rawUS]) ? toAura1US[rawUS] : rawUS;
       state.jennyVoiceUK = (aura1Migrate && toAura1UK[rawUK]) ? toAura1UK[rawUK] : rawUK;
-      state.voiceMix = !!d.voiceMix;
+      if (!d.voiceUnifiedV36) {
+        const ukCustom = state.jennyVoiceUK && state.jennyVoiceUK !== "kokoro:bm_george";
+        const usCustom = state.jennyVoiceUS && state.jennyVoiceUS !== "kokoro:af_heart";
+        const unified = (state.accent === "en-GB")
+          ? ((ukCustom || !usCustom) ? state.jennyVoiceUK : state.jennyVoiceUS)
+          : ((usCustom || !ukCustom) ? state.jennyVoiceUS : state.jennyVoiceUK);
+        state.jennyVoiceUS = unified;
+        state.jennyVoiceUK = unified;
+        state.voiceMix = false;
+      } else {
+        state.voiceMix = !!d.voiceMix;
+      }
+      state.voiceUpdatedAt = typeof d.voiceUpdatedAt === "string" ? d.voiceUpdatedAt : "";
       state.ttsFastStream = d.ttsFastStream !== false;
       state.ttsDeepgramKeys = Array.isArray(d.ttsDeepgramKeys) ? d.ttsDeepgramKeys.map(k => String(k).trim()).filter(Boolean) : [];
       state.ttsElevenKeys = Array.isArray(d.ttsElevenKeys) ? d.ttsElevenKeys.map(k => String(k).trim()).filter(Boolean) : [];
       state.voiceUpgradedV10 = true;
       state.voiceUpgradedAura1 = true;
+      state.voiceUnifiedV36 = true;
       state.groqModel = (typeof d.groqModel === "string" && d.groqModel) ? d.groqModel : "llama-3.3-70b-versatile";
       state.aiItems = Array.isArray(d.aiItems) ? d.aiItems : [];
       state.reviews = (d.reviews && typeof d.reviews === "object") ? d.reviews : {};
@@ -3633,11 +3646,13 @@
         jennyVoiceUS: state.jennyVoiceUS,
         jennyVoiceUK: state.jennyVoiceUK,
         voiceMix: !!state.voiceMix,
+        voiceUpdatedAt: state.voiceUpdatedAt || "",
         ttsFastStream: state.ttsFastStream !== false,
         ttsDeepgramKeys: state.ttsDeepgramKeys || [],
         ttsElevenKeys: state.ttsElevenKeys || [],
         voiceUpgradedV10: true,
         voiceUpgradedAura1: true,
+        voiceUnifiedV36: true,
         aiItems: state.aiItems,
         reviews: state.reviews,
         stats: state.stats,
@@ -4050,20 +4065,72 @@
         for (let i = 0; i < cleanText.length; i++) h = ((h * 31) + cleanText.charCodeAt(i)) >>> 0;
         return MIX_VOICES_POOL[h % MIX_VOICES_POOL.length];
       }
-      return isUK
-        ? (state.jennyVoiceUK || "kokoro:bm_george")
-        : (state.jennyVoiceUS || "kokoro:af_heart");
+      return (isUK
+        ? (state.jennyVoiceUK || state.jennyVoiceUS)
+        : (state.jennyVoiceUS || state.jennyVoiceUK))
+        || (isUK ? "kokoro:bm_george" : "kokoro:af_heart");
     }
 
     const ttsBlobRateUrls = new Set();
     const ttsKeyCooldownUntil = new Map();
     const ttsPoolCursors = { dg: 0, el: 0 };
 
+    function invalidateVoiceAudioCaches(repreload = true) {
+      if (typeof stopSpeech === "function") stopSpeech();
+      if (typeof audioCache !== "undefined") audioCache.clear();
+      if (typeof pendingAudioRequests !== "undefined") pendingAudioRequests.clear();
+      if (typeof ttsKeyCooldownUntil !== "undefined") ttsKeyCooldownUntil.clear();
+      if (typeof resetListenPlayer === "function") resetListenPlayer();
+      if (repreload && typeof preloadAudio === "function") {
+        if (state.currentListen?.en) preloadAudio(state.currentListen.en, state.accent, state.listenSpeed);
+        if (state.currentSpeak?.en) preloadAudio(state.currentSpeak.en, state.accent);
+        if (state.prepaSession?.currentQuestion && state.prepaLang === "en") preloadAudio(state.prepaSession.currentQuestion, state.accent);
+      }
+    }
+
+    function applySelectedVoiceEverywhere(val) {
+      if (!val) return;
+      state.voiceEngine = "jenny";
+      state.jennyVoiceUS = val;
+      state.jennyVoiceUK = val;
+      state.voiceMix = false;
+      state.voiceUnifiedV36 = true;
+      state.voiceUpdatedAt = new Date().toISOString();
+      const v = String(val);
+      const isExplicitUK = v.includes("en-GB") || v.includes(":bf_") || v.includes(":bm_") || v.includes("helios") || v.includes("draco") || v.includes("pandora") || v.includes("JBFqnCBsd6RMkjVDRZzb") || v.includes("Xb7hH8MSUJpSbSDYk0k2");
+      const isExplicitUS = v.includes("en-US") || v.includes(":af_") || v.includes(":am_") || v.includes("luna") || v.includes("orion") || v.includes("asteria") || v.includes("arcas") || v.includes("thalia") || v.includes("apollo") || v.includes("aura-2-athena") || v.includes("odysseus") || v.includes("21m00Tcm4TlvDq8ikWAM") || v.includes("iP95p4xoKVk53GoZ742B") || v.includes("pNInz6obpgDQGcFmaJgB");
+      if (isExplicitUK) state.accent = "en-GB";
+      else if (isExplicitUS) state.accent = "en-US";
+      invalidateVoiceAudioCaches(true);
+      saveState();
+      if (typeof updateAccentButtons === "function") updateAccentButtons();
+      updateVoiceUIState();
+    }
+
+    function formatShortVoiceLabel(curVoice, dgCount, elCount) {
+      const v = String(curVoice || "");
+      const m = v.match(/aura-(?:2-)?([a-z]+)-en/i);
+      if (m) return m[1].charAt(0).toUpperCase() + m[1].slice(1);
+      if (v.startsWith("kokoro:")) {
+        const part = v.split("_")[1] || "";
+        return part ? part.charAt(0).toUpperCase() + part.slice(1) : "Kokoro";
+      }
+      if (v.startsWith("el:")) {
+        const mapEl = { "JBFqnCBsd6RMkjVDRZzb": "George", "Xb7hH8MSUJpSbSDYk0k2": "Alice", "21m00Tcm4TlvDq8ikWAM": "Rachel", "iP95p4xoKVk53GoZ742B": "Chris", "pNInz6obpgDQGcFmaJgB": "Adam" };
+        return mapEl[v.slice(3)] || "11Labs";
+      }
+      const edgeM = v.match(/en-[A-Z]{2}-([A-Za-z]+?)(?:Multilingual)?Neural/);
+      if (edgeM) return edgeM[1];
+      if (dgCount > 0) return "Aura-1";
+      if (elCount > 0) return "11Labs";
+      return "Studio";
+    }
+
     function getActiveVoicePoolMode() {
       const dg = (state.ttsDeepgramKeys || []).length;
       const el = (state.ttsElevenKeys || []).length;
       const isUK = state.accent === "en-GB";
-      const curVoice = isUK ? (state.jennyVoiceUK || "kokoro:bm_george") : (state.jennyVoiceUS || "kokoro:af_heart");
+      const curVoice = (isUK ? (state.jennyVoiceUK || state.jennyVoiceUS) : (state.jennyVoiceUS || state.jennyVoiceUK)) || (isUK ? "kokoro:bm_george" : "kokoro:af_heart");
       return { dg, el, curVoice };
     }
 
@@ -4078,6 +4145,7 @@
       const mixChk = $("chk-voice-mix");
       const fastChk = $("chk-fast-stream-long");
       const poolBadge = $("tts-pool-status-badge");
+      const statusEl = $("jenny-voice-status-text");
 
       if (btnJ) btnJ.className = mode === "jenny" ? "btn btn-primary btn-sm flex-1" : "btn btn-secondary btn-sm flex-1";
       if (btnB) btnB.className = mode === "browser" ? "btn btn-primary btn-sm flex-1" : "btn btn-secondary btn-sm flex-1";
@@ -4087,11 +4155,14 @@
       if (fastChk) fastChk.checked = state.ttsFastStream !== false;
 
       const { dg, el, curVoice } = getActiveVoicePoolMode();
-      if (voiceSelect) voiceSelect.value = curVoice;
+      if (voiceSelect) {
+        const hasOpt = Array.from(voiceSelect.options).some(o => o.value === curVoice);
+        if (hasOpt) voiceSelect.value = curVoice;
+      }
 
       if (poolBadge) {
         if (dg > 0) {
-          poolBadge.textContent = `🚀 ${dg} clé${dg > 1 ? "s" : ""} Deepgram (<1s)`;
+          poolBadge.textContent = `🚀 ${dg} clé${dg > 1 ? "s" : ""} Deepgram (<2s)`;
           poolBadge.className = "badge badge-emerald";
         } else if (el > 0) {
           poolBadge.textContent = `💎 ${el} clé${el > 1 ? "s" : ""} ElevenLabs (<1s)`;
@@ -4106,11 +4177,12 @@
       const isDgAura2 = isDg && mapVoiceForAccentAndGender(curVoice, "dg").startsWith("aura-2-");
       const isEl = curVoice.startsWith("el:") || (!isDg && el > 0);
       const isKokoro = curVoice.startsWith("kokoro:");
-      const shortTag = state.voiceMix ? "Mix IA ✨" : isDg ? (isDgAura2 ? "Aura-2 🎙️" : "Aura-1 ⚡") : isEl ? "11Labs 💎" : isKokoro ? "Kokoro ✨" : "Edge HD ✨";
+      const voiceShort = formatShortVoiceLabel(curVoice, dg, el);
+      const shortTag = state.voiceMix ? "Mix IA 🔀" : isDg ? `${voiceShort} ⚡` : isEl ? `${voiceShort} 💎` : isKokoro ? `${voiceShort} ✨` : `${voiceShort} ✨`;
 
       if (badge) {
         if (mode === "jenny") {
-          badge.textContent = state.voiceMix ? "Mix Accents IA ✨" : isDg ? (isDgAura2 ? "Deepgram Aura-2 🎙️" : "Deepgram Aura-1 ⚡") : isEl ? "ElevenLabs Flash 💎" : isKokoro ? "Kokoro Studio ✨" : "Azure Edge HD ✨";
+          badge.textContent = state.voiceMix ? "Mix Accents IA 🔀" : isDg ? `${voiceShort} (${isDgAura2 ? "Aura-2" : "Aura-1"}) ⚡` : isEl ? `${voiceShort} (11Labs) 💎` : isKokoro ? `${voiceShort} (Kokoro) ✨` : `${voiceShort} (Edge HD) ✨`;
           badge.className = "badge badge-emerald";
         } else {
           badge.textContent = "Navigateur 💻";
@@ -4120,6 +4192,18 @@
 
       if (hdrBadge) {
         hdrBadge.textContent = mode === "jenny" ? shortTag : "Système 💻";
+      }
+
+      if (statusEl && (!statusEl.dataset.busyTest)) {
+        if (mode === "jenny" && curVoice.startsWith("dg:") && dg === 0) {
+          statusEl.classList.remove("hidden");
+          statusEl.style.color = "var(--amber, #d97706)";
+          statusEl.textContent = "⚠️ Clé Deepgram absente sur cet appareil : repli auto vers Edge HD. Colle ta clé ou clique Récupérer (Synchro).";
+          statusEl.dataset.warnMode = "missing-dg";
+        } else if (statusEl.dataset.warnMode === "missing-dg") {
+          statusEl.classList.add("hidden");
+          statusEl.dataset.warnMode = "";
+        }
       }
     }
 
@@ -9018,7 +9102,10 @@ Retourne STRICTEMENT ce JSON :
         ttsDeepgramKeys: state.ttsDeepgramKeys || [],
         ttsElevenKeys: state.ttsElevenKeys || [],
         jennyVoiceUS: state.jennyVoiceUS,
-        jennyVoiceUK: state.jennyVoiceUK
+        jennyVoiceUK: state.jennyVoiceUK,
+        voiceMix: !!state.voiceMix,
+        voiceUpdatedAt: state.voiceUpdatedAt || "",
+        voiceUnifiedV36: true
       };
     }
 
@@ -9297,6 +9384,22 @@ Retourne STRICTEMENT ce JSON :
         }
       }
 
+      const rVoiceTs = String(remote.voiceUpdatedAt || "");
+      const lVoiceTs = String(state.voiceUpdatedAt || "");
+      if (rVoiceTs && rVoiceTs > lVoiceTs && (remote.jennyVoiceUS || remote.jennyVoiceUK)) {
+        const chosenRemote = remote.jennyVoiceUK || remote.jennyVoiceUS;
+        if (remote.jennyVoiceUS) state.jennyVoiceUS = remote.jennyVoiceUS;
+        if (remote.jennyVoiceUK) state.jennyVoiceUK = remote.jennyVoiceUK;
+        if (!remote.voiceUnifiedV36 && chosenRemote) {
+          state.jennyVoiceUS = chosenRemote;
+          state.jennyVoiceUK = chosenRemote;
+        }
+        if (typeof remote.voiceMix === "boolean") state.voiceMix = remote.voiceMix;
+        state.voiceUpdatedAt = rVoiceTs;
+        if (typeof audioCache !== "undefined") audioCache.clear();
+        changed = true;
+      }
+
       return changed;
     }
 
@@ -9359,17 +9462,18 @@ Retourne STRICTEMENT ce JSON :
       const token = state.syncToken;
       if (!silent) updateSyncUIState("⏳ Récupération & fusion depuis GitHub...");
       try {
-        const prevVoiceKeys = `${(state.ttsDeepgramKeys || []).join(",")}|${(state.ttsElevenKeys || []).join(",")}`;
+        const prevVoiceState = `${(state.ttsDeepgramKeys || []).join(",")}|${(state.ttsElevenKeys || []).join(",")}|${state.jennyVoiceUS}|${state.jennyVoiceUK}|${!!state.voiceMix}`;
         const { sha, data } = await fetchRemoteProfileFile(pid, token);
         if (pid !== state.profileId) return false;
         if (data) mergeRemoteIntoLocal(data);
-        const nextVoiceKeys = `${(state.ttsDeepgramKeys || []).join(",")}|${(state.ttsElevenKeys || []).join(",")}`;
-        if (nextVoiceKeys !== prevVoiceKeys && typeof resetListenPlayer === "function") resetListenPlayer();
+        const nextVoiceState = `${(state.ttsDeepgramKeys || []).join(",")}|${(state.ttsElevenKeys || []).join(",")}|${state.jennyVoiceUS}|${state.jennyVoiceUK}|${!!state.voiceMix}`;
+        if (nextVoiceState !== prevVoiceState && typeof invalidateVoiceAudioCaches === "function") invalidateVoiceAudioCaches(true);
         await putRemoteProfileFile(pid, token, buildRemoteSyncPayload(), sha, 1);
         state.lastSyncAt = new Date().toISOString();
         saveState(true);
         if ($("input-deepgram-keys")) $("input-deepgram-keys").value = (state.ttsDeepgramKeys || []).join("\n");
         if ($("input-eleven-keys")) $("input-eleven-keys").value = (state.ttsElevenKeys || []).join("\n");
+        if ($("chk-voice-mix")) $("chk-voice-mix").checked = !!state.voiceMix;
         if (typeof updateVoiceUIState === "function") updateVoiceUIState();
         updateHeader();
         renderErrorNotebook();
@@ -9565,7 +9669,8 @@ ${errs}`;
         pauseGuidedSession(true, false);
       }
       saveState();
-      stopSpeech();
+      if (typeof invalidateVoiceAudioCaches === "function") invalidateVoiceAudioCaches(false);
+      else stopSpeech();
       if (guidedTimerInterval) { clearInterval(guidedTimerInterval); guidedTimerInterval = null; }
       loadProfileState(pid);
       calendarRuntime.viewLevel = state.level;
@@ -9921,11 +10026,12 @@ ${errs}`;
           copyBtn.textContent = `📋 Importer la clé Groq de ${PROFILES[otherPid].name}`;
         }
       }
-      // Synchroniser le sélecteur Studio Neural avec l'accent en cours
+      // Synchroniser le sélecteur Studio Neural avec la voix sélectionnée
       const voiceSelect = $("select-jenny-voice");
       if (voiceSelect) {
         const isUK = state.accent === "en-GB";
-        voiceSelect.value = isUK ? (state.jennyVoiceUK || "kokoro:bm_george") : (state.jennyVoiceUS || "kokoro:af_heart");
+        const curV = (isUK ? (state.jennyVoiceUK || state.jennyVoiceUS) : (state.jennyVoiceUS || state.jennyVoiceUK)) || (isUK ? "kokoro:bm_george" : "kokoro:af_heart");
+        if (Array.from(voiceSelect.options).some(o => o.value === curV)) voiceSelect.value = curV;
       }
       if ($("chk-voice-mix")) $("chk-voice-mix").checked = !!state.voiceMix;
       if ($("chk-fast-stream-long")) $("chk-fast-stream-long").checked = state.ttsFastStream !== false;
@@ -10399,10 +10505,10 @@ ${errs}`;
       document.querySelectorAll("[data-accent]").forEach(btn => {
         btn.addEventListener("click", () => {
           state.accent = btn.dataset.accent;
+          invalidateVoiceAudioCaches(true);
           saveState();
           updateAccentButtons();
-          resetListenPlayer();
-          if (state.currentListen) preloadAudio(state.currentListen.en, state.accent, state.listenSpeed);
+          updateVoiceUIState();
         });
       });
 
@@ -10544,6 +10650,7 @@ ${errs}`;
 
       $("btn-set-us").addEventListener("click", () => {
         state.accent = "en-US";
+        invalidateVoiceAudioCaches(true);
         saveState();
         updateAccentButtons();
         updateVoiceUIState();
@@ -10551,6 +10658,7 @@ ${errs}`;
       });
       $("btn-set-gb").addEventListener("click", () => {
         state.accent = "en-GB";
+        invalidateVoiceAudioCaches(true);
         saveState();
         updateAccentButtons();
         updateVoiceUIState();
@@ -10562,37 +10670,37 @@ ${errs}`;
 
       $("btn-voice-jenny").addEventListener("click", () => {
         state.voiceEngine = "jenny";
+        invalidateVoiceAudioCaches(true);
         saveState();
         updateVoiceUIState();
-        showToast("✨ Voix Studio Neural activées (Kokoro & Edge HD)");
+        showToast("✨ Voix Studio Neural activées");
       });
 
       $("btn-voice-browser").addEventListener("click", () => {
         state.voiceEngine = "browser";
+        invalidateVoiceAudioCaches(true);
         saveState();
         updateVoiceUIState();
         showToast("💻 Voix système du navigateur activée");
       });
 
       $("select-jenny-voice").addEventListener("change", (e) => {
-        const val = e.target.value;
-        if (state.accent === "en-GB") state.jennyVoiceUK = val;
-        else state.jennyVoiceUS = val;
-        saveState();
-        updateVoiceUIState();
-        showToast("Voix Studio mise à jour ✨");
+        applySelectedVoiceEverywhere(e.target.value);
+        showToast("🎙️ Voix appliquée partout (Écoute, Khôlle, Feed, Traduction) !");
       });
 
       $("chk-voice-mix").addEventListener("change", (e) => {
         state.voiceMix = !!e.target.checked;
+        state.voiceUpdatedAt = new Date().toISOString();
+        invalidateVoiceAudioCaches(true);
         saveState();
         updateVoiceUIState();
-        showToast(state.voiceMix ? "🔀 Mix d'accents activé !" : "🎙️ Voix fixe activée");
+        showToast(state.voiceMix ? "🔀 Mix d'accents activé (voix aléatoires)" : "🎙️ Voix fixe sélectionnée partout");
       });
 
       $("chk-fast-stream-long").addEventListener("change", (e) => {
         state.ttsFastStream = !!e.target.checked;
-        resetListenPlayer();
+        invalidateVoiceAudioCaches(true);
         saveState();
         updateVoiceUIState();
         showToast(state.ttsFastStream ? "⚡ Streaming rapide (~2s) activé sur les longs monologues" : "🎭 Priorité Kokoro CPU classique");
@@ -10605,9 +10713,7 @@ ${errs}`;
           .filter(Boolean);
         state.ttsDeepgramKeys = parseKeys($("input-deepgram-keys")?.value);
         state.ttsElevenKeys = parseKeys($("input-eleven-keys")?.value);
-        ttsKeyCooldownUntil.clear();
-        audioCache.clear();
-        resetListenPlayer();
+        invalidateVoiceAudioCaches(true);
         saveState();
         updateVoiceUIState();
         const total = state.ttsDeepgramKeys.length + state.ttsElevenKeys.length;
@@ -10620,12 +10726,14 @@ ${errs}`;
         const voice = $("select-jenny-voice").value || resolveActiveNeuralVoice("test", state.accent);
         const isBritish = String(voice).includes("en-GB") || String(voice).includes(":bf_") || String(voice).includes(":bm_") || String(voice).includes("helios") || String(voice).includes("draco") || String(voice).includes("pandora") || String(voice).includes("JBFqnCBsd6RMkjVDRZzb") || String(voice).includes("Xb7hH8MSUJpSbSDYk0k2");
         const statusEl = $("jenny-voice-status-text");
+        statusEl.dataset.busyTest = "1";
+        statusEl.dataset.warnMode = "";
         statusEl.classList.remove("hidden");
         statusEl.style.color = "var(--violet)";
         const hasDg = (state.ttsDeepgramKeys?.length || 0) > 0;
         const hasEl = (state.ttsElevenKeys?.length || 0) > 0;
         const isAura2Voice = String(voice).includes("aura-2-");
-        statusEl.textContent = (hasDg || voice.startsWith("dg:"))
+        statusEl.textContent = (hasDg && (voice.startsWith("dg:") || !voice.startsWith("el:")))
           ? (isAura2Voice ? "⏳ Synthèse Deepgram Aura-2 (flux) en cours..." : "⏳ Synthèse Deepgram Aura-1 (~1–2s) en cours...")
           : (hasEl || voice.startsWith("el:"))
           ? "⏳ Synthèse ElevenLabs Flash en cours..."
@@ -10640,11 +10748,16 @@ ${errs}`;
           const url = await fetchJennyAudioUrl(sampleText, voice, 1.0, true);
           const ms = Math.round(performance.now() - t0);
           statusEl.style.color = "var(--emerald)";
-          statusEl.textContent = `✅ Voix prête en ${ms} ms ! Lecture en cours...`;
+          statusEl.textContent = `✅ Voix prête en ${ms} ms !${state.voiceMix ? " (Note : Mix Accents actif sur les exos)" : ""}`;
           playDirectAudioUrl(url, () => {
-            setTimeout(() => statusEl.classList.add("hidden"), 4000);
+            setTimeout(() => {
+              statusEl.dataset.busyTest = "";
+              statusEl.classList.add("hidden");
+              updateVoiceUIState();
+            }, 4000);
           });
         } catch (e) {
+          statusEl.dataset.busyTest = "";
           statusEl.style.color = "var(--rose)";
           statusEl.textContent = `❌ ${e.message}`;
         }
