@@ -2231,7 +2231,7 @@
           <button id="btn-guided-resume" type="button" class="tool-btn hidden" style="background:#10B981;color:#fff;border-color:#059669;font-weight:800;">▶️ Reprendre</button>
           <button id="btn-guided-skip" type="button" class="tool-btn" style="background:rgba(255,248,238,0.14);color:#FFF8EE;border-color:rgba(255,248,238,0.28);">⏭️ Passer</button>
           <button id="btn-guided-stop" type="button" class="tool-btn" style="background:rgba(217,119,6,0.28);color:#FEF3C7;border-color:rgba(253,230,138,0.4);">⏸️ Pause</button>
-          <button id="btn-guided-cut" type="button" class="tool-btn" style="background:rgba(184,58,69,0.34);color:#FFD6DA;border-color:rgba(255,214,218,0.45);" title="Couper / arrêter la séance guidée">🛑 Couper</button>
+          <button id="btn-guided-cut" type="button" class="tool-btn" style="background:rgba(16,185,129,0.28);color:#D1FAE5;border-color:rgba(110,231,183,0.45);" title="Terminer et valider le plan maintenant">🏁 Finir le plan</button>
         </div>
       </div>
       <div id="guided-step-bar" class="guided-step-bar"></div>
@@ -2285,8 +2285,8 @@
             🚀 Démarrer ma séance guidée (1h)
           </button>
           <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
-            <button id="btn-cut-guided" type="button" class="tool-btn hidden" style="flex:1;background:rgba(184,58,69,0.28);color:#FFD6DA;border-color:rgba(255,214,218,0.4);justify-content:center;">
-              🛑 Couper la séance
+            <button id="btn-cut-guided" type="button" class="tool-btn hidden" style="flex:1;background:rgba(16,185,129,0.28);color:#D1FAE5;border-color:rgba(110,231,183,0.45);justify-content:center;">
+              🏁 Finir le plan
             </button>
             <button id="btn-reset-guided" type="button" class="tool-btn hidden" style="flex:1;background:rgba(255,253,248,0.16);color:#FFFDF8;border-color:rgba(255,253,248,0.35);justify-content:center;">
               🔄 Recommencer à 0
@@ -3418,6 +3418,7 @@
         lastResumedAt: null,
         idx: Math.max(0, Number(g.idx) || 0),
         blockDone: Math.max(0, Number(g.blockDone) || 0),
+        autoClosedToday: !!g.autoClosedToday,
         progress: { ...createFreshGuidedProgress(), ...(g.progress && typeof g.progress === "object" ? g.progress : {}) }
       };
     }
@@ -3854,10 +3855,81 @@
       };
     }
 
+    function syncTodayLiveReadinessSnapshot() {
+      if (typeof computeLevelReadiness !== "function") return;
+      const dateKey = todayISO();
+      if (!state.history || typeof state.history !== "object") state.history = {};
+      const prevToday = state.history[dateKey] || {};
+      const act = (typeof getDayActivityStats === "function")
+        ? getDayActivityStats(prevToday)
+        : { hasAny: ((Number(prevToday.xpEarned) || 0) > 0) };
+      if (!act.hasAny && !prevToday.planCompleted) return;
+
+      const readiness = computeLevelReadiness(state.level);
+      const lvl = readiness.level;
+      const prevDates = Object.keys(state.history || {})
+        .filter(dt => dt < dateKey)
+        .sort()
+        .reverse();
+      let prevScore = null;
+      for (const dt of prevDates) {
+        const h = state.history[dt];
+        if (!h) continue;
+        if (h.readinessByLevel && h.readinessByLevel[lvl] && typeof h.readinessByLevel[lvl].score === "number") {
+          prevScore = h.readinessByLevel[lvl].score;
+          break;
+        }
+        if (h.planLevel === lvl && typeof h.readinessScore === "number") {
+          prevScore = h.readinessScore;
+          break;
+        }
+      }
+      const delta = prevScore !== null ? Number((readiness.total - prevScore).toFixed(2)) : null;
+
+      const prevByLvl = (prevToday.readinessByLevel && typeof prevToday.readinessByLevel === "object")
+        ? { ...prevToday.readinessByLevel }
+        : {};
+      const existingLvl = prevByLvl[lvl] || {};
+      const keptSec = Number(existingLvl.elapsedSec) || Number(prevToday.planElapsedSec) || 0;
+      const durTgt = Number(existingLvl.durationTarget) || Number(prevToday.planDurationTarget) || Number(state.planDuration) || 60;
+
+      prevByLvl[lvl] = {
+        score: readiness.total,
+        delta: delta,
+        elapsedSec: keptSec,
+        durationTarget: durTgt,
+        pillars: readiness.pillarsSnapshot
+      };
+
+      state.history[dateKey] = {
+        ...prevToday,
+        planLevel: prevToday.planLevel || lvl,
+        planDurationTarget: durTgt,
+        planElapsedSec: keptSec,
+        readinessScore: readiness.total,
+        readinessDelta: delta,
+        pillarScores: readiness.pillarsSnapshot,
+        readinessByLevel: prevByLvl
+      };
+
+      if (prevToday.planCompleted && Array.isArray(state.planLog)) {
+        const existingIdx = state.planLog.findIndex(p => p && p.date === dateKey && p.level === lvl);
+        if (existingIdx >= 0) {
+          state.planLog[existingIdx] = {
+            ...state.planLog[existingIdx],
+            score: readiness.total,
+            delta: delta,
+            pillars: readiness.pillarsSnapshot
+          };
+        }
+      }
+    }
+
     function saveState(skipCloud = false) {
       try {
         ensureDailyFresh();
         syncTodayIntoHistory(0);
+        syncTodayLiveReadinessSnapshot();
         localStorage.setItem(ACTIVE_PROFILE_KEY, state.profileId);
         localStorage.setItem(getProfileKey(state.profileId), JSON.stringify(buildProfilePayload()));
         if (!skipCloud && state.syncToken && typeof scheduleCloudSync === "function") {
@@ -8635,22 +8707,9 @@ Retourne STRICTEMENT ce JSON :
       showToast(`▶️ Séance reprise (${formatChrono(secs)}) !`);
     }
 
-    function cutGuidedSession(switchToDaily = true) {
-      if (guidedTimerInterval) {
-        clearInterval(guidedTimerInterval);
-        guidedTimerInterval = null;
-      }
-      state.guided = null;
-      state.grammarFilter = "ALL";
-      if ($("grammar-select")) $("grammar-select").value = "ALL";
-      saveState();
-      updateGuidedUI();
-      if (typeof renderDailyPlan === "function") renderDailyPlan();
-      if (switchToDaily) {
-        switchTab("plan");
-        switchPlanSubtab("daily");
-      }
-      showToast("🛑 Séance guidée arrêtée et coupée ! Tes progrès restent enregistrés.");
+    function finishGuidedSession() {
+      if (!state.guided || !state.guided.active) return;
+      stopGuidedSession(true);
     }
 
     function resetGuidedSession() {
@@ -8936,6 +8995,9 @@ Retourne STRICTEMENT ce JSON :
         clearInterval(guidedTimerInterval);
         guidedTimerInterval = null;
       }
+      const blocksDoneCount = state.guided
+        ? buildGuidedBlocks(state.guided.duration, state.guided.progress).filter(b => !b.autoDone && b.done >= b.target).length
+        : 0;
       state.guided = null;
       state.grammarFilter = "ALL";
       if ($("grammar-select")) $("grammar-select").value = "ALL";
@@ -8943,7 +9005,7 @@ Retourne STRICTEMENT ce JSON :
 
       saveTodayReadinessEntry(finalElapsedSec, planDurTarget, {
         incrementCount: !alreadyAwarded,
-        allowAwardXp: !alreadyAwarded,
+        allowAwardXp: !alreadyAwarded && blocksDoneCount > 0,
         notify: true,
         switchToCalendar: true,
         exactGuided: true
@@ -9630,19 +9692,20 @@ Retourne STRICTEMENT ce JSON :
           : (entry.delta > 0 ? `▲ +${entry.delta.toFixed(2)} pts` : entry.delta < 0 ? `▼ ${entry.delta.toFixed(2)} pts` : "0.00 pts (stable)");
         const deltaCls = entry.delta === null ? "badge-amber" : entry.delta > 0 ? "badge-emerald" : entry.delta < 0 ? "badge-rose" : "badge-muted";
         const p = entry.pillars || {};
+        const isPlanDone = !!(h && h.planCompleted);
         box.innerHTML = `
           <div class="card-header" style="margin-bottom:8px;">
             <div>
               <div style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:capitalize;">📅 ${esc(datePretty)}</div>
-              <h3 style="font-size:17px;font-weight:900;margin:2px 0 0;">Note du jour (${esc(entry.level)}) : ${entry.score.toFixed(2)} / 100</h3>
+              <h3 style="font-size:17px;font-weight:900;margin:2px 0 0;">${isPlanDone ? `Note du jour (${esc(entry.level)})` : `Indice en direct (${esc(entry.level)})`} : ${entry.score.toFixed(2)} / 100</h3>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
               <span class="badge ${deltaCls}">${esc(deltaStr)}</span>
-              <span class="badge badge-primary">⏱️ ${esc(formatChrono(entry.elapsedSec))}</span>
+              ${isPlanDone && entry.elapsedSec ? `<span class="badge badge-primary">⏱️ ${esc(formatChrono(entry.elapsedSec))}</span>` : `<span class="badge badge-amber">⏳ Plan en cours</span>`}
             </div>
           </div>
           <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;">
-            Plan ${entry.durationTarget || 60} min terminé · ⚡ ${h?.xpEarned || 0} XP · 🗣️ ${h?.speakDone || 0} · 🎧 ${h?.listenDone || 0} · ⚡ ${h?.drillDone || 0} verbes · 🃏 ${h?.srsDone || 0} SRS · ✍️ ${h?.essayDone || 0} essai · 🎓 ${h?.prepaDone || 0} khôlle
+            ${isPlanDone ? `Plan ${entry.durationTarget || 60} min terminé` : "Activité du jour (hors plan + plan)"} · ⚡ ${h?.xpEarned || 0} XP · 🗣️ ${h?.speakDone || 0} · 🎧 ${h?.listenDone || 0} · ⚡ ${h?.drillDone || 0} verbes · 🃏 ${h?.srsDone || 0} SRS · ✍️ ${h?.essayDone || 0} essai · 🎓 ${h?.prepaDone || 0} khôlle
           </div>
           ${entry.pillars ? `<div style="display:flex;flex-wrap:wrap;gap:6px;">
             <span class="badge badge-muted">🎙️ Oral ${Number(p.speak || 0).toFixed(2)}/25</span>
@@ -9871,12 +9934,15 @@ Retourne STRICTEMENT ce JSON :
             ? "Base"
             : `${entry.delta > 0 ? "+" : ""}${entry.delta.toFixed(2)}`;
           const sStr = entry.score >= 99.995 ? "100" : entry.score.toFixed(2);
+          const timeLbl = (h && h.planCompleted && entry.elapsedSec)
+            ? `⏱${esc(formatShortDuration(entry.elapsedSec))}`
+            : `⏳ ${h?.xpEarned || 0}xp`;
           cell.className = cls;
           cell.innerHTML = `
             <div class="cal-cell-top"><span>${day}</span><span class="cal-cell-lvl">${esc(entry.level)}</span></div>
             <div class="cal-cell-score">${sStr}</div>
             <div class="cal-cell-delta">${dStr}</div>
-            <div class="cal-cell-time">⏱${esc(formatShortDuration(entry.elapsedSec))}</div>
+            <div class="cal-cell-time">${timeLbl}</div>
           `;
         } else if (act.hasAny) {
           cls += " partial";
@@ -9983,6 +10049,11 @@ Retourne STRICTEMENT ce JSON :
         updatedAt: new Date().toISOString(),
         level: state.level,
         planDuration: state.planDuration,
+        guidedSession: (state.guided && state.guided.active && state.guided.date === todayISO()) ? {
+          ...state.guided,
+          elapsedMs: (typeof getGuidedElapsedMs === "function") ? getGuidedElapsedMs() : (Number(state.guided.elapsedMs) || 0),
+          lastResumedAt: null
+        } : null,
         stats: state.stats,
         drillStats: state.drillStats,
         drillSeenIds: state.drillSeenIds,
@@ -10182,6 +10253,17 @@ Retourne STRICTEMENT ce JSON :
           const mv = Math.max(Number(state.daily[k]) || 0, Number(remote.daily[k]) || 0);
           if (mv !== (Number(state.daily[k]) || 0)) { state.daily[k] = mv; changed = true; }
         });
+      }
+
+      if (remote.guidedSession && remote.guidedSession.active && remote.guidedSession.date === todayISO()) {
+        const rg = normalizeGuidedState(remote.guidedSession);
+        if (rg) {
+          const sumProg = p => Object.values(p || {}).reduce((s, v) => s + (Number(v) || 0), 0);
+          if (!state.guided || !state.guided.active || sumProg(rg.progress) > sumProg(state.guided.progress)) {
+            state.guided = rg;
+            changed = true;
+          }
+        }
       }
 
       if (Array.isArray(remote.kholleLog)) {
@@ -11210,13 +11292,13 @@ ${errs}`;
         });
       });
       $("btn-start-guided").addEventListener("click", () => startGuidedSession(false));
-      if ($("btn-cut-guided")) $("btn-cut-guided").addEventListener("click", () => cutGuidedSession(true));
+      if ($("btn-cut-guided")) $("btn-cut-guided").addEventListener("click", finishGuidedSession);
       $("btn-reset-guided").addEventListener("click", resetGuidedSession);
       $("btn-guided-resume").addEventListener("click", () => resumeGuidedSession(true));
       $("btn-guided-next-block").addEventListener("click", advanceGuidedBlock);
       $("btn-guided-skip").addEventListener("click", advanceGuidedBlock);
       $("btn-guided-stop").addEventListener("click", () => pauseGuidedSession(false, true));
-      if ($("btn-guided-cut")) $("btn-guided-cut").addEventListener("click", () => cutGuidedSession(true));
+      if ($("btn-guided-cut")) $("btn-guided-cut").addEventListener("click", finishGuidedSession);
 
       // Pause automatique du chrono quand l'utilisateur quitte l'onglet ou ferme l'application
       document.addEventListener("visibilitychange", () => {
