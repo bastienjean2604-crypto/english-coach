@@ -9893,36 +9893,36 @@ Retourne STRICTEMENT ce JSON :
           const ctx = canvas.getContext("2d");
           const fontFam = "Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 
-          // Fond blanc pur autour de la carte 9:16
+          // Fond blanc pur
           ctx.fillStyle = "#FFFFFF";
           ctx.fillRect(0, 0, W, H);
 
-          const padOuter = 36;
+          // Proportions exactes de l'app (échelle 2.78x sur 1080x1920)
+          const S = 2.78;
+          const padOuter = 30;
           const sheetX = padOuter, sheetY = padOuter;
           const sheetW = W - padOuter * 2, sheetH = H - padOuter * 2;
-          const sheetR = 54;
+          const sheetR = Math.round(26 * S);
 
-          // Ombre douce de la carte
           ctx.save();
-          ctx.shadowColor = "rgba(45, 27, 18, 0.14)";
-          ctx.shadowBlur = 40;
+          ctx.shadowColor = "rgba(45, 27, 18, 0.16)";
+          ctx.shadowBlur = 44;
           ctx.shadowOffsetX = 0;
-          ctx.shadowOffsetY = 12;
+          ctx.shadowOffsetY = 14;
           ctx.fillStyle = "#FFFDF8";
           drawCanvasRoundedRect(ctx, sheetX, sheetY, sheetW, sheetH, sheetR);
           ctx.fill();
           ctx.restore();
 
-          // Clip intérieur de la carte arrondie
           ctx.save();
           drawCanvasRoundedRect(ctx, sheetX, sheetY, sheetW, sheetH, sheetR);
           ctx.clip();
 
-          // Fond Coffee Cream du corps
+          // Fond Coffee Cream
           ctx.fillStyle = "#F6EAD6";
           ctx.fillRect(sheetX, sheetY, sheetW, sheetH);
 
-          // En-tête Espresso (identique à .err-story-head, sans croix)
+          // En-tête Espresso (sans croix)
           const sevMap = {
             "badge-rose": { bg: "#FBEAEB", fg: "#B83A45" },
             "badge-amber": { bg: "#FCF0DA", fg: "#B86B1A" },
@@ -9938,23 +9938,25 @@ Retourne STRICTEMENT ce JSON :
             pills.push({ text: `🔁 x${item.totalCount}`, bg: "#FCF0DA", fg: "#B86B1A" });
           }
 
-          // Calcul du retour à la ligne des badges
-          const headPadX = 44;
+          const headPadX = Math.round(16 * S);
+          const headPadTop = Math.round(15 * S);
           const pillMaxW = sheetW - headPadX * 2;
-          ctx.font = `900 25px ${fontFam}`;
+          ctx.font = `900 ${Math.round(11 * S)}px ${fontFam}`;
           const pillRows = [[]];
           let rowW = 0;
+          const pillH = Math.round(23 * S);
+          const pillGap = Math.round(5 * S);
           pills.forEach(p => {
-            const pw = Math.ceil(ctx.measureText(p.text).width) + 34;
-            if (rowW > 0 && rowW + pw + 12 > pillMaxW) {
+            const pw = Math.ceil(ctx.measureText(p.text).width) + Math.round(18 * S);
+            if (rowW > 0 && rowW + pw + pillGap > pillMaxW) {
               pillRows.push([]);
               rowW = 0;
             }
             pillRows[pillRows.length - 1].push({ ...p, w: pw });
-            rowW += pw + 12;
+            rowW += pw + pillGap;
           });
 
-          const headH = 195 + pillRows.length * 56;
+          const headH = headPadTop + pillRows.length * (pillH + Math.round(6 * S)) + Math.round(50 * S);
           const grad = ctx.createLinearGradient(sheetX, sheetY, sheetX + sheetW, sheetY + headH);
           grad.addColorStop(0, "#2D1B12");
           grad.addColorStop(0.55, "#4A2B1D");
@@ -9962,101 +9964,103 @@ Retourne STRICTEMENT ce JSON :
           ctx.fillStyle = grad;
           ctx.fillRect(sheetX, sheetY, sheetW, headH);
 
-          // Dessin des badges
-          let py = sheetY + 40;
+          let py = sheetY + headPadTop;
           pillRows.forEach(r => {
             let px = sheetX + headPadX;
             r.forEach(p => {
               ctx.fillStyle = p.bg;
-              drawCanvasRoundedRect(ctx, px, py, p.w, 44, 22);
+              drawCanvasRoundedRect(ctx, px, py, p.w, pillH, Math.round(12 * S));
               ctx.fill();
               ctx.fillStyle = p.fg;
-              ctx.font = `900 24px ${fontFam}`;
-              ctx.fillText(p.text, px + 17, py + 30);
-              px += p.w + 12;
+              ctx.font = `900 ${Math.round(11 * S)}px ${fontFam}`;
+              ctx.fillText(p.text, px + Math.round(9 * S), py + Math.round(15.5 * S));
+              px += p.w + pillGap;
             });
-            py += 56;
+            py += pillH + Math.round(6 * S);
           });
 
-          // Titre et sous-titre identiques à l'app
           ctx.fillStyle = "#FFFDF8";
-          ctx.font = `900 40px ${fontFam}`;
-          ctx.fillText("Fiche correction & conseil", sheetX + headPadX, py + 42);
+          ctx.font = `900 ${Math.round(15 * S)}px ${fontFam}`;
+          ctx.fillText("Fiche correction & conseil", sheetX + headPadX, py + Math.round(16 * S));
 
           ctx.fillStyle = "rgba(255, 253, 248, 0.86)";
-          ctx.font = `700 26px ${fontFam}`;
+          ctx.font = `700 ${Math.round(11.5 * S)}px ${fontFam}`;
           const subTxt = dateKey
             ? `Séance du ${formatCalFullDate(dateKey)} · Analyse & rectification`
             : "Analyse & rectification";
-          ctx.fillText(subTxt, sheetX + headPadX, py + 86);
+          ctx.fillText(subTxt, sheetX + headPadX, py + Math.round(34 * S));
 
-          // Blocs du corps (identiques à .err-story-box, sans aucun bouton)
+          // Corps sans aucun bouton, proportions exactes
           const e = item.err || {};
           const tipText = buildErrorCoachTip(item);
           const sections = [
-            { title: "❌ CE QUE TU AS DIT / ÉCRIT", text: e.wrong || "", bg: "#FFF2F3", border: "#F3BFC4", titleCol: "#B83A45", textCol: "#962732", weight: "800" },
-            { title: "✅ RECTIFICATION", text: e.right || "", bg: "#ECF8F1", border: "#A6DEC0", titleCol: "#2E7A56", textCol: "#1E593B", weight: "900" }
+            { title: "❌ CE QUE TU AS DIT / ÉCRIT", text: e.wrong || "", bg: "#FFF2F3", border: "#F3BFC4", titleCol: "#B83A45", textCol: "#962732", weight: "800", baseFs: 15 },
+            { title: "✅ RECTIFICATION", text: e.right || "", bg: "#ECF8F1", border: "#A6DEC0", titleCol: "#2E7A56", textCol: "#1E593B", weight: "900", baseFs: 15.5 }
           ];
           if (e.why) {
-            sections.push({ title: "💡 POURQUOI C'EST FAUX", text: e.why, bg: "#FFFDF8", border: "#E0CCB0", titleCol: "#7C6555", textCol: "#2D1B12", weight: "700" });
+            sections.push({ title: "💡 POURQUOI C'EST FAUX", text: e.why, bg: "#FFFDF8", border: "#E0CCB0", titleCol: "#7C6555", textCol: "#2D1B12", weight: "700", baseFs: 13 });
           }
-          sections.push({ title: "🎯 CONSEIL POUR NE PLUS PERDRE CES POINTS", text: tipText, bg: "#FFF9EC", border: "#F3D19C", titleCol: "#9A5208", textCol: "#4B2F21", weight: "700" });
+          sections.push({ title: "🎯 CONSEIL POUR NE PLUS PERDRE CES POINTS", text: tipText, bg: "#FFF9EC", border: "#F3D19C", titleCol: "#9A5208", textCol: "#4B2F21", weight: "700", baseFs: 13 });
 
-          const bodyTop = sheetY + headH + 34;
-          const bodyBottom = sheetY + sheetH - 34;
-          const availH = bodyBottom - bodyTop;
-          const cardX = sheetX + 34;
-          const cardW = sheetW - 68;
-          const innerPadX = 34;
-          const gapY = 24;
+          const bodyPadX = Math.round(15 * S);
+          const bodyPadY = Math.round(14 * S);
+          const cardX = sheetX + bodyPadX;
+          const cardW = sheetW - bodyPadX * 2;
+          const innerPadX = Math.round(13 * S);
+          const boxR = Math.round(15 * S);
+          const availH = (sheetY + sheetH - bodyPadY) - (sheetY + headH + bodyPadY);
 
-          let fontSize = 33;
+          let mult = S;
           let layout = null;
-          while (fontSize >= 20) {
-            const lineH = Math.round(fontSize * 1.4);
-            const titleFontSize = Math.max(19, Math.round(fontSize * 0.66));
-            const titleFont = `900 ${titleFontSize}px ${fontFam}`;
+          while (mult >= S * 0.62) {
+            const gapY = Math.round(10 * mult);
+            const lblFs = Math.round(10.5 * mult);
             let totalH = 0;
             const built = sections.map(sec => {
-              ctx.font = `${sec.weight} ${fontSize}px ${fontFam}`;
+              const fs = Math.round(sec.baseFs * mult);
+              const lineH = Math.round(fs * 1.45);
+              ctx.font = `${sec.weight} ${fs}px ${fontFam}`;
               const lines = wrapCanvasLines(ctx, sec.text, cardW - innerPadX * 2);
-              const boxH = 70 + Math.max(1, lines.length) * lineH + 26;
+              const padTop = Math.round(11 * mult);
+              const lblGap = Math.round(6 * mult);
+              const padBot = Math.round(12 * mult);
+              const boxH = padTop + lblFs + lblGap + Math.max(1, lines.length) * lineH + padBot;
               totalH += boxH + gapY;
-              return { sec, lines, boxH, lineH, titleFont, bodyFont: `${sec.weight} ${fontSize}px ${fontFam}` };
+              return { sec, fs, lineH, lblFs, lines, boxH, padTop, lblGap, gapY };
             });
-            if (totalH - gapY <= availH || fontSize <= 20) {
+            if (totalH - gapY <= availH || mult <= S * 0.63) {
               layout = built;
               break;
             }
-            fontSize -= 2;
+            mult -= 0.08;
           }
 
-          let curY = bodyTop;
+          let curY = sheetY + headH + bodyPadY;
           layout.forEach(blk => {
-            const { sec, lines, boxH, lineH, titleFont, bodyFont } = blk;
+            const { sec, fs, lineH, lblFs, lines, boxH, padTop, lblGap, gapY } = blk;
             ctx.fillStyle = sec.bg;
-            drawCanvasRoundedRect(ctx, cardX, curY, cardW, boxH, 30);
+            drawCanvasRoundedRect(ctx, cardX, curY, cardW, boxH, boxR);
             ctx.fill();
-            ctx.lineWidth = 3;
+            ctx.lineWidth = Math.round(1.5 * S);
             ctx.strokeStyle = sec.border;
             ctx.stroke();
 
             ctx.fillStyle = sec.titleCol;
-            ctx.font = titleFont;
-            ctx.fillText(sec.title, cardX + innerPadX, curY + 46);
+            ctx.font = `900 ${lblFs}px ${fontFam}`;
+            ctx.fillText(sec.title, cardX + innerPadX, curY + padTop + lblFs);
 
             ctx.fillStyle = sec.textCol;
-            ctx.font = bodyFont;
+            ctx.font = `${sec.weight} ${fs}px ${fontFam}`;
+            const textStartY = curY + padTop + lblFs + lblGap + Math.round(fs * 0.95);
             lines.forEach((ln, li) => {
-              ctx.fillText(ln, cardX + innerPadX, curY + 92 + li * lineH);
+              ctx.fillText(ln, cardX + innerPadX, textStartY + li * lineH);
             });
             curY += boxH + gapY;
           });
 
           ctx.restore();
 
-          // Bordure extérieure de la carte arrondie (identique à .err-story-sheet)
-          ctx.lineWidth = 3;
+          ctx.lineWidth = Math.round(1.5 * S);
           ctx.strokeStyle = "#E0CCB0";
           drawCanvasRoundedRect(ctx, sheetX, sheetY, sheetW, sheetH, sheetR);
           ctx.stroke();
