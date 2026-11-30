@@ -287,7 +287,7 @@
     .theme-select { flex: 1; min-width: 145px; }
 
     @media (max-width: 600px) {
-      .select-input, .text-input, .textarea-input, .essay-textarea { font-size: 16px; }
+      .select-input, .text-input, .textarea-input, .essay-textarea, .groq-qa-input { font-size: 16px; }
     }
 
     /* ===== MAIN CONTAINER ===== */
@@ -2214,20 +2214,33 @@
     }
     .groq-qa-form {
       display: flex;
-      gap: 6px;
-      align-items: center;
+      gap: 8px;
+      align-items: stretch;
+    }
+    .groq-qa-form .btn {
+      width: auto;
+      flex: 0 0 auto;
+      white-space: nowrap;
+      padding: 10px 16px;
     }
     .groq-qa-input {
-      flex: 1;
+      flex: 1 1 auto;
+      width: 100%;
       min-width: 0;
-      padding: 8px 10px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 12.5px;
+      font-size: 14px;
       font-weight: 600;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .groq-qa-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(166, 92, 67, 0.16);
     }
   </style>
 </head>
@@ -6128,7 +6141,7 @@
           </div>
           <div class="groq-qa-thread hidden"></div>
           <form class="groq-qa-form">
-            <input type="text" class="groq-qa-input" placeholder="Pose ta question sur cette correction..." autocomplete="off" />
+            <input type="text" class="groq-qa-input" lang="fr" inputmode="text" autocapitalize="sentences" autocorrect="on" spellcheck="true" enterkeyhint="send" placeholder="Pose ta question sur cette correction..." autocomplete="off" />
             <button type="submit" class="btn btn-primary btn-sm">Demander</button>
           </form>
         </div>
