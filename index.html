@@ -3394,8 +3394,8 @@
       const prev = Number(state.daily.lastTouchAt) || 0;
       if (prev > 0 && now > prev) {
         const deltaSec = Math.round((now - prev) / 1000);
-        // Comptabiliser jusqu'à 8 min entre deux exercices actifs sans compter une pause prolongée
-        if (deltaSec > 0 && deltaSec <= 480) {
+        // Comptabiliser jusqu'à 20 min entre deux validations (Essai, Khôlle, Monologue long)
+        if (deltaSec > 0 && deltaSec <= 1200) {
           state.daily.activeSec = (Number(state.daily.activeSec) || 0) + deltaSec;
         }
       }
@@ -8689,12 +8689,15 @@ Retourne STRICTEMENT ce JSON :
       }
     }
 
-    function pauseGuidedSession(silent = false, switchToDaily = false) {
+    function pauseGuidedSession(silent = false, switchToDaily = false, byHide = false) {
       if (!state.guided || !state.guided.active) return;
       if (!state.guided.paused) {
         state.guided.elapsedMs = getGuidedElapsedMs();
         state.guided.lastResumedAt = null;
         state.guided.paused = true;
+        state.guided.autoPausedByHide = !!byHide;
+      } else if (!byHide) {
+        state.guided.autoPausedByHide = false;
       }
       if (guidedTimerInterval) {
         clearInterval(guidedTimerInterval);
@@ -8724,6 +8727,7 @@ Retourne STRICTEMENT ce JSON :
         return;
       }
       state.guided.paused = false;
+      state.guided.autoPausedByHide = false;
       state.guided.lastResumedAt = Date.now();
       startGuidedClockTick();
       saveState();
@@ -8962,6 +8966,12 @@ Retourne STRICTEMENT ce JSON :
         return;
       }
       const g = state.guided;
+      if (g.paused) {
+        g.paused = false;
+        g.autoPausedByHide = false;
+        g.lastResumedAt = Date.now();
+        startGuidedClockTick();
+      }
       if (!g.progress) g.progress = createFreshGuidedProgress();
       g.progress[kind] = (g.progress[kind] || 0) + 1;
       if (kind === "listen" && meta.isLong) {
@@ -11577,20 +11587,26 @@ ${errs}`;
       $("btn-guided-stop").addEventListener("click", () => pauseGuidedSession(false, true));
       if ($("btn-guided-cut")) $("btn-guided-cut").addEventListener("click", finishGuidedSession);
 
-      // Pause automatique du chrono quand l'utilisateur quitte l'onglet ou ferme l'application
+      // Pause/reprise automatique du chrono quand l'utilisateur quitte puis revient sur l'onglet
       document.addEventListener("visibilitychange", () => {
         if (document.hidden && state.guided && state.guided.active && !state.guided.paused) {
-          pauseGuidedSession(true, false);
+          pauseGuidedSession(true, false, true);
+        } else if (!document.hidden && state.guided && state.guided.active && state.guided.paused && state.guided.autoPausedByHide) {
+          state.guided.paused = false;
+          state.guided.autoPausedByHide = false;
+          state.guided.lastResumedAt = Date.now();
+          startGuidedClockTick();
+          updateGuidedUI();
         }
       });
       window.addEventListener("pagehide", () => {
         if (state.guided && state.guided.active && !state.guided.paused) {
-          pauseGuidedSession(true, false);
+          pauseGuidedSession(true, false, true);
         }
       });
       window.addEventListener("beforeunload", () => {
         if (state.guided && state.guided.active && !state.guided.paused) {
-          pauseGuidedSession(true, false);
+          pauseGuidedSession(true, false, true);
         }
       });
 
@@ -11706,7 +11722,15 @@ ${errs}`;
       }
 
       // Essai B2
-      $("essay-textarea").addEventListener("input", updateEssayWordCount);
+      let lastEssayTouchMs = 0;
+      $("essay-textarea").addEventListener("input", () => {
+        updateEssayWordCount();
+        const now = Date.now();
+        if (now - lastEssayTouchMs > 15000) {
+          lastEssayTouchMs = now;
+          if (typeof touchDailyPracticeActivity === "function") touchDailyPracticeActivity();
+        }
+      });
       $("btn-essay-next").addEventListener("click", () => loadEssayPrompt(true));
       $("btn-essay-submit").addEventListener("click", evaluateEssay);
       $("btn-essay-play-model").addEventListener("click", () => {
