@@ -3304,10 +3304,16 @@
         <button id="btn-close-err-story" type="button" class="icon-btn" aria-label="Fermer" style="background:rgba(255,253,248,0.16);color:#FFFDF8;border-color:rgba(255,253,248,0.28);">✕</button>
       </div>
       <div id="err-story-body" class="err-story-body modal-body"></div>
-      <div class="err-story-foot">
-        <button id="btn-err-story-prev" type="button" class="tool-btn">◀ Préc.</button>
-        <span id="err-story-pager" style="font-size:12px;font-weight:800;color:var(--text-muted);">1 / 1</span>
-        <button id="btn-err-story-next" type="button" class="tool-btn">Suiv. ▶</button>
+      <div class="err-story-foot" style="flex-direction:column;gap:8px;align-items:stretch;">
+        <div style="display:flex;gap:8px;">
+          <button id="btn-err-story-save" type="button" class="btn btn-primary btn-sm" style="flex:1;box-shadow:none;padding:8px 10px;font-size:12px;">💾 Enregistrer 9:16</button>
+          <button id="btn-err-story-share" type="button" class="btn btn-secondary btn-sm" style="flex:1;box-shadow:none;padding:8px 10px;font-size:12px;">📤 Partager</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+          <button id="btn-err-story-prev" type="button" class="tool-btn">◀ Préc.</button>
+          <span id="err-story-pager" style="font-size:12px;font-weight:800;color:var(--text-muted);">1 / 1</span>
+          <button id="btn-err-story-next" type="button" class="tool-btn">Suiv. ▶</button>
+        </div>
       </div>
     </div>
   </div>
@@ -9848,6 +9854,197 @@ Retourne STRICTEMENT ce JSON :
       syncBodyModalLock();
     }
 
+    function drawCanvasRoundedRect(ctx, x, y, w, h, r) {
+      const rad = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rad, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rad);
+      ctx.arcTo(x + w, y + h, x, y + h, rad);
+      ctx.arcTo(x, y + h, x, y, rad);
+      ctx.arcTo(x, y, x + w, y, rad);
+      ctx.closePath();
+    }
+
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const words = String(text || "").replace(/\s+/g, " ").trim().split(" ").filter(Boolean);
+      if (!words.length) return [];
+      const lines = [];
+      let line = words[0];
+      for (let i = 1; i < words.length; i++) {
+        const test = `${line} ${words[i]}`;
+        if (ctx.measureText(test).width <= maxWidth) {
+          line = test;
+        } else {
+          lines.push(line);
+          line = words[i];
+        }
+      }
+      lines.push(line);
+      return lines;
+    }
+
+    function renderErrorStoryToPngBlob(item, idx, total, dateKey) {
+      return new Promise((resolve, reject) => {
+        try {
+          const W = 1080, H = 1920;
+          const canvas = document.createElement("canvas");
+          canvas.width = W;
+          canvas.height = H;
+          const ctx = canvas.getContext("2d");
+
+          // Fond Coffee Cream
+          ctx.fillStyle = "#F6EAD6";
+          ctx.fillRect(0, 0, W, H);
+
+          // En-tête Espresso 9:16
+          const headH = 315;
+          const grad = ctx.createLinearGradient(0, 0, W, headH);
+          grad.addColorStop(0, "#2D1B12");
+          grad.addColorStop(0.55, "#4A2B1D");
+          grad.addColorStop(1, "#7E432E");
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, headH);
+
+          ctx.fillStyle = "rgba(255, 253, 248, 0.16)";
+          drawCanvasRoundedRect(ctx, 56, 54, 420, 48, 24);
+          ctx.fill();
+          ctx.fillStyle = "#FFF8EE";
+          ctx.font = "800 23px Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          ctx.fillText("☕ ENGLISH COACH · FICHE 9:16", 82, 86);
+
+          ctx.fillStyle = "#FFFDF8";
+          ctx.font = "900 48px Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          ctx.fillText(`Faute #${idx + 1} sur ${total}`, 56, 162);
+
+          ctx.fillStyle = "#FDE68A";
+          ctx.font = "800 28px Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          const metaLine = `${item.severityLabel}  ·  ${item.modeLabel}  ·  ${item.category}${item.totalCount > 1 ? `  ·  x${item.totalCount}` : ""}`;
+          ctx.fillText(metaLine, 56, 214);
+
+          ctx.fillStyle = "rgba(255, 253, 248, 0.85)";
+          ctx.font = "700 25px Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          ctx.fillText(dateKey ? `Séance du ${formatCalFullDate(dateKey)}` : "Analyse & rectification", 56, 264);
+
+          const e = item.err || {};
+          const tipText = buildErrorCoachTip(item);
+          const sections = [
+            { title: "❌ CE QUE TU AS DIT / ÉCRIT", text: e.wrong || "", bg: "#FFF2F3", border: "#F3BFC4", titleCol: "#B83A45", textCol: "#962732", weight: "800" },
+            { title: "✅ RECTIFICATION", text: e.right || "", bg: "#ECF8F1", border: "#A6DEC0", titleCol: "#2E7A56", textCol: "#1E593B", weight: "900" }
+          ];
+          if (e.why) {
+            sections.push({ title: "💡 POURQUOI C'EST FAUX", text: e.why, bg: "#FFFDF8", border: "#E0CCB0", titleCol: "#7C6555", textCol: "#2D1B12", weight: "700" });
+          }
+          sections.push({ title: "🎯 CONSEIL POUR NE PLUS PERDRE CES POINTS", text: tipText, bg: "#FFF9EC", border: "#F3D19C", titleCol: "#9A5208", textCol: "#4B2F21", weight: "700" });
+
+          const cardX = 52, cardW = W - 104, innerPadX = 36, availH = H - headH - 130;
+          let fontSize = 34;
+          let layout = null;
+          while (fontSize >= 21) {
+            const lineH = Math.round(fontSize * 1.38);
+            const titleFont = `900 ${Math.max(20, Math.round(fontSize * 0.64))}px Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
+            let totalH = 0;
+            const built = sections.map(sec => {
+              ctx.font = `${sec.weight} ${fontSize}px Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
+              const lines = wrapCanvasLines(ctx, sec.text, cardW - innerPadX * 2);
+              const boxH = 74 + Math.max(1, lines.length) * lineH + 26;
+              totalH += boxH + 26;
+              return { sec, lines, boxH, lineH, titleFont, bodyFont: `${sec.weight} ${fontSize}px Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif` };
+            });
+            if (totalH - 26 <= availH || fontSize <= 21) {
+              layout = built;
+              break;
+            }
+            fontSize -= 2;
+          }
+
+          let curY = headH + 38;
+          layout.forEach(blk => {
+            const { sec, lines, boxH, lineH, titleFont, bodyFont } = blk;
+            ctx.fillStyle = sec.bg;
+            drawCanvasRoundedRect(ctx, cardX, curY, cardW, boxH, 26);
+            ctx.fill();
+            ctx.lineWidth = 3;
+            ctx.strokeStyle = sec.border;
+            ctx.stroke();
+
+            ctx.fillStyle = sec.titleCol;
+            ctx.font = titleFont;
+            ctx.fillText(sec.title, cardX + innerPadX, curY + 46);
+
+            ctx.fillStyle = sec.textCol;
+            ctx.font = bodyFont;
+            lines.forEach((ln, li) => {
+              ctx.fillText(ln, cardX + innerPadX, curY + 94 + li * lineH);
+            });
+            curY += boxH + 26;
+          });
+
+          ctx.fillStyle = "#7C6555";
+          ctx.font = "800 24px Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("English Coach · Progression Prépa · Format 9:16", W / 2, H - 46);
+          ctx.textAlign = "left";
+
+          canvas.toBlob(blob => {
+            if (blob) resolve(blob);
+            else reject(new Error("Impossible de générer l'image 9:16"));
+          }, "image/png");
+        } catch (err) {
+          reject(err);
+        }
+      });
+    }
+
+    function downloadBlobFile(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
+
+    async function saveCurrentErrorStoryPng() {
+      const item = errorStoryRuntime.items[errorStoryRuntime.index];
+      if (!item) return;
+      const dt = errorStoryRuntime.dateKey || todayISO();
+      const filename = `english-coach-faute-${errorStoryRuntime.index + 1}-${dt}.png`;
+      try {
+        const blob = await renderErrorStoryToPngBlob(item, errorStoryRuntime.index, errorStoryRuntime.items.length, dt);
+        downloadBlobFile(blob, filename);
+        showToast("💾 Fiche 9:16 enregistrée !");
+      } catch (e) {
+        showToast(`❌ Export 9:16 : ${e.message}`);
+      }
+    }
+
+    async function shareCurrentErrorStoryPng() {
+      const item = errorStoryRuntime.items[errorStoryRuntime.index];
+      if (!item) return;
+      const dt = errorStoryRuntime.dateKey || todayISO();
+      const filename = `english-coach-faute-${errorStoryRuntime.index + 1}-${dt}.png`;
+      try {
+        const blob = await renderErrorStoryToPngBlob(item, errorStoryRuntime.index, errorStoryRuntime.items.length, dt);
+        const file = new File([blob], filename, { type: "image/png" });
+        const shareText = `Faute #${errorStoryRuntime.index + 1} (${dt}) : "${item.err?.wrong || ""}" → "${item.err?.right || ""}"`;
+        if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+          await navigator.share({
+            title: "English Coach — Fiche 9:16",
+            text: shareText,
+            files: [file]
+          });
+          return;
+        }
+        downloadBlobFile(blob, filename);
+        showToast("💾 Image 9:16 téléchargée (prête à partager) !");
+      } catch (e) {
+        if (e && e.name === "AbortError") return;
+        showToast(`❌ Partage : ${e.message}`);
+      }
+    }
+
     function renderDayTopErrorsHtml(dateKey, errorStats) {
       const todayKey = todayISO();
       const scopeLbl = dateKey === todayKey ? "de la session / journée" : `du ${formatCalFullDate(dateKey)}`;
@@ -11680,6 +11877,8 @@ ${errs}`;
         });
       }
       if ($("btn-close-err-story")) $("btn-close-err-story").addEventListener("click", closeErrorStoryModal);
+      if ($("btn-err-story-save")) $("btn-err-story-save").addEventListener("click", saveCurrentErrorStoryPng);
+      if ($("btn-err-story-share")) $("btn-err-story-share").addEventListener("click", shareCurrentErrorStoryPng);
       if ($("error-story-modal")) {
         $("error-story-modal").addEventListener("click", e => {
           if (e.target === $("error-story-modal")) closeErrorStoryModal();
