@@ -9891,40 +9891,106 @@ Retourne STRICTEMENT ce JSON :
           canvas.width = W;
           canvas.height = H;
           const ctx = canvas.getContext("2d");
+          const fontFam = "Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
 
-          // Fond Coffee Cream
-          ctx.fillStyle = "#F6EAD6";
+          // Fond blanc pur autour de la carte 9:16
+          ctx.fillStyle = "#FFFFFF";
           ctx.fillRect(0, 0, W, H);
 
-          // En-tête Espresso 9:16
-          const headH = 315;
-          const grad = ctx.createLinearGradient(0, 0, W, headH);
+          const padOuter = 36;
+          const sheetX = padOuter, sheetY = padOuter;
+          const sheetW = W - padOuter * 2, sheetH = H - padOuter * 2;
+          const sheetR = 54;
+
+          // Ombre douce de la carte
+          ctx.save();
+          ctx.shadowColor = "rgba(45, 27, 18, 0.14)";
+          ctx.shadowBlur = 40;
+          ctx.shadowOffsetX = 0;
+          ctx.shadowOffsetY = 12;
+          ctx.fillStyle = "#FFFDF8";
+          drawCanvasRoundedRect(ctx, sheetX, sheetY, sheetW, sheetH, sheetR);
+          ctx.fill();
+          ctx.restore();
+
+          // Clip intérieur de la carte arrondie
+          ctx.save();
+          drawCanvasRoundedRect(ctx, sheetX, sheetY, sheetW, sheetH, sheetR);
+          ctx.clip();
+
+          // Fond Coffee Cream du corps
+          ctx.fillStyle = "#F6EAD6";
+          ctx.fillRect(sheetX, sheetY, sheetW, sheetH);
+
+          // En-tête Espresso (identique à .err-story-head, sans croix)
+          const sevMap = {
+            "badge-rose": { bg: "#FBEAEB", fg: "#B83A45" },
+            "badge-amber": { bg: "#FCF0DA", fg: "#B86B1A" },
+            "badge-muted": { bg: "#FAF1E2", fg: "#7C6555" }
+          };
+          const sevStyle = sevMap[item.severityCls] || sevMap["badge-rose"];
+          const pills = [
+            { text: `#${idx + 1} · ${item.severityLabel}`, bg: sevStyle.bg, fg: sevStyle.fg },
+            { text: item.modeLabel, bg: "rgba(255, 253, 248, 0.18)", fg: "#FFFDF8" },
+            { text: item.category, bg: "rgba(255, 253, 248, 0.16)", fg: "#FDE68A" }
+          ];
+          if (item.totalCount > 1) {
+            pills.push({ text: `🔁 x${item.totalCount}`, bg: "#FCF0DA", fg: "#B86B1A" });
+          }
+
+          // Calcul du retour à la ligne des badges
+          const headPadX = 44;
+          const pillMaxW = sheetW - headPadX * 2;
+          ctx.font = `900 25px ${fontFam}`;
+          const pillRows = [[]];
+          let rowW = 0;
+          pills.forEach(p => {
+            const pw = Math.ceil(ctx.measureText(p.text).width) + 34;
+            if (rowW > 0 && rowW + pw + 12 > pillMaxW) {
+              pillRows.push([]);
+              rowW = 0;
+            }
+            pillRows[pillRows.length - 1].push({ ...p, w: pw });
+            rowW += pw + 12;
+          });
+
+          const headH = 195 + pillRows.length * 56;
+          const grad = ctx.createLinearGradient(sheetX, sheetY, sheetX + sheetW, sheetY + headH);
           grad.addColorStop(0, "#2D1B12");
           grad.addColorStop(0.55, "#4A2B1D");
           grad.addColorStop(1, "#7E432E");
           ctx.fillStyle = grad;
-          ctx.fillRect(0, 0, W, headH);
+          ctx.fillRect(sheetX, sheetY, sheetW, headH);
 
-          ctx.fillStyle = "rgba(255, 253, 248, 0.16)";
-          drawCanvasRoundedRect(ctx, 56, 54, 420, 48, 24);
-          ctx.fill();
-          ctx.fillStyle = "#FFF8EE";
-          ctx.font = "800 23px Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-          ctx.fillText("☕ ENGLISH COACH · FICHE 9:16", 82, 86);
+          // Dessin des badges
+          let py = sheetY + 40;
+          pillRows.forEach(r => {
+            let px = sheetX + headPadX;
+            r.forEach(p => {
+              ctx.fillStyle = p.bg;
+              drawCanvasRoundedRect(ctx, px, py, p.w, 44, 22);
+              ctx.fill();
+              ctx.fillStyle = p.fg;
+              ctx.font = `900 24px ${fontFam}`;
+              ctx.fillText(p.text, px + 17, py + 30);
+              px += p.w + 12;
+            });
+            py += 56;
+          });
 
+          // Titre et sous-titre identiques à l'app
           ctx.fillStyle = "#FFFDF8";
-          ctx.font = "900 48px Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-          ctx.fillText(`Faute #${idx + 1} sur ${total}`, 56, 162);
+          ctx.font = `900 40px ${fontFam}`;
+          ctx.fillText("Fiche correction & conseil", sheetX + headPadX, py + 42);
 
-          ctx.fillStyle = "#FDE68A";
-          ctx.font = "800 28px Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-          const metaLine = `${item.severityLabel}  ·  ${item.modeLabel}  ·  ${item.category}${item.totalCount > 1 ? `  ·  x${item.totalCount}` : ""}`;
-          ctx.fillText(metaLine, 56, 214);
+          ctx.fillStyle = "rgba(255, 253, 248, 0.86)";
+          ctx.font = `700 26px ${fontFam}`;
+          const subTxt = dateKey
+            ? `Séance du ${formatCalFullDate(dateKey)} · Analyse & rectification`
+            : "Analyse & rectification";
+          ctx.fillText(subTxt, sheetX + headPadX, py + 86);
 
-          ctx.fillStyle = "rgba(255, 253, 248, 0.85)";
-          ctx.font = "700 25px Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-          ctx.fillText(dateKey ? `Séance du ${formatCalFullDate(dateKey)}` : "Analyse & rectification", 56, 264);
-
+          // Blocs du corps (identiques à .err-story-box, sans aucun bouton)
           const e = item.err || {};
           const tipText = buildErrorCoachTip(item);
           const sections = [
@@ -9936,32 +10002,40 @@ Retourne STRICTEMENT ce JSON :
           }
           sections.push({ title: "🎯 CONSEIL POUR NE PLUS PERDRE CES POINTS", text: tipText, bg: "#FFF9EC", border: "#F3D19C", titleCol: "#9A5208", textCol: "#4B2F21", weight: "700" });
 
-          const cardX = 52, cardW = W - 104, innerPadX = 36, availH = H - headH - 130;
-          let fontSize = 34;
+          const bodyTop = sheetY + headH + 34;
+          const bodyBottom = sheetY + sheetH - 34;
+          const availH = bodyBottom - bodyTop;
+          const cardX = sheetX + 34;
+          const cardW = sheetW - 68;
+          const innerPadX = 34;
+          const gapY = 24;
+
+          let fontSize = 33;
           let layout = null;
-          while (fontSize >= 21) {
-            const lineH = Math.round(fontSize * 1.38);
-            const titleFont = `900 ${Math.max(20, Math.round(fontSize * 0.64))}px Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
+          while (fontSize >= 20) {
+            const lineH = Math.round(fontSize * 1.4);
+            const titleFontSize = Math.max(19, Math.round(fontSize * 0.66));
+            const titleFont = `900 ${titleFontSize}px ${fontFam}`;
             let totalH = 0;
             const built = sections.map(sec => {
-              ctx.font = `${sec.weight} ${fontSize}px Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`;
+              ctx.font = `${sec.weight} ${fontSize}px ${fontFam}`;
               const lines = wrapCanvasLines(ctx, sec.text, cardW - innerPadX * 2);
-              const boxH = 74 + Math.max(1, lines.length) * lineH + 26;
-              totalH += boxH + 26;
-              return { sec, lines, boxH, lineH, titleFont, bodyFont: `${sec.weight} ${fontSize}px Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif` };
+              const boxH = 70 + Math.max(1, lines.length) * lineH + 26;
+              totalH += boxH + gapY;
+              return { sec, lines, boxH, lineH, titleFont, bodyFont: `${sec.weight} ${fontSize}px ${fontFam}` };
             });
-            if (totalH - 26 <= availH || fontSize <= 21) {
+            if (totalH - gapY <= availH || fontSize <= 20) {
               layout = built;
               break;
             }
             fontSize -= 2;
           }
 
-          let curY = headH + 38;
+          let curY = bodyTop;
           layout.forEach(blk => {
             const { sec, lines, boxH, lineH, titleFont, bodyFont } = blk;
             ctx.fillStyle = sec.bg;
-            drawCanvasRoundedRect(ctx, cardX, curY, cardW, boxH, 26);
+            drawCanvasRoundedRect(ctx, cardX, curY, cardW, boxH, 30);
             ctx.fill();
             ctx.lineWidth = 3;
             ctx.strokeStyle = sec.border;
@@ -9974,16 +10048,18 @@ Retourne STRICTEMENT ce JSON :
             ctx.fillStyle = sec.textCol;
             ctx.font = bodyFont;
             lines.forEach((ln, li) => {
-              ctx.fillText(ln, cardX + innerPadX, curY + 94 + li * lineH);
+              ctx.fillText(ln, cardX + innerPadX, curY + 92 + li * lineH);
             });
-            curY += boxH + 26;
+            curY += boxH + gapY;
           });
 
-          ctx.fillStyle = "#7C6555";
-          ctx.font = "800 24px Nunito, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText("English Coach · Progression Prépa · Format 9:16", W / 2, H - 46);
-          ctx.textAlign = "left";
+          ctx.restore();
+
+          // Bordure extérieure de la carte arrondie (identique à .err-story-sheet)
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = "#E0CCB0";
+          drawCanvasRoundedRect(ctx, sheetX, sheetY, sheetW, sheetH, sheetR);
+          ctx.stroke();
 
           canvas.toBlob(blob => {
             if (blob) resolve(blob);
