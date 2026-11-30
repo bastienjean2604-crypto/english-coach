@@ -3635,6 +3635,9 @@
       if (state.guided && state.guided.date && state.guided.date !== t) {
         state.guided = null;
       }
+      if (state.lastGuidedToday && state.lastGuidedToday.date && state.lastGuidedToday.date !== t) {
+        state.lastGuidedToday = null;
+      }
     }
 
     function loadProfileState(pid) {
@@ -3646,6 +3649,7 @@
       state.level = ["A2", "B1", "B2"].includes(d.level) ? d.level : "B1";
       state.planDuration = [20, 40, 60].includes(d.planDuration) ? d.planDuration : 60;
       state.guided = normalizeGuidedState(d.guidedSession);
+      state.lastGuidedToday = normalizeGuidedState(d.lastGuidedToday);
       state.accent = (d.accent === "en-GB" || d.accent === "en-US") ? d.accent : "en-US";
       state.apiKey = typeof d.apiKey === "string" ? d.apiKey : "";
       state.voiceEngine = d.voiceEngine === "browser" ? "browser" : "jenny";
@@ -3820,6 +3824,7 @@
         level: state.level,
         planDuration: state.planDuration,
         guidedSession: serializedGuided,
+        lastGuidedToday: (state.lastGuidedToday && state.lastGuidedToday.date === todayISO()) ? state.lastGuidedToday : null,
         accent: state.accent,
         apiKey: state.apiKey,
         groqModel: state.groqModel,
@@ -8718,6 +8723,7 @@ Retourne STRICTEMENT ce JSON :
         guidedTimerInterval = null;
       }
       state.guided = null;
+      state.lastGuidedToday = null;
       state.grammarFilter = "ALL";
       if ($("grammar-select")) $("grammar-select").value = "ALL";
       saveState();
@@ -8731,6 +8737,29 @@ Retourne STRICTEMENT ce JSON :
         resumeGuidedSession(true);
         return;
       }
+      if (!forceFresh && state.lastGuidedToday && state.lastGuidedToday.date === todayISO()) {
+        const prev = normalizeGuidedState(state.lastGuidedToday);
+        if (prev) {
+          state.guided = {
+            ...prev,
+            active: true,
+            paused: false,
+            lastResumedAt: Date.now()
+          };
+          state.lastGuidedToday = null;
+          const blocks = buildGuidedBlocks(state.guided.duration, state.guided.progress);
+          const cur = blocks[state.guided.idx] || blocks[0];
+          startGuidedClockTick();
+          saveState();
+          updateGuidedUI();
+          if (typeof renderDailyPlan === "function") renderDailyPlan();
+          if (cur) cur.launch();
+          const secs = Math.floor((Number(state.guided.elapsedMs) || 0) / 1000);
+          showToast(`▶️ Plan repris là où tu étais (${formatChrono(secs)}) !`);
+          return;
+        }
+      }
+      state.lastGuidedToday = null;
 
       // Tout démarre STRICTEMENT à 0 au lancement d'un nouveau plan guidé !
       const freshProg = createFreshGuidedProgress();
@@ -8998,6 +9027,17 @@ Retourne STRICTEMENT ce JSON :
       const blocksDoneCount = state.guided
         ? buildGuidedBlocks(state.guided.duration, state.guided.progress).filter(b => !b.autoDone && b.done >= b.target).length
         : 0;
+      if (state.guided) {
+        state.lastGuidedToday = {
+          ...state.guided,
+          active: true,
+          paused: true,
+          date: todayISO(),
+          elapsedMs: finalElapsedSec * 1000,
+          lastResumedAt: null,
+          autoClosedToday: true
+        };
+      }
       state.guided = null;
       state.grammarFilter = "ALL";
       if ($("grammar-select")) $("grammar-select").value = "ALL";
@@ -9025,8 +9065,14 @@ Retourne STRICTEMENT ce JSON :
       if ($("plan-lvl-label")) $("plan-lvl-label").textContent = state.level;
 
       const hasGuided = !!(state.guided && state.guided.active);
+      const hasLastGuided = !hasGuided && !!(state.lastGuidedToday && state.lastGuidedToday.date === todayISO());
+      const activeDuration = hasGuided
+        ? state.guided.duration
+        : hasLastGuided
+          ? state.lastGuidedToday.duration
+          : state.planDuration;
       document.querySelectorAll(".duration-pill").forEach(b => {
-        b.classList.toggle("active", Number(b.dataset.duration) === (hasGuided ? state.guided.duration : state.planDuration));
+        b.classList.toggle("active", Number(b.dataset.duration) === activeDuration);
       });
 
       const startBtn = $("btn-start-guided");
@@ -9036,15 +9082,18 @@ Retourne STRICTEMENT ce JSON :
         if (hasGuided) {
           const secs = Math.floor(getGuidedElapsedMs() / 1000);
           startBtn.textContent = `▶️ Reprendre ma séance (${formatChrono(secs)} · Étape ${state.guided.idx + 1})`;
+        } else if (hasLastGuided) {
+          const secs = Math.floor((Number(state.lastGuidedToday.elapsedMs) || 0) / 1000);
+          startBtn.textContent = `▶️ Reprendre là où j'étais (${formatChrono(secs)} · Étape ${state.lastGuidedToday.idx + 1})`;
         } else {
           startBtn.textContent = `🚀 Démarrer ma séance guidée (${state.planDuration} min)`;
         }
       }
 
-      const missions = buildGuidedBlocks(hasGuided ? state.guided.duration : state.planDuration);
+      const missions = buildGuidedBlocks(activeDuration, hasLastGuided ? state.lastGuidedToday.progress : null);
       const anyProgressToday = missions.some(m => !m.autoDone && (Number(m.done) || 0) > 0);
       if (cutBtn) cutBtn.classList.toggle("hidden", !hasGuided);
-      if (resetBtn) resetBtn.classList.toggle("hidden", !(hasGuided || anyProgressToday));
+      if (resetBtn) resetBtn.classList.toggle("hidden", !(hasGuided || hasLastGuided || anyProgressToday));
 
       let completedMissions = 0;
       listEl.innerHTML = "";
@@ -10054,6 +10103,7 @@ Retourne STRICTEMENT ce JSON :
           elapsedMs: (typeof getGuidedElapsedMs === "function") ? getGuidedElapsedMs() : (Number(state.guided.elapsedMs) || 0),
           lastResumedAt: null
         } : null,
+        lastGuidedToday: (state.lastGuidedToday && state.lastGuidedToday.date === todayISO()) ? state.lastGuidedToday : null,
         stats: state.stats,
         drillStats: state.drillStats,
         drillSeenIds: state.drillSeenIds,
@@ -10261,6 +10311,16 @@ Retourne STRICTEMENT ce JSON :
           const sumProg = p => Object.values(p || {}).reduce((s, v) => s + (Number(v) || 0), 0);
           if (!state.guided || !state.guided.active || sumProg(rg.progress) > sumProg(state.guided.progress)) {
             state.guided = rg;
+            changed = true;
+          }
+        }
+      }
+      if (remote.lastGuidedToday && remote.lastGuidedToday.date === todayISO()) {
+        const rl = normalizeGuidedState(remote.lastGuidedToday);
+        if (rl) {
+          const sumProg = p => Object.values(p || {}).reduce((s, v) => s + (Number(v) || 0), 0);
+          if (!state.lastGuidedToday || sumProg(rl.progress) > sumProg(state.lastGuidedToday.progress)) {
+            state.lastGuidedToday = rl;
             changed = true;
           }
         }
