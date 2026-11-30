@@ -2146,6 +2146,89 @@
       gap: 8px;
       flex-shrink: 0;
     }
+
+    /* ===== MINI-CHAT GROQ SUR CORRECTION COURANTE ===== */
+    .groq-qa-box {
+      margin-top: 12px;
+      padding: 11px 12px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+    }
+    .groq-qa-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 900;
+      color: var(--violet);
+      margin-bottom: 7px;
+    }
+    .groq-qa-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .groq-qa-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 99px;
+      padding: 4px 10px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .groq-qa-chip:hover { border-color: var(--primary); color: var(--primary); }
+    .groq-qa-thread {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 8px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+    .groq-qa-msg {
+      padding: 8px 10px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      line-height: 1.48;
+      white-space: pre-wrap;
+    }
+    .groq-qa-msg.user {
+      background: var(--primary-soft);
+      color: var(--text);
+      font-weight: 700;
+      align-self: flex-end;
+      max-width: 90%;
+    }
+    .groq-qa-msg.ai {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-weight: 600;
+      align-self: flex-start;
+      width: 100%;
+    }
+    .groq-qa-form {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .groq-qa-input {
+      flex: 1;
+      min-width: 0;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -2392,6 +2475,7 @@
           <div id="drill-feedback" class="grammar-box hidden" style="margin-top:14px;">
             <div id="drill-fb-title" class="grammar-title"></div>
             <div id="drill-fb-note" class="grammar-text"></div>
+            <div class="groq-qa-mount" data-groq-scope="drill"></div>
             <button id="btn-drill-next" type="button" class="btn btn-emerald" style="margin-top:12px;">Question suivante ➡️</button>
           </div>
         </div>
@@ -2453,6 +2537,7 @@
               <div id="essay-model-rewrite" style="font-size:14px;line-height:1.6;color:#1e293b;margin-top:4px;"></div>
               <button id="btn-essay-play-model" type="button" class="btn btn-primary btn-sm" style="width:auto;margin-top:8px;box-shadow:none;">🔊 Écouter le modèle</button>
             </div>
+            <div class="groq-qa-mount" data-groq-scope="essay"></div>
           </div>
         </div>
       </div>
@@ -2610,6 +2695,8 @@
             <button id="btn-speak-override" type="button" class="btn btn-sm" style="background:var(--emerald);color:#fff;width:auto;">✅ Valider quand même</button>
           </div>
 
+          <div class="groq-qa-mount" data-groq-scope="speak"></div>
+
           <button id="btn-speak-next-after" type="button" class="btn btn-emerald">Phrase suivante ➡️</button>
         </div>
       </div>
@@ -2729,6 +2816,8 @@
             <button id="btn-listen-override" type="button" class="btn btn-sm" style="background:var(--emerald);color:#fff;width:auto;">✅ Valider quand même</button>
           </div>
 
+          <div class="groq-qa-mount" data-groq-scope="listen"></div>
+
           <button id="btn-listen-next-after" type="button" class="btn btn-emerald">Audio suivant ➡️</button>
         </div>
       </div>
@@ -2763,6 +2852,9 @@
 
         <!-- FIL DE DISCUSSION DE LA KHÔLLE -->
         <div id="prepa-discussion-feed" class="kholle-container"></div>
+        <div id="prepa-qa-wrap" class="hidden">
+          <div class="groq-qa-mount" data-groq-scope="prepa"></div>
+        </div>
 
         <!-- INDICATEUR DE CHARGEMENT DU KHÔLLEUR -->
         <div id="prepa-ai-loading" class="ai-loading-box hidden" style="margin-top:14px;">
@@ -5877,6 +5969,192 @@
       }
     }
 
+    const GROQ_QA_SCOPES = ["speak", "listen", "drill", "essay", "prepa", "errorStory"];
+    const groqQaState = {};
+
+    function ensureGroqQaEntry(scope) {
+      if (!groqQaState[scope]) {
+        groqQaState[scope] = { messages: [], snapshot: "", busy: false, generation: 0 };
+      }
+      return groqQaState[scope];
+    }
+
+    function setGroqQaSnapshot(scope, snapshotText) {
+      const entry = ensureGroqQaEntry(scope);
+      entry.snapshot = String(snapshotText || "").trim();
+    }
+
+    function renderGroqQaScope(scope) {
+      const entry = ensureGroqQaEntry(scope);
+      document.querySelectorAll(`.groq-qa-mount[data-groq-scope="${scope}"]`).forEach(root => {
+        const thread = root.querySelector(".groq-qa-thread");
+        const input = root.querySelector(".groq-qa-input");
+        const submitBtn = root.querySelector('.groq-qa-form button[type="submit"]');
+        const chips = root.querySelectorAll(".groq-qa-chip");
+        if (thread) {
+          thread.innerHTML = "";
+          if (entry.messages.length === 0 && !entry.busy) {
+            thread.classList.add("hidden");
+          } else {
+            thread.classList.remove("hidden");
+            entry.messages.forEach(msg => {
+              const bubble = document.createElement("div");
+              bubble.className = `groq-qa-msg ${msg.role === "user" ? "user" : "ai"}`;
+              bubble.textContent = msg.content;
+              thread.appendChild(bubble);
+            });
+            if (entry.busy) {
+              const thinking = document.createElement("div");
+              thinking.className = "groq-qa-msg ai";
+              thinking.textContent = "Groq réfléchit à une explication simple...";
+              thread.appendChild(thinking);
+            }
+            thread.scrollTop = thread.scrollHeight;
+          }
+        }
+        if (input) input.disabled = entry.busy;
+        if (submitBtn) {
+          submitBtn.disabled = entry.busy;
+          submitBtn.textContent = entry.busy ? "..." : "Demander";
+        }
+        chips.forEach(ch => { ch.disabled = entry.busy; });
+      });
+    }
+
+    function resetGroqAsk(scope, clearSnapshot = true) {
+      const entry = ensureGroqQaEntry(scope);
+      entry.messages = [];
+      entry.busy = false;
+      entry.generation += 1;
+      if (clearSnapshot) entry.snapshot = "";
+      document.querySelectorAll(`.groq-qa-mount[data-groq-scope="${scope}"] .groq-qa-input`).forEach(inp => {
+        inp.value = "";
+        inp.disabled = false;
+      });
+      renderGroqQaScope(scope);
+    }
+
+    function resetAllGroqAsk() {
+      GROQ_QA_SCOPES.forEach(scope => resetGroqAsk(scope, true));
+    }
+
+    async function callGroqQaConversation(scope, rawQuestion) {
+      const question = String(rawQuestion || "").trim();
+      if (!question) return;
+      const entry = ensureGroqQaEntry(scope);
+      if (entry.busy) return;
+      const apiKey = (state.apiKey || "").trim();
+      if (!apiKey) {
+        entry.messages.push({ role: "user", content: question });
+        entry.messages.push({ role: "assistant", content: "Ajoute ta clé API Groq dans Réglages pour poser une question." });
+        renderGroqQaScope(scope);
+        return;
+      }
+      const genAtStart = entry.generation;
+      const snapshotAtStart = entry.snapshot;
+      const historyForApi = entry.messages.map(m => ({ role: m.role, content: m.content }));
+      entry.messages.push({ role: "user", content: question });
+      entry.busy = true;
+      renderGroqQaScope(scope);
+
+      const sysPrompt =
+        "Tu es un professeur d'anglais francophone ultra pédagogue, clair et bienveillant.\n" +
+        "Règles strictes :\n" +
+        "1. Appuie-toi UNIQUEMENT sur l'élément en cours fourni (phrase/question, réponse de l'élève, correction donnée).\n" +
+        "2. Réponds en français simple, très compréhensible et concret (comme à un élève qui veut comprendre le déclic).\n" +
+        "3. Sois concis : 3 à 5 phrases courtes maximum (ou 3 puces courtes + 1 mini-exemple si utile). Jamais de long pavé.";
+      const contextBlock = snapshotAtStart
+        ? `ÉLÉMENT EN COURS :\n${snapshotAtStart}`
+        : "ÉLÉMENT EN COURS :\n(Aucune correction spécifique fournie, réponds brièvement en restant centré sur la question.)";
+      const apiMessages = [
+        { role: "system", content: sysPrompt },
+        { role: "user", content: contextBlock },
+        ...historyForApi,
+        { role: "user", content: question }
+      ];
+
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 45000);
+      try {
+        const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
+          body: JSON.stringify({
+            model: state.groqModel || "llama-3.3-70b-versatile",
+            temperature: 0.25,
+            max_tokens: 420,
+            messages: apiMessages
+          }),
+          signal: controller.signal
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data?.error?.message || `Erreur API Groq (${res.status})`);
+        }
+        const reply = (data?.choices?.[0]?.message?.content || "").trim() || "Je n'ai pas reçu de réponse claire.";
+        if (entry.generation !== genAtStart) return;
+        entry.messages.push({ role: "assistant", content: reply });
+      } catch (err) {
+        if (entry.generation !== genAtStart) return;
+        const msg = typeof formatNetworkError === "function" ? formatNetworkError(err) : (err?.message || "Erreur réseau");
+        entry.messages.push({ role: "assistant", content: `Erreur : ${msg}` });
+      } finally {
+        clearTimeout(timeout);
+        if (entry.generation === genAtStart) {
+          entry.busy = false;
+          renderGroqQaScope(scope);
+        }
+      }
+    }
+
+    function mountGroqQaBox(rootEl) {
+      if (!rootEl) return;
+      const scope = rootEl.getAttribute("data-groq-scope");
+      if (!scope) return;
+      if (rootEl.dataset.groqBound === "1") {
+        renderGroqQaScope(scope);
+        return;
+      }
+      rootEl.dataset.groqBound = "1";
+      rootEl.innerHTML = `
+        <div class="groq-qa-box">
+          <div class="groq-qa-head">
+            <span>💬 Une question sur cette correction ?</span>
+            <span style="font-size:11px;font-weight:500;color:var(--muted);">Limité à cet élément • Repart à 0 au suivant</span>
+          </div>
+          <div class="groq-qa-chips">
+            <button type="button" class="groq-qa-chip" data-q="Explique-moi simplement pourquoi c'est la bonne forme ici.">💡 Pourquoi cette règle ?</button>
+            <button type="button" class="groq-qa-chip" data-q="Donne-moi 1 exemple simple et concret pour ne plus refaire l'erreur.">📝 1 exemple simple</button>
+          </div>
+          <div class="groq-qa-thread hidden"></div>
+          <form class="groq-qa-form">
+            <input type="text" class="groq-qa-input" placeholder="Pose ta question sur cette correction..." autocomplete="off" />
+            <button type="submit" class="btn btn-primary btn-sm">Demander</button>
+          </form>
+        </div>
+      `;
+      const form = rootEl.querySelector(".groq-qa-form");
+      const input = rootEl.querySelector(".groq-qa-input");
+      rootEl.querySelectorAll(".groq-qa-chip").forEach(chip => {
+        chip.addEventListener("click", () => {
+          const q = chip.getAttribute("data-q") || "";
+          if (q) callGroqQaConversation(scope, q);
+        });
+      });
+      form?.addEventListener("submit", e => {
+        e.preventDefault();
+        const q = (input?.value || "").trim();
+        if (!q) return;
+        if (input) input.value = "";
+        callGroqQaConversation(scope, q);
+      });
+      renderGroqQaScope(scope);
+    }
+
+    function mountAllGroqQaBoxes() {
+      document.querySelectorAll(".groq-qa-mount[data-groq-scope]").forEach(mountGroqQaBox);
+    }
+
     const ERROR_WINDOW_DAYS = 10;
     let errorNotebookView = "active";
 
@@ -6195,6 +6473,35 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
             $(`${mode}-gram-rule`).textContent = item.grammarNote;
           }
 
+          const errLines = (Array.isArray(data.errors) ? data.errors : [])
+            .map(e => `- "${e.wrong}" -> "${e.right}"${e.why ? ` (${e.why})` : ""}`)
+            .join("\n");
+          const qaSnap = mode === "speak"
+            ? [
+                "Type : Traduction orale (FR -> EN)",
+                `Phrase à traduire (FR) : ${item.fr}`,
+                `Réponse de l'élève (EN) : ${finalAnswerText}`,
+                `Correction / meilleure phrase (EN) : ${data.better || item.en}`,
+                `Score : ${score}% (${data.verdict || th.verdict})`,
+                errLines ? `Erreurs relevées :\n${errLines}` : "",
+                data.grammar?.rule
+                  ? `Règle (${data.grammar.title || item.grammarTitle}) : ${data.grammar.rule}`
+                  : `Règle (${item.grammarTitle}) : ${item.grammarNote}`
+              ].filter(Boolean).join("\n")
+            : [
+                "Type : Compréhension orale (EN -> résumé FR)",
+                `Audio anglais exact : ${item.en}`,
+                `Sens de référence (FR) : ${data.better || item.fr}`,
+                `Résumé de l'élève (FR) : ${finalAnswerText}`,
+                `Score : ${score}% (${data.verdict || th.verdict})`,
+                errLines ? `Points à corriger :\n${errLines}` : "",
+                data.grammar?.rule
+                  ? `Point clé (${data.grammar.title || item.grammarTitle}) : ${data.grammar.rule}`
+                  : `Point clé (${item.grammarTitle}) : ${item.grammarNote}`
+              ].filter(Boolean).join("\n");
+          resetGroqAsk(mode, false);
+          setGroqQaSnapshot(mode, qaSnap);
+
           applyEvaluationOutcome(mode, item, score, false);
           return;
         } catch (e) {
@@ -6232,6 +6539,11 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
       $(`${mode}-errors-wrap`).classList.add("hidden");
       $(`${mode}-gram-title`).textContent = `📚 ${item.grammarTitle}`;
       $(`${mode}-gram-rule`).textContent = item.grammarNote;
+      const qaSnapLocal = mode === "speak"
+        ? `Type : Traduction orale (FR -> EN)\nPhrase à traduire (FR) : ${item.fr}\nRéponse de l'élève (EN) : ${finalAnswerText}\nRéférence (EN) : ${item.en}\nScore local : ${localScore}%\nRègle (${item.grammarTitle}) : ${item.grammarNote}`
+        : `Type : Compréhension orale\nAudio anglais exact : ${item.en}\nSens de référence (FR) : ${item.fr}\nRésumé de l'élève (FR) : ${finalAnswerText}\nScore local : ${localScore}%\nPoint clé (${item.grammarTitle}) : ${item.grammarNote}`;
+      resetGroqAsk(mode, false);
+      setGroqQaSnapshot(mode, qaSnapLocal);
       applyEvaluationOutcome(mode, item, localScore, true);
     }
 
@@ -6377,6 +6689,9 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
       });
 
       // Gestion de la carte active
+      const qaWrap = $("prepa-qa-wrap");
+      if (qaWrap) qaWrap.classList.toggle("hidden", session.rounds.length === 0);
+
       const activeCard = $("prepa-active-prompt-card");
       const finishBtn = $("btn-prepa-finish-early");
       const finalReport = $("prepa-final-report");
@@ -6562,6 +6877,20 @@ Retourne l'objet JSON :
           missedAngles: Array.isArray(data.missedAngles) ? data.missedAngles : [],
           suggestedVocab: Array.isArray(data.suggestedVocab) ? data.suggestedVocab : []
         });
+
+        const badLinesPrepa = (Array.isArray(data.badWords) ? data.badWords : [])
+          .map(b => `- "${b.wrong}" -> "${b.right}"${b.why ? ` (${b.why})` : ""}`)
+          .join("\n");
+        resetGroqAsk("prepa", false);
+        setGroqQaSnapshot("prepa", [
+          `Type : Khôlle orale (${session.topic}, Tour ${currentRoundNum}/${MAX_PREPA_ROUNDS})`,
+          `Question posée : ${currentQ}`,
+          `Réponse de l'élève : ${finalAnswerText}`,
+          `Score du tour : ${scoreRound}% (${data.verdictRound || "Tour complété"})`,
+          badLinesPrepa ? `Corrections du colleur :\n${badLinesPrepa}` : "",
+          data.examinerReaction ? `Remarque du colleur : ${data.examinerReaction}` : "",
+          data.hookFeedback ? `Perche attendue : ${data.hookFeedback}` : ""
+        ].filter(Boolean).join("\n"));
 
         session.pendingHookGoal = isLastRound ? "" : String(data.nextHookGoal || "").trim();
 
@@ -6896,6 +7225,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       $("speak-hint-vocab").textContent = (item.vocab || []).map(v => `${v[0]} (${v[1]})`).join(" • ");
       $("speak-hint-box").classList.add("hidden");
       $("speak-result").classList.add("hidden");
+      resetGroqAsk("speak");
       updateFavUI();
       updateProgressUI();
     }
@@ -6912,6 +7242,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         ? "📻 Monologue long (5 phrases) — Écoutez et résumez par morceaux"
         : "Écoutez l'audio et résumez les grandes idées en français";
       $("listen-result").classList.add("hidden");
+      resetGroqAsk("listen");
       updateFavUI();
       updateProgressUI();
     }
@@ -6930,6 +7261,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         status: "ongoing",
         finalReport: null
       };
+      resetGroqAsk("prepa");
       renderPrepaSessionUI();
     }
 
@@ -7098,6 +7430,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         const pickFrom = unseen.length ? unseen : pool;
         currentDrill = pickFrom[cryptoRandomInt(0, pickFrom.length - 1)];
         drillAnswered = false;
+        resetGroqAsk("drill");
       }
 
       $("drill-lvl-badge").textContent = currentDrill.level;
@@ -7172,6 +7505,18 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       $("drill-fb-title").textContent = isOk ? "✅ Exact ! Bien joué !" : "❌ Attention à la règle :";
       $("drill-fb-title").style.color = isOk ? "var(--emerald)" : "var(--rose)";
       $("drill-fb-note").textContent = currentDrill.rule;
+      const chosenOpt = currentDrill.opts?.[chosenIdx] ?? "";
+      const rightOpt = currentDrill.opts?.[currentDrill.ans] ?? "";
+      const qaSnapDrill = [
+        `Type : Exercice rapide (${currentDrill.cat || "Grammaire"})`,
+        `Question : ${currentDrill.q}`,
+        currentDrill.fr ? `Indice FR : ${currentDrill.fr}` : "",
+        `Réponse choisie : ${chosenOpt} (${isOk ? "Juste" : "Faux"})`,
+        `Bonne réponse : ${rightOpt}`,
+        currentDrill.rule ? `Règle : ${currentDrill.rule}` : ""
+      ].filter(Boolean).join("\n");
+      resetGroqAsk("drill", false);
+      setGroqQaSnapshot("drill", qaSnapDrill);
       $("drill-feedback").classList.remove("hidden");
       if (typeof recordGuidedProgress === "function") recordGuidedProgress("drill");
       renderDailyPlan();
@@ -8139,6 +8484,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         const candidates = BUILTIN_PREPA.filter(p => p !== currentEssayPrompt);
         const pool = candidates.length ? candidates : BUILTIN_PREPA;
         currentEssayPrompt = pool[cryptoRandomInt(0, pool.length - 1)];
+        resetGroqAsk("essay");
       }
       if ($("essay-theme-badge")) $("essay-theme-badge").textContent = currentEssayPrompt.theme;
       if ($("essay-prompt-en")) $("essay-prompt-en").textContent = currentEssayPrompt.questionEn;
@@ -8151,6 +8497,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       if (forceNew) {
         if ($("essay-textarea")) $("essay-textarea").value = "";
         if ($("essay-result")) $("essay-result").classList.add("hidden");
+        resetGroqAsk("essay");
       }
       updateEssayWordCount();
     }
@@ -8166,6 +8513,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
 
       const resCard = $("essay-result");
       const loadEl = $("essay-ai-loading");
+      resetGroqAsk("essay");
       resCard.classList.remove("hidden");
       loadEl.classList.remove("hidden");
       resCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -8234,6 +8582,17 @@ Retourne STRICTEMENT ce JSON :
           saveState();
           recordGuidedProgress("essay");
           renderDailyPlan();
+          const errLinesEssay = errs.map(e => `- "${e.wrong}" -> "${e.right}"${e.why ? ` (${e.why})` : ""}`).join("\n");
+          resetGroqAsk("essay", false);
+          setGroqQaSnapshot("essay", [
+            `Type : Mini-essai (${currentEssayPrompt.theme || "Essai"})`,
+            `Sujet : ${currentEssayPrompt.questionEn}`,
+            `Texte de l'élève : ${text}`,
+            `Note : ${grade}/20 (${data.verdict || ""})`,
+            errLinesEssay ? `Corrections :\n${errLinesEssay}` : "",
+            data.feedback ? `Bilan : ${data.feedback}` : "",
+            lastEssayModelText ? `Version modèle proposée : ${lastEssayModelText}` : ""
+          ].filter(Boolean).join("\n"));
           return;
         } catch (e) {
           console.warn("Erreur Groq essai, repli local:", e);
@@ -8275,6 +8634,14 @@ Retourne STRICTEMENT ce JSON :
       saveState();
       recordGuidedProgress("essay");
       renderDailyPlan();
+      resetGroqAsk("essay", false);
+      setGroqQaSnapshot("essay", [
+        `Type : Mini-essai (${currentEssayPrompt.theme || "Essai"})`,
+        `Sujet : ${currentEssayPrompt.questionEn}`,
+        `Texte de l'élève : ${text}`,
+        `Note locale estimée : ${estGrade}/20`,
+        `Retour : ${$("essay-feedback-text")?.textContent || ""}`
+      ].filter(Boolean).join("\n"));
     }
 
     // ==================== INDICE DE NIVEAU /100 ULTRA-PRÉCIS & CALENDRIER TRADER ====================
@@ -9825,7 +10192,19 @@ Retourne STRICTEMENT ce JSON :
             <div class="err-story-lbl" style="color:#9A5208;">🎯 Conseil pour ne plus perdre ces points</div>
             <div style="font-size:13px;font-weight:700;line-height:1.52;color:#4B2F21;">${esc(tipText)}</div>
           </div>
+
+          <div class="groq-qa-mount" data-groq-scope="errorStory"></div>
         `;
+        resetGroqAsk("errorStory");
+        setGroqQaSnapshot("errorStory", [
+          `Type : Fiche d'erreur (${item.modeLabel} · ${item.category})`,
+          `Ce que l'élève a dit / écrit : ${e.wrong || ""}`,
+          `Rectification : ${e.right || ""}`,
+          e.why ? `Pourquoi c'est faux : ${e.why}` : "",
+          tipText ? `Conseil : ${tipText}` : ""
+        ].filter(Boolean).join("\n"));
+        const qaMount = $("err-story-body").querySelector('.groq-qa-mount[data-groq-scope="errorStory"]');
+        if (qaMount) mountGroqQaBox(qaMount);
         const listenBtn = $("btn-err-story-listen");
         if (listenBtn) {
           listenBtn.addEventListener("click", () => speakEnglish(e.right, 0.92));
@@ -11257,6 +11636,7 @@ ${errs}`;
       updateGuidedUI();
       currentSrsCard = null;
       currentDrill = null;
+      resetAllGroqAsk();
       document.querySelectorAll(".lvl-btn").forEach(b => b.classList.toggle("active", b.dataset.level === state.level));
       updateHeader();
       updateAccentButtons();
@@ -11701,6 +12081,7 @@ ${errs}`;
       updateAccentButtons();
       updateVoiceUIState();
       updateGuidedUI();
+      mountAllGroqQaBoxes();
 
       loadSpeakItem(pickNextItem("speak", null));
       loadListenItem(pickNextItem("listen", null));
