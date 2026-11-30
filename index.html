@@ -2292,6 +2292,13 @@
               🔄 Recommencer à 0
             </button>
           </div>
+          <div id="plan-unfinished-bar" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding:6px 9px;border-radius:12px;background:rgba(255,253,248,0.14);border:1px solid rgba(255,253,248,0.26);">
+            <button id="btn-plan-prev-unfinished" type="button" class="tool-btn" style="background:rgba(255,253,248,0.18);color:#FFFDF8;border-color:rgba(255,253,248,0.32);padding:4px 10px;font-size:12px;" title="Plan précédent">◀</button>
+            <div id="plan-unfinished-label" style="font-size:11.5px;font-weight:800;color:#FFFDF8;text-align:center;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              📋 Plan 1/1
+            </div>
+            <button id="btn-plan-next-unfinished" type="button" class="tool-btn" style="background:rgba(255,253,248,0.18);color:#FFFDF8;border-color:rgba(255,253,248,0.32);padding:4px 10px;font-size:12px;" title="Plan suivant">▶</button>
+          </div>
 
           <div class="plan-progress-track">
             <div id="plan-progress-fill" class="plan-progress-fill" style="width:0%;"></div>
@@ -3410,17 +3417,33 @@
     function normalizeGuidedState(g) {
       if (!g || !g.active || g.date !== todayISO()) return null;
       return {
+        id: typeof g.id === "string" && g.id ? g.id : `gp-${g.date || todayISO()}-${g.duration || 60}`,
         active: true,
         paused: true,
-        date: g.date,
+        date: g.date || todayISO(),
+        level: ["A2", "B1", "B2"].includes(g.level) ? g.level : "A2",
         duration: [20, 40, 60].includes(Number(g.duration)) ? Number(g.duration) : 60,
         elapsedMs: Math.max(0, Number(g.elapsedMs) || 0),
         lastResumedAt: null,
         idx: Math.max(0, Number(g.idx) || 0),
         blockDone: Math.max(0, Number(g.blockDone) || 0),
         autoClosedToday: !!g.autoClosedToday,
+        updatedAt: typeof g.updatedAt === "string" ? g.updatedAt : "",
         progress: { ...createFreshGuidedProgress(), ...(g.progress && typeof g.progress === "object" ? g.progress : {}) }
       };
+    }
+
+    function normalizeSavedPlansList(rawList) {
+      if (!Array.isArray(rawList)) return [];
+      const seen = new Set();
+      const out = [];
+      rawList.forEach(item => {
+        const norm = normalizeGuidedState(item);
+        if (!norm || seen.has(norm.id)) return;
+        seen.add(norm.id);
+        out.push(norm);
+      });
+      return out.slice(0, 12);
     }
 
     function normalizeLevelPerf(raw) {
@@ -3650,6 +3673,7 @@
       state.planDuration = [20, 40, 60].includes(d.planDuration) ? d.planDuration : 60;
       state.guided = normalizeGuidedState(d.guidedSession);
       state.lastGuidedToday = normalizeGuidedState(d.lastGuidedToday);
+      state.savedPlans = normalizeSavedPlansList(d.savedPlans);
       state.accent = (d.accent === "en-GB" || d.accent === "en-US") ? d.accent : "en-US";
       state.apiKey = typeof d.apiKey === "string" ? d.apiKey : "";
       state.voiceEngine = d.voiceEngine === "browser" ? "browser" : "jenny";
@@ -3825,6 +3849,8 @@
         planDuration: state.planDuration,
         guidedSession: serializedGuided,
         lastGuidedToday: (state.lastGuidedToday && state.lastGuidedToday.date === todayISO()) ? state.lastGuidedToday : null,
+        savedPlans: normalizeSavedPlansList(state.savedPlans),
+        savedPlans: normalizeSavedPlansList(state.savedPlans),
         accent: state.accent,
         apiKey: state.apiKey,
         groqModel: state.groqModel,
@@ -8717,7 +8743,100 @@ Retourne STRICTEMENT ce JSON :
       stopGuidedSession(true);
     }
 
+    const planCarouselRuntime = {
+      selectedId: null
+    };
+
+    function isGuidedPlanUnfinished(plan) {
+      if (!plan || typeof plan !== "object") return false;
+      const blocks = buildGuidedBlocks(plan.duration || 60, plan.progress || createFreshGuidedProgress());
+      return blocks.some(b => !b.autoDone && b.done < b.target);
+    }
+
+    function planHasAnyProgress(plan) {
+      if (!plan || !plan.progress) return false;
+      return Object.values(plan.progress).some(v => (Number(v) || 0) > 0);
+    }
+
+    function upsertSavedPlan(plan) {
+      if (!Array.isArray(state.savedPlans)) state.savedPlans = [];
+      const norm = normalizeGuidedState(plan);
+      if (!norm) return;
+      if (!isGuidedPlanUnfinished(norm)) {
+        state.savedPlans = state.savedPlans.filter(p => p && p.id !== norm.id);
+        return;
+      }
+      norm.updatedAt = new Date().toISOString();
+      state.savedPlans = [norm, ...state.savedPlans.filter(p => p && p.id !== norm.id)].slice(0, 12);
+    }
+
+    function removeSavedPlanById(id) {
+      if (!id || !Array.isArray(state.savedPlans)) return;
+      state.savedPlans = state.savedPlans.filter(p => p && p.id !== id);
+    }
+
+    function getUnfinishedPlans() {
+      const list = [];
+      const seen = new Set();
+      if (state.guided && state.guided.active && isGuidedPlanUnfinished(state.guided)) {
+        const gId = state.guided.id || `gp-${state.guided.date || todayISO()}-${state.guided.duration || 60}`;
+        state.guided.id = gId;
+        seen.add(gId);
+        list.push({
+          ...state.guided,
+          elapsedMs: getGuidedElapsedMs(),
+          isActive: true
+        });
+      }
+      if (state.lastGuidedToday && isGuidedPlanUnfinished(state.lastGuidedToday)) {
+        const lg = normalizeGuidedState(state.lastGuidedToday);
+        if (lg && !seen.has(lg.id)) {
+          seen.add(lg.id);
+          list.push({ ...lg, isActive: false });
+        }
+      }
+      (state.savedPlans || []).forEach(p => {
+        const np = normalizeGuidedState(p);
+        if (!np || seen.has(np.id) || !isGuidedPlanUnfinished(np)) return;
+        seen.add(np.id);
+        list.push({ ...np, isActive: false });
+      });
+      return list;
+    }
+
+    function activateSavedPlan(planObj, launchBlock = true, overrideBlockIdx = null) {
+      if (!planObj) return;
+      if (state.guided && state.guided.active && state.guided.id !== planObj.id) {
+        const prev = { ...state.guided, elapsedMs: getGuidedElapsedMs(), lastResumedAt: null, paused: true };
+        if (planHasAnyProgress(prev) && isGuidedPlanUnfinished(prev)) upsertSavedPlan(prev);
+      }
+      removeSavedPlanById(planObj.id);
+      if (state.lastGuidedToday && state.lastGuidedToday.id === planObj.id) state.lastGuidedToday = null;
+      const blocks = buildGuidedBlocks(planObj.duration, planObj.progress);
+      const targetIdx = overrideBlockIdx !== null ? overrideBlockIdx : Math.min(planObj.idx || 0, Math.max(0, blocks.length - 1));
+      state.guided = {
+        ...normalizeGuidedState(planObj),
+        active: true,
+        paused: false,
+        lastResumedAt: Date.now(),
+        idx: targetIdx,
+        blockDone: blocks[targetIdx]?.done || 0
+      };
+      planCarouselRuntime.selectedId = state.guided.id;
+      startGuidedClockTick();
+      saveState();
+      updateGuidedUI();
+      if (typeof renderDailyPlan === "function") renderDailyPlan();
+      if (launchBlock && blocks[targetIdx]) blocks[targetIdx].launch();
+      const secs = Math.floor((Number(state.guided.elapsedMs) || 0) / 1000);
+      showToast(`▶️ Plan repris (${formatChrono(secs)} · Étape ${targetIdx + 1}) !`);
+    }
+
     function resetGuidedSession() {
+      if (state.guided && state.guided.active) {
+        const prev = { ...state.guided, elapsedMs: getGuidedElapsedMs(), lastResumedAt: null, paused: true };
+        if (planHasAnyProgress(prev) && isGuidedPlanUnfinished(prev)) upsertSavedPlan(prev);
+      }
       if (guidedTimerInterval) {
         clearInterval(guidedTimerInterval);
         guidedTimerInterval = null;
@@ -8733,31 +8852,21 @@ Retourne STRICTEMENT ce JSON :
 
     function startGuidedSession(forceFresh = false) {
       ensureDailyFresh();
-      if (!forceFresh && state.guided && state.guided.active) {
-        resumeGuidedSession(true);
-        return;
-      }
-      if (!forceFresh && state.lastGuidedToday && state.lastGuidedToday.date === todayISO()) {
-        const prev = normalizeGuidedState(state.lastGuidedToday);
-        if (prev) {
-          state.guided = {
-            ...prev,
-            active: true,
-            paused: false,
-            lastResumedAt: Date.now()
-          };
-          state.lastGuidedToday = null;
-          const blocks = buildGuidedBlocks(state.guided.duration, state.guided.progress);
-          const cur = blocks[state.guided.idx] || blocks[0];
-          startGuidedClockTick();
-          saveState();
-          updateGuidedUI();
-          if (typeof renderDailyPlan === "function") renderDailyPlan();
-          if (cur) cur.launch();
-          const secs = Math.floor((Number(state.guided.elapsedMs) || 0) / 1000);
-          showToast(`▶️ Plan repris là où tu étais (${formatChrono(secs)}) !`);
+      if (!forceFresh) {
+        const unfinished = getUnfinishedPlans();
+        const selected = unfinished.find(p => p.id === planCarouselRuntime.selectedId) || unfinished[0] || null;
+        if (selected) {
+          if (selected.isActive && state.guided && state.guided.active) {
+            resumeGuidedSession(true);
+          } else {
+            activateSavedPlan(selected, true);
+          }
           return;
         }
+      }
+      if (forceFresh && state.guided && state.guided.active) {
+        const prev = { ...state.guided, elapsedMs: getGuidedElapsedMs(), lastResumedAt: null, paused: true };
+        if (planHasAnyProgress(prev) && isGuidedPlanUnfinished(prev)) upsertSavedPlan(prev);
       }
       state.lastGuidedToday = null;
 
@@ -8768,16 +8877,20 @@ Retourne STRICTEMENT ce JSON :
       if (firstIdx === -1) firstIdx = 0;
 
       state.guided = {
+        id: `gp-${Date.now()}`,
         active: true,
         paused: false,
         date: todayISO(),
+        level: state.level,
         duration: state.planDuration,
         elapsedMs: 0,
         lastResumedAt: Date.now(),
         idx: firstIdx,
         blockDone: 0,
+        updatedAt: new Date().toISOString(),
         progress: freshProg
       };
+      planCarouselRuntime.selectedId = state.guided.id;
 
       startGuidedClockTick();
       saveState();
@@ -9028,15 +9141,23 @@ Retourne STRICTEMENT ce JSON :
         ? buildGuidedBlocks(state.guided.duration, state.guided.progress).filter(b => !b.autoDone && b.done >= b.target).length
         : 0;
       if (state.guided) {
-        state.lastGuidedToday = {
+        const snapshot = {
           ...state.guided,
           active: true,
           paused: true,
-          date: todayISO(),
+          date: state.guided.date || todayISO(),
           elapsedMs: finalElapsedSec * 1000,
           lastResumedAt: null,
           autoClosedToday: true
         };
+        if (isGuidedPlanUnfinished(snapshot)) {
+          state.lastGuidedToday = snapshot;
+          upsertSavedPlan(snapshot);
+          planCarouselRuntime.selectedId = snapshot.id;
+        } else {
+          state.lastGuidedToday = null;
+          removeSavedPlanById(snapshot.id);
+        }
       }
       state.guided = null;
       state.grammarFilter = "ALL";
@@ -9065,12 +9186,34 @@ Retourne STRICTEMENT ce JSON :
       if ($("plan-lvl-label")) $("plan-lvl-label").textContent = state.level;
 
       const hasGuided = !!(state.guided && state.guided.active);
-      const hasLastGuided = !hasGuided && !!(state.lastGuidedToday && state.lastGuidedToday.date === todayISO());
-      const activeDuration = hasGuided
-        ? state.guided.duration
-        : hasLastGuided
-          ? state.lastGuidedToday.duration
-          : state.planDuration;
+      const unfinishedPlans = getUnfinishedPlans();
+      let selectedPlan = unfinishedPlans.find(p => p.id === planCarouselRuntime.selectedId) || unfinishedPlans[0] || null;
+      if (selectedPlan) planCarouselRuntime.selectedId = selectedPlan.id;
+      else planCarouselRuntime.selectedId = null;
+
+      const selectedIdx = selectedPlan ? unfinishedPlans.findIndex(p => p.id === selectedPlan.id) : -1;
+      const unfinBar = $("plan-unfinished-bar");
+      if (unfinBar) {
+        if (unfinishedPlans.length > 0 && selectedPlan) {
+          unfinBar.classList.remove("hidden");
+          const prevBtn = $("btn-plan-prev-unfinished");
+          const nextBtn = $("btn-plan-next-unfinished");
+          const lblEl = $("plan-unfinished-label");
+          const single = unfinishedPlans.length <= 1;
+          if (prevBtn) { prevBtn.disabled = single; prevBtn.style.opacity = single ? "0.4" : "1"; }
+          if (nextBtn) { nextBtn.disabled = single; nextBtn.style.opacity = single ? "0.4" : "1"; }
+          if (lblEl) {
+            const pSecs = Math.floor((Number(selectedPlan.elapsedMs) || 0) / 1000);
+            lblEl.textContent = `📋 Plan ${selectedIdx + 1}/${unfinishedPlans.length} · ${selectedPlan.duration} min · ${formatCalShortDate(selectedPlan.date)} (${formatChrono(pSecs)})`;
+          }
+        } else {
+          unfinBar.classList.add("hidden");
+        }
+      }
+
+      const activeDuration = selectedPlan
+        ? selectedPlan.duration
+        : (hasGuided ? state.guided.duration : state.planDuration);
       document.querySelectorAll(".duration-pill").forEach(b => {
         b.classList.toggle("active", Number(b.dataset.duration) === activeDuration);
       });
@@ -9079,21 +9222,21 @@ Retourne STRICTEMENT ce JSON :
       const cutBtn = $("btn-cut-guided");
       const resetBtn = $("btn-reset-guided");
       if (startBtn) {
-        if (hasGuided) {
+        if (selectedPlan) {
+          const secs = Math.floor((Number(selectedPlan.elapsedMs) || 0) / 1000);
+          startBtn.textContent = `▶️ Reprendre ce plan (${formatChrono(secs)} · Étape ${selectedPlan.idx + 1})`;
+        } else if (hasGuided) {
           const secs = Math.floor(getGuidedElapsedMs() / 1000);
           startBtn.textContent = `▶️ Reprendre ma séance (${formatChrono(secs)} · Étape ${state.guided.idx + 1})`;
-        } else if (hasLastGuided) {
-          const secs = Math.floor((Number(state.lastGuidedToday.elapsedMs) || 0) / 1000);
-          startBtn.textContent = `▶️ Reprendre là où j'étais (${formatChrono(secs)} · Étape ${state.lastGuidedToday.idx + 1})`;
         } else {
           startBtn.textContent = `🚀 Démarrer ma séance guidée (${state.planDuration} min)`;
         }
       }
 
-      const missions = buildGuidedBlocks(activeDuration, hasLastGuided ? state.lastGuidedToday.progress : null);
+      const missions = buildGuidedBlocks(activeDuration, selectedPlan ? selectedPlan.progress : null);
       const anyProgressToday = missions.some(m => !m.autoDone && (Number(m.done) || 0) > 0);
       if (cutBtn) cutBtn.classList.toggle("hidden", !hasGuided);
-      if (resetBtn) resetBtn.classList.toggle("hidden", !(hasGuided || hasLastGuided || anyProgressToday));
+      if (resetBtn) resetBtn.classList.toggle("hidden", !(hasGuided || selectedPlan || anyProgressToday));
 
       let completedMissions = 0;
       listEl.innerHTML = "";
@@ -9112,6 +9255,11 @@ Retourne STRICTEMENT ce JSON :
           </button>
         `;
         card.querySelector("button").addEventListener("click", () => {
+          if (selectedPlan && !selectedPlan.isActive) {
+            activateSavedPlan(selectedPlan, false, mIdx);
+            m.launch();
+            return;
+          }
           if (state.guided && state.guided.active) {
             state.guided.idx = mIdx;
             state.guided.blockDone = m.done || 0;
@@ -10104,6 +10252,7 @@ Retourne STRICTEMENT ce JSON :
           lastResumedAt: null
         } : null,
         lastGuidedToday: (state.lastGuidedToday && state.lastGuidedToday.date === todayISO()) ? state.lastGuidedToday : null,
+        savedPlans: normalizeSavedPlansList(state.savedPlans),
         stats: state.stats,
         drillStats: state.drillStats,
         drillSeenIds: state.drillSeenIds,
@@ -10315,15 +10464,17 @@ Retourne STRICTEMENT ce JSON :
           }
         }
       }
-      if (remote.lastGuidedToday && remote.lastGuidedToday.date === todayISO()) {
-        const rl = normalizeGuidedState(remote.lastGuidedToday);
-        if (rl) {
-          const sumProg = p => Object.values(p || {}).reduce((s, v) => s + (Number(v) || 0), 0);
-          if (!state.lastGuidedToday || sumProg(rl.progress) > sumProg(state.lastGuidedToday.progress)) {
-            state.lastGuidedToday = rl;
+      if (Array.isArray(remote.savedPlans)) {
+        const mergedPlans = new Map((state.savedPlans || []).map(p => [p.id, p]));
+        normalizeSavedPlansList(remote.savedPlans).forEach(rp => {
+          const lp = mergedPlans.get(rp.id);
+          const sumP = x => Object.values(x?.progress || {}).reduce((s, v) => s + (Number(v) || 0), 0);
+          if (!lp || sumP(rp) > sumP(lp)) {
+            mergedPlans.set(rp.id, rp);
             changed = true;
           }
-        }
+        });
+        state.savedPlans = Array.from(mergedPlans.values()).slice(0, 12);
       }
 
       if (Array.isArray(remote.kholleLog)) {
@@ -11354,6 +11505,16 @@ ${errs}`;
       $("btn-start-guided").addEventListener("click", () => startGuidedSession(false));
       if ($("btn-cut-guided")) $("btn-cut-guided").addEventListener("click", finishGuidedSession);
       $("btn-reset-guided").addEventListener("click", resetGuidedSession);
+      const stepUnfinishedPlan = (delta) => {
+        const list = getUnfinishedPlans();
+        if (list.length <= 1) return;
+        const curIdx = Math.max(0, list.findIndex(p => p.id === planCarouselRuntime.selectedId));
+        const nextIdx = (curIdx + delta + list.length) % list.length;
+        planCarouselRuntime.selectedId = list[nextIdx].id;
+        renderDailyPlan();
+      };
+      if ($("btn-plan-prev-unfinished")) $("btn-plan-prev-unfinished").addEventListener("click", () => stepUnfinishedPlan(-1));
+      if ($("btn-plan-next-unfinished")) $("btn-plan-next-unfinished").addEventListener("click", () => stepUnfinishedPlan(1));
       $("btn-guided-resume").addEventListener("click", () => resumeGuidedSession(true));
       $("btn-guided-next-block").addEventListener("click", advanceGuidedBlock);
       $("btn-guided-skip").addEventListener("click", advanceGuidedBlock);
