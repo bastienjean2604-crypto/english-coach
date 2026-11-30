@@ -8775,7 +8775,63 @@ Retourne STRICTEMENT ce JSON :
       state.savedPlans = state.savedPlans.filter(p => p && p.id !== id);
     }
 
+    function ensureDailyProgressInSavedPlans() {
+      const t = todayISO();
+      const d = state.daily;
+      if (!d || d.date !== t || d.recoveredPlanDone) return;
+      const prog = {
+        drill: Number(d.drillDone) || 0,
+        srs: Number(d.srsDone) || 0,
+        speak: Number(d.speakDone) || 0,
+        listen: Number(d.listenDone) || 0,
+        longListen: Number(d.longListenDone) || 0,
+        essay: Number(d.essayDone) || 0,
+        prepa: Number(d.prepaDone) || 0,
+        missed: Number(d.missedDone) || 0
+      };
+      const totalDone = Object.values(prog).reduce((s, v) => s + v, 0);
+      if (totalDone <= 0) return;
+
+      const recId = `gp-daily-${t}`;
+      const existingPlans = [
+        ...(state.guided && state.guided.active ? [state.guided] : []),
+        ...(Array.isArray(state.savedPlans) ? state.savedPlans : [])
+      ];
+      const alreadyTracked = existingPlans.some(p => {
+        if (!p || p.date !== t) return false;
+        if (p.id === recId) return true;
+        const pSum = Object.values(p.progress || {}).reduce((s, v) => s + (Number(v) || 0), 0);
+        return pSum >= totalDone;
+      });
+      if (alreadyTracked) return;
+
+      const dur = Number(state.history?.[t]?.planDurationTarget) || Number(state.planDuration) || 60;
+      const blocks = buildGuidedBlocks(dur, prog);
+      if (!blocks.some(b => !b.autoDone && b.done < b.target)) return;
+      let nextIdx = blocks.findIndex(b => !b.autoDone && b.done < b.target);
+      if (nextIdx < 0) nextIdx = 0;
+      const sec = Math.max(Number(d.activeSec) || 0, Number(state.history?.[t]?.planElapsedSec) || 0, 60);
+
+      upsertSavedPlan({
+        id: recId,
+        active: true,
+        paused: true,
+        date: t,
+        level: state.level,
+        duration: dur,
+        elapsedMs: sec * 1000,
+        lastResumedAt: null,
+        idx: nextIdx,
+        blockDone: blocks[nextIdx]?.done || 0,
+        autoClosedToday: !!state.history?.[t]?.planCompleted,
+        updatedAt: new Date().toISOString(),
+        progress: prog
+      });
+      d.recoveredPlanDone = true;
+    }
+
     function getUnfinishedPlans() {
+      ensureDailyProgressInSavedPlans();
       const list = [];
       const seen = new Set();
       if (state.guided && state.guided.active && isGuidedPlanUnfinished(state.guided)) {
@@ -9150,12 +9206,12 @@ Retourne STRICTEMENT ce JSON :
           lastResumedAt: null,
           autoClosedToday: true
         };
-        if (isGuidedPlanUnfinished(snapshot)) {
+        if (isGuidedPlanUnfinished(snapshot) && planHasAnyProgress(snapshot)) {
           state.lastGuidedToday = snapshot;
           upsertSavedPlan(snapshot);
           planCarouselRuntime.selectedId = snapshot.id;
         } else {
-          state.lastGuidedToday = null;
+          if (state.lastGuidedToday && state.lastGuidedToday.id === snapshot.id) state.lastGuidedToday = null;
           removeSavedPlanById(snapshot.id);
         }
       }
@@ -9165,11 +9221,11 @@ Retourne STRICTEMENT ce JSON :
       updateGuidedUI();
 
       saveTodayReadinessEntry(finalElapsedSec, planDurTarget, {
-        incrementCount: !alreadyAwarded,
+        incrementCount: !alreadyAwarded && blocksDoneCount > 0,
         allowAwardXp: !alreadyAwarded && blocksDoneCount > 0,
         notify: true,
         switchToCalendar: true,
-        exactGuided: true
+        exactGuided: blocksDoneCount > 0 || finalElapsedSec >= 15
       });
     }
 
