@@ -1181,11 +1181,16 @@
       background: var(--emerald-soft);
       color: var(--emerald);
     }
+    .profile-pill.sachatte {
+      border-color: #C7B8EA;
+      background: #F3EEFF;
+      color: #5B3FA6;
+    }
     .profile-pill:active { transform: scale(0.95); }
 
     .profile-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
     }
     @media (max-width: 440px) {
@@ -1203,6 +1208,7 @@
     .profile-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
     .profile-card.active-bastien { border-color: var(--primary); background: var(--primary-soft); }
     .profile-card.active-mathys { border-color: var(--emerald); background: var(--emerald-soft); }
+    .profile-card.active-sachatte { border-color: #6E4EC2; background: #F3EEFF; }
     .profile-avatar {
       width: 42px;
       height: 42px;
@@ -2264,7 +2270,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <button id="btn-open-profile" type="button" class="profile-pill" title="Changer d'espace (Bastien / Mathys)">
+        <button id="btn-open-profile" type="button" class="profile-pill" title="Changer d'espace (Bastien / Mathys / Sachatte)">
           <span id="hdr-profile-name">Bastien</span>
           <span>▾</span>
         </button>
@@ -3338,7 +3344,7 @@
             <span id="set-sync-badge" class="badge badge-muted">Hors-ligne</span>
           </div>
           <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">
-            Synchronise automatiquement la progression de <strong>Bastien</strong> & <strong>Mathys</strong> sur votre dépôt privé GitHub (téléphone ↔ PC ↔ Coach). Aucune clé API n'est envoyée sur le cloud.
+            Synchronise automatiquement la progression de <strong>Bastien</strong>, <strong>Mathys</strong> &amp; <strong>Sachatte</strong> sur votre dépôt privé GitHub (téléphone ↔ PC ↔ Coach). Aucune clé API n'est envoyée sur le cloud.
           </p>
           <div class="input-with-btn">
             <input id="input-sync-token" type="password" class="text-input" placeholder="Token GitHub de synchro (ghp_...)" autocomplete="off">
@@ -3371,7 +3377,7 @@
     </div>
   </div>
 
-  <!-- MODALE CHANGEMENT D'ESPACE (BASTIEN / MATHYS) -->
+  <!-- MODALE CHANGEMENT D'ESPACE (BASTIEN / MATHYS / SACHATTE) -->
   <div id="profile-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -3392,6 +3398,11 @@
             <div class="profile-avatar" style="background:linear-gradient(135deg,#2E7A56,#1F5B3E);">M</div>
             <div style="font-size:16px;font-weight:800;color:var(--text);">Espace Mathys</div>
             <div id="profile-summary-mathys" style="font-size:12px;color:var(--text-muted);margin-top:4px;">Chargement...</div>
+          </button>
+          <button id="btn-select-sachatte" type="button" class="profile-card">
+            <div class="profile-avatar" style="background:linear-gradient(135deg,#7C5AC2,#5B3FA6);">S</div>
+            <div style="font-size:16px;font-weight:800;color:var(--text);">Espace Sachatte</div>
+            <div id="profile-summary-sachatte" style="font-size:12px;color:var(--text-muted);margin-top:4px;">Chargement...</div>
           </button>
         </div>
       </div>
@@ -3447,7 +3458,8 @@
     const SHARED_TTS_KEYS_STORAGE = "english_coach_v6_shared_tts";
     const PROFILES = {
       bastien: { id: "bastien", name: "Bastien", initial: "B" },
-      mathys: { id: "mathys", name: "Mathys", initial: "M" }
+      mathys: { id: "mathys", name: "Mathys", initial: "M" },
+      sachatte: { id: "sachatte", name: "Sachatte", initial: "S" }
     };
 
     function todayISO() {
@@ -3587,6 +3599,9 @@
         level: "B1",
         planDuration: 60,
         guidedSession: null,
+        readinessCalibratedV3: true,
+        readinessCalibratedV4: true,
+        readinessCalibratedV5: true,
         accent: "en-US",
         apiKey: "",
         groqModel: "llama-3.3-70b-versatile",
@@ -3859,7 +3874,12 @@
       state.profileId = target;
       try { localStorage.setItem(ACTIVE_PROFILE_KEY, target); } catch (e) {}
 
-      const d = readRawProfile(target) || createDefaultProfileData(target);
+      const raw = readRawProfile(target);
+      const d = raw || createDefaultProfileData(target);
+      if (!raw && !d.syncToken) {
+        const otherSynced = Object.keys(PROFILES).find(p => p !== target && (readRawProfile(p)?.syncToken || ""));
+        if (otherSynced) d.syncToken = readRawProfile(otherSynced).syncToken;
+      }
       state.level = ["A2", "B1", "B2"].includes(d.level) ? d.level : "B1";
       state.planDuration = [20, 40, 60].includes(d.planDuration) ? d.planDuration : 60;
       state.guided = normalizeGuidedState(d.guidedSession);
@@ -4655,7 +4675,10 @@
       const pill = $("btn-open-profile");
       const lbl = $("hdr-profile-name");
       if (lbl) lbl.textContent = prof.name;
-      if (pill) pill.classList.toggle("mathys", state.profileId === "mathys");
+      if (pill) {
+        pill.classList.toggle("mathys", state.profileId === "mathys");
+        pill.classList.toggle("sachatte", state.profileId === "sachatte");
+      }
       const planLbl = $("plan-profile-label");
       if (planLbl) planLbl.textContent = prof.name;
       updateSyncUIState();
@@ -12278,7 +12301,7 @@ ${errs}`;
       if (sub === "errors") renderErrorNotebook();
     }
 
-    // GESTION DES PROFILS (BASTIEN / MATHYS)
+    // GESTION DES PROFILS (BASTIEN / MATHYS / SACHATTE)
     function formatProfileSummary(pid) {
       const d = readRawProfile(pid);
       if (!d) return "Nouvel espace prêt · Niveau B1";
@@ -12317,12 +12340,25 @@ ${errs}`;
     }
 
     function openProfileModal() {
-      if ($("profile-summary-bastien")) $("profile-summary-bastien").textContent = formatProfileSummary("bastien");
-      if ($("profile-summary-mathys")) $("profile-summary-mathys").textContent = formatProfileSummary("mathys");
-      $("btn-select-bastien").className = `profile-card${state.profileId === "bastien" ? " active-bastien" : ""}`;
-      $("btn-select-mathys").className = `profile-card${state.profileId === "mathys" ? " active-mathys" : ""}`;
+      Object.keys(PROFILES).forEach(pid => {
+        const sumEl = $(`profile-summary-${pid}`);
+        if (sumEl) sumEl.textContent = formatProfileSummary(pid);
+        const cardEl = $(`btn-select-${pid}`);
+        if (cardEl) cardEl.className = `profile-card${state.profileId === pid ? ` active-${pid}` : ""}`;
+      });
       $("profile-modal").classList.remove("hidden");
       syncBodyModalLock();
+    }
+
+    function findOtherProfileWithField(field) {
+      for (const pid of Object.keys(PROFILES)) {
+        if (pid === state.profileId) continue;
+        const d = readRawProfile(pid);
+        if (d && d[field] && d[field] !== state[field]) {
+          return { pid, val: d[field], data: d };
+        }
+      }
+      return null;
     }
 
     function switchProfile(pid) {
@@ -12685,14 +12721,13 @@ ${errs}`;
         b.textContent = state.apiKey ? "Connecté ⚡" : "Hors-ligne";
         b.className = state.apiKey ? "badge badge-emerald" : "badge badge-muted";
       }
-      const otherPid = state.profileId === "bastien" ? "mathys" : "bastien";
-      const otherData = readRawProfile(otherPid);
+      const otherApi = findOtherProfileWithField("apiKey");
       const copyBtn = $("btn-copy-other-key");
       if (copyBtn) {
-        const hasOtherKey = !!(otherData && otherData.apiKey && otherData.apiKey !== state.apiKey);
+        const hasOtherKey = !!otherApi;
         copyBtn.classList.toggle("hidden", !hasOtherKey);
         if (hasOtherKey) {
-          copyBtn.textContent = `📋 Importer la clé Groq de ${PROFILES[otherPid].name}`;
+          copyBtn.textContent = `📋 Importer la clé Groq de ${PROFILES[otherApi.pid].name}`;
         }
       }
       // Synchroniser le sélecteur Studio Neural avec la voix sélectionnée
@@ -12707,11 +12742,12 @@ ${errs}`;
       if ($("input-deepgram-keys")) $("input-deepgram-keys").value = (state.ttsDeepgramKeys || []).join("\n");
       if ($("input-eleven-keys")) $("input-eleven-keys").value = (state.ttsElevenKeys || []).join("\n");
       if ($("input-sync-token")) $("input-sync-token").value = state.syncToken || "";
+      const otherSync = findOtherProfileWithField("syncToken");
       const copySyncBtn = $("btn-copy-other-sync-token");
       if (copySyncBtn) {
-        const hasOtherSync = !!(otherData && otherData.syncToken && otherData.syncToken !== state.syncToken);
+        const hasOtherSync = !!otherSync;
         copySyncBtn.classList.toggle("hidden", !hasOtherSync);
-        if (hasOtherSync) copySyncBtn.textContent = `📋 Importer le token de synchro de ${PROFILES[otherPid].name}`;
+        if (hasOtherSync) copySyncBtn.textContent = `📋 Importer le token de synchro de ${PROFILES[otherSync.pid].name}`;
       }
       updateSyncUIState();
       updateAccentButtons();
@@ -12807,12 +12843,13 @@ ${errs}`;
         openProfileModal();
       }
 
-      // Profils Bastien / Mathys
+      // Profils Bastien / Mathys / Sachatte
       $("btn-open-profile").addEventListener("click", openProfileModal);
       $("btn-close-profile").addEventListener("click", () => { $("profile-modal").classList.add("hidden"); syncBodyModalLock(); });
       $("profile-modal").addEventListener("click", e => { if (e.target === $("profile-modal")) { $("profile-modal").classList.add("hidden"); syncBodyModalLock(); } });
       $("btn-select-bastien").addEventListener("click", () => switchProfile("bastien"));
       $("btn-select-mathys").addEventListener("click", () => switchProfile("mathys"));
+      if ($("btn-select-sachatte")) $("btn-select-sachatte").addEventListener("click", () => switchProfile("sachatte"));
 
       // Sous-onglets Plan / SRS / Drill / Carnet d'erreurs (pause auto du chrono si on sort de l'exercice actif du plan)
       document.querySelectorAll(".subtab-btn").forEach(btn => {
@@ -13550,17 +13587,16 @@ ${errs}`;
       });
 
       $("btn-copy-other-key").addEventListener("click", () => {
-        const otherPid = state.profileId === "bastien" ? "mathys" : "bastien";
-        const otherData = readRawProfile(otherPid);
-        if (otherData && otherData.apiKey) {
-          state.apiKey = otherData.apiKey;
+        const otherApi = findOtherProfileWithField("apiKey");
+        if (otherApi) {
+          state.apiKey = otherApi.val;
           if ($("input-api-key")) $("input-api-key").value = state.apiKey;
           saveState();
           updateHeader();
           $("set-api-badge").textContent = "Connecté ⚡";
           $("set-api-badge").className = "badge badge-emerald";
           $("btn-copy-other-key").classList.add("hidden");
-          showToast(`🔑 Clé Groq importée depuis ${PROFILES[otherPid].name} !`);
+          showToast(`🔑 Clé Groq importée depuis ${PROFILES[otherApi.pid].name} !`);
         }
       });
 
@@ -13590,10 +13626,9 @@ ${errs}`;
         await pullCloudProgress(false);
       });
       $("btn-copy-other-sync-token").addEventListener("click", async () => {
-        const otherPid = state.profileId === "bastien" ? "mathys" : "bastien";
-        const otherData = readRawProfile(otherPid);
-        if (otherData && otherData.syncToken) {
-          applySyncTokenToProfiles(otherData.syncToken);
+        const otherSync = findOtherProfileWithField("syncToken");
+        if (otherSync) {
+          applySyncTokenToProfiles(otherSync.val);
           if ($("input-sync-token")) $("input-sync-token").value = state.syncToken;
           $("btn-copy-other-sync-token").classList.add("hidden");
           await pullCloudProgress(false);
