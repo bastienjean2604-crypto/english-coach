@@ -3454,6 +3454,14 @@
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     }
 
+    function toLocalISO(val) {
+      if (!val) return "";
+      if (typeof val === "string" && /^\d{4}-\d{2}-\d{2}$/.test(val.trim())) return val.trim();
+      const d = new Date(val);
+      if (isNaN(d.getTime())) return typeof val === "string" ? val.slice(0, 10) : "";
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
     // Classification grammaticale automatique de chaque phrase
     const GRAMMAR_LABELS = {
       ALL: "Toutes notions",
@@ -3566,7 +3574,7 @@
         base[lvl] = {
           speakRecent: Array.isArray(s.speakRecent) ? s.speakRecent.slice(0, 30) : [],
           listenRecent: Array.isArray(s.listenRecent) ? s.listenRecent.slice(0, 20) : [],
-          drillRecent: Array.isArray(s.drillRecent) ? s.drillRecent.slice(0, 40) : [],
+          drillRecent: Array.isArray(s.drillRecent) ? s.drillRecent.slice(0, 80) : [],
           seeded: !!s.seeded
         };
       });
@@ -3875,16 +3883,22 @@
       state.listenMode = "normal";
       state.prepaSession = null;
       state.readinessCalibratedV3 = !!d.readinessCalibratedV3;
+      state.readinessCalibratedV4 = !!d.readinessCalibratedV4;
       bootstrapLevelPerfAndTags();
-      applyReadinessCalibrationV3IfNeeded();
+      applyReadinessCalibrationV4IfNeeded();
     }
 
-    function applyReadinessCalibrationV3IfNeeded() {
-      if (state.readinessCalibratedV3) return;
-      // Supprimer tout doublon fantôme gp-daily-YYYY-MM-DD s'il existe déjà un vrai plan du même jour
-      if (Array.isArray(state.savedPlans) && state.savedPlans.length > 1) {
+    const CURRENT_READINESS_REV = 4;
+
+    function applyReadinessCalibrationV4IfNeeded() {
+      if (state.readinessCalibratedV4) return;
+      // 1. Supprimer tout doublon fantôme gp-daily-YYYY-MM-DD dès qu'un vrai plan existe le même jour (actif ou sauvegardé)
+      if (Array.isArray(state.savedPlans) && state.savedPlans.length >= 1) {
         const activeDates = new Set();
         if (state.guided && state.guided.active && state.guided.date) activeDates.add(state.guided.date);
+        if (state.lastGuidedToday && state.lastGuidedToday.date && !String(state.lastGuidedToday.id || "").startsWith("gp-daily-")) {
+          activeDates.add(state.lastGuidedToday.date);
+        }
         state.savedPlans.forEach(p => {
           if (p && p.date && !String(p.id || "").startsWith("gp-daily-")) activeDates.add(p.date);
         });
@@ -3894,33 +3908,68 @@
           return true;
         });
       }
-      // Si un plan du jour a été marqué planCompleted par erreur avec presque rien fait (< 2 blocs), le rétrograder en plan en cours
+
+      // 2. Corriger tout jour marqué planCompleted par erreur avec presque rien fait (< 2 blocs complétés) et réaligner les scores
       const t = todayISO();
-      const th = state.history?.[t];
-      if (th && th.planCompleted) {
-        const dur = Number(th.planDurationTarget) || Number(state.planDuration) || 60;
-        const blocks = (typeof buildGuidedBlocks === "function") ? buildGuidedBlocks(dur, {
-          drill: Number(th.drillDone) || 0,
-          srs: Number(th.srsDone) || 0,
-          speak: Number(th.speakDone) || 0,
-          listen: Number(th.listenDone) || 0,
-          longListen: Number(th.longListenDone) || 0,
-          essay: Number(th.essayDone) || 0,
-          prepa: Number(th.prepaDone) || 0,
-          missed: Number(th.missedDone) || 0
-        }) : [];
-        const hasPending = blocks.some(b => !b.autoDone && b.done < b.target);
-        if (hasPending && !(state.daily && state.daily.planValidatedExplicitly)) {
-          th.planCompleted = false;
-          delete th.planCount;
-          if (Array.isArray(state.planLog)) {
-            state.planLog = state.planLog.filter(p => !(p && p.date === t));
+      const nowIso = new Date().toISOString();
+      if (state.history && typeof state.history === "object") {
+        Object.keys(state.history).forEach(dt => {
+          const h = state.history[dt];
+          if (!h || typeof h !== "object") return;
+          if (h.planCompleted) {
+            const dur = Number(h.planDurationTarget) || Number(state.planDuration) || 60;
+            const blocks = (typeof buildGuidedBlocks === "function") ? buildGuidedBlocks(dur, {
+              drill: Number(h.drillDone) || 0,
+              srs: Number(h.srsDone) || 0,
+              speak: Number(h.speakDone) || 0,
+              listen: Number(h.listenDone) || 0,
+              longListen: Number(h.longListenDone) || 0,
+              essay: Number(h.essayDone) || 0,
+              prepa: Number(h.prepaDone) || 0,
+              missed: Number(h.missedDone) || 0
+            }) : [];
+            const doneBlocks = blocks.filter(b => !b.autoDone && b.target > 0 && b.done >= b.target).length;
+            const hasPending = blocks.some(b => !b.autoDone && b.done < b.target);
+            if (hasPending && doneBlocks < 2 && !(dt === t && state.daily && state.daily.planValidatedExplicitly)) {
+              h.planCompleted = false;
+              delete h.planCount;
+              h.calibratedRev = CURRENT_READINESS_REV;
+              h.updatedAt = nowIso;
+              (state.savedPlans || []).forEach(p => { if (p && p.date === dt) p.autoClosedToday = false; });
+              if (state.guided && state.guided.date === dt) state.guided.autoClosedToday = false;
+              if (state.lastGuidedToday && state.lastGuidedToday.date === dt) state.lastGuidedToday.autoClosedToday = false;
+            }
           }
-          (state.savedPlans || []).forEach(p => { if (p && p.date === t) p.autoClosedToday = false; });
-          if (state.guided && state.guided.date === t) state.guided.autoClosedToday = false;
-        }
+          // Réaligner les champs racine (readinessScore, readinessDelta, pillarScores) avec readinessByLevel[planLevel] si désynchronisés
+          const topLvl = h.planLevel || state.level;
+          const byLvl = h.readinessByLevel && h.readinessByLevel[topLvl];
+          if (byLvl && typeof byLvl.score === "number") {
+            if (Number(h.readinessScore) !== Number(byLvl.score) || Number(h.calibratedRev || 0) < CURRENT_READINESS_REV) {
+              h.readinessScore = byLvl.score;
+              if (byLvl.delta !== undefined) h.readinessDelta = byLvl.delta;
+              if (byLvl.pillars) h.pillarScores = byLvl.pillars;
+              h.calibratedRev = CURRENT_READINESS_REV;
+              h.updatedAt = nowIso;
+            }
+          }
+        });
+      }
+
+      // 3. Purger de planLog toute entrée associée à une journée non clôturée
+      if (Array.isArray(state.planLog)) {
+        state.planLog = state.planLog.filter(p => {
+          if (!p || !p.date) return false;
+          const hDay = state.history?.[p.date];
+          if (hDay && !hDay.planCompleted) return false;
+          return true;
+        });
+      }
+
+      if (typeof syncTodayLiveReadinessSnapshot === "function") {
+        syncTodayLiveReadinessSnapshot();
       }
       state.readinessCalibratedV3 = true;
+      state.readinessCalibratedV4 = true;
     }
 
     function bootstrapLevelPerfAndTags() {
@@ -4008,6 +4057,7 @@
         lastGuidedToday: (state.lastGuidedToday && state.lastGuidedToday.date === todayISO()) ? state.lastGuidedToday : null,
         savedPlans: normalizeSavedPlansList(state.savedPlans),
         readinessCalibratedV3: !!state.readinessCalibratedV3,
+        readinessCalibratedV4: !!state.readinessCalibratedV4,
         accent: state.accent,
         apiKey: state.apiKey,
         groqModel: state.groqModel,
@@ -4043,8 +4093,6 @@
       };
     }
 
-    const CURRENT_READINESS_REV = 3;
-
     function syncTodayLiveReadinessSnapshot() {
       if (typeof computeLevelReadiness !== "function") return;
       const dateKey = todayISO();
@@ -4057,6 +4105,13 @@
 
       const readiness = computeLevelReadiness(state.level);
       const lvl = readiness.level;
+      const prevByLvl = (prevToday.readinessByLevel && typeof prevToday.readinessByLevel === "object")
+        ? { ...prevToday.readinessByLevel }
+        : {};
+      if (prevToday.planCompleted && prevToday.planLevel && prevToday.planLevel !== lvl && !prevByLvl[lvl]) {
+        return;
+      }
+
       const prevDates = Object.keys(state.history || {})
         .filter(dt => dt < dateKey)
         .sort()
@@ -4076,9 +4131,6 @@
       }
       const delta = prevScore !== null ? Number((readiness.total - prevScore).toFixed(2)) : null;
 
-      const prevByLvl = (prevToday.readinessByLevel && typeof prevToday.readinessByLevel === "object")
-        ? { ...prevToday.readinessByLevel }
-        : {};
       const existingLvl = prevByLvl[lvl] || {};
       const keptSec = Number(existingLvl.elapsedSec) || Number(prevToday.planElapsedSec) || 0;
       const durTgt = Number(existingLvl.durationTarget) || Number(prevToday.planDurationTarget) || Number(state.planDuration) || 60;
@@ -4091,19 +4143,23 @@
         pillars: readiness.pillarsSnapshot
       };
 
+      const topLvl = (prevToday.planCompleted && prevToday.planLevel) ? prevToday.planLevel : lvl;
+      const topEntry = prevByLvl[topLvl] || prevByLvl[lvl];
       const nowIso = new Date().toISOString();
-      state.history[dateKey] = {
+      const nextHist = {
         ...prevToday,
-        planLevel: prevToday.planLevel || lvl,
-        planDurationTarget: durTgt,
-        planElapsedSec: keptSec,
-        readinessScore: readiness.total,
-        readinessDelta: delta,
-        pillarScores: readiness.pillarsSnapshot,
+        planLevel: topLvl,
+        planDurationTarget: Number(topEntry.durationTarget) || durTgt,
+        planElapsedSec: Number(topEntry.elapsedSec) || keptSec,
+        readinessScore: topEntry.score,
+        readinessDelta: topEntry.delta,
+        pillarScores: topEntry.pillars,
         readinessByLevel: prevByLvl,
         calibratedRev: CURRENT_READINESS_REV,
         updatedAt: nowIso
       };
+      if (!nextHist.planCompleted) delete nextHist.planCount;
+      state.history[dateKey] = nextHist;
 
       if (prevToday.planCompleted && Array.isArray(state.planLog)) {
         const existingIdx = state.planLog.findIndex(p => p && p.date === dateKey && p.level === lvl);
@@ -4470,6 +4526,7 @@
     }
 
     function awardXP(score) {
+      ensureDailyFresh();
       if (typeof touchDailyPracticeActivity === "function") touchDailyPracticeActivity();
       const gained = score >= 80 ? 20 : score >= 50 ? 12 : 6;
       state.stats.xp += gained;
@@ -7138,9 +7195,9 @@ Réponds STRICTEMENT en JSON :
           tipsList.innerHTML = data.topTips.map(t => `<li>${esc(t)}</li>`).join("");
         }
 
+        ensureDailyFresh();
         awardXP(grade * 5);
         if (session.rounds.length >= MAX_PREPA_ROUNDS) {
-          ensureDailyFresh();
           state.daily.prepaDone = (state.daily.prepaDone || 0) + 1;
           const avgRound = session.rounds.length
             ? Math.round(session.rounds.reduce((s, r) => s + (r.scoreRound || 0), 0) / session.rounds.length)
@@ -8251,6 +8308,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
     }
 
     function recordFeedOutcome(isOk, baseXp = 15, isBoss = false, card = null) {
+      ensureDailyFresh();
       if (!state.feedStats) {
         state.feedStats = { bestCombo: 0, totalCards: 0, totalCorrect: 0, autoAudio: true, sfxEnabled: true, mode: "all", levelFilter: "CURRENT" };
       }
@@ -9546,7 +9604,7 @@ Retourne STRICTEMENT ce JSON :
       const logObj = {
         id: existingIdx >= 0 ? state.planLog[existingIdx].id : `pl-${Date.now()}`,
         date: dateKey,
-        createdAt: nowIso,
+        createdAt: (existingIdx >= 0 && state.planLog[existingIdx].createdAt) ? state.planLog[existingIdx].createdAt : nowIso,
         updatedAt: nowIso,
         calibratedRev: CURRENT_READINESS_REV,
         level: lvl,
@@ -9585,11 +9643,13 @@ Retourne STRICTEMENT ce JSON :
         const todayHist = state.history?.[dateKey] || null;
         const lvl = ["A2", "B1", "B2"].includes(state.level) ? state.level : "A2";
         const alreadyClosedOnLvl = !!(todayHist && todayHist.planCompleted && ((todayHist.readinessByLevel && todayHist.readinessByLevel[lvl]) || todayHist.planLevel === lvl));
+        const hasActiveGuidedOtherLvl = !!(state.guided && state.guided.active && state.guided.level && state.guided.level !== lvl);
+        const alreadyClosedOtherLvlWithoutGuided = !!(todayHist && todayHist.planCompleted && todayHist.planLevel && todayHist.planLevel !== lvl && !(state.guided && state.guided.active && state.guided.level === lvl));
 
         const dailyBlocks = buildGuidedBlocks(state.planDuration, null);
         const allDailyDone = dailyBlocks.length > 0 && dailyBlocks.every(b => b.autoDone || (b.done >= b.target));
 
-        if (!alreadyClosedOnLvl && allDailyDone) {
+        if (!alreadyClosedOnLvl && !hasActiveGuidedOtherLvl && !alreadyClosedOtherLvlWithoutGuided && allDailyDone) {
           let sec = 0;
           if (state.guided && state.guided.active) {
             sec = Math.max(1, Math.round(getGuidedElapsedMs() / 1000));
@@ -10078,7 +10138,7 @@ Retourne STRICTEMENT ce JSON :
       const matchesDate = e => {
         if (!e || !e.wrong || !e.right) return false;
         if (e.dates && typeof e.dates === "object" && e.dates[dateKey]) return true;
-        if (e.lastAt && String(e.lastAt).slice(0, 10) === dateKey) return true;
+        if (e.lastAt && toLocalISO(e.lastAt) === dateKey) return true;
         return false;
       };
 
@@ -10645,7 +10705,7 @@ Retourne STRICTEMENT ce JSON :
       const act = getDayActivityStats(h);
       const errorStats = getDayTopCostlyErrors(dateKey, lvl, 5);
 
-      if (!h && !entry && !dayKholles.length && !dayEssays.length && !errorStats.totalErrors) {
+      if (!entry && !act.hasAny && !dayKholles.length && !dayEssays.length && !errorStats.totalErrors) {
         if (dateKey === todayKey) {
           box.classList.add("hidden");
           return;
@@ -10786,7 +10846,7 @@ Retourne STRICTEMENT ce JSON :
       if ($("btn-cal-today")) $("btn-cal-today").classList.toggle("hidden", isToday);
       if ($("cal-hero-date-pill")) {
         $("cal-hero-date-pill").textContent = isToday
-          ? (selEntry ? "📅 Aujourd'hui · Validé" : "📅 Aujourd'hui · En direct")
+          ? (selEntry ? "📅 Aujourd'hui · Validé" : (selAct.hasAny ? "📅 Aujourd'hui · Séance en cours" : "📅 Aujourd'hui · En attente"))
           : `📅 ${formatCalFullDate(selDate)}${selEntry ? " · Archivé" : ""}`;
       }
 
@@ -10810,11 +10870,14 @@ Retourne STRICTEMENT ce JSON :
       if (isToday) {
         if (selEntry) {
           applyDeltaPillUI(deltaPill, selEntry.delta, "Base J1");
+        } else if (!selAct.hasAny) {
+          applyDeltaPillUI(deltaPill, null, "Aujourd'hui : 0 exo");
         } else if (!lastClosed) {
           applyDeltaPillUI(deltaPill, null, "En attente 1er plan");
         } else {
           const refDelta = Number((readiness.total - lastClosed.score).toFixed(2));
           applyDeltaPillUI(deltaPill, refDelta, "Base J1");
+          if (deltaPill) deltaPill.textContent = `En cours · ${deltaPill.textContent}`;
         }
 
         if (timePill) {
@@ -10834,8 +10897,12 @@ Retourne STRICTEMENT ce JSON :
             heroStatus.textContent = `🎉 Bravo ! Ton indice ${lvl} atteint ${readiness.total.toFixed(2)}/100 : tu es prêt à passer au niveau ${readiness.nextLevel} !`;
           } else if (selEntry) {
             heroStatus.textContent = `✅ Plan du jour validé (${formatCalFullDate(selDate)}) : ${readiness.total.toFixed(2)}/100 (100 = prêt pour ${readiness.nextLevel}).`;
+          } else if (!selAct.hasAny) {
+            heroStatus.textContent = lastClosed
+              ? `Aucune activité aujourd'hui · Indice cumulé actuel : ${readiness.total.toFixed(2)}/100 (dernier plan validé le ${formatCalFullDate(lastClosed.date)} : ${lastClosed.score.toFixed(2)}/100).`
+              : `Aucune activité aujourd'hui · Termine ton plan guidé du jour pour graver ta note officielle (100 = prêt pour ${readiness.nextLevel}).`;
           } else if (lastClosed) {
-            heroStatus.textContent = `Indice en direct : ${readiness.total.toFixed(2)}/100 · Dernière clôture le ${formatCalFullDate(lastClosed.date)} : ${lastClosed.score.toFixed(2)}/100.`;
+            heroStatus.textContent = `Séance en cours (${selAct.exos} exo${selAct.exos > 1 ? "s" : ""} aujourd'hui, plan non clôturé) · Indice en direct : ${readiness.total.toFixed(2)}/100 vs dernière clôture (${formatCalFullDate(lastClosed.date)}) : ${lastClosed.score.toFixed(2)}/100.`;
           } else {
             heroStatus.textContent = `Termine ton plan guidé du jour pour graver ta note officielle et ton temps sur le calendrier (100 = prêt pour ${readiness.nextLevel}).`;
           }
@@ -10987,7 +11054,7 @@ Retourne STRICTEMENT ce JSON :
       if (pWrap) {
         if (isToday) {
           if (pillarsSubEl) {
-            pillarsSubEl.textContent = `Calcul en direct du jour (${formatCalFullDate(selDate)}) sur le niveau ${lvl} : qualité récente + rétention + couverture réelle.`;
+            pillarsSubEl.textContent = `Calcul en direct (cumul niveau ${lvl} au ${formatCalFullDate(selDate)}) : qualité récente + rétention + couverture réelle.`;
           }
           pWrap.innerHTML = renderPillarRows(readiness.pillarsDetail);
         } else if (selEntry) {
@@ -11058,6 +11125,7 @@ Retourne STRICTEMENT ce JSON :
         lastGuidedToday: (state.lastGuidedToday && state.lastGuidedToday.date === todayISO()) ? state.lastGuidedToday : null,
         savedPlans: normalizeSavedPlansList(state.savedPlans),
         readinessCalibratedV3: !!state.readinessCalibratedV3,
+        readinessCalibratedV4: !!state.readinessCalibratedV4,
         stats: state.stats,
         drillStats: state.drillStats,
         drillSeenIds: state.drillSeenIds,
@@ -11085,6 +11153,7 @@ Retourne STRICTEMENT ce JSON :
 
     function mergeRemoteIntoLocal(remote) {
       if (!remote || typeof remote !== "object") return false;
+      ensureDailyFresh();
       let changed = false;
 
       if (remote.stats) {
@@ -11184,7 +11253,7 @@ Retourne STRICTEMENT ce JSON :
           const lh = state.history[dt] || {};
           const merged = { ...rh, ...lh };
           let diff = false;
-          ["drillDone","missedDone","srsDone","speakDone","listenDone","longListenDone","essayDone","prepaDone","xpEarned","planCount"].forEach(k => {
+          ["drillDone","missedDone","srsDone","speakDone","listenDone","longListenDone","essayDone","prepaDone","xpEarned"].forEach(k => {
             const mv = Math.max(Number(lh[k]) || 0, Number(rh[k]) || 0);
             if (mv !== (Number(lh[k]) || 0)) diff = true;
             merged[k] = mv;
@@ -11193,14 +11262,20 @@ Retourne STRICTEMENT ce JSON :
           const lCal = Number(lh.calibratedRev) || 0;
           const rTs = String(rh.updatedAt || "");
           const lTs = String(lh.updatedAt || "");
-          const remoteSameRevBetter = (rCal === lCal) && (
-            (rTs && (!lTs || rTs > lTs)) ||
-            (rTs === lTs && dayActs(rh) > dayActs(lh)) ||
-            (!!rh.planCompleted && !lh.planCompleted)
+          const remoteWins = (rCal > lCal) || (
+            rCal === lCal && (
+              (rTs && (!lTs || rTs > lTs)) ||
+              (rTs === lTs && dayActs(rh) > dayActs(lh)) ||
+              (rTs === lTs && dayActs(rh) === dayActs(lh) && !!rh.planCompleted && !lh.planCompleted)
+            )
           );
-          if (rCal > lCal || remoteSameRevBetter || (rh.planCompleted && !lh.planCompleted && rCal >= lCal)) {
+          if (remoteWins) {
             merged.planCompleted = !!rh.planCompleted;
-            if (!merged.planCompleted) delete merged.planCount;
+            if (merged.planCompleted) {
+              merged.planCount = Math.max(1, Number(lh.planCount) || 0, Number(rh.planCount) || 0);
+            } else {
+              delete merged.planCount;
+            }
             if (rh.planLevel !== undefined) merged.planLevel = rh.planLevel;
             if (rh.planDurationTarget !== undefined) merged.planDurationTarget = rh.planDurationTarget;
             if (rh.planElapsedSec !== undefined) merged.planElapsedSec = rh.planElapsedSec;
@@ -11210,12 +11285,19 @@ Retourne STRICTEMENT ce JSON :
             if (rh.calibratedRev !== undefined) merged.calibratedRev = rh.calibratedRev;
             if (rh.updatedAt !== undefined) merged.updatedAt = rh.updatedAt;
             diff = true;
+          } else {
+            merged.planCompleted = !!lh.planCompleted;
+            if (merged.planCompleted) {
+              merged.planCount = Math.max(1, Number(lh.planCount) || 0, Number(rh.planCount) || 0);
+            } else {
+              delete merged.planCount;
+            }
           }
           if (rh.readinessByLevel && typeof rh.readinessByLevel === "object") {
-            merged.readinessByLevel = (rCal > lCal || remoteSameRevBetter)
+            merged.readinessByLevel = remoteWins
               ? { ...(lh.readinessByLevel || {}), ...(rh.readinessByLevel || {}) }
               : { ...(rh.readinessByLevel || {}), ...(lh.readinessByLevel || {}) };
-            if (!lh.readinessByLevel || rCal > lCal || remoteSameRevBetter) diff = true;
+            if (!lh.readinessByLevel || remoteWins) diff = true;
           }
           if (diff || !state.history[dt]) {
             state.history[dt] = merged;
@@ -11226,14 +11308,17 @@ Retourne STRICTEMENT ce JSON :
       }
 
       if (Array.isArray(remote.planLog)) {
-        const remoteById = new Set(remote.planLog.map(x => x && x.id).filter(Boolean));
+        const isUnclosedCalibrated = dt => {
+          const hDay = state.history?.[dt];
+          return !!(hDay && Number(hDay.calibratedRev) >= CURRENT_READINESS_REV && !hDay.planCompleted);
+        };
         const pMap = new Map((state.planLog || []).filter(x => {
-          if (!x) return false;
-          const hDay = state.history?.[x.date];
-          if (hDay && Number(hDay.calibratedRev) >= 3 && !hDay.planCompleted && !remoteById.has(x.id)) return false;
+          if (!x || !x.date) return false;
+          if (isUnclosedCalibrated(x.date)) return false;
           return true;
         }).map(x => [`${x.date}-${x.level}`, x]));
         remote.planLog.forEach(x => {
+          if (!x || !x.date || isUnclosedCalibrated(x.date)) return;
           const k = `${x.date}-${x.level}`;
           const prev = pMap.get(k);
           const xCal = Number(x.calibratedRev || 0);
@@ -11294,20 +11379,36 @@ Retourne STRICTEMENT ce JSON :
         normalizeSavedPlansList(remote.savedPlans).forEach(rp => {
           const lp = mergedPlans.get(rp.id);
           const sumP = x => Object.values(x?.progress || {}).reduce((s, v) => s + (Number(v) || 0), 0);
-          if (!lp || sumP(rp) > sumP(lp) || (remote.readinessCalibratedV3 && lp && !!lp.autoClosedToday !== !!rp.autoClosedToday)) {
+          if (!lp || sumP(rp) > sumP(lp) || ((remote.readinessCalibratedV3 || remote.readinessCalibratedV4) && lp && !!lp.autoClosedToday !== !!rp.autoClosedToday)) {
             mergedPlans.set(rp.id, rp);
             changed = true;
           }
         });
         let nextPlans = Array.from(mergedPlans.values());
-        const realPlanDates = new Set(nextPlans.filter(p => p && p.date && !String(p.id || "").startsWith("gp-daily-")).map(p => p.date));
+        const realPlanDates = new Set(
+          [
+            ...(state.guided && state.guided.active ? [state.guided] : []),
+            ...nextPlans
+          ].filter(p => p && p.date && !String(p.id || "").startsWith("gp-daily-")).map(p => p.date)
+        );
         nextPlans = nextPlans.filter(p => p && !(String(p.id || "").startsWith("gp-daily-") && realPlanDates.has(p.date)));
-        if (remote.readinessCalibratedV3) {
+        if (remote.readinessCalibratedV3 || remote.readinessCalibratedV4) {
           const rIds = new Set(normalizeSavedPlansList(remote.savedPlans).map(p => p.id));
-          nextPlans = nextPlans.filter(p => !String(p.id || "").startsWith("gp-daily-") || rIds.has(p.id));
+          nextPlans = nextPlans.filter(p => !String(p.id || "").startsWith("gp-daily-") || rIds.has(p.id) || !realPlanDates.has(p.date));
           state.readinessCalibratedV3 = true;
         }
+        if (remote.readinessCalibratedV4) {
+          state.readinessCalibratedV4 = true;
+        }
+        nextPlans.forEach(p => {
+          if (p && p.date && state.history?.[p.date] && !state.history[p.date].planCompleted) {
+            p.autoClosedToday = false;
+          }
+        });
         state.savedPlans = nextPlans.slice(0, 12);
+      }
+      if (state.lastGuidedToday && state.lastGuidedToday.date && state.history?.[state.lastGuidedToday.date] && !state.history[state.lastGuidedToday.date].planCompleted) {
+        state.lastGuidedToday.autoClosedToday = false;
       }
 
       if (Array.isArray(remote.kholleLog)) {
@@ -12441,10 +12542,10 @@ ${errs}`;
           if (!card) return;
           const errKey = card.dataset.openNbErr;
           const nbErrs = (state.errorLog || []).filter(Boolean);
-          const scored = nbErrs.map(er => classifyAndScoreError(er, (er.lastAt || "").slice(0, 10), state.level));
+          const scored = nbErrs.map(er => classifyAndScoreError(er, toLocalISO(er.lastAt), state.level));
           const idx = scored.findIndex(s => s.err.key === errKey);
           if (idx >= 0) {
-            openErrorStoryModal(scored, idx, (scored[idx].err.lastAt || "").slice(0, 10));
+            openErrorStoryModal(scored, idx, toLocalISO(scored[idx].err.lastAt));
           }
         });
       }
