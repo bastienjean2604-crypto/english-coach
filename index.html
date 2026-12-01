@@ -1181,11 +1181,16 @@
       background: var(--emerald-soft);
       color: var(--emerald);
     }
+    .profile-pill.sachatte {
+      border-color: #C7B8EA;
+      background: #F3EEFF;
+      color: #5B3FA6;
+    }
     .profile-pill:active { transform: scale(0.95); }
 
     .profile-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
     }
     @media (max-width: 440px) {
@@ -1203,6 +1208,7 @@
     .profile-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
     .profile-card.active-bastien { border-color: var(--primary); background: var(--primary-soft); }
     .profile-card.active-mathys { border-color: var(--emerald); background: var(--emerald-soft); }
+    .profile-card.active-sachatte { border-color: #6E4EC2; background: #F3EEFF; }
     .profile-avatar {
       width: 42px;
       height: 42px;
@@ -2264,7 +2270,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <button id="btn-open-profile" type="button" class="profile-pill" title="Changer d'espace (Bastien / Mathys)">
+        <button id="btn-open-profile" type="button" class="profile-pill" title="Changer d'espace (Bastien / Mathys / Sachatte)">
           <span id="hdr-profile-name">Bastien</span>
           <span>▾</span>
         </button>
@@ -2944,16 +2950,16 @@
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
           <div>
             <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;opacity:0.86;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
-              <span>📊 Indice de Maîtrise · Niveau <span id="cal-active-lvl">A2</span> → Passage <span id="cal-next-lvl">B1</span></span>
+              <span>📅 Note du jour · Niveau <span id="cal-active-lvl">A2</span> (cible <span id="cal-next-lvl">B1</span>)</span>
               <span id="cal-hero-date-pill" class="badge" style="background:rgba(255,253,248,0.18);color:#FFF8EE;font-size:10.5px;">📅 Aujourd'hui</span>
             </div>
             <div style="display:flex;align-items:baseline;gap:8px;margin-top:6px;">
               <span id="cal-hero-score" class="cal-hero-score">0.00</span>
               <span style="font-size:16px;font-weight:800;opacity:0.85;">/ 100</span>
-              <span id="cal-hero-delta" class="cal-delta-pill flat">Base J0</span>
+              <span id="cal-hero-delta" class="cal-delta-pill flat">0 exo aujourd'hui</span>
             </div>
             <p id="cal-hero-status" style="font-size:12px;opacity:0.9;margin-top:6px;">
-              Termine ton plan guidé du jour pour graver ta note officielle et ton temps sur le calendrier.
+              Chaque journée repart à 0.00 / 100 sans influence des jours précédents (100 = prêt pour le niveau suivant).
             </p>
           </div>
           <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
@@ -2965,6 +2971,7 @@
                 <button type="button" class="cal-lvl-btn" data-cal-level="B2">B2</button>
               </div>
             </div>
+            <span id="cal-readiness-pill" class="badge" style="background:rgba(255,253,248,0.18);color:#FFF8EE;">🎯 Niveau global A2→B1 : 0.00/100</span>
             <span id="cal-last-time-pill" class="badge" style="background:rgba(255,253,248,0.16);color:#FFF8EE;">⏱️ Dernier plan : --</span>
           </div>
         </div>
@@ -2975,9 +2982,9 @@
 
       <div class="cal-kpi-strip">
         <div class="cal-kpi-box">
-          <div class="cal-kpi-lbl">Progression mois</div>
-          <div id="cal-kpi-net" class="cal-kpi-val">+0.00 pts</div>
-          <div id="cal-kpi-net-sub" class="cal-kpi-sub">Variation cumulée</div>
+          <div class="cal-kpi-lbl">Moyenne du mois</div>
+          <div id="cal-kpi-net" class="cal-kpi-val">0.00 / 100</div>
+          <div id="cal-kpi-net-sub" class="cal-kpi-sub">Notes individuelles /100</div>
         </div>
         <div class="cal-kpi-box">
           <div class="cal-kpi-lbl">Plans validés</div>
@@ -3020,8 +3027,8 @@
       <div class="card">
         <div class="card-header" style="margin-bottom:8px;">
           <div>
-            <h3 style="font-size:15px;font-weight:900;margin:0;">📈 Courbe d'évolution du niveau (<span id="cal-curve-lvl">A2</span>)</h3>
-            <p style="font-size:11.5px;color:var(--text-muted);margin:2px 0 0;">Chaque point correspond à la note /100 attribuée à la fin du plan du jour.</p>
+            <h3 style="font-size:15px;font-weight:900;margin:0;">📈 Courbe des notes du jour (<span id="cal-curve-lvl">A2</span>)</h3>
+            <p style="font-size:11.5px;color:var(--text-muted);margin:2px 0 0;">Chaque point correspond à la note individuelle /100 attribuée sur les performances de la journée seule.</p>
           </div>
         </div>
         <div id="cal-equity-wrap" style="width:100%;overflow-x:auto;"></div>
@@ -3030,8 +3037,8 @@
       <div class="card">
         <div class="card-header" style="margin-bottom:8px;">
           <div>
-            <h3 style="font-size:15px;font-weight:900;margin:0;">🧮 Décomposition exacte de ta note (<span id="cal-live-total">0.00</span> / 100)</h3>
-            <p id="cal-pillars-sub" style="font-size:11.5px;color:var(--text-muted);margin:2px 0 0;">Calcul 100 % isolé sur le niveau actif : qualité récente + rétention + couverture réelle.</p>
+            <h3 style="font-size:15px;font-weight:900;margin:0;">🧮 Décomposition exacte de ta note du jour (<span id="cal-live-total">0.00</span> / 100)</h3>
+            <p id="cal-pillars-sub" style="font-size:11.5px;color:var(--text-muted);margin:2px 0 0;">Calcul 100 % isolé sur la journée sélectionnée et le niveau actif (repart à 0.00 chaque matin).</p>
           </div>
         </div>
         <div id="cal-pillars-list"></div>
@@ -3337,7 +3344,7 @@
             <span id="set-sync-badge" class="badge badge-muted">Hors-ligne</span>
           </div>
           <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">
-            Synchronise automatiquement la progression de <strong>Bastien</strong> & <strong>Mathys</strong> sur votre dépôt privé GitHub (téléphone ↔ PC ↔ Coach). Aucune clé API n'est envoyée sur le cloud.
+            Synchronise automatiquement la progression de <strong>Bastien</strong>, <strong>Mathys</strong> &amp; <strong>Sachatte</strong> sur votre dépôt privé GitHub (téléphone ↔ PC ↔ Coach). Aucune clé API n'est envoyée sur le cloud.
           </p>
           <div class="input-with-btn">
             <input id="input-sync-token" type="password" class="text-input" placeholder="Token GitHub de synchro (ghp_...)" autocomplete="off">
@@ -3370,7 +3377,7 @@
     </div>
   </div>
 
-  <!-- MODALE CHANGEMENT D'ESPACE (BASTIEN / MATHYS) -->
+  <!-- MODALE CHANGEMENT D'ESPACE (BASTIEN / MATHYS / SACHATTE) -->
   <div id="profile-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -3391,6 +3398,11 @@
             <div class="profile-avatar" style="background:linear-gradient(135deg,#2E7A56,#1F5B3E);">M</div>
             <div style="font-size:16px;font-weight:800;color:var(--text);">Espace Mathys</div>
             <div id="profile-summary-mathys" style="font-size:12px;color:var(--text-muted);margin-top:4px;">Chargement...</div>
+          </button>
+          <button id="btn-select-sachatte" type="button" class="profile-card">
+            <div class="profile-avatar" style="background:linear-gradient(135deg,#7C5AC2,#5B3FA6);">S</div>
+            <div style="font-size:16px;font-weight:800;color:var(--text);">Espace Sachatte</div>
+            <div id="profile-summary-sachatte" style="font-size:12px;color:var(--text-muted);margin-top:4px;">Chargement...</div>
           </button>
         </div>
       </div>
@@ -3446,7 +3458,8 @@
     const SHARED_TTS_KEYS_STORAGE = "english_coach_v6_shared_tts";
     const PROFILES = {
       bastien: { id: "bastien", name: "Bastien", initial: "B" },
-      mathys: { id: "mathys", name: "Mathys", initial: "M" }
+      mathys: { id: "mathys", name: "Mathys", initial: "M" },
+      sachatte: { id: "sachatte", name: "Sachatte", initial: "S" }
     };
 
     function todayISO() {
@@ -3586,6 +3599,9 @@
         level: "B1",
         planDuration: 60,
         guidedSession: null,
+        readinessCalibratedV3: true,
+        readinessCalibratedV4: true,
+        readinessCalibratedV5: true,
         accent: "en-US",
         apiKey: "",
         groqModel: "llama-3.3-70b-versatile",
@@ -3746,6 +3762,77 @@
       return out;
     }
 
+    function createEmptyDayPerfLevel() {
+      return { speak: [], listen: [], drillOk: 0, drillTotal: 0, srsIvs: [], missedOk: 0 };
+    }
+
+    function ensureDayPerf(dateKey, targetLevel) {
+      const dt = dateKey || todayISO();
+      const lvl = ["A2", "B1", "B2"].includes(targetLevel) ? targetLevel : (state.level || "A2");
+      if (!state.history || typeof state.history !== "object") state.history = {};
+      if (!state.history[dt] || typeof state.history[dt] !== "object") state.history[dt] = {};
+      const h = state.history[dt];
+      if (!h.dayPerf || typeof h.dayPerf !== "object") h.dayPerf = {};
+      if (!h.dayPerf[lvl] || typeof h.dayPerf[lvl] !== "object") {
+        h.dayPerf[lvl] = createEmptyDayPerfLevel();
+      } else {
+        const p = h.dayPerf[lvl];
+        if (!Array.isArray(p.speak)) p.speak = [];
+        if (!Array.isArray(p.listen)) p.listen = [];
+        if (!Array.isArray(p.srsIvs)) p.srsIvs = [];
+        p.drillOk = Number(p.drillOk) || 0;
+        p.drillTotal = Number(p.drillTotal) || 0;
+        p.missedOk = Number(p.missedOk) || 0;
+      }
+      return h.dayPerf[lvl];
+    }
+
+    function recordDayPerf(targetLevel, kind, payload, explicitDateKey = null) {
+      if (!explicitDateKey) ensureDailyFresh();
+      const dt = explicitDateKey || todayISO();
+      const lvl = ["A2", "B1", "B2"].includes(targetLevel) ? targetLevel : (state.level || "A2");
+      const perf = ensureDayPerf(dt, lvl);
+      const nowIso = (payload && payload.at) ? payload.at : new Date().toISOString();
+      if (kind === "speak") {
+        const itemId = (payload && payload.id) ? String(payload.id) : "";
+        const s = Math.max(0, Math.min(100, Math.round(Number(payload && payload.score) || 0)));
+        const last = perf.speak.length ? perf.speak[perf.speak.length - 1] : null;
+        if (last && itemId && last.id === itemId && (Date.now() - new Date(last.at).getTime()) < 120000) {
+          last.score = s;
+          last.at = nowIso;
+          if (payload && payload.isReview !== undefined) last.isReview = !!payload.isReview;
+        } else {
+          perf.speak.push({ id: itemId, score: s, isReview: !!(payload && payload.isReview), at: nowIso });
+          if (perf.speak.length > 60) perf.speak = perf.speak.slice(-60);
+        }
+      } else if (kind === "listen") {
+        const itemId = (payload && payload.id) ? String(payload.id) : "";
+        const s = Math.max(0, Math.min(100, Math.round(Number(payload && payload.score) || 0)));
+        const last = perf.listen.length ? perf.listen[perf.listen.length - 1] : null;
+        if (last && itemId && last.id === itemId && (Date.now() - new Date(last.at).getTime()) < 120000) {
+          last.score = s;
+          last.isLong = !!(payload && payload.isLong);
+          last.at = nowIso;
+          if (payload && payload.isReview !== undefined) last.isReview = !!payload.isReview;
+        } else {
+          perf.listen.push({ id: itemId, score: s, isLong: !!(payload && payload.isLong), isReview: !!(payload && payload.isReview), at: nowIso });
+          if (perf.listen.length > 40) perf.listen = perf.listen.slice(-40);
+        }
+      } else if (kind === "drill") {
+        perf.drillTotal += 1;
+        if (payload && payload.ok) perf.drillOk += 1;
+      } else if (kind === "srs") {
+        const iv = Math.max(0, Number(payload && (payload.iv !== undefined ? payload.iv : payload.nextDays)) || 0);
+        perf.srsIvs.push(iv);
+        if (perf.srsIvs.length > 60) perf.srsIvs = perf.srsIvs.slice(-60);
+      } else if (kind === "missedOk") {
+        perf.missedOk += Math.max(1, Number(payload) || 1);
+      }
+      if (state.history && state.history[dt]) {
+        state.history[dt].updatedAt = new Date().toISOString();
+      }
+    }
+
     function syncTodayIntoHistory(xpDelta = 0) {
       if (!state.history || typeof state.history !== "object") state.history = {};
       const d = state.daily && state.daily.date ? state.daily : createEmptyDaily();
@@ -3787,7 +3874,12 @@
       state.profileId = target;
       try { localStorage.setItem(ACTIVE_PROFILE_KEY, target); } catch (e) {}
 
-      const d = readRawProfile(target) || createDefaultProfileData(target);
+      const raw = readRawProfile(target);
+      const d = raw || createDefaultProfileData(target);
+      if (!raw && !d.syncToken) {
+        const otherSynced = Object.keys(PROFILES).find(p => p !== target && (readRawProfile(p)?.syncToken || ""));
+        if (otherSynced) d.syncToken = readRawProfile(otherSynced).syncToken;
+      }
       state.level = ["A2", "B1", "B2"].includes(d.level) ? d.level : "B1";
       state.planDuration = [20, 40, 60].includes(d.planDuration) ? d.planDuration : 60;
       state.guided = normalizeGuidedState(d.guidedSession);
@@ -3884,11 +3976,13 @@
       state.prepaSession = null;
       state.readinessCalibratedV3 = !!d.readinessCalibratedV3;
       state.readinessCalibratedV4 = !!d.readinessCalibratedV4;
+      state.readinessCalibratedV5 = !!d.readinessCalibratedV5;
       bootstrapLevelPerfAndTags();
       applyReadinessCalibrationV4IfNeeded();
+      applyReadinessCalibrationV5IfNeeded();
     }
 
-    const CURRENT_READINESS_REV = 4;
+    const CURRENT_READINESS_REV = 5;
 
     function applyReadinessCalibrationV4IfNeeded() {
       if (state.readinessCalibratedV4) return;
@@ -3933,7 +4027,7 @@
             if (hasPending && doneBlocks < 2 && !(dt === t && state.daily && state.daily.planValidatedExplicitly)) {
               h.planCompleted = false;
               delete h.planCount;
-              h.calibratedRev = CURRENT_READINESS_REV;
+              h.calibratedRev = 4;
               h.updatedAt = nowIso;
               (state.savedPlans || []).forEach(p => { if (p && p.date === dt) p.autoClosedToday = false; });
               if (state.guided && state.guided.date === dt) state.guided.autoClosedToday = false;
@@ -3944,11 +4038,11 @@
           const topLvl = h.planLevel || state.level;
           const byLvl = h.readinessByLevel && h.readinessByLevel[topLvl];
           if (byLvl && typeof byLvl.score === "number") {
-            if (Number(h.readinessScore) !== Number(byLvl.score) || Number(h.calibratedRev || 0) < CURRENT_READINESS_REV) {
+            if (Number(h.readinessScore) !== Number(byLvl.score) || Number(h.calibratedRev || 0) < 4) {
               h.readinessScore = byLvl.score;
               if (byLvl.delta !== undefined) h.readinessDelta = byLvl.delta;
               if (byLvl.pillars) h.pillarScores = byLvl.pillars;
-              h.calibratedRev = CURRENT_READINESS_REV;
+              h.calibratedRev = 4;
               h.updatedAt = nowIso;
             }
           }
@@ -3970,6 +4064,101 @@
       }
       state.readinessCalibratedV3 = true;
       state.readinessCalibratedV4 = true;
+    }
+
+    function applyReadinessCalibrationV5IfNeeded() {
+      if (state.readinessCalibratedV5) return;
+      if (typeof computeDailyScore !== "function") return;
+      const t = todayISO();
+      const nowIso = new Date().toISOString();
+      if (state.history && typeof state.history === "object") {
+        // Pour aujourd'hui seulement, si dayPerf n'est pas encore initialisé, récupérer les tentatives horodatées du jour même
+        const lpAll = state.levelPerf || {};
+        ["A2", "B1", "B2"].forEach(lvl => {
+          const hT = state.history[t];
+          if (!hT || (hT.dayPerf && hT.dayPerf[lvl])) return;
+          const lp = lpAll[lvl] || {};
+          const sameDay = ts => !!ts && toLocalISO(ts) === t;
+          const sp = (lp.speakRecent || []).filter(x => x && sameDay(x.at));
+          const li = (lp.listenRecent || []).filter(x => x && sameDay(x.at));
+          const dr = (lp.drillRecent || []).filter(x => x && sameDay(x.at));
+          const sr = (typeof SRS_DECK !== "undefined" && state.srs)
+            ? SRS_DECK.filter(c => c && c.level === lvl && state.srs[c.id] && sameDay(state.srs[c.id].lastRatedAt))
+            : [];
+          if (sp.length || li.length || dr.length || sr.length) {
+            const p = ensureDayPerf(t, lvl);
+            if (sp.length) p.speak = sp.slice().reverse().map(x => ({ id: x.id, score: x.score, at: x.at }));
+            if (li.length) p.listen = li.slice().reverse().map(x => ({ id: x.id, score: x.score, isLong: !!x.isLong, at: x.at }));
+            if (dr.length) {
+              p.drillTotal = dr.length;
+              p.drillOk = dr.filter(x => x.ok).length;
+            }
+            if (sr.length) p.srsIvs = sr.map(c => Number(state.srs[c.id].intervalDays) || 0);
+          }
+        });
+
+        const dates = Object.keys(state.history).sort();
+        const prevByLvlScore = {};
+        dates.forEach(dt => {
+          const h = state.history[dt];
+          if (!h || typeof h !== "object") return;
+          if (Number(h.calibratedRev || 0) >= CURRENT_READINESS_REV) {
+            if (h.planCompleted) {
+              ["A2", "B1", "B2"].forEach(lvl => {
+                const s = h.readinessByLevel?.[lvl]?.score ?? (h.planLevel === lvl ? h.readinessScore : null);
+                if (typeof s === "number") prevByLvlScore[lvl] = s;
+              });
+            }
+            return;
+          }
+          const lvls = new Set();
+          if (h.dayPerf) Object.keys(h.dayPerf).forEach(l => lvls.add(l));
+          if (h.readinessByLevel) Object.keys(h.readinessByLevel).forEach(l => lvls.add(l));
+          if (h.planLevel) lvls.add(h.planLevel);
+          if (dt === t) lvls.add(state.level);
+          const nextByLvl = (h.readinessByLevel && typeof h.readinessByLevel === "object") ? { ...h.readinessByLevel } : {};
+          let touched = false;
+          lvls.forEach(lvl => {
+            if (!["A2", "B1", "B2"].includes(lvl)) return;
+            const hasPerfOrTodayLogs = !!(h.dayPerf && h.dayPerf[lvl]) || dt === t;
+            if (!hasPerfOrTodayLogs) return;
+            const durTgt = h.planCompleted
+              ? (Number(nextByLvl[lvl]?.durationTarget) || Number(h.planDurationTarget) || 60)
+              : (dt === t ? (Number(state.planDuration) || 60) : (Number(nextByLvl[lvl]?.durationTarget) || Number(h.planDurationTarget) || 60));
+            const daily = computeDailyScore(dt, lvl, durTgt);
+            const prevS = prevByLvlScore[lvl] !== undefined ? prevByLvlScore[lvl] : null;
+            const delta = (h.planCompleted && prevS !== null) ? Number((daily.total - prevS).toFixed(2)) : null;
+            if (h.planCompleted || daily.hasActivity || nextByLvl[lvl]) {
+              nextByLvl[lvl] = {
+                score: daily.total,
+                delta,
+                elapsedSec: Number(nextByLvl[lvl]?.elapsedSec) || Number(h.planElapsedSec) || 0,
+                durationTarget: durTgt,
+                pillars: daily.pillarsSnapshot
+              };
+              touched = true;
+            }
+            if (h.planCompleted && (nextByLvl[lvl] || h.planLevel === lvl)) {
+              prevByLvlScore[lvl] = daily.total;
+            }
+          });
+          if (touched) {
+            h.readinessByLevel = nextByLvl;
+            const topLvl = (h.planCompleted && h.planLevel) ? h.planLevel : state.level;
+            if (nextByLvl[topLvl]) {
+              h.readinessScore = nextByLvl[topLvl].score;
+              h.readinessDelta = nextByLvl[topLvl].delta;
+              h.pillarScores = nextByLvl[topLvl].pillars;
+            }
+            h.calibratedRev = CURRENT_READINESS_REV;
+            h.updatedAt = nowIso;
+          }
+        });
+      }
+      if (typeof syncTodayLiveReadinessSnapshot === "function") {
+        syncTodayLiveReadinessSnapshot();
+      }
+      state.readinessCalibratedV5 = true;
     }
 
     function bootstrapLevelPerfAndTags() {
@@ -4058,6 +4247,7 @@
         savedPlans: normalizeSavedPlansList(state.savedPlans),
         readinessCalibratedV3: !!state.readinessCalibratedV3,
         readinessCalibratedV4: !!state.readinessCalibratedV4,
+        readinessCalibratedV5: !!state.readinessCalibratedV5,
         accent: state.accent,
         apiKey: state.apiKey,
         groqModel: state.groqModel,
@@ -4094,21 +4284,18 @@
     }
 
     function syncTodayLiveReadinessSnapshot() {
-      if (typeof computeLevelReadiness !== "function") return;
+      if (typeof computeDailyScore !== "function") return;
       const dateKey = todayISO();
       if (!state.history || typeof state.history !== "object") state.history = {};
       const prevToday = state.history[dateKey] || {};
-      const act = (typeof getDayActivityStats === "function")
-        ? getDayActivityStats(prevToday)
-        : { hasAny: ((Number(prevToday.xpEarned) || 0) > 0) };
-      if (!act.hasAny && !prevToday.planCompleted) return;
+      const daily = computeDailyScore(dateKey, state.level);
+      const lvl = daily.level;
+      if (!daily.hasActivity && !(prevToday.planCompleted && prevToday.planLevel === lvl)) return;
 
-      const readiness = computeLevelReadiness(state.level);
-      const lvl = readiness.level;
       const prevByLvl = (prevToday.readinessByLevel && typeof prevToday.readinessByLevel === "object")
         ? { ...prevToday.readinessByLevel }
         : {};
-      if (prevToday.planCompleted && prevToday.planLevel && prevToday.planLevel !== lvl && !prevByLvl[lvl]) {
+      if (!prevByLvl[lvl] && !daily.hasActivity) {
         return;
       }
 
@@ -4129,22 +4316,34 @@
           break;
         }
       }
-      const delta = prevScore !== null ? Number((readiness.total - prevScore).toFixed(2)) : null;
+      const delta = (prevToday.planCompleted && prevScore !== null)
+        ? Number((daily.total - prevScore).toFixed(2))
+        : null;
 
       const existingLvl = prevByLvl[lvl] || {};
       const keptSec = Number(existingLvl.elapsedSec) || Number(prevToday.planElapsedSec) || 0;
-      const durTgt = Number(existingLvl.durationTarget) || Number(prevToday.planDurationTarget) || Number(state.planDuration) || 60;
+      const durTgt = prevToday.planCompleted
+        ? (Number(existingLvl.durationTarget) || Number(prevToday.planDurationTarget) || Number(state.planDuration) || 60)
+        : (Number(state.planDuration) || 60);
 
-      prevByLvl[lvl] = {
-        score: readiness.total,
+      if (daily.hasActivity || prevByLvl[lvl] || prevToday.planCompleted) {
+        prevByLvl[lvl] = {
+          score: daily.total,
+          delta: delta,
+          elapsedSec: keptSec,
+          durationTarget: durTgt,
+          pillars: daily.pillarsSnapshot
+        };
+      }
+
+      const topLvl = (prevToday.planCompleted && prevToday.planLevel) ? prevToday.planLevel : lvl;
+      const topEntry = prevByLvl[topLvl] || prevByLvl[lvl] || {
+        score: daily.total,
         delta: delta,
         elapsedSec: keptSec,
         durationTarget: durTgt,
-        pillars: readiness.pillarsSnapshot
+        pillars: daily.pillarsSnapshot
       };
-
-      const topLvl = (prevToday.planCompleted && prevToday.planLevel) ? prevToday.planLevel : lvl;
-      const topEntry = prevByLvl[topLvl] || prevByLvl[lvl];
       const nowIso = new Date().toISOString();
       const nextHist = {
         ...prevToday,
@@ -4166,9 +4365,9 @@
         if (existingIdx >= 0) {
           state.planLog[existingIdx] = {
             ...state.planLog[existingIdx],
-            score: readiness.total,
+            score: daily.total,
             delta: delta,
-            pillars: readiness.pillarsSnapshot,
+            pillars: daily.pillarsSnapshot,
             calibratedRev: CURRENT_READINESS_REV,
             updatedAt: nowIso
           };
@@ -4476,7 +4675,10 @@
       const pill = $("btn-open-profile");
       const lbl = $("hdr-profile-name");
       if (lbl) lbl.textContent = prof.name;
-      if (pill) pill.classList.toggle("mathys", state.profileId === "mathys");
+      if (pill) {
+        pill.classList.toggle("mathys", state.profileId === "mathys");
+        pill.classList.toggle("sachatte", state.profileId === "sachatte");
+      }
       const planLbl = $("plan-profile-label");
       if (planLbl) planLbl.textContent = prof.name;
       updateSyncUIState();
@@ -6334,7 +6536,7 @@
       if (typeof renderErrorNotebook === "function") renderErrorNotebook();
     }
 
-    function recordLevelAttempt(kind, item, scoreOrOk) {
+    function recordLevelAttempt(kind, item, scoreOrOk, extra = null) {
       const lvl = ["A2", "B1", "B2"].includes(item?.level) ? item.level : state.level;
       if (!state.levelPerf || typeof state.levelPerf !== "object") state.levelPerf = createEmptyLevelPerf();
       if (!state.levelPerf[lvl]) state.levelPerf[lvl] = { speakRecent: [], listenRecent: [], drillRecent: [], seeded: true };
@@ -6351,6 +6553,9 @@
           lp.speakRecent.unshift({ id: itemId, score: s, at: now });
           if (lp.speakRecent.length > 30) lp.speakRecent = lp.speakRecent.slice(0, 30);
         }
+        if (typeof recordDayPerf === "function") {
+          recordDayPerf(lvl, "speak", { id: itemId, score: s, isReview: !!(extra && extra.isReview), at: now });
+        }
       } else if (kind === "listen") {
         const s = Math.max(0, Math.min(100, Math.round(Number(scoreOrOk) || 0)));
         if (lp.listenRecent.length && lp.listenRecent[0].id === itemId && (Date.now() - new Date(lp.listenRecent[0].at).getTime()) < 120000) {
@@ -6360,9 +6565,15 @@
           lp.listenRecent.unshift({ id: itemId, score: s, isLong: !!item?.isLong, at: now });
           if (lp.listenRecent.length > 20) lp.listenRecent = lp.listenRecent.slice(0, 20);
         }
+        if (typeof recordDayPerf === "function") {
+          recordDayPerf(lvl, "listen", { id: itemId, score: s, isLong: !!item?.isLong, isReview: !!(extra && extra.isReview), at: now });
+        }
       } else if (kind === "drill") {
         lp.drillRecent.unshift({ id: itemId, ok: !!scoreOrOk, at: now });
         if (lp.drillRecent.length > 80) lp.drillRecent = lp.drillRecent.slice(0, 80);
+        if (typeof recordDayPerf === "function") {
+          recordDayPerf(lvl, "drill", { id: itemId, ok: !!scoreOrOk, at: now });
+        }
       }
       lp.seeded = true;
     }
@@ -6372,7 +6583,7 @@
       const wasMissed = !!(state.reviews[item.id] && state.reviews[item.id].missed);
       const isReviewFlow = (mode === "speak" ? state.speakMode : state.listenMode) === "review";
       const passThreshold = mode === "listen" ? 51 : 80;
-      recordLevelAttempt(mode, item, score);
+      recordLevelAttempt(mode, item, score, { isReview: isReviewFlow });
       awardXP(score);
 
       if (score >= passThreshold) {
@@ -6381,6 +6592,10 @@
           markReview(item.id, { missed: false, lastScore: score });
           if (isReviewFlow) {
             state.daily.missedDone = (state.daily.missedDone || 0) + 1;
+            if (typeof recordDayPerf === "function") {
+              const itemLvl = ["A2", "B1", "B2"].includes(item?.level) ? item.level : state.level;
+              recordDayPerf(itemLvl, "missedOk", 1);
+            }
             if (typeof recordGuidedProgress === "function") recordGuidedProgress("missed");
           }
           showToast("✅ Erreur maîtrisée et validée !");
@@ -7488,6 +7703,10 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       };
       ensureDailyFresh();
       state.daily.srsDone = (state.daily.srsDone || 0) + 1;
+      if (typeof recordDayPerf === "function") {
+        const cardLvl = ["A2", "B1", "B2"].includes(currentSrsCard?.level) ? currentSrsCard.level : state.level;
+        recordDayPerf(cardLvl, "srs", { iv: nextDays });
+      }
       if (typeof recordGuidedProgress === "function") recordGuidedProgress("srs");
       awardXP(days >= 3 ? 12 : 6);
       saveState();
@@ -7587,12 +7806,12 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         else if (idx === chosenIdx && !isOk) b.classList.add("opt-ko");
       });
 
+      ensureDailyFresh();
       if (!state.drillSeenIds || typeof state.drillSeenIds !== "object") state.drillSeenIds = {};
       state.drillSeenIds[getDrillId(currentDrill)] = true;
       state.drillStats.total += 1;
       if (isOk) state.drillStats.correct += 1;
       recordLevelAttempt("drill", currentDrill, isOk);
-      ensureDailyFresh();
       state.daily.drillDone = (state.daily.drillDone || 0) + 1;
       if (!isOk) {
         const dDate = todayISO();
@@ -8963,6 +9182,205 @@ Retourne STRICTEMENT ce JSON :
       };
     }
 
+    function computeDailyScore(dateKey, targetLevel, durOverride = null) {
+      const dt = dateKey || todayISO();
+      const isToday = dt === todayISO();
+      const lvl = ["A2", "B1", "B2"].includes(targetLevel) ? targetLevel : (state.level || "A2");
+      const nextLevelMap = { A2: "B1", B1: "B2", B2: "C1 (Concours)" };
+      const h = (state.history && state.history[dt]) ? state.history[dt] : null;
+      const fmt2 = v => Number(Number(v || 0).toFixed(2));
+
+      const rawPerf = (h && h.dayPerf && h.dayPerf[lvl] && typeof h.dayPerf[lvl] === "object") ? h.dayPerf[lvl] : null;
+      const lp = (state.levelPerf && state.levelPerf[lvl]) || { speakRecent: [], listenRecent: [], drillRecent: [] };
+
+      // Calcul 100 % isolé sur la date dt et le niveau lvl (0 influence des autres jours)
+      const sameDayIso = ts => !!ts && toLocalISO(ts) === dt;
+      let speakArr = (rawPerf && Array.isArray(rawPerf.speak)) ? rawPerf.speak : [];
+      if (!rawPerf && isToday && Array.isArray(lp.speakRecent)) {
+        speakArr = lp.speakRecent.filter(x => x && sameDayIso(x.at)).map(x => ({ id: x.id, score: x.score, at: x.at })).reverse();
+      }
+      let listenArr = (rawPerf && Array.isArray(rawPerf.listen)) ? rawPerf.listen : [];
+      if (!rawPerf && isToday && Array.isArray(lp.listenRecent)) {
+        listenArr = lp.listenRecent.filter(x => x && sameDayIso(x.at)).map(x => ({ id: x.id, score: x.score, isLong: !!x.isLong, at: x.at })).reverse();
+      }
+
+      let drillOk = rawPerf ? (Number(rawPerf.drillOk) || 0) : 0;
+      let drillTot = rawPerf ? (Number(rawPerf.drillTotal) || 0) : 0;
+      if (!rawPerf && isToday && Array.isArray(lp.drillRecent)) {
+        const dayDrills = lp.drillRecent.filter(x => x && sameDayIso(x.at));
+        drillTot = dayDrills.length;
+        drillOk = dayDrills.filter(x => x.ok).length;
+      }
+
+      let srsIvs = (rawPerf && Array.isArray(rawPerf.srsIvs)) ? rawPerf.srsIvs : [];
+      if (!rawPerf && isToday && state.srs && typeof SRS_DECK !== "undefined") {
+        srsIvs = SRS_DECK
+          .filter(c => c && c.level === lvl && state.srs[c.id] && sameDayIso(state.srs[c.id].lastRatedAt))
+          .map(c => Number(state.srs[c.id].intervalDays) || 0);
+      }
+
+      const missedOk = rawPerf ? (Number(rawPerf.missedOk) || 0) : 0;
+      const dayKholles = (state.kholleLog || []).filter(k => k && k.date === dt && (k.appLevel || lvl) === lvl);
+      const dayEssays = (state.essayLog || []).filter(e => e && e.date === dt && (e.appLevel || lvl) === lvl);
+
+      const hasDayActivity = (speakArr.length + listenArr.length + drillTot + srsIvs.length + dayKholles.length + dayEssays.length + missedOk) > 0;
+
+      const byLvlDur = h?.readinessByLevel?.[lvl]?.durationTarget;
+      const durTarget = Number(durOverride) || (
+        (h && h.planCompleted)
+          ? (Number(byLvlDur) || Number(h.planDurationTarget) || 60)
+          : ((isToday && lvl === state.level) ? (Number(state.planDuration) || 60) : (Number(byLvlDur) || Number(h?.planDurationTarget) || 60))
+      );
+      const preset = getDurationPreset(durTarget);
+
+      // 1. ORAL ACTIF FR -> EN (25.00 pts)
+      const speakTarget = Math.max(1, preset.speak);
+      const speakCount = speakArr.length;
+      const speakVol = Math.min(1, speakCount / speakTarget);
+      const speakQual = speakCount
+        ? speakArr.reduce((s, x) => s + clampVal((Number(x.score) || 0) / 100, 0, 1), 0) / speakCount
+        : 0;
+      const pSpeak = clampVal(25.0 * speakVol * speakQual, 0, 25.0);
+
+      // 2. COMPRÉHENSION ORALE & MONOLOGUES LONGS (22.00 pts)
+      const listenTarget = Math.max(1, preset.listen);
+      const longTarget = preset.useLong ? (durTarget >= 60 ? 2 : 1) : 0;
+      const listenCount = listenArr.length;
+      const listenVol = Math.min(1, listenCount / listenTarget);
+      let lWeightedSum = 0, lWeightTot = 0, longCount = 0;
+      listenArr.forEach(x => {
+        const w = x.isLong ? 1.4 : 1.0;
+        lWeightedSum += clampVal((Number(x.score) || 0) / 100, 0, 1) * w;
+        lWeightTot += w;
+        if (x.isLong) longCount++;
+      });
+      const listenQual = lWeightTot > 0 ? (lWeightedSum / lWeightTot) : 0;
+      const listenQualNorm = clampVal(listenQual / 0.90, 0, 1);
+      const longFactor = longTarget > 0 ? (0.80 + 0.20 * Math.min(1, longCount / longTarget)) : 1.0;
+      const pListen = clampVal(22.0 * listenVol * listenQualNorm * longFactor, 0, 22.0);
+
+      // 3. GRAMMAIRE & VERBES DRILLS (20.00 pts)
+      const drillTarget = Math.max(1, preset.drill);
+      const drillVol = Math.min(1, drillTot / drillTarget);
+      const drillAcc = drillTot > 0 ? clampVal(drillOk / drillTot, 0, 1) : 0;
+      const pDrill = clampVal(20.0 * drillVol * drillAcc, 0, 20.0);
+
+      // 4. VOCABULAIRE & RÉTENTION SRS (15.00 pts)
+      const srsTarget = Math.max(1, preset.srs);
+      const srsCount = srsIvs.length;
+      const srsVol = Math.min(1, srsCount / srsTarget);
+      const srsQual = srsCount
+        ? srsIvs.reduce((s, ivRaw) => {
+            const iv = Number(ivRaw) || 0;
+            return s + (iv >= 7 ? 1.0 : iv >= 3 ? 0.88 : iv >= 1 ? 0.60 : 0.15);
+          }, 0) / srsCount
+        : 0;
+      const pSrs = clampVal(15.0 * srsVol * srsQual, 0, 15.0);
+
+      // 5. PRODUCTION PRÉPA & PROPRETÉ DU JOUR (18.00 pts = 8 Khôlle + 6 Essai + 4 Propreté)
+      // Barre d'excellence pour 100/100 (prêt niveau suivant) : A2 -> 14/20, B1 -> 15.5/20, B2 -> 17/20
+      const targetBar20 = lvl === "A2" ? 14.0 : lvl === "B1" ? 15.5 : 17.0;
+      const toBarNorm = g => clampVal(((Number(g) || 0) - 2) / (targetBar20 - 2), 0, 1);
+      const khNorm = dayKholles.length
+        ? dayKholles.reduce((s, k) => s + toBarNorm(k.grade20), 0) / dayKholles.length
+        : 0;
+      const esNorm = dayEssays.length
+        ? dayEssays.reduce((s, e) => s + toBarNorm(e.grade20), 0) / dayEssays.length
+        : 0;
+      const pKholle = clampVal(8.0 * khNorm, 0, 8.0);
+      const pEssay = clampVal(6.0 * esNorm, 0, 6.0);
+
+      const nonDrillCount = speakCount + listenCount + dayKholles.length + dayEssays.length + missedOk;
+      let pClean = 0;
+      if (nonDrillCount > 0) {
+        const speakClean = speakArr.filter(x => (Number(x.score) || 0) >= 80).length;
+        const listenClean = listenArr.filter(x => (Number(x.score) || 0) > 50).length;
+        const effSlTot = speakCount + listenCount;
+        const effTot = effSlTot + drillTot;
+        if (effTot > 0) {
+          const effCleanSl = effSlTot > 0 ? Math.min(effSlTot, speakClean + listenClean + 0.5 * missedOk) : 0;
+          const cleanRate = (effCleanSl + drillOk) / effTot;
+          pClean = clampVal(4.0 * cleanRate, 0, 4.0);
+        } else {
+          const avgProdNorm = (dayKholles.length + dayEssays.length) > 0
+            ? ((dayKholles.length ? khNorm * dayKholles.length : 0) + (dayEssays.length ? esNorm * dayEssays.length : 0)) / (dayKholles.length + dayEssays.length)
+            : 0;
+          pClean = clampVal(4.0 * avgProdNorm, 0, 4.0);
+        }
+      }
+      const pProd = clampVal(pKholle + pEssay + pClean, 0, 18.0);
+
+      const sSpeak = fmt2(pSpeak), sListen = fmt2(pListen), sDrill = fmt2(pDrill), sSrs = fmt2(pSrs), sProd = fmt2(pProd);
+      const total = fmt2(Math.min(100, sSpeak + sListen + sDrill + sSrs + sProd));
+
+      const khSummary = dayKholles.length
+        ? `Khôlle ${dayKholles.map(k => `${k.grade20}/20`).join(", ")} (${fmt2(pKholle).toFixed(2)}/8)`
+        : "Khôlle : — (/8)";
+      const esSummary = dayEssays.length
+        ? `Essai ${dayEssays.map(e => `${e.grade20}/20`).join(", ")} (${fmt2(pEssay).toFixed(2)}/6)`
+        : "Essai : — (/6)";
+
+      return {
+        date: dt,
+        level: lvl,
+        nextLevel: nextLevelMap[lvl] || "C1",
+        durationTarget: durTarget,
+        hasActivity: hasDayActivity,
+        total,
+        pillarsSnapshot: { speak: sSpeak, listen: sListen, drill: sDrill, srs: sSrs, prod: sProd },
+        pillarsDetail: [
+          {
+            id: "speak",
+            label: "🎙️ Oral Actif (FR → EN)",
+            pts: sSpeak,
+            max: 25,
+            pct: fmt2((sSpeak / 25) * 100),
+            detail: speakCount
+              ? `Aujourd'hui : ${speakCount}/${speakTarget} phrases · moy. ${Math.round(speakQual * 100)}%`
+              : `0/${speakTarget} phrase réalisée ce jour`
+          },
+          {
+            id: "listen",
+            label: "🎧 Écoute & Monologues Longs",
+            pts: sListen,
+            max: 22,
+            pct: fmt2((sListen / 22) * 100),
+            detail: listenCount
+              ? `Aujourd'hui : ${listenCount}/${listenTarget} audio(s) · moy. ${Math.round(listenQual * 100)}%${longTarget > 0 ? ` · longs ${longCount}/${longTarget}` : ""}`
+              : `0/${listenTarget} audio réalisé ce jour`
+          },
+          {
+            id: "drill",
+            label: "⚡ Grammaire & Verbes (Drills)",
+            pts: sDrill,
+            max: 20,
+            pct: fmt2((sDrill / 20) * 100),
+            detail: drillTot
+              ? `Aujourd'hui : ${drillOk}/${drillTot} justes (${Math.round(drillAcc * 100)}%) · objectif ${drillTarget}`
+              : `0/${drillTarget} drill réalisé ce jour`
+          },
+          {
+            id: "srs",
+            label: "🃏 Vocabulaire & Rétention SRS",
+            pts: sSrs,
+            max: 15,
+            pct: fmt2((sSrs / 15) * 100),
+            detail: srsCount
+              ? `Aujourd'hui : ${srsCount}/${srsTarget} cartes · rappel ${Math.round(srsQual * 100)}%`
+              : `0/${srsTarget} carte SRS révisée ce jour`
+          },
+          {
+            id: "prod",
+            label: "🎓 Production Prépa & Propreté du jour",
+            pts: sProd,
+            max: 18,
+            pct: fmt2((sProd / 18) * 100),
+            detail: `${khSummary} · ${esSummary} · Propreté ${fmt2(pClean).toFixed(2)}/4 (cible ${targetBar20}/20)`
+          }
+        ]
+      };
+    }
+
     // PROGRAMME GUIDÉ PILOTE AUTOMATIQUE (20 / 40 / 60 MIN)
     let guidedTimerInterval = null;
 
@@ -9538,7 +9956,10 @@ Retourne STRICTEMENT ce JSON :
       const { incrementCount = false, allowAwardXp = false, notify = false, switchToCalendar = false, exactGuided = false, skipCalendarRender = false } = opts;
       ensureDailyFresh();
       const dateKey = todayISO();
-      const readiness = computeLevelReadiness(state.level);
+      if (!state.history) state.history = {};
+      const prevToday = state.history[dateKey] || {};
+      const durTgt = Number(durationTarget) || Number(prevToday.planDurationTarget) || Number(state.planDuration) || 60;
+      const readiness = computeDailyScore(dateKey, state.level, durTgt);
       const lvl = readiness.level;
 
       const prevDates = Object.keys(state.history || {})
@@ -9560,8 +9981,6 @@ Retourne STRICTEMENT ce JSON :
       }
       const delta = prevScore !== null ? Number((readiness.total - prevScore).toFixed(2)) : null;
 
-      if (!state.history) state.history = {};
-      const prevToday = state.history[dateKey] || {};
       const prevByLvl = (prevToday.readinessByLevel && typeof prevToday.readinessByLevel === "object")
         ? { ...prevToday.readinessByLevel }
         : {};
@@ -9569,7 +9988,6 @@ Retourne STRICTEMENT ce JSON :
       const keptSec = exactGuided
         ? Math.max(1, Number(elapsedSec) || 1)
         : Math.max(Number(elapsedSec) || 0, Number(existingLvl.elapsedSec) || Number(prevToday.planElapsedSec) || 1);
-      const durTgt = Number(durationTarget) || Number(prevToday.planDurationTarget) || Number(state.planDuration) || 60;
 
       prevByLvl[lvl] = {
         score: readiness.total,
@@ -9628,7 +10046,7 @@ Retourne STRICTEMENT ce JSON :
       if (switchToCalendar) switchTab("calendar");
       if (notify) {
         const deltaTxt = delta === null ? "Base J1" : (delta >= 0 ? `+${delta.toFixed(2)}` : delta.toFixed(2));
-        showToast(`🏆 Plan validé (${formatChrono(keptSec)}) · Note ${lvl} : ${readiness.total.toFixed(2)}/100 (${deltaTxt}) !`);
+        showToast(`🏆 Plan validé (${formatChrono(keptSec)}) · Note du jour ${lvl} : ${readiness.total.toFixed(2)}/100 (${deltaTxt}) !`);
       }
       return readiness;
     }
@@ -9670,7 +10088,8 @@ Retourne STRICTEMENT ce JSON :
         }
 
         if (alreadyClosedOnLvl) {
-          const live = computeLevelReadiness(lvl);
+          const liveDur = Number(todayHist.readinessByLevel?.[lvl]?.durationTarget) || Number(todayHist.planDurationTarget) || Number(state.planDuration) || 60;
+          const live = computeDailyScore(dateKey, lvl, liveDur);
           const closedScore = Number(todayHist.readinessByLevel?.[lvl]?.score ?? todayHist.readinessScore);
           const existingSec = Number(todayHist.readinessByLevel?.[lvl]?.elapsedSec ?? todayHist.planElapsedSec ?? 0);
           if (!Number.isFinite(closedScore) || Math.abs(live.total - closedScore) >= 0.005) {
@@ -9932,7 +10351,7 @@ Retourne STRICTEMENT ce JSON :
       { id: "listen", label: "🎧 Écoute & Monologues Longs", max: 22 },
       { id: "drill", label: "⚡ Grammaire & Verbes (Drills)", max: 20 },
       { id: "srs", label: "🃏 Vocabulaire & Rétention SRS", max: 15 },
-      { id: "prod", label: "🎓 Fiabilité, Zéro-Erreur & Khôlle/Essai", max: 18 }
+      { id: "prod", label: "🎓 Production Prépa & Propreté du jour", max: 18 }
     ];
 
     function formatCalShortDate(dateKey) {
@@ -10174,7 +10593,7 @@ Retourne STRICTEMENT ce JSON :
       };
     }
 
-    function buildDayDropDiagnosticsHtml(dateKey, lvl, entry, readiness, dayKholles, dayEssays, errorStats) {
+    function buildDayDropDiagnosticsHtml(dateKey, lvl, entry, readiness, dayKholles, dayEssays, errorStats, dailyScore = null) {
       const todayKey = todayISO();
       const isToday = dateKey === todayKey;
       const reasons = [];
@@ -10183,43 +10602,59 @@ Retourne STRICTEMENT ce JSON :
       if (dayKholles.length) {
         const worstK = [...dayKholles].sort((a, b) => (a.grade20 || 0) - (b.grade20 || 0))[0];
         if ((worstK.grade20 || 0) < 14) {
-          reasons.push(`🎓 <strong>Khôlle à ${worstK.grade20}/20</strong> (${worstK.errorsCount || 0} fautes · moy. ${worstK.avgRoundScore || 0}%/tour) : le volume d'erreurs de grammaire et lexique limite fortement la note.`);
+          reasons.push(`🎓 <strong>Khôlle à ${worstK.grade20}/20</strong> (${worstK.errorsCount || 0} fautes · moy. ${worstK.avgRoundScore || 0}%/tour) : sur le barème du jour (cible ${lvl === "A2" ? 14 : lvl === "B1" ? 15.5 : 17}/20), ce pilier ne prend qu'une fraction des 8 pts.`);
         }
       }
       if (dayEssays.length) {
         const worstE = [...dayEssays].sort((a, b) => (a.grade20 || 0) - (b.grade20 || 0))[0];
         if ((worstE.grade20 || 0) < 14) {
-          reasons.push(`✍️ <strong>Essai à ${worstE.grade20}/20</strong> (${worstE.wordCount || 0} mots) : les fautes de syntaxe et d'accords sur des phrases longues plombent la note écrite.`);
+          reasons.push(`✍️ <strong>Essai à ${worstE.grade20}/20</strong> (${worstE.wordCount || 0} mots) : les fautes de syntaxe et d'accords sur des phrases longues limitent la note écrite.`);
         }
       }
 
-      // 2. Piliers /100 les plus bas ce jour-là
+      // 2. Piliers /100 les plus bas ce jour-là (calculés uniquement sur le jour même)
       let pillarList = null;
-      if (isToday && readiness && Array.isArray(readiness.pillarsDetail)) {
-        pillarList = readiness.pillarsDetail.map(p => ({ label: p.label, pts: p.pts, max: p.max, pct: p.pct }));
+      const hasDayPerf = !!(state.history?.[dateKey]?.dayPerf?.[lvl]);
+      if (dailyScore && (isToday || hasDayPerf || !entry) && Array.isArray(dailyScore.pillarsDetail)) {
+        pillarList = dailyScore.pillarsDetail.map(p => ({ label: p.label, pts: p.pts, max: p.max, pct: p.pct }));
       } else if (entry && entry.pillars) {
         pillarList = CAL_PILLAR_META.map(m => {
           const pts = Number(entry.pillars[m.id] || 0);
           return { label: m.label, pts, max: m.max, pct: (pts / m.max) * 100 };
         });
       }
-      if (pillarList && pillarList.length) {
-        const weakTwo = [...pillarList].sort((a, b) => a.pct - b.pct).slice(0, 2).filter(p => p.pct < 75);
+      if (pillarList && pillarList.length && (entry || (dailyScore && dailyScore.hasActivity))) {
+        const candidates = entry ? pillarList : pillarList.filter(p => p.pts > 0);
+        const weakTwo = [...candidates].sort((a, b) => a.pct - b.pct).slice(0, 2).filter(p => p.pct < 75);
         if (weakTwo.length) {
           const txt = weakTwo.map(p => `${p.label.replace(/^[^\s]+\s*/, "")} (<strong>${p.pts.toFixed(2)}/${p.max}</strong> · ${p.pct.toFixed(0)}%)`).join(" et ");
-          reasons.push(`📊 <strong>Piliers les plus bas sur l'indice /100 :</strong> ${txt}.`);
+          reasons.push(`📊 <strong>Piliers les plus bas sur la note du jour :</strong> ${txt}.`);
+        }
+        if (!entry && dailyScore && dailyScore.hasActivity) {
+          const zeroCount = pillarList.filter(p => p.pts <= 0).length;
+          if (zeroCount > 0) {
+            reasons.push(`⏳ <strong>Séance partielle :</strong> ${zeroCount} pilier(s) n'ont pas encore été pratiqués aujourd'hui (0.00 pt sur ces blocs pour l'instant).`);
+          }
         }
       }
 
-      // 3. Pénalité de révision / erreurs actives (en direct aujourd'hui)
-      if (isToday) {
-        const nowMs = Date.now();
-        const missedCnt = getMissedItems("speak").filter(x => x.level === lvl).length + getMissedItems("listen").filter(x => x.level === lvl).length;
-        const activeErrsCnt = (state.errorLog || []).filter(e =>
-          e && !isErrorArchived(e, nowMs) && errorDaysAgo(e, nowMs) <= 10 && (!e.level || e.level === lvl)
-        ).length;
-        if (missedCnt >= 3 || activeErrsCnt >= 10) {
-          reasons.push(`🔁 <strong>Pénalité fiabilité :</strong> ${missedCnt} exercice(s) en attente de rattrapage et ${activeErrsCnt} faute(s) active(s) sur 10j freinent le pilier Fiabilité/Prépa.`);
+      // 3. Précision brute du jour uniquement (zéro pénalité des autres jours)
+      const perf = state.history?.[dateKey]?.dayPerf?.[lvl];
+      if (perf) {
+        if ((perf.drillTotal || 0) >= 3 && (perf.drillOk / perf.drillTotal) < 0.75) {
+          reasons.push(`⚡ <strong>Justesse Drills du jour :</strong> ${perf.drillOk}/${perf.drillTotal} (${Math.round((perf.drillOk / perf.drillTotal) * 100)}%) — chaque erreur retire des points sur les 20 pts Drills.`);
+        }
+        if (Array.isArray(perf.speak) && perf.speak.length >= 2) {
+          const avgSpk = perf.speak.reduce((s, x) => s + (Number(x.score) || 0), 0) / perf.speak.length;
+          if (avgSpk < 80) {
+            reasons.push(`🎙️ <strong>Oral du jour :</strong> moyenne de ${Math.round(avgSpk)}% sur ${perf.speak.length} essai(s) — en dessous de 80%, le pilier Oral perd des points.`);
+          }
+        }
+        if (Array.isArray(perf.srsIvs) && perf.srsIvs.length >= 3) {
+          const resetCnt = perf.srsIvs.filter(iv => (Number(iv) || 0) === 0).length;
+          if (resetCnt >= Math.ceil(perf.srsIvs.length * 0.4)) {
+            reasons.push(`🃏 <strong>Mémorisation SRS du jour :</strong> ${resetCnt}/${perf.srsIvs.length} cartes remises « À revoir » (rappel partiel).`);
+          }
         }
       }
 
@@ -10693,7 +11128,7 @@ Retourne STRICTEMENT ce JSON :
       `;
     }
 
-    function renderCalendarDayDetail(dateKey, lvl, dayTimelineMap, readiness = null) {
+    function renderCalendarDayDetail(dateKey, lvl, dayTimelineMap, readiness = null, dailyScore = null) {
       const box = $("cal-day-detail");
       if (!box) return;
       const todayKey = todayISO();
@@ -10704,8 +11139,9 @@ Retourne STRICTEMENT ce JSON :
       const dayEssays = (state.essayLog || []).filter(e => e && e.date === dateKey);
       const act = getDayActivityStats(h);
       const errorStats = getDayTopCostlyErrors(dateKey, lvl, 5);
+      const hasDailyScore = !!(dailyScore && dailyScore.hasActivity);
 
-      if (!entry && !act.hasAny && !dayKholles.length && !dayEssays.length && !errorStats.totalErrors) {
+      if (!entry && !act.hasAny && !hasDailyScore && !dayKholles.length && !dayEssays.length && !errorStats.totalErrors) {
         if (dateKey === todayKey) {
           box.classList.add("hidden");
           return;
@@ -10744,13 +11180,20 @@ Retourne STRICTEMENT ce JSON :
           </div>`
         : "";
 
-      const dropDiagHtml = buildDayDropDiagnosticsHtml(dateKey, lvl, entry, readiness, dayKholles, dayEssays, errorStats);
+      const dropDiagHtml = buildDayDropDiagnosticsHtml(dateKey, lvl, entry, readiness, dayKholles, dayEssays, errorStats, dailyScore);
       const topErrorsHtml = renderDayTopErrorsHtml(dateKey, errorStats);
+      const renderPillarBadges = p => `<div style="display:flex;flex-wrap:wrap;gap:6px;">
+        <span class="badge badge-muted">🎙️ Oral ${Number(p.speak || 0).toFixed(2)}/25</span>
+        <span class="badge badge-muted">🎧 Écoute ${Number(p.listen || 0).toFixed(2)}/22</span>
+        <span class="badge badge-muted">⚡ Drills ${Number(p.drill || 0).toFixed(2)}/20</span>
+        <span class="badge badge-muted">🃏 SRS ${Number(p.srs || 0).toFixed(2)}/15</span>
+        <span class="badge badge-muted">🎓 Prépa/Propreté ${Number(p.prod || 0).toFixed(2)}/18</span>
+      </div>`;
 
       if (entry) {
         const deltaStr = entry.delta === null
           ? "Base J1 (1re séance)"
-          : (entry.delta > 0 ? `▲ +${entry.delta.toFixed(2)} pts` : entry.delta < 0 ? `▼ ${entry.delta.toFixed(2)} pts` : "0.00 pts (stable)");
+          : (entry.delta > 0 ? `▲ +${entry.delta.toFixed(2)} pts vs préc.` : entry.delta < 0 ? `▼ ${entry.delta.toFixed(2)} pts vs préc.` : "0.00 pts (stable)");
         const deltaCls = entry.delta === null ? "badge-amber" : entry.delta > 0 ? "badge-emerald" : entry.delta < 0 ? "badge-rose" : "badge-muted";
         const p = entry.pillars || {};
         const isPlanDone = !!(h && h.planCompleted);
@@ -10758,7 +11201,7 @@ Retourne STRICTEMENT ce JSON :
           <div class="card-header" style="margin-bottom:8px;">
             <div>
               <div style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:capitalize;">📅 ${esc(datePretty)}</div>
-              <h3 style="font-size:17px;font-weight:900;margin:2px 0 0;">${isPlanDone ? `Note du jour (${esc(entry.level)})` : `Indice en direct (${esc(entry.level)})`} : ${entry.score.toFixed(2)} / 100</h3>
+              <h3 style="font-size:17px;font-weight:900;margin:2px 0 0;">${isPlanDone ? `Note du jour (${esc(entry.level)})` : `Note en direct (${esc(entry.level)})`} : ${entry.score.toFixed(2)} / 100</h3>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
               <span class="badge ${deltaCls}">${esc(deltaStr)}</span>
@@ -10768,30 +11211,28 @@ Retourne STRICTEMENT ce JSON :
           <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:8px;">
             ${isPlanDone ? `Plan ${entry.durationTarget || 60} min terminé` : "Activité du jour (hors plan + plan)"} · ⚡ ${h?.xpEarned || 0} XP · 🗣️ ${h?.speakDone || 0} · 🎧 ${h?.listenDone || 0} · ⚡ ${h?.drillDone || 0} verbes · 🃏 ${h?.srsDone || 0} SRS · ✍️ ${h?.essayDone || 0} essai · 🎓 ${h?.prepaDone || 0} khôlle
           </div>
-          ${entry.pillars ? `<div style="display:flex;flex-wrap:wrap;gap:6px;">
-            <span class="badge badge-muted">🎙️ Oral ${Number(p.speak || 0).toFixed(2)}/25</span>
-            <span class="badge badge-muted">🎧 Écoute ${Number(p.listen || 0).toFixed(2)}/22</span>
-            <span class="badge badge-muted">⚡ Drills ${Number(p.drill || 0).toFixed(2)}/20</span>
-            <span class="badge badge-muted">🃏 SRS ${Number(p.srs || 0).toFixed(2)}/15</span>
-            <span class="badge badge-muted">🎓 Fiabilité/Prépa ${Number(p.prod || 0).toFixed(2)}/18</span>
-          </div>` : ""}
+          ${entry.pillars ? renderPillarBadges(p) : ""}
           ${extraLogsHtml ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">${extraLogsHtml}</div>` : ""}
           ${otherLvlsHtml}
           ${dropDiagHtml}
           ${topErrorsHtml}
         `;
       } else {
+        const partialTitle = hasDailyScore
+          ? `${dateKey === todayKey ? "Note provisoire du jour" : "Note partielle (non clôturée)"} (${esc(lvl)}) : ${dailyScore.total.toFixed(2)} / 100`
+          : `Séance sans clôture archivée (${esc(lvl)})`;
         box.innerHTML = `
           <div class="card-header" style="margin-bottom:6px;">
             <div>
               <div style="font-size:11px;font-weight:800;color:var(--text-muted);text-transform:capitalize;">📅 ${esc(datePretty)}</div>
-              <h3 style="font-size:15px;font-weight:900;margin:2px 0 0;">Séance sans clôture archivée (${esc(lvl)})</h3>
+              <h3 style="font-size:16px;font-weight:900;margin:2px 0 0;">${partialTitle}</h3>
             </div>
-            <span class="badge badge-amber">⚡ ${h?.xpEarned || 0} XP</span>
+            <span class="badge badge-amber">⏳ Plan en cours · ⚡ ${h?.xpEarned || 0} XP</span>
           </div>
-          <div style="font-size:12.5px;color:var(--text-muted);">
-            Exercices réalisés ce jour-là : ${act.exos} (🗣️ ${h?.speakDone || 0} · 🎧 ${h?.listenDone || 0} · ⚡ ${h?.drillDone || 0} · 🃏 ${h?.srsDone || 0} · ✍️ ${h?.essayDone || 0} · 🎓 ${h?.prepaDone || 0}). ${dateKey === todayKey ? "Termine les blocs du plan du jour pour graver ta note /100 officielle." : "Aucune note /100 n'avait été figée sur ce niveau ce jour-là."}
+          <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:${hasDailyScore ? "8px" : "0"};">
+            Exercices réalisés ce jour-là : ${act.exos} (🗣️ ${h?.speakDone || 0} · 🎧 ${h?.listenDone || 0} · ⚡ ${h?.drillDone || 0} · 🃏 ${h?.srsDone || 0} · ✍️ ${h?.essayDone || 0} · 🎓 ${h?.prepaDone || 0}). ${dateKey === todayKey ? "Note individuelle calculée uniquement sur aujourd'hui — termine ton plan pour la valider." : "Plan non clôturé ce jour-là."}
           </div>
+          ${hasDailyScore ? renderPillarBadges(dailyScore.pillarsSnapshot) : ""}
           ${extraLogsHtml ? `<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">${extraLogsHtml}</div>` : ""}
           ${otherLvlsHtml}
           ${dropDiagHtml}
@@ -10830,6 +11271,8 @@ Retourne STRICTEMENT ce JSON :
 
       document.querySelectorAll(".cal-lvl-btn").forEach(b => b.classList.toggle("active", b.dataset.calLevel === lvl));
       const readiness = computeLevelReadiness(lvl);
+      const dailyScore = computeDailyScore(selDate, lvl);
+      const todayDaily = isToday ? dailyScore : computeDailyScore(todayKey, lvl);
       const { map: timelineMap, list: timelineList } = buildLevelTimeline(lvl);
       const lastClosed = timelineList.length ? timelineList[timelineList.length - 1] : null;
       const selEntry = timelineMap[selDate] || null;
@@ -10839,18 +11282,19 @@ Retourne STRICTEMENT ce JSON :
       const priorEntry = timelineList.filter(e => e.date < selDate).slice(-1)[0] || null;
 
       if ($("cal-active-lvl")) $("cal-active-lvl").textContent = lvl;
-      if ($("cal-next-lvl")) $("cal-next-lvl").textContent = readiness.nextLevel;
+      if ($("cal-next-lvl")) $("cal-next-lvl").textContent = dailyScore.nextLevel;
       if ($("cal-curve-lvl")) $("cal-curve-lvl").textContent = lvl;
-      if ($("cal-kpi-promote")) $("cal-kpi-promote").textContent = `100.00 = prêt ${readiness.nextLevel}`;
+      if ($("cal-kpi-promote")) $("cal-kpi-promote").textContent = `100.00 = prêt ${dailyScore.nextLevel}`;
+      if ($("cal-readiness-pill")) $("cal-readiness-pill").textContent = `🎯 Niveau global ${lvl} → ${readiness.nextLevel} : ${readiness.total.toFixed(2)}/100`;
 
       if ($("btn-cal-today")) $("btn-cal-today").classList.toggle("hidden", isToday);
       if ($("cal-hero-date-pill")) {
         $("cal-hero-date-pill").textContent = isToday
-          ? (selEntry ? "📅 Aujourd'hui · Validé" : (selAct.hasAny ? "📅 Aujourd'hui · Séance en cours" : "📅 Aujourd'hui · En attente"))
+          ? (selEntry ? "📅 Aujourd'hui · Validé" : ((dailyScore.hasActivity || selAct.hasAny) ? "📅 Aujourd'hui · En cours" : "📅 Aujourd'hui · Départ 0.00"))
           : `📅 ${formatCalFullDate(selDate)}${selEntry ? " · Archivé" : ""}`;
       }
 
-      // Cohérence complète du bandeau supérieur (score, barre, delta, durée, statut) selon le jour sélectionné
+      // Cohérence complète du bandeau supérieur (note individuelle /100 du jour sélectionné)
       const heroScoreEl = $("cal-hero-score");
       const heroBarEl = $("cal-hero-bar");
       const deltaPill = $("cal-hero-delta");
@@ -10859,9 +11303,11 @@ Retourne STRICTEMENT ce JSON :
 
       let displayScoreNum = null;
       if (isToday) {
-        displayScoreNum = readiness.total;
+        displayScoreNum = selEntry ? selEntry.score : dailyScore.total;
       } else if (selEntry) {
         displayScoreNum = selEntry.score;
+      } else if (dailyScore.hasActivity) {
+        displayScoreNum = dailyScore.total;
       }
 
       if (heroScoreEl) heroScoreEl.textContent = displayScoreNum !== null ? displayScoreNum.toFixed(2) : "--";
@@ -10870,14 +11316,10 @@ Retourne STRICTEMENT ce JSON :
       if (isToday) {
         if (selEntry) {
           applyDeltaPillUI(deltaPill, selEntry.delta, "Base J1");
-        } else if (!selAct.hasAny) {
-          applyDeltaPillUI(deltaPill, null, "Aujourd'hui : 0 exo");
-        } else if (!lastClosed) {
-          applyDeltaPillUI(deltaPill, null, "En attente 1er plan");
+        } else if (!dailyScore.hasActivity && !selAct.hasAny) {
+          applyDeltaPillUI(deltaPill, null, "0 exo aujourd'hui");
         } else {
-          const refDelta = Number((readiness.total - lastClosed.score).toFixed(2));
-          applyDeltaPillUI(deltaPill, refDelta, "Base J1");
-          if (deltaPill) deltaPill.textContent = `En cours · ${deltaPill.textContent}`;
+          applyDeltaPillUI(deltaPill, null, "Séance en cours");
         }
 
         if (timePill) {
@@ -10893,18 +11335,17 @@ Retourne STRICTEMENT ce JSON :
         }
 
         if (heroStatus) {
-          if (readiness.total >= 98) {
-            heroStatus.textContent = `🎉 Bravo ! Ton indice ${lvl} atteint ${readiness.total.toFixed(2)}/100 : tu es prêt à passer au niveau ${readiness.nextLevel} !`;
+          if (selEntry && selEntry.score >= 98) {
+            heroStatus.textContent = `🎉 Bravo ! Ta note du jour (${lvl}) atteint ${selEntry.score.toFixed(2)}/100 : niveau ${dailyScore.nextLevel} validé sur cette séance !`;
           } else if (selEntry) {
-            heroStatus.textContent = `✅ Plan du jour validé (${formatCalFullDate(selDate)}) : ${readiness.total.toFixed(2)}/100 (100 = prêt pour ${readiness.nextLevel}).`;
-          } else if (!selAct.hasAny) {
+            heroStatus.textContent = `✅ Note officielle du jour (${formatCalFullDate(selDate)}) : ${selEntry.score.toFixed(2)}/100 · calculée uniquement sur tes exercices du jour (100 = prêt ${dailyScore.nextLevel}).`;
+          } else if (!dailyScore.hasActivity && !selAct.hasAny) {
             heroStatus.textContent = lastClosed
-              ? `Aucune activité aujourd'hui · Indice cumulé actuel : ${readiness.total.toFixed(2)}/100 (dernier plan validé le ${formatCalFullDate(lastClosed.date)} : ${lastClosed.score.toFixed(2)}/100).`
-              : `Aucune activité aujourd'hui · Termine ton plan guidé du jour pour graver ta note officielle (100 = prêt pour ${readiness.nextLevel}).`;
-          } else if (lastClosed) {
-            heroStatus.textContent = `Séance en cours (${selAct.exos} exo${selAct.exos > 1 ? "s" : ""} aujourd'hui, plan non clôturé) · Indice en direct : ${readiness.total.toFixed(2)}/100 vs dernière clôture (${formatCalFullDate(lastClosed.date)}) : ${lastClosed.score.toFixed(2)}/100.`;
+              ? `Nouvelle journée : 0.00 / 100 · Chaque matin repart à 0 sans influence des jours précédents (séance préc. : ${lastClosed.score.toFixed(2)}/100 le ${formatCalFullDate(lastClosed.date)}).`
+              : `Nouvelle journée : 0.00 / 100 · Termine ton plan guidé du jour pour graver ta note officielle (100 = prêt pour ${dailyScore.nextLevel}).`;
           } else {
-            heroStatus.textContent = `Termine ton plan guidé du jour pour graver ta note officielle et ton temps sur le calendrier (100 = prêt pour ${readiness.nextLevel}).`;
+            const prevRef = lastClosed ? ` · séance préc. (${formatCalFullDate(lastClosed.date)}) : ${lastClosed.score.toFixed(2)}/100` : "";
+            heroStatus.textContent = `Note provisoire du jour : ${dailyScore.total.toFixed(2)}/100 (${selAct.exos} exo${selAct.exos > 1 ? "s" : ""} · plan non clôturé${prevRef}). Chaque journée est notée séparément.`;
           }
         }
       } else if (selEntry) {
@@ -10915,11 +11356,11 @@ Retourne STRICTEMENT ce JSON :
             : "⏱️ Plan : --";
         }
         if (heroStatus) {
-          heroStatus.textContent = `📅 Bilan figé du ${formatCalFullDate(selDate)} : ${selEntry.score.toFixed(2)}/100 · Indice en direct aujourd'hui : ${readiness.total.toFixed(2)}/100.`;
+          heroStatus.textContent = `📅 Note individuelle du ${formatCalFullDate(selDate)} : ${selEntry.score.toFixed(2)}/100 (calculée uniquement sur les performances du jour).`;
         }
       } else {
         const isFuture = selDate > todayKey;
-        const emptyPill = isFuture ? "À venir" : (selAct.hasAny ? "Plan non clôturé" : "Aucune séance");
+        const emptyPill = isFuture ? "À venir" : ((dailyScore.hasActivity || selAct.hasAny) ? "Plan non clôturé" : "Aucune séance");
         applyDeltaPillUI(deltaPill, null, emptyPill);
         if (timePill) timePill.textContent = "⏱️ Plan : --";
         if (heroStatus) {
@@ -10927,14 +11368,14 @@ Retourne STRICTEMENT ce JSON :
             ? ` (validé en ${otherLvls.map(o => `${o.level} : ${o.score.toFixed(2)}/100`).join(", ")})`
             : "";
           const priorTxt = priorEntry
-            ? ` Dernier indice connu avant cette date : ${priorEntry.score.toFixed(2)}/100 (le ${formatCalShortDate(priorEntry.date)}).`
+            ? ` Dernière note validée avant cette date : ${priorEntry.score.toFixed(2)}/100 (le ${formatCalShortDate(priorEntry.date)}).`
             : "";
           if (isFuture) {
-            heroStatus.textContent = `Date future (${formatCalFullDate(selDate)}) · Indice en direct aujourd'hui : ${readiness.total.toFixed(2)}/100.`;
-          } else if (selAct.hasAny) {
-            heroStatus.textContent = `Séance partielle le ${formatCalFullDate(selDate)} (${selAct.exos} exos · ${selHist?.xpEarned || 0} XP) sans plan clôturé sur ${lvl}${otherTxt}.${priorTxt} Indice actuel : ${readiness.total.toFixed(2)}/100.`;
+            heroStatus.textContent = `Date future (${formatCalFullDate(selDate)}) · Chaque journée démarre à 0.00/100.`;
+          } else if (dailyScore.hasActivity || selAct.hasAny) {
+            heroStatus.textContent = `Séance partielle le ${formatCalFullDate(selDate)} (${dailyScore.total.toFixed(2)}/100 · ${selAct.exos} exos · ${selHist?.xpEarned || 0} XP) sans plan clôturé sur ${lvl}${otherTxt}.${priorTxt}`;
           } else {
-            heroStatus.textContent = `Aucune séance enregistrée le ${formatCalFullDate(selDate)} sur ${lvl}${otherTxt}.${priorTxt} Indice actuel : ${readiness.total.toFixed(2)}/100.`;
+            heroStatus.textContent = `Aucune séance enregistrée le ${formatCalFullDate(selDate)} sur ${lvl}${otherTxt}.${priorTxt}`;
           }
         }
       }
@@ -10949,18 +11390,24 @@ Retourne STRICTEMENT ce JSON :
       const monthEntries = timelineList.filter(e => e.date.startsWith(monthPrefix));
       const upDays = monthEntries.filter(e => e.delta !== null && e.delta > 0).length;
       const downDays = monthEntries.filter(e => e.delta !== null && e.delta < 0).length;
-      const netMonthDelta = monthEntries.reduce((s, e) => s + (e.delta !== null ? e.delta : 0), 0);
+      const avgMonth = monthEntries.length ? (monthEntries.reduce((s, e) => s + e.score, 0) / monthEntries.length) : 0;
+      const spanDelta = monthEntries.length >= 2 ? (monthEntries[monthEntries.length - 1].score - monthEntries[0].score) : null;
       const totalMonthSec = monthEntries.reduce((s, e) => s + (Number(e.elapsedSec) || 0), 0);
       const avgSec = monthEntries.length ? Math.round(totalMonthSec / monthEntries.length) : 0;
       const bestMonth = monthEntries.length ? Math.max(...monthEntries.map(e => e.score)) : 0;
 
       const netEl = $("cal-kpi-net");
       if (netEl) {
-        netEl.textContent = `${netMonthDelta >= 0 ? "+" : ""}${netMonthDelta.toFixed(2)} pts`;
-        netEl.style.color = netMonthDelta > 0 ? "#059669" : netMonthDelta < 0 ? "#DC2626" : "var(--text)";
+        netEl.textContent = `${monthEntries.length ? avgMonth.toFixed(2) : "0.00"} / 100`;
+        netEl.style.color = !monthEntries.length ? "var(--text)" : avgMonth >= 75 ? "#059669" : avgMonth < 45 ? "#DC2626" : "var(--text)";
+      }
+      if ($("cal-kpi-net-sub")) {
+        $("cal-kpi-net-sub").textContent = spanDelta !== null
+          ? `Écart J1→dern. : ${spanDelta >= 0 ? "+" : ""}${spanDelta.toFixed(2)} pts`
+          : "Notes individuelles /100";
       }
       if ($("cal-kpi-days")) $("cal-kpi-days").textContent = `${monthEntries.length} jour${monthEntries.length > 1 ? "s" : ""}`;
-      if ($("cal-kpi-hl")) $("cal-kpi-hl").textContent = `🟢 ${upDays} hausse · 🔴 ${downDays} baisse`;
+      if ($("cal-kpi-hl")) $("cal-kpi-hl").textContent = `🟢 ${upDays} ≥ préc. · 🔴 ${downDays} < préc.`;
       if ($("cal-kpi-time")) $("cal-kpi-time").textContent = formatShortDuration(totalMonthSec) || "0s";
       if ($("cal-kpi-avgtime")) $("cal-kpi-avgtime").textContent = monthEntries.length ? `Moy. ${formatShortDuration(avgSec)} / plan` : "Moy. -- / plan";
       if ($("cal-kpi-best")) $("cal-kpi-best").textContent = `${Number(bestMonth || 0).toFixed(2)} / 100`;
@@ -11013,11 +11460,13 @@ Retourne STRICTEMENT ce JSON :
             <div class="cal-cell-time">${timeLbl}</div>
           `;
         } else if (act.hasAny) {
+          const partialDaily = computeDailyScore(dt, lvl);
           cls += " partial";
           cell.className = cls;
           cell.innerHTML = `
-            <div class="cal-cell-top"><span>${day}</span></div>
-            <div class="cal-cell-score" style="font-size:10px;color:#B45309;">⏳</div>
+            <div class="cal-cell-top"><span>${day}</span>${partialDaily.hasActivity ? `<span class="cal-cell-lvl">${esc(lvl)}</span>` : ""}</div>
+            <div class="cal-cell-score" style="font-size:${partialDaily.hasActivity ? "11.5px" : "10px"};color:#B45309;">${partialDaily.hasActivity ? partialDaily.total.toFixed(2) : "⏳"}</div>
+            <div class="cal-cell-delta" style="color:#B45309;">⏳ en cours</div>
             <div class="cal-cell-time">${h?.xpEarned || 0}xp</div>
           `;
         } else {
@@ -11027,10 +11476,10 @@ Retourne STRICTEMENT ce JSON :
         grid.appendChild(cell);
       }
 
-      renderCalendarDayDetail(selDate, lvl, timelineMap, readiness);
+      renderCalendarDayDetail(selDate, lvl, timelineMap, readiness, dailyScore);
       renderCalendarEquitySvg(timelineList.slice(-28), selDate);
 
-      // Décomposition des 5 piliers (cohérente avec le jour sélectionné)
+      // Décomposition des 5 piliers (cohérente avec le jour sélectionné, 100 % individuelle au jour)
       const pWrap = $("cal-pillars-list");
       const liveTotalEl = $("cal-live-total");
       const pillarsSubEl = $("cal-pillars-sub");
@@ -11052,11 +11501,18 @@ Retourne STRICTEMENT ce JSON :
       `).join("");
 
       if (pWrap) {
-        if (isToday) {
+        const hasDayPerfSel = !!(state.history?.[selDate]?.dayPerf?.[lvl]);
+        if (isToday || (selEntry && hasDayPerfSel && Math.abs(dailyScore.total - selEntry.score) < 0.05) || (!selEntry && dailyScore.hasActivity)) {
           if (pillarsSubEl) {
-            pillarsSubEl.textContent = `Calcul en direct (cumul niveau ${lvl} au ${formatCalFullDate(selDate)}) : qualité récente + rétention + couverture réelle.`;
+            if (isToday) {
+              pillarsSubEl.textContent = `Note du jour en direct (${formatCalFullDate(selDate)} · niveau ${lvl}) : repart à 0.00 chaque matin, 0 influence des jours précédents.`;
+            } else if (selEntry) {
+              pillarsSubEl.textContent = `Décomposition individuelle du ${formatCalFullDate(selDate)} (niveau ${lvl}) : calculée uniquement sur les performances de ce jour.`;
+            } else {
+              pillarsSubEl.textContent = `Note partielle du ${formatCalFullDate(selDate)} (niveau ${lvl} · plan non clôturé).`;
+            }
           }
-          pWrap.innerHTML = renderPillarRows(readiness.pillarsDetail);
+          pWrap.innerHTML = renderPillarRows(dailyScore.pillarsDetail);
         } else if (selEntry) {
           if (pillarsSubEl) {
             pillarsSubEl.textContent = `Décomposition archivée le ${formatCalFullDate(selDate)} sur le niveau ${lvl}.`;
@@ -11087,7 +11543,7 @@ Retourne STRICTEMENT ce JSON :
                 Aucune décomposition archivée pour le ${esc(formatCalFullDate(selDate))} sur le niveau ${esc(lvl)}.
               </div>
               <button type="button" class="tool-btn" data-cal-jump-today="1" style="font-size:12px;">
-                ↩️ Revenir à aujourd'hui (${readiness.total.toFixed(2)}/100)
+                ↩️ Revenir à aujourd'hui (${todayDaily.total.toFixed(2)}/100)
               </button>
             </div>
           `;
@@ -11126,6 +11582,7 @@ Retourne STRICTEMENT ce JSON :
         savedPlans: normalizeSavedPlansList(state.savedPlans),
         readinessCalibratedV3: !!state.readinessCalibratedV3,
         readinessCalibratedV4: !!state.readinessCalibratedV4,
+        readinessCalibratedV5: !!state.readinessCalibratedV5,
         stats: state.stats,
         drillStats: state.drillStats,
         drillSeenIds: state.drillSeenIds,
@@ -11299,6 +11756,55 @@ Retourne STRICTEMENT ce JSON :
               : { ...(rh.readinessByLevel || {}), ...(lh.readinessByLevel || {}) };
             if (!lh.readinessByLevel || remoteWins) diff = true;
           }
+          if (rh.dayPerf || lh.dayPerf) {
+            const nextDp = {};
+            const rDp = (rh.dayPerf && typeof rh.dayPerf === "object") ? rh.dayPerf : {};
+            const lDp = (lh.dayPerf && typeof lh.dayPerf === "object") ? lh.dayPerf : {};
+            ["A2", "B1", "B2"].forEach(lvl => {
+              const rp = rDp[lvl];
+              const lp = lDp[lvl];
+              if (!rp && !lp) return;
+              if (rCal >= CURRENT_READINESS_REV && lCal < CURRENT_READINESS_REV && rp) {
+                nextDp[lvl] = rp;
+                diff = true;
+                return;
+              }
+              if (lCal >= CURRENT_READINESS_REV && rCal < CURRENT_READINESS_REV && lp) {
+                nextDp[lvl] = lp;
+                return;
+              }
+              const m = {
+                speak: [],
+                listen: [],
+                drillOk: Math.max(Number(lp?.drillOk) || 0, Number(rp?.drillOk) || 0),
+                drillTotal: Math.max(Number(lp?.drillTotal) || 0, Number(rp?.drillTotal) || 0),
+                srsIvs: [],
+                missedOk: Math.max(Number(lp?.missedOk) || 0, Number(rp?.missedOk) || 0)
+              };
+              const seenSpk = new Map();
+              [...(lp?.speak || []), ...(rp?.speak || [])].forEach(e => {
+                if (!e) return;
+                const k = `${e.id || ""}|${e.at || ""}`;
+                if (!seenSpk.has(k)) seenSpk.set(k, e);
+              });
+              m.speak = Array.from(seenSpk.values()).sort((a, b) => String(a.at || "").localeCompare(String(b.at || ""))).slice(-60);
+              const seenLst = new Map();
+              [...(lp?.listen || []), ...(rp?.listen || [])].forEach(e => {
+                if (!e) return;
+                const k = `${e.id || ""}|${e.at || ""}`;
+                if (!seenLst.has(k)) seenLst.set(k, e);
+              });
+              m.listen = Array.from(seenLst.values()).sort((a, b) => String(a.at || "").localeCompare(String(b.at || ""))).slice(-40);
+              const lSrs = Array.isArray(lp?.srsIvs) ? lp.srsIvs : [];
+              const rSrs = Array.isArray(rp?.srsIvs) ? rp.srsIvs : [];
+              m.srsIvs = (rSrs.length > lSrs.length ? rSrs : lSrs).slice(-60);
+              nextDp[lvl] = m;
+              if (rp && (!lp || m.speak.length > (lp.speak?.length || 0) || m.listen.length > (lp.listen?.length || 0) || m.drillTotal > (lp.drillTotal || 0) || m.srsIvs.length > lSrs.length || m.missedOk > (lp.missedOk || 0))) {
+                diff = true;
+              }
+            });
+            if (Object.keys(nextDp).length) merged.dayPerf = nextDp;
+          }
           if (diff || !state.history[dt]) {
             state.history[dt] = merged;
             changed = true;
@@ -11379,7 +11885,7 @@ Retourne STRICTEMENT ce JSON :
         normalizeSavedPlansList(remote.savedPlans).forEach(rp => {
           const lp = mergedPlans.get(rp.id);
           const sumP = x => Object.values(x?.progress || {}).reduce((s, v) => s + (Number(v) || 0), 0);
-          if (!lp || sumP(rp) > sumP(lp) || ((remote.readinessCalibratedV3 || remote.readinessCalibratedV4) && lp && !!lp.autoClosedToday !== !!rp.autoClosedToday)) {
+          if (!lp || sumP(rp) > sumP(lp) || ((remote.readinessCalibratedV3 || remote.readinessCalibratedV4 || remote.readinessCalibratedV5) && lp && !!lp.autoClosedToday !== !!rp.autoClosedToday)) {
             mergedPlans.set(rp.id, rp);
             changed = true;
           }
@@ -11392,13 +11898,16 @@ Retourne STRICTEMENT ce JSON :
           ].filter(p => p && p.date && !String(p.id || "").startsWith("gp-daily-")).map(p => p.date)
         );
         nextPlans = nextPlans.filter(p => p && !(String(p.id || "").startsWith("gp-daily-") && realPlanDates.has(p.date)));
-        if (remote.readinessCalibratedV3 || remote.readinessCalibratedV4) {
+        if (remote.readinessCalibratedV3 || remote.readinessCalibratedV4 || remote.readinessCalibratedV5) {
           const rIds = new Set(normalizeSavedPlansList(remote.savedPlans).map(p => p.id));
           nextPlans = nextPlans.filter(p => !String(p.id || "").startsWith("gp-daily-") || rIds.has(p.id) || !realPlanDates.has(p.date));
           state.readinessCalibratedV3 = true;
         }
-        if (remote.readinessCalibratedV4) {
+        if (remote.readinessCalibratedV4 || remote.readinessCalibratedV5) {
           state.readinessCalibratedV4 = true;
+        }
+        if (remote.readinessCalibratedV5) {
+          state.readinessCalibratedV5 = true;
         }
         nextPlans.forEach(p => {
           if (p && p.date && state.history?.[p.date] && !state.history[p.date].planCompleted) {
@@ -11611,7 +12120,13 @@ Retourne STRICTEMENT ce JSON :
         const prevVoiceState = `${(state.ttsDeepgramKeys || []).join(",")}|${(state.ttsElevenKeys || []).join(",")}|${state.jennyVoiceUS}|${state.jennyVoiceUK}|${!!state.voiceMix}`;
         const { sha, data } = await fetchRemoteProfileFile(pid, token);
         if (pid !== state.profileId) return false;
-        if (data) mergeRemoteIntoLocal(data);
+        if (data) {
+          mergeRemoteIntoLocal(data);
+          if (!data.readinessCalibratedV5 && typeof applyReadinessCalibrationV5IfNeeded === "function") {
+            state.readinessCalibratedV5 = false;
+            applyReadinessCalibrationV5IfNeeded();
+          }
+        }
         if (!state.ttsDeepgramKeys.length || !state.ttsElevenKeys.length) {
           const sharedTts = readSharedTtsKeys();
           if (!state.ttsDeepgramKeys.length && sharedTts.dg.length) state.ttsDeepgramKeys = sharedTts.dg;
@@ -11665,7 +12180,13 @@ Retourne STRICTEMENT ce JSON :
       try {
         const { sha, data } = await fetchRemoteProfileFile(pid, token);
         if (pid !== state.profileId) return false;
-        if (data) mergeRemoteIntoLocal(data);
+        if (data) {
+          mergeRemoteIntoLocal(data);
+          if (!data.readinessCalibratedV5 && typeof applyReadinessCalibrationV5IfNeeded === "function") {
+            state.readinessCalibratedV5 = false;
+            applyReadinessCalibrationV5IfNeeded();
+          }
+        }
         await putRemoteProfileFile(pid, token, buildRemoteSyncPayload(), sha, 1);
         state.lastSyncAt = new Date().toISOString();
         saveState(true);
@@ -11780,7 +12301,7 @@ ${errs}`;
       if (sub === "errors") renderErrorNotebook();
     }
 
-    // GESTION DES PROFILS (BASTIEN / MATHYS)
+    // GESTION DES PROFILS (BASTIEN / MATHYS / SACHATTE)
     function formatProfileSummary(pid) {
       const d = readRawProfile(pid);
       if (!d) return "Nouvel espace prêt · Niveau B1";
@@ -11819,12 +12340,25 @@ ${errs}`;
     }
 
     function openProfileModal() {
-      if ($("profile-summary-bastien")) $("profile-summary-bastien").textContent = formatProfileSummary("bastien");
-      if ($("profile-summary-mathys")) $("profile-summary-mathys").textContent = formatProfileSummary("mathys");
-      $("btn-select-bastien").className = `profile-card${state.profileId === "bastien" ? " active-bastien" : ""}`;
-      $("btn-select-mathys").className = `profile-card${state.profileId === "mathys" ? " active-mathys" : ""}`;
+      Object.keys(PROFILES).forEach(pid => {
+        const sumEl = $(`profile-summary-${pid}`);
+        if (sumEl) sumEl.textContent = formatProfileSummary(pid);
+        const cardEl = $(`btn-select-${pid}`);
+        if (cardEl) cardEl.className = `profile-card${state.profileId === pid ? ` active-${pid}` : ""}`;
+      });
       $("profile-modal").classList.remove("hidden");
       syncBodyModalLock();
+    }
+
+    function findOtherProfileWithField(field) {
+      for (const pid of Object.keys(PROFILES)) {
+        if (pid === state.profileId) continue;
+        const d = readRawProfile(pid);
+        if (d && d[field] && d[field] !== state[field]) {
+          return { pid, val: d[field], data: d };
+        }
+      }
+      return null;
     }
 
     function switchProfile(pid) {
@@ -12187,14 +12721,13 @@ ${errs}`;
         b.textContent = state.apiKey ? "Connecté ⚡" : "Hors-ligne";
         b.className = state.apiKey ? "badge badge-emerald" : "badge badge-muted";
       }
-      const otherPid = state.profileId === "bastien" ? "mathys" : "bastien";
-      const otherData = readRawProfile(otherPid);
+      const otherApi = findOtherProfileWithField("apiKey");
       const copyBtn = $("btn-copy-other-key");
       if (copyBtn) {
-        const hasOtherKey = !!(otherData && otherData.apiKey && otherData.apiKey !== state.apiKey);
+        const hasOtherKey = !!otherApi;
         copyBtn.classList.toggle("hidden", !hasOtherKey);
         if (hasOtherKey) {
-          copyBtn.textContent = `📋 Importer la clé Groq de ${PROFILES[otherPid].name}`;
+          copyBtn.textContent = `📋 Importer la clé Groq de ${PROFILES[otherApi.pid].name}`;
         }
       }
       // Synchroniser le sélecteur Studio Neural avec la voix sélectionnée
@@ -12209,11 +12742,12 @@ ${errs}`;
       if ($("input-deepgram-keys")) $("input-deepgram-keys").value = (state.ttsDeepgramKeys || []).join("\n");
       if ($("input-eleven-keys")) $("input-eleven-keys").value = (state.ttsElevenKeys || []).join("\n");
       if ($("input-sync-token")) $("input-sync-token").value = state.syncToken || "";
+      const otherSync = findOtherProfileWithField("syncToken");
       const copySyncBtn = $("btn-copy-other-sync-token");
       if (copySyncBtn) {
-        const hasOtherSync = !!(otherData && otherData.syncToken && otherData.syncToken !== state.syncToken);
+        const hasOtherSync = !!otherSync;
         copySyncBtn.classList.toggle("hidden", !hasOtherSync);
-        if (hasOtherSync) copySyncBtn.textContent = `📋 Importer le token de synchro de ${PROFILES[otherPid].name}`;
+        if (hasOtherSync) copySyncBtn.textContent = `📋 Importer le token de synchro de ${PROFILES[otherSync.pid].name}`;
       }
       updateSyncUIState();
       updateAccentButtons();
@@ -12309,12 +12843,13 @@ ${errs}`;
         openProfileModal();
       }
 
-      // Profils Bastien / Mathys
+      // Profils Bastien / Mathys / Sachatte
       $("btn-open-profile").addEventListener("click", openProfileModal);
       $("btn-close-profile").addEventListener("click", () => { $("profile-modal").classList.add("hidden"); syncBodyModalLock(); });
       $("profile-modal").addEventListener("click", e => { if (e.target === $("profile-modal")) { $("profile-modal").classList.add("hidden"); syncBodyModalLock(); } });
       $("btn-select-bastien").addEventListener("click", () => switchProfile("bastien"));
       $("btn-select-mathys").addEventListener("click", () => switchProfile("mathys"));
+      if ($("btn-select-sachatte")) $("btn-select-sachatte").addEventListener("click", () => switchProfile("sachatte"));
 
       // Sous-onglets Plan / SRS / Drill / Carnet d'erreurs (pause auto du chrono si on sort de l'exercice actif du plan)
       document.querySelectorAll(".subtab-btn").forEach(btn => {
@@ -13052,17 +13587,16 @@ ${errs}`;
       });
 
       $("btn-copy-other-key").addEventListener("click", () => {
-        const otherPid = state.profileId === "bastien" ? "mathys" : "bastien";
-        const otherData = readRawProfile(otherPid);
-        if (otherData && otherData.apiKey) {
-          state.apiKey = otherData.apiKey;
+        const otherApi = findOtherProfileWithField("apiKey");
+        if (otherApi) {
+          state.apiKey = otherApi.val;
           if ($("input-api-key")) $("input-api-key").value = state.apiKey;
           saveState();
           updateHeader();
           $("set-api-badge").textContent = "Connecté ⚡";
           $("set-api-badge").className = "badge badge-emerald";
           $("btn-copy-other-key").classList.add("hidden");
-          showToast(`🔑 Clé Groq importée depuis ${PROFILES[otherPid].name} !`);
+          showToast(`🔑 Clé Groq importée depuis ${PROFILES[otherApi.pid].name} !`);
         }
       });
 
@@ -13092,10 +13626,9 @@ ${errs}`;
         await pullCloudProgress(false);
       });
       $("btn-copy-other-sync-token").addEventListener("click", async () => {
-        const otherPid = state.profileId === "bastien" ? "mathys" : "bastien";
-        const otherData = readRawProfile(otherPid);
-        if (otherData && otherData.syncToken) {
-          applySyncTokenToProfiles(otherData.syncToken);
+        const otherSync = findOtherProfileWithField("syncToken");
+        if (otherSync) {
+          applySyncTokenToProfiles(otherSync.val);
           if ($("input-sync-token")) $("input-sync-token").value = state.syncToken;
           $("btn-copy-other-sync-token").classList.add("hidden");
           await pullCloudProgress(false);
