@@ -2581,25 +2581,46 @@
         </div>
       </div>
 
-      <!-- SOUS-VUE 4 : ESSAI B2 / ÉCRIT STRUCTURÉ PRÉPA -->
+      <!-- SOUS-VUE 4 : ESSAI B2 / ANNALES MINES-PONTS 2014–2026 -->
       <div id="subpanel-essay" class="hidden">
         <div class="card">
           <div class="card-header">
             <div class="badge-row">
-              <span class="badge badge-primary">✍️ Mini-Essai Structuré (Écrit B2)</span>
+              <span class="badge badge-primary">✍️ Essai &amp; Annales Mines-Ponts</span>
               <span id="essay-theme-badge" class="badge badge-muted">Prépa</span>
               <span id="essay-word-badge" class="badge badge-amber">0 mots (objectif 110–180)</span>
             </div>
             <button id="btn-essay-next" type="button" class="tool-btn">🔀 Autre sujet</button>
           </div>
 
-          <div class="prompt-label" style="color:var(--primary);">Sujet d'argumentation (en anglais)</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">
+            <select id="essay-source-select" class="select-input" style="flex:1;min-width:190px;font-size:12px;" aria-label="Source des sujets d'essai">
+              <option value="ALL">🎲 Tous les sujets (Prépa + Mines-Ponts)</option>
+              <option value="MP_Q2">🏛️ Annales Mines-Ponts (2014–2026) · Q2 Essai (180m)</option>
+              <option value="MP_Q1">📄 Annales Mines-Ponts (2014–2026) · Q1 Article (80m)</option>
+            </select>
+            <select id="essay-mp-year-select" class="select-input hidden" style="min-width:130px;font-size:12px;" aria-label="Année Mines-Ponts">
+              <option value="RANDOM">🎲 Année aléatoire</option>
+            </select>
+          </div>
+
+          <div id="essay-prompt-label" class="prompt-label" style="color:var(--primary);">Sujet d'argumentation (en anglais)</div>
           <h3 id="essay-prompt-en" class="sentence-display" style="font-size:17px;margin-bottom:4px;"></h3>
           <p id="essay-prompt-fr" style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;"></p>
 
+          <details id="essay-article-wrap" class="hint-box hidden" style="margin-bottom:10px;">
+            <summary style="cursor:pointer;font-weight:800;font-size:12.5px;color:var(--primary);">📰 Lire l'article officiel Mines-Ponts : <span id="essay-article-title"></span></summary>
+            <div id="essay-article-body" style="margin-top:8px;font-size:12.5px;line-height:1.55;white-space:pre-line;color:var(--text);"></div>
+          </details>
+
+          <details id="essay-mp-theme-wrap" class="hint-box hidden" style="margin-bottom:10px;background:#FAF5FF;border-color:#D8B4FE;">
+            <summary style="cursor:pointer;font-weight:800;font-size:12.5px;color:#6B21A8;">📜 Voir le Thème français complet de cette annale (pour t'entraîner)</summary>
+            <div id="essay-mp-theme-body" style="margin-top:8px;font-size:12.5px;line-height:1.55;color:var(--text);"></div>
+          </details>
+
           <div class="hint-box" style="margin-bottom:12px;">
-            <p><strong>Plan express conseillé :</strong> 1) Phrase d'accroche + thèse · 2) Argument 1 + exemple · 3) Nuance ("However...") · 4) Conclusion.</p>
-            <p style="margin-top:4px;"><strong>Connecteurs & lexique à placer :</strong> <span id="essay-target-vocab"></span></p>
+            <p id="essay-plan-tip"><strong>Plan express conseillé :</strong> 1) Phrase d'accroche + thèse · 2) Argument 1 + exemple · 3) Nuance ("However...") · 4) Conclusion.</p>
+            <p style="margin-top:4px;"><strong>Connecteurs &amp; lexique à placer :</strong> <span id="essay-target-vocab"></span></p>
           </div>
 
           <textarea id="essay-textarea" class="essay-textarea" placeholder="Rédige ton paragraphe argumenté en anglais ici (110 à 180 mots)..."></textarea>
@@ -3651,6 +3672,7 @@
     const BUILTIN_SPEAK = window.EC_BUILTIN_SPEAK || [];
     const BUILTIN_LISTEN = window.EC_BUILTIN_LISTEN || [];
     const BUILTIN_PREPA = window.EC_BUILTIN_PREPA || [];
+    const MINES_PONTS_ESSAYS = window.EC_MINES_PONTS_ESSAYS || [];
     const LEGACY_STORAGE_KEY = "english_coach_v5_jenny";
     const ACTIVE_PROFILE_KEY = "english_coach_v6_active_profile";
     const PROFILE_STORAGE_PREFIX = "english_coach_v6_profile_";
@@ -9007,36 +9029,135 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       return String(txt || "").trim().split(/\s+/).filter(Boolean).length;
     }
 
+    function getEssayWordRange() {
+      const mode = currentEssayPrompt && currentEssayPrompt.mpMode;
+      if (mode === "MP_Q1") return { min: 70, max: 95, label: "72–88 (80 ±10%)" };
+      if (mode === "MP_Q2") return { min: 155, max: 205, label: "162–198 (180 ±10%)" };
+      return { min: 110, max: 220, label: "110–180" };
+    }
+
     function updateEssayWordCount() {
       const ta = $("essay-textarea");
       const badge = $("essay-word-badge");
       if (!ta || !badge) return;
       const wc = countWords(ta.value);
-      badge.textContent = `${wc} mots (objectif 110–180)`;
-      if (wc >= 110 && wc <= 220) {
+      const r = getEssayWordRange();
+      badge.textContent = `${wc} mots (objectif ${r.label})`;
+      if (wc >= r.min && wc <= r.max) {
         badge.className = "badge badge-emerald";
       } else {
         badge.className = "badge badge-amber";
       }
     }
 
+    function ensureMpYearOptions() {
+      const sel = $("essay-mp-year-select");
+      if (!sel || sel.dataset.populated === "1") return;
+      MINES_PONTS_ESSAYS.forEach(mp => {
+        const opt = document.createElement("option");
+        opt.value = String(mp.year);
+        opt.textContent = `🏛️ ${mp.year}`;
+        sel.appendChild(opt);
+      });
+      sel.dataset.populated = "1";
+    }
+
     function loadEssayPrompt(forceNew = false) {
-      if (!BUILTIN_PREPA.length) return;
-      if (!currentEssayPrompt || forceNew) {
-        const candidates = BUILTIN_PREPA.filter(p => p !== currentEssayPrompt);
-        const pool = candidates.length ? candidates : BUILTIN_PREPA;
-        currentEssayPrompt = pool[cryptoRandomInt(0, pool.length - 1)];
+      ensureMpYearOptions();
+      const srcSel = $("essay-source-select");
+      const yrSel = $("essay-mp-year-select");
+      const srcMode = srcSel ? srcSel.value : "ALL";
+      const isMpOnly = srcMode === "MP_Q2" || srcMode === "MP_Q1";
+      if (yrSel) yrSel.classList.toggle("hidden", !isMpOnly);
+
+      let pool = [];
+      if (isMpOnly && MINES_PONTS_ESSAYS.length) {
+        const chosenYr = yrSel ? yrSel.value : "RANDOM";
+        const baseMp = (chosenYr && chosenYr !== "RANDOM")
+          ? MINES_PONTS_ESSAYS.filter(m => String(m.year) === String(chosenYr))
+          : MINES_PONTS_ESSAYS;
+        pool = baseMp.map(m => ({
+          id: `${m.id}-${srcMode}`,
+          theme: m.theme,
+          year: m.year,
+          mpMode: srcMode,
+          articleTitle: m.articleTitle,
+          articleText: m.articleText,
+          themeFullFr: m.themeFullFr,
+          questionEn: srcMode === "MP_Q1" ? m.q1En : m.questionEn,
+          questionFr: srcMode === "MP_Q1" ? m.q1Fr : m.questionFr
+        }));
+      } else {
+        const mpQ2Pool = MINES_PONTS_ESSAYS.map(m => ({
+          id: `${m.id}-MP_Q2`,
+          theme: m.theme,
+          year: m.year,
+          mpMode: "MP_Q2",
+          articleTitle: m.articleTitle,
+          articleText: m.articleText,
+          themeFullFr: m.themeFullFr,
+          questionEn: m.questionEn,
+          questionFr: m.questionFr
+        }));
+        pool = [...BUILTIN_PREPA, ...mpQ2Pool];
+      }
+      if (!pool.length) return;
+
+      const mismatchMode = currentEssayPrompt && (
+        (isMpOnly && currentEssayPrompt.mpMode !== srcMode) ||
+        (isMpOnly && yrSel && yrSel.value !== "RANDOM" && String(currentEssayPrompt.year) !== String(yrSel.value))
+      );
+      if (!currentEssayPrompt || forceNew || mismatchMode) {
+        const candidates = pool.filter(p => p.questionEn !== currentEssayPrompt?.questionEn);
+        const pickFrom = candidates.length ? candidates : pool;
+        currentEssayPrompt = pickFrom[cryptoRandomInt(0, pickFrom.length - 1)];
         resetGroqAsk("essay");
       }
+
       if ($("essay-theme-badge")) $("essay-theme-badge").textContent = currentEssayPrompt.theme;
+      if ($("essay-prompt-label")) {
+        $("essay-prompt-label").textContent = currentEssayPrompt.mpMode === "MP_Q1"
+          ? `📄 Question 1 Mines-Ponts ${currentEssayPrompt.year} — Compréhension d'article (80 mots ±10%)`
+          : currentEssayPrompt.mpMode === "MP_Q2"
+            ? `🏛️ Question 2 Mines-Ponts ${currentEssayPrompt.year} — Essai argumenté (180 mots ±10%)`
+            : "Sujet d'argumentation (en anglais)";
+      }
       if ($("essay-prompt-en")) $("essay-prompt-en").textContent = currentEssayPrompt.questionEn;
       if ($("essay-prompt-fr")) $("essay-prompt-fr").textContent = `🇫🇷 ${currentEssayPrompt.questionFr}`;
+
+      const artWrap = $("essay-article-wrap");
+      if (artWrap) {
+        if (currentEssayPrompt.articleText) {
+          artWrap.classList.remove("hidden");
+          artWrap.open = currentEssayPrompt.mpMode === "MP_Q1";
+          if ($("essay-article-title")) $("essay-article-title").textContent = currentEssayPrompt.articleTitle || `Annale ${currentEssayPrompt.year}`;
+          if ($("essay-article-body")) $("essay-article-body").textContent = currentEssayPrompt.articleText;
+        } else {
+          artWrap.classList.add("hidden");
+          artWrap.open = false;
+        }
+      }
+      const thWrap = $("essay-mp-theme-wrap");
+      if (thWrap) {
+        if (currentEssayPrompt.themeFullFr) {
+          thWrap.classList.remove("hidden");
+          thWrap.open = false;
+          if ($("essay-mp-theme-body")) $("essay-mp-theme-body").textContent = currentEssayPrompt.themeFullFr;
+        } else {
+          thWrap.classList.add("hidden");
+        }
+      }
+      if ($("essay-plan-tip")) {
+        $("essay-plan-tip").innerHTML = currentEssayPrompt.mpMode === "MP_Q1"
+          ? "<strong>Consigne Q1 Mines-Ponts :</strong> Reformule les idées clés de l'article <em>avec tes propres mots</em> (zéro copier-coller) en 72–88 mots."
+          : "<strong>Plan express conseillé :</strong> 1) Phrase d'accroche + thèse · 2) Argument 1 + exemple · 3) Nuance (\"However...\") · 4) Conclusion.";
+      }
 
       const pickedVocab = cryptoShuffle(ESSAY_CONNECTORS).slice(0, 5);
       if ($("essay-target-vocab")) {
         $("essay-target-vocab").innerHTML = pickedVocab.map(([en, fr]) => `<strong>${esc(en)}</strong> (${esc(fr)})`).join(" • ");
       }
-      if (forceNew) {
+      if (forceNew || mismatchMode) {
         if ($("essay-textarea")) $("essay-textarea").value = "";
         if ($("essay-result")) $("essay-result").classList.add("hidden");
         resetGroqAsk("essay");
@@ -9047,8 +9168,10 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
     async function evaluateEssay() {
       const text = ($("essay-textarea")?.value || "").trim();
       const wc = countWords(text);
-      if (wc < 35) {
-        showToast("Écris au moins 35 mots (objectif idéal : 110–180 mots).");
+      const isQ1 = currentEssayPrompt && currentEssayPrompt.mpMode === "MP_Q1";
+      const minRequired = isQ1 ? 25 : 35;
+      if (wc < minRequired) {
+        showToast(isQ1 ? "Écris au moins 25 mots (objectif Q1 Mines-Ponts : 72–88 mots)." : "Écris au moins 35 mots (objectif idéal : 110–180 mots).");
         return;
       }
       if (!currentEssayPrompt) loadEssayPrompt(true);
@@ -9062,9 +9185,15 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
 
       if (state.apiKey) {
         try {
-          const sysPrompt = "Tu es un correcteur exigeant et bienveillant de concours CPGE (Mines-Ponts / Centrale / ENS) en anglais. Tu corriges un mini-essai de 110-180 mots. Réponds STRICTEMENT en JSON valide.";
-          const userPrompt = `Sujet : "${currentEssayPrompt.questionEn}" (Thème : ${currentEssayPrompt.theme})
-Texte de l'étudiant (${wc} mots) :
+          const r = getEssayWordRange();
+          const sysPrompt = isQ1
+            ? "Tu es un correcteur exigeant et bienveillant du concours Mines-Ponts (PC*/MP) en anglais. Tu corriges une Question 1 de compréhension/reformulation d'article (80 mots ±10%). Réponds STRICTEMENT en JSON valide."
+            : "Tu es un correcteur exigeant et bienveillant de concours CPGE (Mines-Ponts / Centrale / ENS) en anglais. Tu corriges un essai argumenté (objectif " + r.label + " mots). Réponds STRICTEMENT en JSON valide.";
+          const artCtx = (isQ1 && currentEssayPrompt.articleText)
+            ? `\nArticle officiel de référence :\n"""${currentEssayPrompt.articleText.slice(0, 2600)}"""\nVérifie que l'élève répond avec ses propres mots sans copier l'article et sans contresens.\n`
+            : "";
+          const userPrompt = `Sujet : "${currentEssayPrompt.questionEn}" (Thème : ${currentEssayPrompt.theme})${artCtx}
+Texte de l'étudiant (${wc} mots, cible ${r.label} mots) :
 "${text}"
 
 Évalue la langue (grammaire, conjugaison, syntaxe B2/C1, richesse lexicale) et la structure argumentative.
@@ -13338,6 +13467,8 @@ ${errs}`;
         }
       });
       $("btn-essay-next").addEventListener("click", () => loadEssayPrompt(true));
+      if ($("essay-source-select")) $("essay-source-select").addEventListener("change", () => loadEssayPrompt(true));
+      if ($("essay-mp-year-select")) $("essay-mp-year-select").addEventListener("change", () => loadEssayPrompt(true));
       $("btn-essay-submit").addEventListener("click", evaluateEssay);
       $("btn-essay-play-model").addEventListener("click", () => {
         if (lastEssayModelText) speakEnglish(lastEssayModelText, 0.95);
