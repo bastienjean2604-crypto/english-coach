@@ -1,4 +1,4 @@
-// Dataset calibré English Coach : 800 phrases 100% uniques (200 A2, 300 B1, 300 B2), 150 audios, 80 questions prépa, 500 drills grammaire
+// Dataset calibré English Coach : 815 phrases 100% uniques (215 A2, 300 B1, 300 B2), 150 audios, 80 questions prépa, 518 drills grammaire
 window.EC_THEMES = [
   "Vie quotidienne",
   "Voyage",
@@ -4017,6 +4017,306 @@ window.EC_BUILTIN_SPEAK = [
       [
         "curtains",
         "rideaux"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-201",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Vie quotidienne",
+    "fr": "Un dimanche après la messe, j'ai monté le grand escalier de la mairie avec mon père.",
+    "en": "One Sunday after Mass, I walked up the grand stairs of the town hall with my father.",
+    "grammarTitle": "One Sunday + Prétérit (walked up) & stairs ≠ stars",
+    "grammarNote": "Récit passé daté ('Un dimanche') -> 'One Sunday' + Prétérit ('walked up', jamais 'have get up'). 'Stairs' = marches/escalier ('stars' = étoiles).",
+    "vocab": [
+      [
+        "after Mass",
+        "après la messe"
+      ],
+      [
+        "town hall",
+        "mairie"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-202",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Loisirs & Culture",
+    "fr": "Nous avons cherché la porte de la bibliothèque municipale pendant cinq minutes.",
+    "en": "We looked for the door of the municipal library for five minutes.",
+    "grammarTitle": "Look for (chercher) ≠ search (fouiller)",
+    "grammarNote": "Chercher quelque chose = 'look for' ('search' signifie fouiller). 'Municipal' s'écrit avec un seul 'l'.",
+    "vocab": [
+      [
+        "looked for",
+        "avons cherché"
+      ],
+      [
+        "municipal library",
+        "bibliothèque municipale"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-203",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Loisirs & Culture",
+    "fr": "Nous n'étions jamais allés dans cette bibliothèque auparavant.",
+    "en": "We had never been to that library before.",
+    "grammarTitle": "Past Perfect : had never been (jamais 'were gone')",
+    "grammarNote": "Le plus-que-parfait se forme TOUJOURS avec 'had' en anglais (jamais 'were'). Pour une expérience d'aller-retour, on dit 'been to'.",
+    "vocab": [
+      [
+        "had never been",
+        "n'étions jamais allés"
+      ],
+      [
+        "before",
+        "auparavant"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-204",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Vie quotidienne",
+    "fr": "Je m'en faisais vraiment une fête ce matin-là.",
+    "en": "I was really looking forward to it that morning.",
+    "grammarTitle": "Look forward to + nom/V-ing & Past Continuous",
+    "grammarNote": "'Se faire une fête de / avoir hâte de' = 'look forward to'. 'Really' prend toujours deux 'l'.",
+    "vocab": [
+      [
+        "looking forward to",
+        "se faire une fête de / avoir hâte de"
+      ],
+      [
+        "really",
+        "vraiment"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-205",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Vie quotidienne",
+    "fr": "Nous n'entendions aucun bruit derrière la porte en bois.",
+    "en": "We could not hear any noise behind the wooden door.",
+    "grammarTitle": "Could not hear any / heard no (pas 'heard any') & behind",
+    "grammarNote": "En phrase négative : 'couldn't hear any noise' (ou affirmatif 'heard no noise'). Prétérit irrégulier : 'hear -> heard' (jamais 'heared').",
+    "vocab": [
+      [
+        "behind the door",
+        "derrière la porte"
+      ],
+      [
+        "wooden door",
+        "porte en bois"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-206",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Vie quotidienne",
+    "fr": "Mon père a toutefois poussé la porte pour l'ouvrir.",
+    "en": "However, my father pushed the door open.",
+    "grammarTitle": "Prétérit soutenu ('pushed open') & cohérence des temps",
+    "grammarNote": "Ne jamais retomber au présent ('open') dans un récit au passé ! 'Pousser pour ouvrir' = 'push open'.",
+    "vocab": [
+      [
+        "pushed open",
+        "a poussé (pour ouvrir)"
+      ],
+      [
+        "however",
+        "toutefois / cependant"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-207",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Loisirs & Culture",
+    "fr": "Deux hommes nous regardaient venir depuis un comptoir très haut.",
+    "en": "Two men were watching us come in from behind a very high counter.",
+    "grammarTitle": "Past Continuous + watch + objet + BV (sans to)",
+    "grammarNote": "Imparfait en cours d'action -> 'were watching'. 'Watch someone + base verbale' (sans 'to'). 'Comptoir' = 'counter'.",
+    "vocab": [
+      [
+        "counter",
+        "comptoir"
+      ],
+      [
+        "watch someone come",
+        "regarder quelqu'un venir"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-208",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Loisirs & Culture",
+    "fr": "Un grand meuble bloquait l'accès aux rayons de livres.",
+    "en": "A tall piece of furniture was blocking access to the bookshelves.",
+    "grammarTitle": "Furniture indénombrable (sans 'o') & access (2 's')",
+    "grammarNote": "'Furniture' (meubles) est toujours singulier indénombrable -> 'a piece of furniture'. 'Rayons' = 'shelves / bookshelves'.",
+    "vocab": [
+      [
+        "piece of furniture",
+        "meuble"
+      ],
+      [
+        "bookshelves",
+        "rayons de livres"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-209",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Loisirs & Culture",
+    "fr": "Mon père m'a laissé demander si nous pouvions emprunter des livres.",
+    "en": "My father let me ask if we could borrow some books.",
+    "grammarTitle": "Let + objet + BV (jamais 'let me asked') & borrow",
+    "grammarNote": "Après 'let + personne', toujours la base verbale sans 'to' ('let me ask'). 'Emprunter' = 'borrow' (pas 'take').",
+    "vocab": [
+      [
+        "let me ask",
+        "m'a laissé demander"
+      ],
+      [
+        "borrow books",
+        "emprunter des livres"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-210",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Loisirs & Culture",
+    "fr": "L'un des hommes a aussitôt demandé quels livres nous voulions.",
+    "en": "One of the men immediately asked which books we wanted.",
+    "grammarTitle": "Pluriel irrégulier 'men' (sans -s) & interrogative indirecte",
+    "grammarNote": "'Men' est déjà au pluriel (jamais 'mens' !). Dans une question indirecte, pas d'inversion ni de 'did' : 'which books we wanted'.",
+    "vocab": [
+      [
+        "one of the men",
+        "l'un des hommes"
+      ],
+      [
+        "immediately",
+        "aussitôt / immédiatement"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-211",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Vie quotidienne",
+    "fr": "À la maison, nous n'avions pas pensé qu'il fallait savoir d'avance.",
+    "en": "At home, we had not thought that we had to know in advance.",
+    "grammarTitle": "Hadn't thought / didn't think + had to (il fallait)",
+    "grammarNote": "Ne jamais écrire 'didn't thought' (toujours 'didn't think' ou 'hadn't thought'). 'Il fallait' = 'we had to'. 'D'avance' = 'in advance'.",
+    "vocab": [
+      [
+        "in advance",
+        "d'avance"
+      ],
+      [
+        "had to know",
+        "devait savoir / il fallait savoir"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-212",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Loisirs & Culture",
+    "fr": "Nous ne savions pas exactement ce que nous voulions lire.",
+    "en": "We did not know exactly what we wanted to read.",
+    "grammarTitle": "Interrogative indirecte : what we wanted (jamais 'what did we want')",
+    "grammarNote": "Dans une subordonnée ('ce que nous voulions'), on garde l'ordre normal Sujet + Verbe sans 'did' : 'what we wanted'.",
+    "vocab": [
+      [
+        "what we wanted",
+        "ce que nous voulions"
+      ],
+      [
+        "did not know",
+        "ne savions pas"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-213",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Loisirs & Culture",
+    "fr": "Je voulais être capable de citer des titres aussi facilement que des marques de biscuits.",
+    "en": "I wanted to be able to name titles as easily as biscuit brands.",
+    "grammarTitle": "To be able to (jamais 'to be can') & adverbe 'as easily as'",
+    "grammarNote": "'Can' n'a pas d'infinitif -> toujours 'to be able to'. Après un verbe ('name'), on utilise l'adverbe 'easily' (pas 'easy').",
+    "vocab": [
+      [
+        "to be able to",
+        "être capable de"
+      ],
+      [
+        "as easily as",
+        "aussi facilement que"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-214",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Vie quotidienne",
+    "fr": "C'est ma mère qui a dû rendre les livres à la bibliothèque.",
+    "en": "It was my mother who had to return the books to the library.",
+    "grammarTitle": "Relatif humain 'who' (jamais 'which') & 'It was' au passé",
+    "grammarNote": "Pour une personne, le pronom relatif est TOUJOURS 'who' (jamais 'which'). Dans un récit passé, 'c'est' devient 'It was'.",
+    "vocab": [
+      [
+        "who had to",
+        "qui a dû"
+      ],
+      [
+        "return the books",
+        "rendre les livres"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-215",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Vie quotidienne",
+    "fr": "Ma mère a probablement dû rendre les livres en retard.",
+    "en": "My mother must have returned the books late.",
+    "grammarTitle": "Must have + participe passé (probabilité passée) & late/overdue",
+    "grammarNote": "'A dû faire' (supposition sur le passé) = 'must have + V-en' ('must have returned'). 'En retard' = 'late' ou 'overdue' (jamais 'with the late').",
+    "vocab": [
+      [
+        "must have returned",
+        "a dû rendre (probablement)"
+      ],
+      [
+        "overdue",
+        "en retard (livre/facture)"
       ]
     ]
   },
@@ -22507,6 +22807,276 @@ window.EC_DRILL_BANK = [
     "rule": "Verbe = 'solve a problem' ('solution' est un nom, jamais un verbe !)."
   },
   {
+    "id": "d-a2-201",
+    "level": "A2",
+    "cat": "Temps & Conjugaison",
+    "q": "___ after Mass, I walked up the grand stairs of the town hall.",
+    "fr": "Un dimanche après la messe, j'ai monté le grand escalier de la mairie.",
+    "opts": [
+      "A Sunday",
+      "Some Sunday",
+      "One Sunday",
+      "The Sunday"
+    ],
+    "ans": 2,
+    "rule": "Pour introduire un événement ponctuel du passé ('Un dimanche...'), on utilise toujours 'One Sunday' (jamais 'A Sunday')."
+  },
+  {
+    "id": "d-a2-202",
+    "level": "A2",
+    "cat": "Temps & Conjugaison",
+    "q": "One Sunday when I was twelve, I ___ the big stairs with my father.",
+    "fr": "Un dimanche quand j'avais douze ans, j'ai monté le grand escalier avec mon père.",
+    "opts": [
+      "walked up",
+      "have get up",
+      "walk up",
+      "have got up"
+    ],
+    "ans": 0,
+    "rule": "Récit passé daté ('One Sunday when I was twelve') -> Prétérit obligatoire ('walked up'). Jamais Present Perfect ni 'get up' (= se lever du lit) !"
+  },
+  {
+    "id": "d-a2-203",
+    "level": "A2",
+    "cat": "Temps & Conjugaison",
+    "q": "We ___ to the municipal library before that afternoon.",
+    "fr": "Nous n'étions jamais allés à la bibliothèque municipale avant cet après-midi-là.",
+    "opts": [
+      "had never been",
+      "have never gone",
+      "never were gone",
+      "were never been"
+    ],
+    "ans": 0,
+    "rule": "Plus-que-parfait anglais = TOUJOURS auxiliaire 'had' (jamais 'were' !). Et pour une expérience/visite : 'had never been to'."
+  },
+  {
+    "id": "d-a2-204",
+    "level": "A2",
+    "cat": "Temps & Conjugaison",
+    "q": "We couldn't ___ any noise behind the closed door.",
+    "fr": "Nous n'entendions aucun bruit derrière la porte fermée.",
+    "opts": [
+      "hear",
+      "heard",
+      "hearing",
+      "heared"
+    ],
+    "ans": 0,
+    "rule": "Après un modal ('couldn't'), base verbale obligatoire ('hear'). Et au prétérit affirmatif, c'est 'heard' (jamais 'heared')."
+  },
+  {
+    "id": "d-a2-205",
+    "level": "A2",
+    "cat": "Syntaxe verbale",
+    "q": "Behind the heavy door, we ___ sound at all.",
+    "fr": "Derrière la lourde porte, nous n'entendions aucun bruit du tout.",
+    "opts": [
+      "heard any",
+      "didn't heard any",
+      "heared any",
+      "heard no"
+    ],
+    "ans": 3,
+    "rule": "'Any' exige une négation ('didn't hear any'). Avec un verbe affirmatif ('heard'), il faut 'no' ('heard no sound')."
+  },
+  {
+    "id": "d-a2-206",
+    "level": "A2",
+    "cat": "Temps & Conjugaison",
+    "q": "When we entered, two men ___ us come in from behind a high counter.",
+    "fr": "Quand nous sommes entrés, deux hommes nous regardaient venir depuis un comptoir très haut.",
+    "opts": [
+      "were watching",
+      "are watching",
+      "are looking",
+      "watched to"
+    ],
+    "ans": 0,
+    "rule": "Action en cours dans un récit au passé -> Past Continuous ('were watching'). Jamais de présent ('are looking') !"
+  },
+  {
+    "id": "d-a2-207",
+    "level": "A2",
+    "cat": "Syntaxe verbale",
+    "q": "My father let me ___ if we could borrow a few books.",
+    "fr": "Mon père m'a laissé demander si nous pouvions emprunter quelques livres.",
+    "opts": [
+      "to ask",
+      "ask",
+      "asked",
+      "asking"
+    ],
+    "ans": 1,
+    "rule": "Structure incontournable Mines-Ponts : 'let + objet + base verbale' sans 'to' et sans '-ed' ('let me ask', jamais 'let me asked')."
+  },
+  {
+    "id": "d-a2-208",
+    "level": "A2",
+    "cat": "Temps & Conjugaison",
+    "q": "At home, we ___ that we had to know the titles in advance.",
+    "fr": "À la maison, nous n'avions pas pensé qu'il fallait connaître les titres d'avance.",
+    "opts": [
+      "hadn't thought",
+      "didn't thought",
+      "weren't thought",
+      "don't thought"
+    ],
+    "ans": 0,
+    "rule": "JAMAIS 'didn't thought' ! Après 'didn't', base verbale ('didn't think'). Pour l'antériorité ('n'avions pas pensé'), Past Perfect : 'hadn't thought'."
+  },
+  {
+    "id": "d-a2-209",
+    "level": "A2",
+    "cat": "Syntaxe verbale",
+    "q": "We had no idea what ___ from the library shelves.",
+    "fr": "Nous n'avions aucune idée de ce que nous voulions dans les rayons.",
+    "opts": [
+      "did we want",
+      "wanted we",
+      "we wanted",
+      "do we want"
+    ],
+    "ans": 2,
+    "rule": "Interrogative indirecte ('ce que nous voulions') : ordre normal Sujet + Verbe, SANS 'did' ni inversion ('what we wanted')."
+  },
+  {
+    "id": "d-a2-210",
+    "level": "A2",
+    "cat": "Modaux",
+    "q": "I wanted ___ name book titles as easily as biscuit brands.",
+    "fr": "Je voulais être capable de citer des titres aussi facilement que des marques de biscuits.",
+    "opts": [
+      "to can",
+      "to be can to",
+      "be able",
+      "to be able to"
+    ],
+    "ans": 3,
+    "rule": "'Can' est défectif : il n'a ni infinitif ni futur. 'Être capable de' à l'infinitif = TOUJOURS 'to be able to'."
+  },
+  {
+    "id": "d-a2-211",
+    "level": "A2",
+    "cat": "Catégories GR (Copie PC*)",
+    "q": "She can name ten book titles as ___ as biscuit brands.",
+    "fr": "Elle peut citer dix titres de livres aussi facilement que des marques de biscuits.",
+    "opts": [
+      "easier",
+      "easy",
+      "easily",
+      "easiness"
+    ],
+    "ans": 2,
+    "rule": "Le mot modifie le verbe 'name' (comment les citer ?) -> adverbe en '-ly' obligatoire ('as easily as', pas l'adjectif 'easy')."
+  },
+  {
+    "id": "d-a2-212",
+    "level": "A2",
+    "cat": "Catégories GR (Copie PC*)",
+    "q": "One of the ___ behind the counter asked what we wanted.",
+    "fr": "L'un des hommes derrière le comptoir a demandé ce que nous voulions.",
+    "opts": [
+      "mens",
+      "mans",
+      "men",
+      "man"
+    ],
+    "ans": 2,
+    "rule": "Pluriel irrégulier de 'man' = 'men' (jamais 'mens' !). Et 'One of the + pluriel'."
+  },
+  {
+    "id": "d-a2-213",
+    "level": "A2",
+    "cat": "Syntaxe verbale",
+    "q": "It was my mother ___ returned the books to the library.",
+    "fr": "C'est ma mère qui a rendu les livres à la bibliothèque.",
+    "opts": [
+      "wich",
+      "which",
+      "who",
+      "what"
+    ],
+    "ans": 2,
+    "rule": "Pour une personne ('my mother'), le pronom relatif est TOUJOURS 'who' (jamais 'which' / 'wich')."
+  },
+  {
+    "id": "d-a2-214",
+    "level": "A2",
+    "cat": "Modaux",
+    "q": "My mother ___ the books late because we never went back.",
+    "fr": "Ma mère a dû rendre les livres en retard car nous n'y sommes jamais retournés.",
+    "opts": [
+      "must returned",
+      "must have returned",
+      "has probability return",
+      "has probably return"
+    ],
+    "ans": 1,
+    "rule": "Forte probabilité sur une action passée ('a dû rendre') = 'must have + participe passé' ('must have returned')."
+  },
+  {
+    "id": "d-a2-215",
+    "level": "A2",
+    "cat": "Calques FR → EN",
+    "q": "We ___ the entrance of the town library for ten minutes.",
+    "fr": "Nous avons cherché l'entrée de la bibliothèque municipale pendant dix minutes.",
+    "opts": [
+      "searched",
+      "searched for to",
+      "looked for",
+      "found for"
+    ],
+    "ans": 2,
+    "rule": "'Chercher' = 'look for' ('to search a room/person' = fouiller un lieu ou quelqu'un)."
+  },
+  {
+    "id": "d-a2-216",
+    "level": "A2",
+    "cat": "Calques FR → EN",
+    "q": "Excuse me, we would like to ___ three books for two weeks.",
+    "fr": "Excusez-moi, nous voudrions emprunter trois livres pour deux semaines.",
+    "opts": [
+      "borrow",
+      "location",
+      "lend",
+      "take away"
+    ],
+    "ans": 0,
+    "rule": "'Emprunter' = 'borrow' ('lend' = prêter). Et 'on voudrait' = 'we would like to' (pas 'we could')."
+  },
+  {
+    "id": "d-a2-217",
+    "level": "A2",
+    "cat": "Catégories GR (Copie PC*)",
+    "q": "A tall piece of ___ blocked access to the library shelves.",
+    "fr": "Un grand meuble bloquait l'accès aux rayons de la bibliothèque.",
+    "opts": [
+      "furniture",
+      "a furniture",
+      "furnitures",
+      "fourniture"
+    ],
+    "ans": 0,
+    "rule": "'Furniture' (sans 'o' !) est indénombrable singulier -> toujours 'a piece of furniture' (jamais 'furnitures' ni 'fourniture')."
+  },
+  {
+    "id": "d-a2-218",
+    "level": "A2",
+    "cat": "Calques FR → EN",
+    "q": "I was really ___ going to the library with my father.",
+    "fr": "Je me faisais vraiment une fête d'aller à la bibliothèque avec mon père.",
+    "opts": [
+      "looking forward to",
+      "happy for go",
+      "wanting go to",
+      "looking forward"
+    ],
+    "ans": 0,
+    "rule": "'Se faire une fête de / avoir très hâte de' = 'look forward to + nom/V-ing' ('looking forward to going')."
+  },
+  {
     "id": "d-b1-1",
     "level": "B1",
     "cat": "Present Perfect vs Past",
@@ -27014,18 +27584,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Vie quotidienne",
-    "en": "Every Sunday morning, I wake up a bit later and walk to the neighborhood bakery for fresh bread. After breakfast, I usually clean my apartment and prepare simple meals for the next three workdays. Around noon, I call my parents to share news about the week and ask how they are doing. In the afternoon, I meet two friends at the park if the weather is sunny and warm. Doing all these small tasks calmly helps me start Monday feeling organized and ready.",
-    "fr": "Chaque dimanche matin, je me réveille un peu plus tard et je marche jusqu'à la boulangerie du quartier pour acheter du pain frais. Après le petit-déjeuner, je nettoie généralement mon appartement et prépare des repas simples pour les trois jours de travail suivants. Vers midi, j'appelle mes parents pour échanger des nouvelles de la semaine. L'après-midi, je retrouve deux amis au parc s'il fait beau et doux. Faire toutes ces petites tâches calmement m'aide à commencer le lundi organisé et prêt.",
-    "grammarTitle": "Flux continu A2 (Habitudes & Gérondif sujet)",
-    "grammarNote": "Repérez les marqueurs de temps ('Every Sunday', 'After breakfast', 'Around noon', 'In the afternoon').",
+    "en": "Every Sunday morning, I wake up late and walk to the bakery for fresh bread. After breakfast, I clean my small apartment and cook lunch for the week. Around noon, I call my parents to ask how they are doing. In the afternoon, I meet two friends at the park when the weather is sunny.",
+    "fr": "Chaque dimanche matin, je me réveille tard et je marche jusqu'à la boulangerie pour du pain frais. Après le petit-déjeuner, je nettoie mon petit appartement et cuisine pour la semaine. Vers midi, j'appelle mes parents pour prendre de leurs nouvelles. L'après-midi, je retrouve deux amis au parc quand il fait beau.",
+    "grammarTitle": "Présent simple (habitudes) & marqueurs de temps",
+    "grammarNote": "Repérez la chronologie : 'Every Sunday' -> 'After breakfast' -> 'Around noon' -> 'In the afternoon'.",
     "vocab": [
       [
-        "neighborhood bakery",
-        "boulangerie de quartier"
+        "fresh bread",
+        "pain frais"
       ],
       [
-        "workdays",
-        "jours de travail"
+        "around noon",
+        "vers midi"
       ]
     ]
   },
@@ -27035,18 +27605,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Voyage",
-    "en": "Last summer, my cousin and I took a night train from Paris to Vienna instead of flying. At first, we were worried that the train might be noisy, so we brought earplugs and a small pillow. However, the trip turned out to be very comfortable, and we slept for almost seven hours. When we woke up early in the morning, we saw green hills and small villages through the window. Best of all, we arrived right in the city center without waiting at an airport.",
-    "fr": "L'été dernier, mon cousin et moi avons pris un train de nuit de Paris à Vienne au lieu de prendre l'avion. Au début, nous craignions que le train soit bruyant, donc nous avions pris des bouchons d'oreille et un petit oreiller. Cependant, le voyage s'est révélé très confortable et nous avons dormi presque sept heures. Au réveil tôt le matin, nous avons vu des collines vertes et de petits villages par la fenêtre. Le mieux, c'est que nous sommes arrivés en plein centre-ville sans attendre à l'aéroport.",
-    "grammarTitle": "Récit au Past Simple & instead of + V-ing",
-    "grammarNote": "Suivez la chronologie : 'At first' -> 'However' -> 'When we woke up' -> 'Best of all'.",
+    "en": "Last summer, my cousin and I took a night train from Paris to Vienna. At first, we thought the train would be noisy, so we brought a small pillow. However, the trip was very comfortable and we slept for seven hours. In the morning, we arrived right in the city center without going to an airport.",
+    "fr": "L'été dernier, mon cousin et moi avons pris un train de nuit de Paris à Vienne. Au début, nous pensions que le train serait bruyant, donc nous avons pris un petit oreiller. Cependant, le voyage a été très confortable et nous avons dormi sept heures. Le matin, nous sommes arrivés en plein centre-ville sans aller à l'aéroport.",
+    "grammarTitle": "Récit au Past Simple ('took', 'thought', 'slept')",
+    "grammarNote": "Suivez les verbes irréguliers : take->took, think->thought, bring->brought, sleep->slept.",
     "vocab": [
       [
-        "instead of flying",
-        "au lieu de prendre l'avion"
+        "night train",
+        "train de nuit"
       ],
       [
-        "turned out to be",
-        "s'est révélé être"
+        "pillow",
+        "oreiller"
       ]
     ]
   },
@@ -27056,18 +27626,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Loisirs & Culture",
-    "en": "Two years ago, I decided to learn how to play the guitar because I wanted a screen-free hobby. During the first month, my fingers hurt a lot and every simple chord sounded terrible. Instead of giving up, I practiced for fifteen minutes every single evening right after dinner. Gradually, my left hand became faster and I learned three songs by heart. Today, playing music with my friends on Friday nights is my favorite way to relax.",
-    "fr": "Il y a deux ans, j'ai décidé d'apprendre à jouer de la guitare parce que je voulais un loisir sans écran. Pendant le premier mois, j'avais très mal aux doigts et chaque accord simple sonnait mal. Au lieu d'abandonner, je me suis entraîné quinze minutes chaque soir juste après le dîner. Peu à peu, ma main gauche est devenue plus rapide et j'ai appris trois chansons par cœur. Aujourd'hui, jouer de la musique avec mes amis le vendredi soir est mon moyen préféré de me détendre.",
-    "grammarTitle": "Passé simple régulier/irrégulier & Gérondif",
-    "grammarNote": "'decided to learn', 'instead of giving up', 'playing music... is'.",
+    "en": "Two years ago, I started learning the guitar because I wanted a new hobby. During the first month, my fingers hurt and simple songs were hard to play. Instead of stopping, I practiced for fifteen minutes every evening after dinner. Today, I know ten songs and I love playing music with my friends.",
+    "fr": "Il y a deux ans, j'ai commencé à apprendre la guitare car je voulais un nouveau loisir. Pendant le premier mois, mes doigts me faisaient mal et les chansons simples étaient dures à jouer. Au lieu d'arrêter, je me suis entraîné quinze minutes chaque soir après le dîner. Aujourd'hui, je connais dix chansons et j'adore jouer de la musique avec mes amis.",
+    "grammarTitle": "Past Simple ('started', 'wanted', 'practiced') & Instead of + V-ing",
+    "grammarNote": "Après une préposition ('instead of'), le verbe prend -ing ('instead of stopping').",
     "vocab": [
       [
-        "screen-free hobby",
-        "loisir sans écran"
+        "hobby",
+        "loisir"
       ],
       [
-        "give up",
-        "abandonner"
+        "instead of",
+        "au lieu de"
       ]
     ]
   },
@@ -27077,18 +27647,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Restaurant & Alimentation",
-    "en": "On Saturday mornings, our family loves shopping at the open-air market near the river instead of going to a supermarket. The prices are sometimes a little higher, but the vegetables always taste much fresher. My father buys crusty bread and local cheese from a farmer who wakes up at four o'clock. Meanwhile, I usually pick ripe strawberries or apples and carry the heavy canvas bags back home. Afterward, we cook a big lunch together and eat slowly on the balcony.",
-    "fr": "Le samedi matin, notre famille adore faire ses courses au marché en plein air près de la rivière plutôt qu'au supermarché. Les prix sont parfois un peu plus élevés, mais les légumes ont toujours meilleur goût. Mon père achète du pain croustillant et du fromage local à un fermier qui se lève à quatre heures. Pendant ce temps, je choisis souvent des fraises ou des pommes mûres et je porte les sacs lourds à la maison. Ensuite, nous cuisinons un grand déjeuner ensemble sur le balcon.",
-    "grammarTitle": "Présent simple, comparatifs & Meanwhile",
-    "grammarNote": "Attention aux indénombrables/accords : 'bread', 'cheese', 'prices are higher'.",
+    "en": "On Saturday mornings, my family buys food at the street market near the river. The prices are sometimes a bit higher, but the vegetables taste much fresher. My father buys warm bread and local cheese, and I pick red apples. At noon, we go home and cook a big lunch together.",
+    "fr": "Le samedi matin, ma famille achète sa nourriture au marché près de la rivière. Les prix sont parfois un peu plus élevés, mais les légumes ont bien meilleur goût. Mon père achète du pain chaud et du fromage local, et je choisis des pommes rouges. À midi, nous rentrons cuisiner un grand déjeuner ensemble.",
+    "grammarTitle": "Présent simple 3e pers. ('buys') & comparatifs ('higher', 'fresher')",
+    "grammarNote": "'bread' et 'cheese' sont indénombrables (pas de 'a' ni de -s).",
     "vocab": [
       [
-        "open-air market",
-        "marché en plein air"
+        "street market",
+        "marché de rue"
       ],
       [
-        "meanwhile",
-        "pendant ce temps"
+        "local cheese",
+        "fromage local"
       ]
     ]
   },
@@ -27098,18 +27668,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Travail & Entreprise",
-    "en": "Last month, my older sister started her very first job at a small architecture studio in Lyon. On her first day, she felt quite nervous because she did not know anyone in the office yet. Fortunately, her manager introduced her to the whole team and explained each project patiently. She quickly learned how to organize client files and prepare clean drawings before every meeting. Now she says that feeling useful at work gives her a lot of confidence.",
-    "fr": "Le mois dernier, ma sœur aînée a commencé son tout premier emploi dans un petit cabinet d'architecture à Lyon. Le premier jour, elle était assez stressée car elle ne connaissait encore personne au bureau. Heureusement, sa responsable l'a présentée à toute l'équipe et lui a expliqué chaque projet avec patience. Elle a vite appris à classer les dossiers clients et à préparer des plans propres avant chaque réunion. Maintenant elle dit que se sentir utile au travail lui donne beaucoup de confiance.",
-    "grammarTitle": "Récit au passé ('felt', 'did not know') & 'how to + BV'",
-    "grammarNote": "Remarquez l'enchaînement : contexte ('Last month') -> émotion -> aide -> progrès -> bilan.",
+    "en": "Last month, my older sister started her first job in a small office in Lyon. On her first day, she felt nervous because she did not know anyone there. Fortunately, her manager was very kind and showed her how the team works. Now she enjoys her job and feels much more confident every day.",
+    "fr": "Le mois dernier, ma grande sœur a commencé son premier travail dans un petit bureau à Lyon. Le premier jour, elle était stressée car elle ne connaissait personne là-bas. Heureusement, sa responsable a été très gentille et lui a montré comment l'équipe travaille. Maintenant elle aime son travail et se sent bien plus confiante chaque jour.",
+    "grammarTitle": "Past Simple ('felt', 'did not know') vs Présent ('enjoys')",
+    "grammarNote": "'feel -> felt' ; après 'did not', base verbale obligatoire ('did not know').",
     "vocab": [
       [
-        "quite nervous",
-        "assez stressée"
+        "first job",
+        "premier emploi"
       ],
       [
-        "confidence",
-        "confiance"
+        "confident",
+        "confiante"
       ]
     ]
   },
@@ -27119,18 +27689,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Voyage",
-    "en": "When I visited Edinburgh in October, the weather changed three times in a single afternoon. I left my hotel under a bright blue sky, so I foolishly kept my umbrella inside my backpack. Twenty minutes later, dark clouds covered the castle and heavy rain started falling on the stone streets. I ran into a cozy café near the museum and ordered a hot cup of tea with lemon cake. By the time I finished my cake, the sun came back out and a bright rainbow appeared over the hills.",
-    "fr": "Quand j'ai visité Édimbourg en octobre, la météo a changé trois fois en un seul après-midi. J'ai quitté mon hôtel sous un ciel bleu vif, alors j'ai bêtement laissé mon parapluie dans mon sac à dos. Vingt minutes plus tard, des nuages sombres ont recouvert le château et une forte pluie s'est mise à tomber dans les rues pavées. J'ai couru dans un café chaleureux près du musée pour commander un thé chaud avec un gâteau au citron. Quand j'ai fini mon gâteau, le soleil est revenu et un bel arc-en-ciel est apparu.",
-    "grammarTitle": "Prétérit irrégulier & météo ('the weather')",
-    "grammarNote": "'left', 'kept', 'ran', 'came' : notez les verbes irréguliers et 'weather' toujours singulier.",
+    "en": "When I visited Edinburgh in October, the weather changed three times in one afternoon. I left my hotel under a blue sky, so I did not take an umbrella. Twenty minutes later, heavy rain started to fall on the old streets. I ran into a warm café and drank hot tea until the sun came back.",
+    "fr": "Quand j'ai visité Édimbourg en octobre, la météo a changé trois fois en un après-midi. J'ai quitté mon hôtel sous un ciel bleu, donc je n'ai pas pris de parapluie. Vingt minutes plus tard, une forte pluie a commencé à tomber dans les vieilles rues. J'ai couru dans un café chaleureux et bu un thé chaud jusqu'au retour du soleil.",
+    "grammarTitle": "Prétérit irrégulier ('left', 'ran', 'drank', 'came')",
+    "grammarNote": "'the weather' = la météo (toujours singulier). Attention : 'did not take' (base verbale).",
     "vocab": [
       [
-        "backpack",
-        "sac à dos"
+        "umbrella",
+        "parapluie"
       ],
       [
-        "rainbow",
-        "arc-en-ciel"
+        "heavy rain",
+        "forte pluie"
       ]
     ]
   },
@@ -27140,18 +27710,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Vie quotidienne",
-    "en": "Since September, I have tried to stop checking my phone during the last hour before sleeping. At the beginning, it felt strange because I was used to watching short videos in bed every night. So I bought a cheap alarm clock and started leaving my phone on the kitchen table overnight. Within two weeks, I began falling asleep much faster and waking up with a clearer mind. Reading fifteen pages of a real paper book instead has completely changed my evenings.",
-    "fr": "Depuis septembre, j'essaie d'arrêter de regarder mon téléphone pendant la dernière heure avant de dormir. Au début, cela faisait bizarre car j'avais l'habitude de regarder de courtes vidéos au lit chaque soir. J'ai donc acheté un réveil simple et commencé à laisser mon téléphone sur la table de la cuisine la nuit. En deux semaines, j'ai commencé à m'endormir bien plus vite et à me réveiller l'esprit plus clair. Lire quinze pages d'un vrai livre papier à la place a complètement changé mes soirées.",
-    "grammarTitle": "Habitudes & Gérondif ('stop checking', 'was used to watching')",
-    "grammarNote": "Attention : 'stop + V-ing' (= cesser une habitude), 'was used to + V-ing' (= être habitué à).",
+    "en": "Last month, I decided to stop looking at my phone before going to bed. At first, it felt strange because I always watched short videos at night. So I bought a cheap alarm clock and left my phone in the kitchen. Now I fall asleep faster and wake up with much more energy.",
+    "fr": "Le mois dernier, j'ai décidé d'arrêter de regarder mon téléphone avant d'aller au lit. Au début, cela faisait bizarre car je regardais toujours des vidéos courtes le soir. J'ai donc acheté un réveil pas cher et laissé mon téléphone dans la cuisine. Maintenant je m'endors plus vite et je me réveille avec beaucoup plus d'énergie.",
+    "grammarTitle": "'stop + V-ing' & 'before + V-ing'",
+    "grammarNote": "'stop looking' (= cesser une habitude), 'before going' (jamais 'before to go').",
     "vocab": [
       [
         "alarm clock",
         "réveil"
       ],
       [
-        "overnight",
-        "toute la nuit"
+        "fall asleep",
+        "s'endormir"
       ]
     ]
   },
@@ -27161,18 +27731,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Opinions & Société",
-    "en": "Many cities across France are creating shared community gardens between apartment buildings. Neighbors who barely knew each other's names now meet on weekends to plant tomatoes and water flowers. Elderly residents often share practical gardening advice with young couples and children from nearby schools. Besides growing healthy food, these small green spaces make noisy streets feel calmer and friendlier. Everyone agrees that taking care of a garden together brings people closer.",
-    "fr": "De nombreuses villes en France créent des jardins partagés entre les immeubles d'habitation. Des voisins qui connaissaient à peine leurs noms se retrouvent le week-end pour planter des tomates et arroser les fleurs. Les habitants âgés partagent souvent des conseils pratiques avec les jeunes couples et les enfants des écoles voisines. En plus de faire pousser des aliments sains, ces petits espaces verts rendent les rues bruyantes plus calmes et conviviales. Tout le monde s'accorde à dire que s'occuper d'un jardin ensemble rapproche les gens.",
-    "grammarTitle": "Present Continuous, 'advice' indénombrable & 'Everyone agrees'",
-    "grammarNote": "'advice' reste toujours singulier, et 'Everyone' prend toujours -s au verbe ('agrees').",
+    "en": "Many French cities are now creating shared gardens between apartment buildings. Neighbors meet on weekends to plant tomatoes, herbs, and bright flowers together. Older people often give useful advice to young families and children from local schools. Everyone agrees that these small green spaces make the street friendlier.",
+    "fr": "Beaucoup de villes françaises créent aujourd'hui des jardins partagés entre les immeubles. Les voisins se retrouvent le week-end pour planter ensemble des tomates, des herbes et des fleurs. Les personnes âgées donnent souvent des conseils utiles aux jeunes familles et aux enfants. Tout le monde est d'accord : ces petits espaces verts rendent la rue plus conviviale.",
+    "grammarTitle": "'advice' indénombrable & 'Everyone agrees'",
+    "grammarNote": "'advice' est toujours singulier (jamais 'advices'), et 'Everyone' prend -s ('agrees').",
     "vocab": [
       [
         "shared gardens",
         "jardins partagés"
       ],
       [
-        "advice",
-        "des conseils (sg)"
+        "useful advice",
+        "conseils utiles"
       ]
     ]
   },
@@ -27182,18 +27752,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Vie quotidienne",
-    "en": "Yesterday evening, I locked myself out of my apartment because I forgot my keys on the hallway table. Unfortunately, my roommate was away visiting her family in Nantes until Sunday night. I had to wait outside in the cold for almost an hour until the building caretaker arrived with a spare key. While waiting on the stairs, a kind neighbor brought me a warm cup of coffee and let me charge my dead phone. Now I always check my coat pocket twice before pulling the front door shut.",
-    "fr": "Hier soir, je me suis enfermé dehors car j'avais oublié mes clés sur la table de l'entrée. Malheureusement, ma colocataire était partie voir sa famille à Nantes jusqu'à dimanche soir. J'ai dû attendre dehors dans le froid près d'une heure que le gardien de l'immeuble arrive avec un double. En attendant dans l'escalier, un voisin gentil m'a apporté un café chaud et m'a laissé charger mon téléphone déchargé. Maintenant je vérifie toujours la poche de mon manteau deux fois avant de fermer la porte.",
-    "grammarTitle": "Past Simple ('forgot', 'had to wait') & 'let me charge'",
-    "grammarNote": "'must' au passé devient 'had to wait' ; 'let someone DO' prend la base verbale sans 'to'.",
+    "en": "Yesterday evening, I locked myself out because I forgot my keys on the table. I had to wait outside in the cold for almost forty minutes. While I was waiting on the stairs, a kind neighbor brought me a hot coffee. Now I always check my coat pocket before I close the front door.",
+    "fr": "Hier soir, je me suis enfermé dehors parce que j'avais oublié mes clés sur la table. J'ai dû attendre dehors dans le froid pendant presque quarante minutes. Pendant que j'attendais dans l'escalier, un voisin gentil m'a apporté un café chaud. Maintenant je vérifie toujours la poche de mon manteau avant de fermer la porte.",
+    "grammarTitle": "Past Simple ('forgot', 'had to wait') & Past Continuous ('was waiting')",
+    "grammarNote": "'must' au passé = 'had to'. Action en cours dans le passé = 'was waiting'.",
     "vocab": [
       [
-        "roommate",
-        "colocataire"
+        "coat pocket",
+        "poche de manteau"
       ],
       [
-        "spare key",
-        "double des clés"
+        "front door",
+        "porte d'entrée"
       ]
     ]
   },
@@ -27203,17 +27773,17 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Environnement & Climat",
-    "en": "In our town, the high school recently replaced plastic water bottles in the cafeteria with filtered water fountains. At first, several students complained because they forgot to bring reusable bottles from home. However, the school gave every student a free metal bottle during the first week of October. After just two months, the amount of plastic waste in the school bins dropped by more than half. Even better, students now drink more water during the day instead of sugary sodas.",
-    "fr": "Dans notre ville, le lycée a récemment remplacé les bouteilles d'eau en plastique à la cantine par des fontaines filtrantes. Au début, plusieurs élèves se sont plaints parce qu'ils oubliaient d'apporter leur gourde réutilisable. Cependant, le lycée a donné à chaque élève une gourde en métal gratuite la première semaine d'octobre. Après seulement deux mois, la quantité de déchets plastiques dans les poubelles a chuté de plus de moitié. Mieux encore, les élèves boivent désormais plus d'eau que de sodas sucrés.",
-    "grammarTitle": "Récit concret & quantité ('waste', 'dropped by half')",
-    "grammarNote": "Suivez les chiffres et connecteurs ('At first' -> 'However' -> 'After just two months').",
+    "en": "In our town, the high school removed plastic water bottles from the cafeteria last autumn. Instead, the school gave every student a free metal bottle for the year. After two months, the school had half as much plastic trash as before. Today, students drink much more water and fewer sweet sodas.",
+    "fr": "Dans notre ville, le lycée a supprimé les bouteilles d'eau en plastique de la cantine l'automne dernier. À la place, le lycée a donné à chaque élève une gourde en métal gratuite pour l'année. Après deux mois, l'école avait deux fois moins de déchets plastiques qu'avant. Aujourd'hui, les élèves boivent beaucoup plus d'eau et moins de sodas sucrés.",
+    "grammarTitle": "Passé simple ('removed', 'gave') & quantités ('more water', 'fewer sodas')",
+    "grammarNote": "'more + indénombrable' ('more water') ; 'fewer + pluriel dénombrable' ('fewer sodas').",
     "vocab": [
       [
-        "reusable bottles",
-        "gourdes réutilisables"
+        "metal bottle",
+        "gourde en métal"
       ],
       [
-        "plastic waste",
+        "plastic trash",
         "déchets plastiques"
       ]
     ]
@@ -27644,18 +28214,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Vie quotidienne",
-    "en": "On Monday evenings, I always prepare my backpack before going to sleep so I am never late on Tuesday morning. First, I put my notebooks, pens, and calculator neatly inside the main pocket. Next, I fill my metal water bottle and place my metro card right beside my house keys on the table. Setting out my clothes the night before also saves ten precious minutes when my alarm rings at six thirty. Thanks to this simple routine, my mornings start peacefully without forgetting anything important.",
-    "fr": "Le lundi soir, je prépare toujours mon sac à dos avant d'aller dormir pour ne jamais être en retard le mardi matin. D'abord, je range mes cahiers, mes stylos et ma calculatrice proprement dans la grande poche. Ensuite, je remplis ma gourde en métal et je pose ma carte de métro juste à côté de mes clés sur la table. Préparer mes vêtements la veille fait aussi gagner dix précieuses minutes quand mon réveil sonne à six heures trente. Grâce à cette routine simple, mes matins commencent paisiblement sans rien oublier d'important.",
-    "grammarTitle": "Habitudes & Gérondif ('before going', 'Setting out')",
-    "grammarNote": "Observez 'without forgetting' (préposition + V-ing) et 'saves ten minutes' (fait gagner).",
+    "en": "Every Sunday evening, I prepare my backpack before going to sleep so I am never late on Monday. First, I put my notebooks, pens, and calculator inside the big pocket. Next, I fill my water bottle and put my keys on the table. This simple habit saves ten minutes every morning.",
+    "fr": "Chaque dimanche soir, je prépare mon sac à dos avant de dormir pour ne jamais être en retard lundi. D'abord, je mets mes cahiers, stylos et calculatrice dans la grande poche. Ensuite, je remplis ma gourde et je pose mes clés sur la table. Cette habitude simple me fait gagner dix minutes chaque matin.",
+    "grammarTitle": "Présent simple (habitudes) & 'before + V-ing'",
+    "grammarNote": "'before going to sleep' (jamais 'before to go'). 'saves ten minutes' = fait gagner dix minutes.",
     "vocab": [
       [
-        "neatly",
-        "proprement / avec soin"
+        "backpack",
+        "sac à dos"
       ],
       [
-        "thanks to",
-        "grâce à"
+        "habit",
+        "habitude"
       ]
     ]
   },
@@ -27665,10 +28235,10 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Voyage",
-    "en": "Two years ago, my family rented a small wooden cottage near the sea in Brittany for ten days. Every morning, we walked down a sandy path to swim before the beach got crowded at noon. One rainy afternoon, my brother and I visited an old lighthouse and climbed nearly two hundred stone steps to the top. Even though the wind blew strongly outside, the view over the gray ocean was completely unforgettable. In the evenings, we played card games around a warm table while eating hot pancakes.",
-    "fr": "Il y a deux ans, ma famille a loué un petit chalet en bois près de la mer en Bretagne pour dix jours. Chaque matin, nous descendions un sentier sablonneux pour nager avant que la plage ne devienne bondée à midi. Un après-midi pluvieux, mon frère et moi avons visité un vieux phare et monté près de deux cents marches en pierre jusqu'au sommet. Même si le vent soufflait fort dehors, la vue sur l'océan gris était inoubliable. Le soir, nous jouions aux cartes autour d'une table chaleureuse en mangeant des crêpes chaudes.",
-    "grammarTitle": "Récit au Past Simple & connecteurs temporels",
-    "grammarNote": "Attention aux verbes irréguliers : 'blew' (blow), 'got' (get), 'even though' (= même si).",
+    "en": "Two years ago, my family rented a small house near the sea in Brittany for ten days. Every morning, we walked down to the beach before it got crowded. One rainy afternoon, my brother and I climbed an old lighthouse and saw the gray ocean. In the evenings, we played card games and ate warm pancakes.",
+    "fr": "Il y a deux ans, ma famille a loué une petite maison près de la mer en Bretagne pour dix jours. Chaque matin, nous allions à la plage avant qu'il y ait trop de monde. Un après-midi de pluie, mon frère et moi sommes montés dans un vieux phare et avons vu l'océan gris. Le soir, nous jouions aux cartes en mangeant des crêpes chaudes.",
+    "grammarTitle": "Récit au Past Simple ('rented', 'got', 'saw', 'ate')",
+    "grammarNote": "Attention aux verbes irréguliers : get->got, see->saw, eat->ate.",
     "vocab": [
       [
         "lighthouse",
@@ -27686,18 +28256,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Restaurant & Alimentation",
-    "en": "Last Friday, my friend Lucas invited me to try a tiny Japanese restaurant hidden behind the train station. Neither of us knew much about traditional ramen, so the friendly waiter kindly explained the whole menu. I ordered hot noodle soup with roasted vegetables, and Lucas chose crispy chicken with steamed rice. Both dishes arrived quickly, smelled delicious, and tasted much fresher than typical fast food. Although we waited twenty minutes for a table, the meal was completely worth the short wait.",
-    "fr": "Vendredi dernier, mon ami Lucas m'a invité à tester un tout petit restaurant japonais caché derrière la gare. Aucun de nous deux ne connaissait grand-chose aux ramen traditionnels, donc le serveur aimable nous a expliqué tout le menu. J'ai commandé une soupe de nouilles chaude aux légumes rôtis et Lucas a choisi du poulet croustillant avec du riz vapeur. Les deux plats sont arrivés vite, sentaient bon et avaient bien meilleur goût qu'un fast-food classique. Bien que nous ayons attendu vingt minutes une table, le repas valait vraiment cette petite attente.",
-    "grammarTitle": "Past Simple ('knew', 'chose') & 'worth the wait'",
-    "grammarNote": "'Although + sujet + verbe' (= Bien que). 'worth + nom/V-ing' (= valoir la peine).",
+    "en": "Last Friday, my friend Lucas took me to a small Japanese restaurant behind the train station. Neither of us knew the menu well, so the friendly waiter explained the main dishes. I ordered hot noodle soup with vegetables, and Lucas chose chicken with rice. The food arrived fast and tasted much better than fast food.",
+    "fr": "Vendredi dernier, mon ami Lucas m'a emmené dans un petit restaurant japonais derrière la gare. Aucun de nous ne connaissait bien la carte, alors le serveur aimable nous a expliqué les plats. J'ai commandé une soupe de nouilles aux légumes, et Lucas a choisi du poulet au riz. Les plats sont arrivés vite et étaient bien meilleurs que du fast-food.",
+    "grammarTitle": "Past Simple irrégulier ('took', 'knew', 'chose')",
+    "grammarNote": "Verbes irréguliers : take->took, know->knew, choose->chose.",
     "vocab": [
       [
         "waiter",
         "serveur"
       ],
       [
-        "worth the wait",
-        "vaut l'attente"
+        "main dishes",
+        "plats principaux"
       ]
     ]
   },
@@ -27707,18 +28277,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Travail & Entreprise",
-    "en": "During the winter holidays, I worked part-time for three weeks in a busy neighborhood post office. My main job was sorting heavy packages by postal code and welcoming customers at the front desk. Sometimes people arrived tired after work, so staying polite and smiling calmly made a real difference. On my last day, the manager thanked me warmly and said I learned very fast for a first job. Earning my own pocket money taught me how much effort everyday jobs require.",
-    "fr": "Pendant les vacances d'hiver, j'ai travaillé à temps partiel trois semaines dans un bureau de poste animé du quartier. Ma tâche principale consistait à trier de gros colis par code postal et accueillir les clients au guichet. Parfois les gens arrivaient fatigués après le travail, alors rester poli et sourire calmement faisait vraiment la différence. Le dernier jour, la directrice m'a remercié chaleureusement et m'a dit que j'apprenais très vite pour un premier emploi. Gagner mon propre argent de poche m'a appris combien d'efforts demandent les métiers du quotidien.",
-    "grammarTitle": "Passé ('worked', 'taught') & Gérondif sujet ('Earning')",
-    "grammarNote": "'teach -> taught' ; pas de 'the' devant 'work' au sens général ('after work').",
+    "en": "During the winter holidays, I worked for three weeks in a busy post office near my house. My job was to sort packages and welcome people at the front desk. Sometimes customers arrived tired after work, so smiling calmly helped a lot. On my last day, the manager thanked me and said I learned very fast.",
+    "fr": "Pendant les vacances d'hiver, j'ai travaillé trois semaines dans un bureau de poste animé près de chez moi. Mon travail consistait à trier les colis et accueillir les gens au guichet. Parfois les clients arrivaient fatigués après le travail, alors sourire calmement aidait beaucoup. Le dernier jour, la responsable m'a remercié et dit que j'apprenais très vite.",
+    "grammarTitle": "Past Simple ('worked', 'arrived', 'said', 'learned')",
+    "grammarNote": "Pas de 'the' devant 'work' au sens général ('after work').",
     "vocab": [
-      [
-        "part-time",
-        "à temps partiel"
-      ],
       [
         "packages",
         "colis"
+      ],
+      [
+        "customers",
+        "clients"
       ]
     ]
   },
@@ -27728,18 +28298,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Loisirs & Culture",
-    "en": "Last weekend, our local science museum stayed open until midnight for a special photography exhibition. Instead of staying home watching television, my sister and I bought two student tickets online at half price. Inside the quiet rooms, we saw amazing pictures of wild animals taken in mountains and snowy forests. My favorite photograph showed a small red fox standing carefully on a frozen river at sunrise. Before leaving at eleven o'clock, we bought two postcards at the museum shop for our grandparents.",
-    "fr": "Le week-end dernier, notre musée local des sciences est resté ouvert jusqu'à minuit pour une exposition photo spéciale. Au lieu de rester regarder la télévision à la maison, ma sœur et moi avons acheté deux billets étudiants en ligne à moitié prix. Dans les salles calmes, nous avons vu d'incroyables photos d'animaux sauvages prises en montagne et forêt enneigée. Ma photo préférée montrait un petit renard roux debout avec précaution sur une rivière gelée au lever du jour. Avant de partir à vingt-trois heures, nous avons acheté deux cartes postales à la boutique pour nos grands-parents.",
-    "grammarTitle": "Instead of + V-ing & Before + V-ing",
-    "grammarNote": "Attention : 'Before leaving', jamais 'Before to leave' ! Et 'at half price' = à moitié prix.",
+    "en": "Last Saturday, our local museum stayed open until midnight for a special photo show. Instead of watching television at home, my sister and I bought two student tickets online. Inside the quiet rooms, we saw amazing pictures of wild animals in snowy forests. Before leaving at eleven, we bought two postcards for our grandparents.",
+    "fr": "Samedi dernier, notre musée local est resté ouvert jusqu'à minuit pour une exposition photo spéciale. Au lieu de regarder la télé à la maison, ma sœur et moi avons acheté deux billets étudiants en ligne. Dans les salles calmes, nous avons vu de superbes photos d'animaux sauvages en forêt enneigée. Avant de partir à onze heures, nous avons acheté deux cartes postales pour nos grands-parents.",
+    "grammarTitle": "'Instead of + V-ing' & 'Before + V-ing'",
+    "grammarNote": "'Before leaving' (jamais 'Before to leave'). Irréguliers : buy->bought, see->saw.",
     "vocab": [
       [
-        "exhibition",
-        "exposition"
+        "student tickets",
+        "billets étudiants"
       ],
       [
-        "half price",
-        "à moitié prix"
+        "wild animals",
+        "animaux sauvages"
       ]
     ]
   },
@@ -27749,10 +28319,10 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Vie quotidienne",
-    "en": "Every Wednesday afternoon, my grandmother visits our house to bake a traditional apple tart with me. She never reads a recipe from a book because she already knows every measurement by heart. While I peel and slice the green apples carefully, she prepares the sweet butter dough by hand. After forty minutes in the hot oven, the whole kitchen smells wonderfully of warm apples and cinnamon. Sharing that fresh tart around five o'clock is always the happiest moment of my week.",
-    "fr": "Chaque mercredi après-midi, ma grand-mère vient chez nous faire une tarte aux pommes traditionnelle avec moi. Elle ne lit jamais de recette dans un livre car elle connaît déjà chaque mesure par cœur. Pendant que j'épluche et tranche les pommes vertes avec soin, elle prépare la pâte sucrée au beurre à la main. Après quarante minutes au four chaud, toute la cuisine sent merveilleusement les pommes chaudes et la cannelle. Partager cette tarte fraîche vers dix-sept heures est toujours le meilleur moment de ma semaine.",
-    "grammarTitle": "Présent simple 3e pers. sg ('visits', 'knows', 'smells')",
-    "grammarNote": "Ne pas oublier le -s sur chaque verbe avec 'she' / 'the kitchen' / 'Sharing'!",
+    "en": "Every Wednesday afternoon, my grandmother visits our house to bake an apple cake with me. She never reads a recipe because she knows every step by heart. While I cut the green apples, she mixes the sugar, butter, and flour. After forty minutes in the oven, the whole kitchen smells wonderful.",
+    "fr": "Chaque mercredi après-midi, ma grand-mère vient chez nous faire un gâteau aux pommes avec moi. Elle ne lit jamais de recette parce qu'elle connaît chaque étape par cœur. Pendant que je coupe les pommes vertes, elle mélange le sucre, le beurre et la farine. Après quarante minutes au four, toute la cuisine sent merveilleusement bon.",
+    "grammarTitle": "Présent simple 3e pers. sg ('visits', 'knows', 'mixes', 'smells')",
+    "grammarNote": "Toujours penser au -s avec 'she' et 'the kitchen' au présent simple.",
     "vocab": [
       [
         "recipe",
@@ -27770,18 +28340,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Voyage",
-    "en": "Three months ago, I traveled alone by coach to Belgium for the very first time in my life. Because my bus left Paris early at six in the morning, I bought a big hot chocolate at the station. Unfortunately, heavy traffic near the border delayed our arrival in Brussels by nearly fifty minutes. Once I stepped off the bus, I followed my paper map carefully and found my youth hostel easily. Spending two days exploring an unfamiliar city alone made me feel much more independent.",
-    "fr": "Il y a trois mois, j'ai voyagé seul en car vers la Belgique pour la toute première fois de ma vie. Comme mon bus partait tôt de Paris à six heures du matin, j'ai acheté un grand chocolat chaud à la gare. Malheureusement, de gros bouchons près de la frontière ont retardé notre arrivée à Bruxelles de près de cinquante minutes. Une fois descendu du bus, j'ai suivi mon plan papier attentivement et trouvé mon auberge de jeunesse facilement. Passer deux jours à explorer une ville inconnue seul m'a fait me sentir bien plus autonome.",
-    "grammarTitle": "'Three months ago' + Past Simple & 'traffic' indénombrable",
-    "grammarNote": "'ago' exige toujours le prétérit ('traveled'). 'traffic' est toujours singulier indénombrable.",
+    "en": "Three months ago, I traveled alone by bus to Belgium for the first time. My bus left Paris at six in the morning, so I bought a hot chocolate at the station. Heavy traffic on the highway delayed our arrival in Brussels by fifty minutes. Once I got there, I followed my map and found my hotel easily.",
+    "fr": "Il y a trois mois, j'ai voyagé seul en bus jusqu'en Belgique pour la première fois. Mon bus a quitté Paris à six heures du matin, donc j'ai acheté un chocolat chaud à la gare. Beaucoup de bouchons sur l'autoroute ont retardé notre arrivée à Bruxelles de cinquante minutes. Une fois arrivé, j'ai suivi mon plan et trouvé mon hôtel facilement.",
+    "grammarTitle": "'ago' + Past Simple & 'traffic' indénombrable",
+    "grammarNote": "'ago' impose toujours le Past Simple ('traveled'). 'traffic' reste toujours singulier.",
     "vocab": [
       [
-        "border",
-        "frontière"
+        "heavy traffic",
+        "gros bouchons"
       ],
       [
-        "youth hostel",
-        "auberge de jeunesse"
+        "highway",
+        "autoroute"
       ]
     ]
   },
@@ -27791,18 +28361,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Opinions & Société",
-    "en": "Our town recently opened a public repair café in an old brick building near the market square. Every Saturday morning, retired mechanics and electricians help neighbors fix broken toasters, radios, and bicycles for free. Instead of throwing useful objects in the trash, families learn how simple repairs actually work. Children often watch curiously while their parents mend torn jackets or replace small bicycle lights. Many visitors say they come not only to save money, but also to meet friendly neighbors.",
-    "fr": "Notre ville a récemment ouvert un café de réparation public dans un vieux bâtiment en briques près de la place du marché. Chaque samedi matin, des mécaniciens et électriciens retraités aident les habitants à réparer gratuitement grille-pain, radios et vélos cassés. Au lieu de jeter des objets utiles à la poubelle, les familles apprennent comment marchent des réparations simples. Les enfants regardent souvent avec curiosité pendant que leurs parents raccommodent des vestes ou changent des feux de vélo. Beaucoup de visiteurs disent qu'ils viennent non seulement pour économiser, mais aussi pour rencontrer des voisins sympathiques.",
-    "grammarTitle": "'help someone DO' (sans to) & adjectifs invariables",
-    "grammarNote": "'help neighbors fix' (base verbale). 'broken toasters' = adjectif invariable sans -s.",
+    "en": "Our town recently opened a small repair café near the market square. Every Saturday morning, volunteers help neighbors fix broken lamps, radios, and bikes for free. Instead of throwing old objects away, families learn how simple repairs work. Many people also come just to drink coffee and meet friendly neighbors.",
+    "fr": "Notre ville a récemment ouvert un petit café de réparation près de la place du marché. Chaque samedi matin, des bénévoles aident les voisins à réparer gratuitement lampes, radios et vélos cassés. Au lieu de jeter les vieux objets, les familles apprennent des réparations simples. Beaucoup de gens viennent aussi boire un café et rencontrer des voisins sympas.",
+    "grammarTitle": "'help someone + BV' & adjectifs invariables",
+    "grammarNote": "'help neighbors fix' (base verbale). Les adjectifs ('broken', 'old') ne prennent jamais de -s.",
     "vocab": [
       [
         "for free",
         "gratuitement"
       ],
       [
-        "save money",
-        "économiser de l'argent"
+        "volunteers",
+        "bénévoles"
       ]
     ]
   },
@@ -27812,18 +28382,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Loisirs & Culture",
-    "en": "Every Tuesday and Thursday evening, I run five kilometers along the canal with my neighbor Karim. When we started running together in April, I could barely run ten minutes without stopping to catch my breath. Karim encouraged me patiently and told me to run much slower during the first few weeks. Little by little, my legs felt stronger and the evening runs became a pleasant habit rather than a chore. Now I look forward to putting on my running shoes right after finishing my classes.",
-    "fr": "Chaque mardi et jeudi soir, je cours cinq kilomètres le long du canal avec mon voisin Karim. Quand nous avons commencé à courir ensemble en avril, je pouvais à peine courir dix minutes sans m'arrêter pour reprendre mon souffle. Karim m'a encouragé patiemment et dit de courir bien plus lentement les premières semaines. Petit à petit, mes jambes sont devenues plus fortes et les sorties du soir sont devenues une habitude agréable plutôt qu'une corvée. Maintenant j'ai hâte d'enfiler mes baskets juste après mes cours.",
-    "grammarTitle": "'without stopping' & 'look forward to + V-ing'",
-    "grammarNote": "'look forward to putting on' : après 'look forward to', le verbe prend toujours -ing !",
+    "en": "Every Tuesday and Thursday evening, I run five kilometers along the river with my friend Karim. When we started in April, I could not run ten minutes without stopping. Karim told me to run slower during the first few weeks. Now my legs feel stronger and I really look forward to our evening runs.",
+    "fr": "Chaque mardi et jeudi soir, je cours cinq kilomètres le long de la rivière avec mon ami Karim. Quand nous avons commencé en avril, je ne pouvais pas courir dix minutes sans m'arrêter. Karim m'a dit de courir plus lentement les premières semaines. Maintenant mes jambes sont plus fortes et j'ai vraiment hâte de faire nos sorties du soir.",
+    "grammarTitle": "'without + V-ing' & 'look forward to'",
+    "grammarNote": "'without stopping' (préposition + V-ing). 'look forward to' = avoir hâte de.",
     "vocab": [
       [
-        "catch my breath",
-        "reprendre mon souffle"
+        "along the river",
+        "le long de la rivière"
       ],
       [
-        "chore",
-        "corvée"
+        "look forward to",
+        "avoir hâte de"
       ]
     ]
   },
@@ -27833,18 +28403,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Environnement & Climat",
-    "en": "During hot summer weeks, dark roofs and wide concrete roads make city streets feel much warmer at night. Last spring, our school planted twelve young trees around the concrete playground to create natural shade. Two gardeners showed students how to water the roots deeply once a week without wasting clean water. After just one summer, the benches under the trees already feel noticeably cooler during afternoon breaks. Taking care of green spaces in cities helps both people and small birds stay comfortable.",
-    "fr": "Pendant les chaudes semaines d'été, les toits sombres et larges routes en béton rendent les rues bien plus chaudes la nuit. Au printemps dernier, notre école a planté douze jeunes arbres autour de la cour en béton pour créer de l'ombre naturelle. Deux jardiniers ont montré aux élèves comment arroser profondément une fois par semaine sans gaspiller d'eau propre. Après un seul été, les bancs sous les arbres paraissent déjà nettement plus frais aux pauses d'après-midi. Prendre soin des espaces verts en ville aide à la fois les habitants et les oiseaux à rester à l'aise.",
-    "grammarTitle": "'how to + BV' & 'without wasting'",
-    "grammarNote": "'make streets feel' (make + objet + BV sans 'to'). 'clean water' sans article 'the'.",
+    "en": "In summer, wide concrete streets make cities feel very hot at night. Last spring, our school planted twelve young trees around the playground to make natural shade. Two gardeners showed the students how to water the trees once a week. Now the benches under the trees feel much cooler during afternoon breaks.",
+    "fr": "En été, les larges rues en béton rendent les villes très chaudes la nuit. Au printemps dernier, notre école a planté douze jeunes arbres autour de la cour pour faire de l'ombre. Deux jardiniers ont montré aux élèves comment arroser les arbres une fois par semaine. Maintenant les bancs sous les arbres sont bien plus frais l'après-midi.",
+    "grammarTitle": "'make + objet + BV' & 'how to + BV'",
+    "grammarNote": "'make cities feel' (sans 'to'). 'once a week' = une fois par semaine.",
     "vocab": [
       [
-        "shade",
-        "ombre"
+        "natural shade",
+        "ombre naturelle"
       ],
       [
-        "waste water",
-        "gaspiller de l'eau"
+        "benches",
+        "bancs"
       ]
     ]
   },
@@ -27854,18 +28424,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Restaurant & Alimentation",
-    "en": "I recently stopped buying sweet snacks in plastic boxes between my morning classes. Instead, I pack a handful of almonds and a crisp green apple in a small container every morning. At first, I really missed eating chocolate biscuits around eleven o'clock when I felt tired. However, after ten days, my energy felt much steadier and I stopped feeling hungry right before lunch. Making small food changes is far easier than following a strict, complicated diet.",
-    "fr": "J'ai récemment arrêté d'acheter des goûters sucrés en boîtes plastiques entre mes cours du matin. À la place, j'emporte chaque matin une poignée d'amandes et une pomme verte croquante dans une petite boîte. Au début, manger des biscuits au chocolat vers onze heures me manquait vraiment quand j'étais fatigué. Cependant, au bout de dix jours, mon énergie semblait bien plus stable et j'ai cessé d'avoir faim juste avant déjeuner. Faire de petits changements alimentaires est bien plus simple que suivre un régime strict.",
-    "grammarTitle": "'stop + V-ing', 'miss + V-ing' & comparatifs",
-    "grammarNote": "'miss eating' = le fait de manger me manquait ; 'easier than' (pas 'more easy').",
+    "en": "Last month, I stopped buying sweet biscuits between my morning classes. Instead, I put a green apple and some nuts in a small box every morning. At first, I missed eating chocolate around eleven o'clock when I felt tired. After ten days, I had more energy and did not feel hungry before lunch.",
+    "fr": "Le mois dernier, j'ai arrêté d'acheter des biscuits sucrés entre mes cours du matin. À la place, je mets une pomme verte et des noix dans une petite boîte chaque matin. Au début, manger du chocolat vers onze heures me manquait quand j'étais fatigué. Après dix jours, j'avais plus d'énergie et je n'avais plus faim avant le déjeuner.",
+    "grammarTitle": "'stop + V-ing', 'miss + V-ing' & 'did not + BV'",
+    "grammarNote": "'stopped buying', 'missed eating', 'did not feel' (base verbale après 'did not').",
     "vocab": [
       [
-        "handful",
-        "poignée"
+        "nuts",
+        "noix / fruits à coque"
       ],
       [
-        "steady",
-        "stable / régulier"
+        "hungry",
+        "affamé / avoir faim"
       ]
     ]
   },
@@ -27875,18 +28445,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Intelligence Artificielle",
-    "en": "My ten-year-old nephew loves asking a voice assistant questions about dinosaurs and distant planets every morning. Yesterday, however, the smart speaker misunderstood his question and started playing loud opera music in the kitchen. My sister laughed and explained that machines sometimes guess the wrong meaning when a room is noisy. She also reminded him that checking an encyclopedia or asking a teacher gives safer answers for homework. Smart tools are fun to use, yet human thinking must always stay in charge.",
-    "fr": "Mon neveu de dix ans adore poser des questions à un assistant vocal sur les dinosaures et les planètes lointaines chaque matin. Hier pourtant, l'enceinte connectée a mal compris sa question et s'est mise à jouer de l'opéra très fort dans la cuisine. Ma sœur a ri et expliqué que les machines devinent parfois le mauvais sens quand une pièce est bruyante. Elle lui a aussi rappelé que vérifier dans une encyclopédie ou demander à un professeur donne des réponses plus sûres pour les devoirs. Les outils intelligents sont amusants, mais l'esprit humain doit rester aux commandes.",
-    "grammarTitle": "Présent vs Past Simple ('Yesterday... misunderstood')",
-    "grammarNote": "'misunderstand -> misunderstood' ; 'homework' est indénombrable (toujours singulier).",
+    "en": "My ten-year-old nephew loves asking his voice speaker questions about dinosaurs every morning. Yesterday, however, the machine did not understand him and played loud opera music in the kitchen. My sister laughed and said smart tools often make mistakes when a room is noisy. She told him to check a real book for his homework.",
+    "fr": "Mon neveu de dix ans adore poser des questions sur les dinosaures à son enceinte vocale chaque matin. Hier pourtant, la machine ne l'a pas compris et a mis de l'opéra très fort dans la cuisine. Ma sœur a ri et dit que les outils intelligents font souvent des erreurs quand la pièce est bruyante. Elle lui a dit de vérifier dans un vrai livre pour ses devoirs.",
+    "grammarTitle": "'did not understand' & 'homework' indénombrable",
+    "grammarNote": "'homework' est toujours singulier (jamais 'homeworks'). 'make mistakes' (jamais 'do').",
     "vocab": [
       [
-        "voice assistant",
-        "assistant vocal"
+        "make mistakes",
+        "faire des erreurs"
       ],
       [
-        "in charge",
-        "aux commandes"
+        "homework",
+        "devoirs (toujours sg)"
       ]
     ]
   },
@@ -27896,18 +28466,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Vie quotidienne",
-    "en": "Before last winter, my bedroom always felt freezing cold whenever the wind blew from the north. Then our landlord finally replaced the old wooden window frames with thick double glass. Even on snowy January mornings, the room stayed warm without turning the electric heater to maximum. As a nice surprise, the new windows also blocked almost all the noisy bus traffic from the main street. Sleeping quietly in a warm room made the whole winter much more enjoyable.",
-    "fr": "Avant l'hiver dernier, ma chambre était toujours glaciale dès que le vent soufflait du nord. Puis notre propriétaire a enfin remplacé les vieux cadres de fenêtres en bois par du double vitrage épais. Même les matins enneigés de janvier, la pièce restait chaude sans mettre le radiateur électrique au maximum. Bonne surprise, les nouvelles fenêtres bloquaient aussi presque tout le bruit des bus de l'avenue. Dormir au calme dans une pièce chaude a rendu tout l'hiver bien plus agréable.",
-    "grammarTitle": "Prétérit ('felt', 'blew') & 'without turning'",
-    "grammarNote": "'feel -> felt', 'blow -> blew'. Attention : 'landlord' = propriétaire bailleur.",
+    "en": "Before last winter, my bedroom always felt very cold when the wind blew from the north. Then the owner finally put new double glass on all the old windows. Even on snowy mornings in January, the room stayed warm without turning the heater high. The new windows also stopped the loud bus noise from the street.",
+    "fr": "Avant l'hiver dernier, ma chambre était toujours très froide quand le vent soufflait du nord. Puis le propriétaire a enfin mis du double vitrage sur toutes les vieilles fenêtres. Même les matins de neige en janvier, la pièce restait chaude sans pousser le radiateur. Les nouvelles fenêtres ont aussi bloqué le bruit fort des bus dans la rue.",
+    "grammarTitle": "Prétérit irrégulier ('felt', 'blew', 'put') & 'without + V-ing'",
+    "grammarNote": "feel->felt, blow->blew, put->put. 'without turning' (préposition + V-ing).",
     "vocab": [
-      [
-        "landlord",
-        "propriétaire"
-      ],
       [
         "heater",
         "radiateur"
+      ],
+      [
+        "street noise",
+        "bruit de la rue"
       ]
     ]
   },
@@ -27917,18 +28487,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Voyage",
-    "en": "Last April, my parents and I took the Eurostar train under the sea from Paris to London. Passing through security took less than thirty minutes, which felt much calmer than a busy airport. Inside the train, we bought sandwiches and watched green countryside fields race past the wide window. Two hours and fifteen minutes later, we stepped out at St Pancras station right in central London. Taking the train directly between two capital cities saved us time and avoided airport stress.",
-    "fr": "En avril dernier, mes parents et moi avons pris l'Eurostar sous la mer de Paris à Londres. Passer les contrôles a pris moins de trente minutes, ce qui paraissait bien plus calme qu'un aéroport bondé. Dans le train, nous avons acheté des sandwichs et regardé les champs verts défiler par la grande fenêtre. Deux heures et quart plus tard, nous sommes descendus à la gare de Saint-Pancras en plein centre de Londres. Prendre le train directement entre deux capitales nous a fait gagner du temps et éviter le stress de l'aéroport.",
-    "grammarTitle": "Relative ', which' & 'less than + durée'",
-    "grammarNote": "Pour reprendre toute une idée après une virgule ('ce qui'), utiliser ', which' (jamais 'what').",
+    "en": "Last April, my parents and I took the Eurostar train from Paris to London. Security checks took less than thirty minutes, which was much calmer than an airport. On the train, we ate sandwiches and watched the green fields through the big window. Two hours later, we arrived right in the center of London.",
+    "fr": "En avril dernier, mes parents et moi avons pris l'Eurostar de Paris à Londres. Les contrôles ont pris moins de trente minutes, ce qui était bien plus calme qu'un aéroport. Dans le train, nous avons mangé des sandwichs et regardé les champs verts par la fenêtre. Deux heures plus tard, nous sommes arrivés en plein centre de Londres.",
+    "grammarTitle": "Prétérit ('took', 'ate') & ', which' (ce qui)",
+    "grammarNote": "Pour reprendre une phrase entière ('ce qui'), utiliser ', which' (jamais 'what').",
     "vocab": [
       [
-        "countryside",
-        "campagne"
+        "security checks",
+        "contrôles de sécurité"
       ],
       [
-        "avoid stress",
-        "éviter le stress"
+        "green fields",
+        "champs verts"
       ]
     ]
   },
@@ -27938,18 +28508,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Travail & Entreprise",
-    "en": "In my uncle's bakery, work begins long before most people in the street open their curtains. He arrives at four o'clock in the morning to turn on the large ovens and prepare fresh bread dough. By six thirty, warm croissants sit neatly on wooden trays, filling the whole street with a buttery smell. His two young apprentices learn carefully how to shape loaves and serve early customers politely. Although getting up before dawn is tiring, my uncle loves seeing neighbors smile over fresh bread.",
-    "fr": "Dans la boulangerie de mon oncle, le travail commence bien avant que la plupart des gens n'ouvrent leurs rideaux. Il arrive à quatre heures du matin pour allumer les grands fours et préparer la pâte à pain fraîche. Dès six heures trente, des croissants chauds reposent sur des plateaux en bois, parfumant toute la rue d'une odeur beurrée. Ses deux jeunes apprentis apprennent attentivement à façonner les pains et servir les premiers clients poliment. Bien que se lever avant l'aube soit fatiguant, mon oncle adore voir les voisins sourire devant du pain frais.",
-    "grammarTitle": "Présent simple habitude & 'before dawn'",
-    "grammarNote": "'work' (le travail en général) sans 'the' ; 'learn how to + BV'.",
+    "en": "In my uncle's bakery, work starts very early before most people wake up. He arrives at four in the morning to turn on the ovens and make fresh bread. By six thirty, hot croissants are ready and the whole street smells amazing. Getting up early is tiring, but my uncle loves seeing happy neighbors.",
+    "fr": "Dans la boulangerie de mon oncle, le travail commence très tôt avant que les gens se réveillent. Il arrive à quatre heures du matin pour allumer les fours et faire du pain frais. Dès six heures trente, les croissants chauds sont prêts et toute la rue sent très bon. Se lever tôt est fatiguant, mais mon oncle adore voir des voisins heureux.",
+    "grammarTitle": "Présent simple 3e pers. ('starts', 'arrives', 'smells', 'loves')",
+    "grammarNote": "'work' sans article 'the' ; gérondif sujet ('Getting up early is...').",
     "vocab": [
       [
-        "dough",
-        "pâte"
+        "bakery",
+        "boulangerie"
       ],
       [
-        "apprentices",
-        "apprentis"
+        "ovens",
+        "fours"
       ]
     ]
   },
@@ -27959,18 +28529,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Loisirs & Culture",
-    "en": "When I was twelve years old, I hated reading thick books because I found long descriptions boring. Everything changed when an older cousin lent me a short adventure novel about sea explorers. The story moved fast from the very first page, so I finished two chapters before dinner that evening. After that week, I started borrowing mystery novels and short biographies from our town library every Friday. Reading for twenty minutes before sleeping is now something I genuinely enjoy every night.",
-    "fr": "Quand j'avais douze ans, je détestais lire de gros livres parce que je trouvais les longues descriptions ennuyeuses. Tout a changé lorsqu'un cousin plus âgé m'a prêté un court roman d'aventure sur des explorateurs des mers. L'histoire avançait vite dès la première page, si bien que j'ai fini deux chapitres avant dîner ce soir-là. Après cette semaine, j'ai commencé à emprunter des romans policiers et courtes biographies à la bibliothèque municipale chaque vendredi. Lire vingt minutes avant de dormir est maintenant quelque chose que j'apprécie vraiment chaque soir.",
-    "grammarTitle": "'lent' (prétérit de lend), 'borrow' vs 'lend' & 'library'",
-    "grammarNote": "'lend' = prêter, 'borrow' = emprunter ; 'library' = bibliothèque (pas librairie = bookshop).",
+    "en": "When I was twelve, I did not like reading big books because long stories felt boring. Everything changed when my cousin lent me a short adventure book about the sea. The story was so exciting that I read fifty pages before dinner. After that, I started borrowing new books from our town library every Friday.",
+    "fr": "Quand j'avais douze ans, je n'aimais pas lire de gros livres car les longues histoires m'ennuyaient. Tout a changé quand mon cousin m'a prêté un court livre d'aventure sur la mer. L'histoire était si captivante que j'ai lu cinquante pages avant le dîner. Après cela, j'ai commencé à emprunter de nouveaux livres à la bibliothèque municipale chaque vendredi.",
+    "grammarTitle": "'lent' (prêter) vs 'borrow' (emprunter) & 'did not like'",
+    "grammarNote": "'lend/lent' = prêter, 'borrow' = emprunter ; 'library' = bibliothèque (pas librairie).",
     "vocab": [
       [
         "lent",
         "a prêté"
       ],
       [
-        "borrow",
-        "emprunter"
+        "town library",
+        "bibliothèque municipale"
       ]
     ]
   },
@@ -27980,18 +28550,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Énergie & Transition",
-    "en": "Last month, my parents bought two simple solar lamps to light the garden path near our garage. During sunny afternoons, a small panel on top of each lamp charges an internal battery automatically. As soon as it gets dark in the evening, a gentle warm light turns on without using any grid electricity. My father checked that the installation took only five minutes and required no electrical wires at all. Small practical tools like these are an easy first step toward using less power at home.",
-    "fr": "Le mois dernier, mes parents ont acheté deux lampes solaires simples pour éclairer l'allée du jardin près du garage. Pendant les après-midis ensoleillés, un petit panneau au sommet de chaque lampe recharge automatiquement une batterie interne. Dès qu'il fait nuit le soir, une douce lumière chaude s'allume sans utiliser d'électricité du réseau. Mon père a vérifié que l'installation prenait cinq minutes et ne demandait aucun fil électrique. De petits outils pratiques comme ceux-ci sont un premier pas facile pour consommer moins d'énergie à la maison.",
-    "grammarTitle": "'As soon as + présent' & 'required no wires'",
-    "grammarNote": "'using less power' ('less' avec nom indénombrable 'power', pas 'fewer').",
+    "en": "Last month, my parents bought two small solar lamps for our garden path. During sunny days, a little panel on top charges each battery by itself. As soon as it gets dark at night, a warm light turns on automatically. Setting up both lamps took five minutes and uses zero house power.",
+    "fr": "Le mois dernier, mes parents ont acheté deux petites lampes solaires pour l'allée du jardin. Pendant les journées ensoleillées, un petit panneau recharge chaque batterie tout seul. Dès qu'il fait nuit le soir, une lumière chaude s'allume automatiquement. Installer les deux lampes a pris cinq minutes et ne consomme pas d'électricité de la maison.",
+    "grammarTitle": "'As soon as + présent' & 'bought / took'",
+    "grammarNote": "Pas de 'will' après 'as soon as'. Irréguliers : buy->bought, take->took.",
     "vocab": [
+      [
+        "solar lamps",
+        "lampes solaires"
+      ],
       [
         "garden path",
         "allée du jardin"
-      ],
-      [
-        "wires",
-        "fils électriques"
       ]
     ]
   },
@@ -28001,18 +28571,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Opinions & Société",
-    "en": "Once a month, volunteers in our neighborhood collect clean clothes and winter blankets at the community hall. People bring coats that no longer fit their growing children or extra scarves sitting unused in closets. Two retired teachers carefully sort everything by size and check that zippers and buttons still work properly. Local families in need can then choose warm winter clothes politely without paying anything. Knowing that unused jackets can keep someone warm in January gives everyone a quiet sense of pride.",
-    "fr": "Une fois par mois, des bénévoles de notre quartier collectent des vêtements propres et couvertures d'hiver à la salle municipale. Les habitants apportent des manteaux devenus trop petits pour leurs enfants qui grandissent ou des écharpes inutilisées dans les placards. Deux professeurs retraités trient tout soigneusement par taille et vérifient fermetures et boutons. Les familles locales dans le besoin peuvent alors choisir des habits chauds dignement sans rien payer. Savoir que des vestes inutilisées gardent quelqu'un au chaud en janvier donne à chacun une fierté discrète.",
-    "grammarTitle": "Présent simple pluriel & 'without paying anything'",
-    "grammarNote": "Attention : pas de double négation -> 'without paying anything' (jamais 'without paying nothing').",
+    "en": "Once a month, people in our town collect clean coats and warm blankets at the town hall. Families bring winter jackets that are now too small for their children. Two retired teachers sort all the clothes by size and check every button. Local families can then take warm clothes for winter without paying anything.",
+    "fr": "Une fois par mois, les habitants de notre ville collectent des manteaux propres et couvertures chaudes à la mairie. Les familles apportent les vestes d'hiver devenues trop petites pour leurs enfants. Deux professeurs retraités trient tous les vêtements par taille et vérifient chaque bouton. Les familles locales peuvent ensuite prendre des habits chauds sans rien payer.",
+    "grammarTitle": "'without paying anything' (pas de double négation)",
+    "grammarNote": "Jamais 'without paying nothing' -> toujours 'without paying anything'.",
     "vocab": [
-      [
-        "volunteers",
-        "bénévoles"
-      ],
       [
         "blankets",
         "couvertures"
+      ],
+      [
+        "retired teachers",
+        "professeurs retraités"
       ]
     ]
   },
@@ -28022,18 +28592,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Science & Éthique",
-    "en": "Every Friday in biology class, we perform small experiments with ordinary microscopes and drops of pond water. Last week, our teacher showed us how tiny green organisms move smoothly when light touches the glass slide. At first, several students found adjusting the small mirror tricky and only saw a bright white circle. After five minutes of careful practice, everyone could clearly spot living shapes swimming across the screen. Seeing invisible life with our own eyes makes science lessons much more memorable than reading textbooks alone.",
-    "fr": "Chaque vendredi en cours de biologie, nous réalisons de petites expériences avec des microscopes simples et des gouttes d'eau d'étang. La semaine dernière, notre professeur nous a montré comment de minuscules organismes verts bougent doucement quand la lumière touche la lame. Au début, plusieurs élèves trouvaient le réglage du petit miroir délicat et ne voyaient qu'un rond blanc. Après cinq minutes de pratique attentive, tout le monde arrivait à repérer des formes vivantes. Voir la vie invisible de nos yeux rend les cours de sciences bien plus mémorables que lire seuls les manuels.",
-    "grammarTitle": "'make + objet + adjectif' & 'everyone' singulier",
-    "grammarNote": "'makes science lessons memorable' ; 'finding X tricky' (V-ing sujet).",
+    "en": "Every Friday in science class, we look at drops of river water through simple microscopes. Last week, our teacher showed us tiny green shapes moving under the bright light. At first, I only saw a white circle and needed a little help. After two minutes, I saw real living cells and loved the lesson.",
+    "fr": "Chaque vendredi en cours de sciences, nous observons des gouttes d'eau de rivière au microscope. La semaine dernière, notre prof nous a montré de minuscules formes vertes qui bougeaient sous la lumière. Au début, je ne voyais qu'un rond blanc et j'avais besoin d'aide. Après deux minutes, j'ai vu de vraies cellules vivantes et j'ai adoré le cours.",
+    "grammarTitle": "Présent d'habitude ('Every Friday') vs Past Simple ('Last week')",
+    "grammarNote": "Attention à 'see -> saw' et à la différence entre habitude et événement passé daté.",
     "vocab": [
       [
-        "pond water",
-        "eau d'étang"
+        "drops of water",
+        "gouttes d'eau"
       ],
       [
-        "textbooks",
-        "manuels scolaires"
+        "living cells",
+        "cellules vivantes"
       ]
     ]
   },
@@ -28043,18 +28613,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Vie quotidienne",
-    "en": "When I moved into my tiny student studio in September, I owned way too many useless items from home. My two small bookshelves immediately overflowed, and finding my favorite jacket every morning took way too long. One Saturday afternoon, I placed everything on my bed and sorted items into three simple piles. I kept what I truly needed, sold five old video games online, and gave away bags of spare clothes. Living in a tidy, uncluttered room now helps me focus much better when studying at my desk.",
-    "fr": "Quand j'ai emménagé dans mon petit studio étudiant en septembre, je possédais beaucoup trop d'objets inutiles de chez moi. Mes deux petites étagères ont aussitôt débordé et retrouver ma veste préférée chaque matin prenait trop de temps. Un samedi après-midi, j'ai tout posé sur mon lit et trié mes affaires en trois piles simples. J'ai gardé ce dont j'avais vraiment besoin, vendu cinq vieux jeux vidéo en ligne et donné des sacs d'habits. Vivre dans une pièce rangée et épurée m'aide maintenant à bien mieux me concentrer à mon bureau.",
-    "grammarTitle": "'what I needed' (relatif sans antécédent) & 'sold / kept / gave'",
-    "grammarNote": "'what' = ce que (sans nom devant). Verbes irréguliers : 'keep -> kept', 'sell -> sold', 'give -> gave'.",
+    "en": "When I moved into my small student room in September, I had way too many things. My two shelves were completely full, and I lost my keys every morning. One Saturday, I put everything on my bed and sold five old video games online. Now my desk is clean and I study much better.",
+    "fr": "Quand j'ai emménagé dans ma petite chambre étudiante en septembre, j'avais beaucoup trop d'affaires. Mes deux étagères étaient pleines et je perdais mes clés chaque matin. Un samedi, j'ai tout mis sur mon lit et vendu cinq vieux jeux vidéo en ligne. Maintenant mon bureau est propre et j'étudie bien mieux.",
+    "grammarTitle": "Past Simple irrégulier ('had', 'lost', 'put', 'sold')",
+    "grammarNote": "'One Saturday' (un samedi du passé, pas 'A Saturday'). sell->sold, lose->lost.",
     "vocab": [
       [
-        "tidy",
-        "rangé"
+        "shelves",
+        "étagères"
       ],
       [
-        "focus",
-        "se concentrer"
+        "student room",
+        "chambre étudiante"
       ]
     ]
   },
@@ -28064,18 +28634,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Voyage",
-    "en": "Last August, my friends and I went hiking in the Pyrenees mountains with light backpacks and strong walking boots. We started climbing early at seven in the morning to avoid walking under the hot midday sun. Around ten thirty, we reached a clear blue lake where cows rested quietly near the cold water. While eating cheese sandwiches on flat warm stones, we watched two large eagles glide slowly across the valley. Coming down safely before dusk made us feel both exhausted and deeply proud of our day.",
-    "fr": "En août dernier, mes amis et moi sommes partis randonner dans les Pyrénées avec des sacs légers et de bonnes chaussures de marche. Nous avons commencé à grimper tôt à sept heures du matin pour éviter de marcher sous le chaud soleil de midi. Vers dix heures trente, nous avons atteint un lac bleu limpide où des vaches se reposaient près de l'eau froide. En mangeant des sandwichs au fromage sur des pierres plates et tièdes, nous avons observé deux grands aigles planer lentement dans la vallée. Redescendre prudemment avant la tombée du jour nous a rendus à la fois épuisés et fiers.",
-    "grammarTitle": "'go + V-ing' ('went hiking') & 'avoid + V-ing'",
-    "grammarNote": "'avoid walking' (jamais 'avoid to walk'). 'before dusk' = avant le crépuscule.",
+    "en": "Last August, my friends and I went walking in the mountains with light bags and strong boots. We started early at seven o'clock to avoid the hot sun at noon. Around ten, we found a blue lake where cows were resting near the water. We ate cheese sandwiches there and walked back before night.",
+    "fr": "En août dernier, mes amis et moi sommes partis marcher en montagne avec des sacs légers et de bonnes chaussures. Nous sommes partis tôt à sept heures pour éviter le soleil chaud de midi. Vers dix heures, nous avons trouvé un lac bleu où des vaches se reposaient près de l'eau. Nous y avons mangé des sandwichs au fromage avant de redescendre.",
+    "grammarTitle": "Past Simple ('went', 'found', 'ate') & Past Continuous ('were resting')",
+    "grammarNote": "Action de fond en cours dans le passé : 'cows were resting'.",
     "vocab": [
       [
-        "hiking",
-        "randonnée"
+        "strong boots",
+        "bonnes chaussures"
       ],
       [
-        "exhausted",
-        "épuisés"
+        "avoid",
+        "éviter"
       ]
     ]
   },
@@ -28085,18 +28655,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Restaurant & Alimentation",
-    "en": "My brother used to eat only plain pasta and frozen pizza during his first year living away from home. Whenever I visited his kitchen, his fridge contained almost nothing except orange juice and two eggs. Last autumn, he finally bought a simple cookbook for beginners and tried making vegetable soup on Sunday. After burning garlic twice, he learned to watch the pan carefully and lower the heat in time. Now he invites friends over every month and cooks surprisingly tasty homemade curry.",
-    "fr": "Mon frère avait l'habitude de ne manger que des pâtes nature et des pizzas surgelées sa première année hors de la maison. Chaque fois que je visitais sa cuisine, son frigo ne contenait presque rien sauf du jus d'orange et deux œufs. L'automne dernier, il a enfin acheté un livre de cuisine simple pour débutants et tenté une soupe de légumes le dimanche. Après avoir brûlé l'ail deux fois, il a appris à surveiller la casserole et baisser le feu à temps. Maintenant il invite des amis chaque mois et cuisine un curry maison étonnamment bon.",
-    "grammarTitle": "'used to + BV' (habitude passée révolue) & 'nothing except'",
+    "en": "My brother used to eat only plain pasta and frozen pizza during his first year at university. Every time I opened his fridge, there was only orange juice and two eggs inside. Last autumn, he bought a simple book for beginners and cooked vegetable soup on Sunday. Now he invites friends over and makes great curry.",
+    "fr": "Mon frère avait l'habitude de ne manger que des pâtes nature et des pizzas surgelées sa première année à la fac. Chaque fois que j'ouvrais son frigo, il n'y avait que du jus d'orange et deux œufs. L'automne dernier, il a acheté un livre simple pour débutants et préparé une soupe aux légumes le dimanche. Maintenant il invite ses amis et fait un super curry.",
+    "grammarTitle": "'used to + BV' (habitude passée révolue)",
     "grammarNote": "'used to eat' = mangeait autrefois (et ne le fait plus aujourd'hui).",
     "vocab": [
       [
-        "frozen pizza",
-        "pizza surgelée"
+        "used to",
+        "avait l'habitude de"
       ],
       [
-        "homemade",
-        "fait maison"
+        "frozen pizza",
+        "pizza surgelée"
       ]
     ]
   },
@@ -28106,18 +28676,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Travail & Entreprise",
-    "en": "Twice a week, Claire leaves her accounting office at five sharp to volunteer at an animal shelter nearby. She spends ninety minutes walking energetic dogs around a quiet grassy field behind the building. Although her day job involves staring at spreadsheets on a bright computer screen, the evening walks clear her mind completely. Shelter workers say that regular attention makes shy dogs much calmer and easier for families to adopt. Claire insists she receives just as much happiness from those dogs as she gives them.",
-    "fr": "Deux fois par semaine, Claire quitte son bureau de comptabilité à cinq heures pile pour être bénévole dans un refuge animalier voisin. Elle passe quatre-vingt-dix minutes à promener des chiens pleins d'énergie dans un champ calme derrière le bâtiment. Bien que son métier consiste à fixer des tableurs sur un écran lumineux, ces balades du soir lui vident complètement l'esprit. Les employés du refuge disent qu'une attention régulière rend les chiens timides plus calmes et faciles à adopter. Claire assure qu'elle reçoit autant de bonheur de ces chiens qu'elle leur en donne.",
-    "grammarTitle": "'spend time + V-ing' & 'at five sharp'",
-    "grammarNote": "'spends ninety minutes walking' : toujours 'spend + durée + V-ing' !",
+    "en": "Twice a week, Claire leaves her office at five o'clock to help at a local dog center. She spends one hour walking friendly dogs in a green park behind the building. Her desk job uses a computer all day, so these walks help her relax fast. Claire says the dogs give her as much joy as she gives them.",
+    "fr": "Deux fois par semaine, Claire quitte son bureau à cinq heures pour aider dans un refuge pour chiens voisin. Elle passe une heure à promener des chiens sympas dans un parc vert derrière le bâtiment. Son travail de bureau utilise un ordinateur toute la journée, donc ces balades la détendent vite. Claire dit que les chiens lui donnent autant de joie qu'elle leur en donne.",
+    "grammarTitle": "'spend + durée + V-ing' & 'as much ... as'",
+    "grammarNote": "'spends one hour walking' : toujours V-ing après 'spend time'.",
     "vocab": [
       [
-        "animal shelter",
-        "refuge animalier"
+        "twice a week",
+        "deux fois par semaine"
       ],
       [
-        "spreadsheets",
-        "tableurs"
+        "desk job",
+        "travail de bureau"
       ]
     ]
   },
@@ -28127,18 +28697,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Loisirs & Culture",
-    "en": "Every summer, the town council turns the main square into an open-air cinema on Friday nights. Families bring folding chairs, light blankets, and homemade popcorn well before the sun goes down. Just after nine thirty, the giant white screen lights up and hundreds of neighbors grow completely quiet together. Last Friday, we watched a classic black-and-white comedy that made both teenagers and grandparents laugh out loud. Watching a film outdoors under real stars creates a warm community feeling you cannot find online.",
-    "fr": "Chaque été, la mairie transforme la place centrale en cinéma en plein air le vendredi soir. Les familles apportent chaises pliantes, couvertures légères et pop-corn maison bien avant le coucher du soleil. Juste après vingt-et-une heures trente, le grand écran blanc s'allume et des centaines de voisins font silence ensemble. Vendredi dernier, nous avons regardé une comédie classique en noir et blanc qui a fait rire ados et grands-parents aux éclats. Regarder un film dehors sous de vraies étoiles crée une chaleur collective qu'on ne trouve pas en ligne.",
-    "grammarTitle": "'made teenagers laugh' (make + objet + BV sans to)",
-    "grammarNote": "Attention : 'make someone DO' (sans 'to'). Et 'black-and-white' invariable.",
+    "en": "Every summer, our town puts a big white screen in the main square on Friday nights. Families bring folding chairs, warm blankets, and popcorn before the sun goes down. Last Friday, we watched an old comedy film that made everyone laugh out loud. Watching a movie outside under real stars feels much nicer than staying alone.",
+    "fr": "Chaque été, notre ville installe un grand écran blanc sur la place centrale le vendredi soir. Les familles apportent chaises pliantes, couvertures chaudes et pop-corn avant la tombée de la nuit. Vendredi dernier, nous avons regardé une vieille comédie qui a fait rire tout le monde. Regarder un film dehors sous les étoiles est bien plus sympa que rester seul.",
+    "grammarTitle": "'make + objet + BV' ('made everyone laugh')",
+    "grammarNote": "'make someone laugh' (base verbale sans 'to'). 'everyone' est toujours singulier.",
     "vocab": [
       [
-        "folding chairs",
-        "chaises pliantes"
+        "main square",
+        "place centrale"
       ],
       [
-        "outdoors",
-        "en plein air"
+        "out loud",
+        "aux éclats / à voix haute"
       ]
     ]
   },
@@ -28148,18 +28718,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Choix sociaux & Économie",
-    "en": "In many small French towns, elderly residents often miss local shops that closed ten years ago. Recently, a young couple reopened the village grocery store and added a friendly coffee corner inside. Besides selling fresh milk, eggs, and fruit, they now deliver heavy boxes directly to older neighbors who cannot drive. At lunchtime, local builders and office workers often stop by for fresh sandwiches and quick conversations. Having one welcoming shop open every morning brings real life back to the quiet village center.",
-    "fr": "Dans beaucoup de petites communes françaises, les habitants âgés regrettent les commerces de proximité fermés il y a dix ans. Récemment, un jeune couple a rouvert l'épicerie du village et ajouté un coin café convivial à l'intérieur. En plus de vendre du lait frais, des œufs et des fruits, ils livrent les cartons lourds directement aux voisins âgés qui ne peuvent plus conduire. À l'heure du déjeuner, artisans et employés s'arrêtent souvent pour des sandwichs frais et quelques discussions. Avoir un commerce accueillant ouvert chaque matin redonne vie au centre du village.",
-    "grammarTitle": "'fruit' collectif invariable & 'stop by'",
-    "grammarNote": "'fruit' sans -s au sens collectif ('milk, eggs, and fruit'). 'cannot drive' en un mot.",
+    "en": "In many small villages, older people miss the local shops that closed years ago. Recently, a young couple opened our village grocery store again with a small coffee corner. Besides selling fresh milk, eggs, and fruit, they bring heavy bags to older neighbors. Having one friendly shop open every morning brings life back to the village.",
+    "fr": "Dans beaucoup de petits villages, les personnes âgées regrettent les commerces fermés il y a des années. Récemment, un jeune couple a rouvert l'épicerie du village avec un petit coin café. En plus de vendre lait frais, œufs et fruits, ils apportent les sacs lourds aux voisins âgés. Avoir un magasin accueillant ouvert chaque matin redonne vie au village.",
+    "grammarTitle": "'fruit' collectif invariable & 'older people'",
+    "grammarNote": "'older people' (jamais 'the olders'). 'fruit' sans -s au sens général.",
     "vocab": [
       [
         "grocery store",
         "épicerie"
       ],
       [
-        "deliver",
-        "livrer"
+        "coffee corner",
+        "coin café"
       ]
     ]
   },
@@ -28169,18 +28739,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Voyage",
-    "en": "Before flying to Ireland last spring, I worried constantly that understanding local accents would feel impossible for me. On my first morning in Galway, I ordered breakfast slowly at a small café near the harbor. The friendly waitress spoke clearly and patiently explained two unfamiliar dishes on the chalkboard menu. During the next five days, listening closely to bus drivers and shopkeepers gave me much more confidence. By the end of the trip, holding simple everyday conversations in English felt surprisingly natural.",
-    "fr": "Avant de m'envoler pour l'Irlande au printemps dernier, je craignais sans cesse que comprendre les accents locaux me soit impossible. Mon premier matin à Galway, j'ai commandé mon petit-déjeuner doucement dans un petit café près du port. La serveuse sympathique a parlé clairement et expliqué avec patience deux plats inconnus sur l'ardoise. Durant les cinq jours suivants, écouter attentivement chauffeurs de bus et commerçants m'a donné bien plus confiance. À la fin du voyage, tenir de simples conversations quotidiennes en anglais semblait étonnamment naturel.",
-    "grammarTitle": "Gérondif sujet ('listening closely... gave me') & 'harbor'",
-    "grammarNote": "'before flying' (préposition + V-ing). 'felt impossible' (feel -> felt).",
+    "en": "Before flying to Ireland last spring, I was afraid I would not understand local accents. On my first morning in Galway, I ordered breakfast slowly at a café near the sea. The kind waitress spoke clearly and helped me choose two warm dishes. After five days, speaking simple English with people felt completely natural.",
+    "fr": "Avant de partir en Irlande au printemps dernier, j'avais peur de ne pas comprendre les accents locaux. Mon premier matin à Galway, j'ai commandé mon petit-déjeuner doucement dans un café près de la mer. La serveuse gentille a parlé clairement et m'a aidé à choisir deux plats chauds. Après cinq jours, parler un anglais simple avec les gens semblait tout naturel.",
+    "grammarTitle": "'Before + V-ing', 'helped me choose' & 'spoke'",
+    "grammarNote": "'speak -> spoke' ; 'help someone + BV' ('helped me choose').",
     "vocab": [
       [
-        "harbor",
-        "port"
+        "waitress",
+        "serveuse"
       ],
       [
-        "shopkeepers",
-        "commerçants"
+        "local accents",
+        "accents locaux"
       ]
     ]
   },
@@ -28190,18 +28760,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Vie quotidienne",
-    "en": "On Sunday afternoons, my father and I always check our bicycles together in the courtyard behind our building. First, we pump air into soft tires and wipe dust off the metal chain with an old cloth. Last week, we noticed my front brake felt loose, so we tightened one small screw carefully before Monday morning. Checking simple things regularly prevents frustrating breakdowns while cycling across the city to work or school. Spending twenty quiet minutes fixing our bikes has also become a nice weekly tradition.",
-    "fr": "Le dimanche après-midi, mon père et moi vérifions toujours nos vélos ensemble dans la cour derrière notre immeuble. D'abord, nous regonflons les pneus un peu mous et essuyons la poussière de la chaîne métallique avec un vieux chiffon. La semaine dernière, nous avons remarqué que mon frein avant avait du jeu, donc nous avons resserré une petite vis avant lundi matin. Vérifier les choses simples régulièrement évite des pannes frustrantes en roulant vers le travail ou l'école. Passer vingt minutes tranquilles à entretenir nos vélos est aussi devenu une jolie tradition hebdomadaire.",
-    "grammarTitle": "Présent simple habitude vs Past Simple ('Last week, we noticed')",
-    "grammarNote": "'Checking... prevents' (gérondif sujet singulier -> verbe + -s).",
+    "en": "On Sunday afternoons, my father and I always check our bikes in the yard behind our house. First, we put air in the soft tires and clean the chain with an old cloth. Last week, we fixed my front brake before Monday morning. Taking twenty minutes to check our bikes stops annoying problems during the week.",
+    "fr": "Le dimanche après-midi, mon père et moi vérifions toujours nos vélos dans la cour derrière la maison. D'abord, nous regonflons les pneus un peu mous et nettoyons la chaîne avec un vieux chiffon. La semaine dernière, nous avons réparé mon frein avant pour lundi matin. Prendre vingt minutes pour vérifier nos vélos évite les soucis en semaine.",
+    "grammarTitle": "Présent d'habitude vs 'Last week, we fixed'",
+    "grammarNote": "Gérondif sujet ('Taking twenty minutes... stops') = toujours singulier (+ -s).",
     "vocab": [
       [
         "tires",
         "pneus"
       ],
       [
-        "breakdowns",
-        "pannes"
+        "front brake",
+        "frein avant"
       ]
     ]
   },
@@ -28211,18 +28781,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Intelligence Artificielle",
-    "en": "Every week, more fake advertisements appear on social platforms promising miraculous language courses in just seven days. My friend Paul nearly paid eighty euros after seeing a short video showing a confident young speaker. Before entering his bank card details, he wisely searched the company's real name on an independent consumer website. Dozens of angry reviews warned people that the company charged monthly fees without offering real lessons. Checking two independent sources for one minute saved Paul from an expensive online trap.",
-    "fr": "Chaque semaine, davantage de fausses publicités apparaissent sur les réseaux promettant des cours de langue miracles en sept jours. Mon ami Paul a failli payer quatre-vingts euros après avoir vu une courte vidéo montrant un jeune orateur sûr de lui. Avant d'entrer les numéros de sa carte bancaire, il a sagement cherché le vrai nom de l'entreprise sur un site indépendant de consommateurs. Des dizaines d'avis en colère prévenaient que le site facturait des frais mensuels sans offrir de vrais cours. Vérifier deux sources indépendantes une minute a sauvé Paul d'un piège coûteux.",
-    "grammarTitle": "'Before entering', 'warned people that' & chiffres",
-    "grammarNote": "'eighty euros', 'nearly paid' (= a failli payer). 'advice/information' sans -s mais 'reviews' avec -s.",
+    "en": "Every week, fake ads on social media promise you can learn English in seven days. My friend Paul nearly paid eighty euros after watching a very fast video. Before using his bank card, he checked the company name on a consumer site. Reading real reviews for one minute saved him from losing eighty euros.",
+    "fr": "Chaque semaine, de fausses pubs sur les réseaux promettent d'apprendre l'anglais en sept jours. Mon ami Paul a failli payer quatre-vingts euros après avoir vu une vidéo très rapide. Avant d'utiliser sa carte bancaire, il a vérifié le nom de l'entreprise sur un site d'avis. Lire de vrais avis une minute lui a évité de perdre quatre-vingts euros.",
+    "grammarTitle": "'Before using', 'paid' & 'from losing'",
+    "grammarNote": "'pay -> paid'. Après toute préposition ('before', 'after', 'from'), le verbe prend -ing.",
     "vocab": [
       [
-        "advertisements",
-        "publicités"
+        "fake ads",
+        "fausses publicités"
       ],
       [
-        "monthly fees",
-        "frais mensuels"
+        "real reviews",
+        "vrais avis"
       ]
     ]
   },
@@ -28232,18 +28802,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Énergie & Transition",
-    "en": "At the start of winter, our neighbors noticed that leaving apartment hallway lights on all night wasted huge electricity. So the building committee installed simple motion sensors near every staircase and ground-floor entrance door. Whenever someone steps out of an apartment or opens the front gate, bright LED bulbs turn on immediately. Two minutes after the stairs become empty again, the lights switch off silently on their own. Within six months, our shared building electricity bill fell by nearly one third.",
-    "fr": "Au début de l'hiver, nos voisins ont remarqué que laisser les lumières du couloir allumées toute la nuit gaspillait énormément d'électricité. Le syndic a donc installé de simples détecteurs de mouvement près de chaque escalier et de la porte d'entrée. Dès que quelqu'un sort d'un appartement ou ouvre le portail, les ampoules LED s'allument aussitôt. Deux minutes après que l'escalier redevient vide, les lumières s'éteignent silencieusement toutes seules. En six mois, la facture d'électricité commune de l'immeuble a baissé de près d'un tiers.",
-    "grammarTitle": "'fell' (prétérit de fall) & 'on their own'",
-    "grammarNote": "'fall -> fell' ; 'electricity' indénombrable singulier.",
+    "en": "Last winter, our neighbors noticed that leaving hall lights on all night wasted lots of power. So our building added simple light sensors near the stairs and the front gate. Now the lamps turn on fast when someone walks in at night. Two minutes later, they turn off alone and cut our power bill by a third.",
+    "fr": "L'hiver dernier, nos voisins ont remarqué que laisser la lumière du couloir allumée toute la nuit gaspillait beaucoup d'énergie. Notre immeuble a donc installé de simples capteurs près des escaliers et de l'entrée. Maintenant les lampes s'allument vite quand quelqu'un entre le soir. Deux minutes plus tard, elles s'éteignent seules et réduisent notre facture d'un tiers.",
+    "grammarTitle": "'turn on / turn off' & 'power bill'",
+    "grammarNote": "'turn on' = allumer, 'turn off' = éteindre. 'bill' = facture.",
     "vocab": [
       [
-        "motion sensors",
-        "détecteurs de mouvement"
+        "light sensors",
+        "capteurs de lumière"
       ],
       [
-        "one third",
-        "un tiers"
+        "power bill",
+        "facture d'électricité"
       ]
     ]
   },
@@ -28253,18 +28823,18 @@ window.EC_LONG_LISTEN = [
     "isLong": true,
     "level": "A2",
     "theme": "Loisirs & Culture",
-    "en": "Last Sunday, my sister persuaded me to join a board game afternoon at a cozy neighborhood café. I expected to feel bored after twenty minutes, because I had only played simple family games before. Instead, a friendly host taught our table a clever mystery game in under five minutes. For nearly three hours, nobody looked at a smartphone while we traded clues and laughed together. Going out to play face-to-face turned a gray rainy Sunday into a bright memory.",
-    "fr": "Dimanche dernier, ma sœur m'a convaincu de participer à un après-midi jeux de société dans un café de quartier chaleureux. Je m'attendais à m'ennuyer après vingt minutes, car je n'avais joué qu'à des jeux familiaux simples avant. À la place, un animateur sympathique a expliqué à notre table un jeu d'enquête astucieux en moins de cinq minutes. Pendant presque trois heures, personne n'a regardé son téléphone tandis qu'on échangeait des indices et riait ensemble. Sortir jouer en face-à-face a transformé un dimanche gris et pluvieux en beau souvenir.",
-    "grammarTitle": "'persuaded me to join', 'taught' & 'nobody looked'",
-    "grammarNote": "'teach -> taught' ; 'nobody' suivi d'un verbe affirmatif en anglais ('nobody looked').",
+    "en": "Last Sunday, my sister asked me to join a board game afternoon at a small café. I thought I would feel bored after twenty minutes of playing. Instead, a kind host taught our table a fun mystery game in five minutes. For three hours, nobody looked at a phone and we laughed together.",
+    "fr": "Dimanche dernier, ma sœur m'a proposé de participer à un après-midi jeux de société dans un petit café. Je pensais m'ennuyer au bout de vingt minutes de jeu. À la place, un animateur sympa a appris à notre table un jeu d'enquête amusant en cinq minutes. Pendant trois heures, personne n'a regardé son téléphone et nous avons bien ri ensemble.",
+    "grammarTitle": "'taught' (teach), 'thought' (think) & 'nobody looked'",
+    "grammarNote": "'nobody' est déjà négatif -> verbe affirmatif ('nobody looked', jamais 'nobody didn't look').",
     "vocab": [
       [
         "board game",
         "jeu de société"
       ],
       [
-        "clues",
-        "indices"
+        "mystery game",
+        "jeu d'enquête"
       ]
     ]
   },
