@@ -3268,6 +3268,8 @@
         </div>
       </div>
 
+      <div id="cal-promotion-card" class="card" style="padding:14px 16px;margin-bottom:14px;border:1.5px solid var(--border);background:var(--surface-soft);"></div>
+
       <div class="card">
         <div class="card-header" style="margin-bottom:10px;">
           <button id="btn-cal-prev" type="button" class="tool-btn">◀ Mois préc.</button>
@@ -9647,7 +9649,7 @@ Retourne STRICTEMENT ce JSON :
       const speakQualGate = speakSamples.length ? clampVal(speakQual / 0.88, 0.35, 1) : 1;
       const pSpeak = clampVal(16.0 * speakQual * speakConf + 9.0 * speakCov * speakQualGate, 0, 25.0);
 
-      // 2. COMPRÉHENSION ORALE (22.00 pts = 14.00 qualité pondérée + 8.00 maîtrise courts + longs)
+      // 2. COMPRÉHENSION ORALE (12.00 pts = 7.50 qualité pondérée + 4.50 maîtrise courts + longs)
       const shortPool = getAllItems("listen").filter(x => x.level === lvl);
       const longPool = (typeof LONG_LISTEN_BANK !== "undefined" ? LONG_LISTEN_BANK : []).filter(x => x.level === lvl);
       const shortMastered = shortPool.filter(x => state.completed?.listen?.[x.id]).length;
@@ -9663,7 +9665,7 @@ Retourne STRICTEMENT ce JSON :
       const listenCov = (0.35 * (shortTarget > 0 ? Math.min(1, shortMastered / shortTarget) : 0))
         + (0.65 * (longTarget > 0 ? Math.min(1, longMastered / longTarget) : 0));
       const listenQualGate = listenSamples.length ? clampVal(listenQual / 0.80, 0.35, 1) : 1;
-      const pListen = clampVal(14.0 * listenQual * listenConf + 8.0 * listenCov * listenQualGate, 0, 22.0);
+      const pListen = clampVal(7.5 * listenQual * listenConf + 4.5 * listenCov * listenQualGate, 0, 12.0);
 
       // 3. GRAMMAIRE & VERBES DRILLS (20.00 pts = 13.00 précision lissée + 7.00 couverture pondérée)
       const drillPool = (typeof DRILL_BANK !== "undefined" ? DRILL_BANK : []).filter(d => d.level === lvl);
@@ -9676,7 +9678,7 @@ Retourne STRICTEMENT ce JSON :
       const drillAccGate = drillSamples.length ? (0.55 + 0.45 * drillAcc) : 1;
       const pDrill = clampVal(13.0 * drillAcc * drillConf + 7.0 * drillCov * drillAccGate, 0, 20.0);
 
-      // 4. VOCABULAIRE & RÉTENTION SRS (15.00 pts = 9.00 solidité rétention + 6.00 volume assimilé)
+      // 4. VOCABULAIRE & RÉTENTION SRS (13.00 pts = 8.00 solidité rétention + 5.00 volume assimilé ; cible 75 cartes ~3-4 sem)
       const srsPool = (typeof SRS_DECK !== "undefined" ? SRS_DECK : []).filter(c => c.level === lvl);
       const nowMs = Date.now();
       let startedSrs = 0, sumMat = 0, healthySrs = 0;
@@ -9685,7 +9687,7 @@ Retourne STRICTEMENT ce JSON :
         if (!rec) return;
         startedSrs++;
         const iv = Number(rec.intervalDays) || 0;
-        let mat = iv >= 7 ? 1.0 : iv >= 3 ? 0.85 : iv >= 1 ? 0.50 : 0.12;
+        let mat = iv >= 7 ? 1.0 : iv >= 3 ? 0.92 : iv >= 1 ? 0.60 : 0.15;
         if (rec.nextDueAt && (nowMs - rec.nextDueAt > 2 * 86400000)) {
           mat *= 0.78;
         }
@@ -9696,11 +9698,11 @@ Retourne STRICTEMENT ce JSON :
       const srsAvgMat = startedSrs > 0 ? (sumMat / startedSrs) : 0;
       const srsHealthyRatio = startedSrs > 0 ? (healthySrs / startedSrs) : 0;
       const srsRetScore = 0.65 * srsAvgMat + 0.35 * srsHealthyRatio;
-      const srsTarget = Math.min(srsPool.length || 120, 120);
+      const srsTarget = Math.min(srsPool.length || 75, 75);
       const srsCov = srsTarget > 0 ? Math.min(1, sumMat / (srsTarget * 0.85)) : 0;
-      const pSrs = clampVal(9.0 * srsRetScore * srsConf + 6.0 * srsCov, 0, 15.0);
+      const pSrs = clampVal(8.0 * srsRetScore * srsConf + 5.0 * srsCov, 0, 13.0);
 
-      // 5. FIABILITÉ & PRODUCTION AUTONOME (18.00 pts = 8.00 Zéro-Erreur + 10.00 Khôlle & Essai calibrés)
+      // 5. PRODUCTION MINES-PONTS & FIABILITÉ (30.00 pts = 10.00 Zéro-Erreur + 20.00 Khôlle & Essai calibrés)
       const totalAttemptsL = speakSamples.length + listenSamples.length + drillSamples.length;
       const discConf = Math.min(1, totalAttemptsL / 20);
       const missedSpeakL = getMissedItems("speak").filter(x => x.level === lvl).length;
@@ -9715,30 +9717,86 @@ Retourne STRICTEMENT ce JSON :
       const missedPen = 0.72 * (1 - Math.exp(-missedTotalL / 9));
       const activeErrPen = 0.28 * (1 - Math.exp(-activeErrsL / 45));
       const errPenalty = Math.min(1, missedPen + activeErrPen);
-      const pErrors = 8.0 * discConf * Math.max(0, 0.65 * (1 - errPenalty) + 0.35 * recentCleanSpeak);
+      const pErrors = 10.0 * discConf * Math.max(0, 0.65 * (1 - errPenalty) + 0.35 * recentCleanSpeak);
 
-      const targetBar20 = lvl === "A2" ? 11.5 : lvl === "B1" ? 13.5 : 15.5;
+      // Cibles strictes CPGE alignées : A2 = 12/20, B1 = 14/20, B2 = 16/20
+      const targetBar20 = lvl === "A2" ? 12.0 : lvl === "B1" ? 14.0 : 16.0;
       const khList = (state.kholleLog || []).filter(k => k && k.appLevel === lvl).slice(0, 8);
       const esList = (state.essayLog || []).filter(e => e && e.appLevel === lvl).slice(0, 8);
-      const toBarNorm = g => (Number(g) >= targetBar20 ? 1.0 : clampVal(((Number(g) || 0) - 3) / (targetBar20 - 3), 0, 1));
+      const toBarNorm = g => (Number(g) >= targetBar20 ? 1.0 : clampVal(((Number(g) || 0) - 2) / (targetBar20 - 2), 0, 1));
       const khNorm = khList.length ? weightedDecayAvg(khList, k => toBarNorm(k.grade20), null, 0.80) : 0;
       const esNorm = esList.length ? weightedDecayAvg(esList, e => toBarNorm(e.grade20), null, 0.80) : 0;
       const prodCount = khList.length + esList.length;
-      const prodConf = Math.min(1, prodCount / 3);
+      const prodConf = Math.min(1, prodCount / 4);
       let prodRatio = 0;
-      if (khList.length && esList.length) prodRatio = 0.60 * khNorm + 0.40 * esNorm;
-      else if (khList.length) prodRatio = 0.60 * khNorm;
-      else if (esList.length) prodRatio = 0.40 * esNorm;
-      const pFreeProd = 10.0 * prodRatio * prodConf;
-      const pProd = clampVal(pErrors + pFreeProd, 0, 18.0);
+      if (khList.length && esList.length) prodRatio = 0.55 * khNorm + 0.45 * esNorm;
+      else if (khList.length) prodRatio = 0.55 * khNorm;
+      else if (esList.length) prodRatio = 0.45 * esNorm;
+      const pFreeProd = 20.0 * prodRatio * prodConf;
+      const pProd = clampVal(pErrors + pFreeProd, 0, 30.0);
 
       const total = Number(clampVal(pSpeak + pListen + pDrill + pSrs + pProd, 0, 100).toFixed(2));
       const fmt2 = v => Number(v.toFixed(2));
+
+      // FEU VERT PASSAGE AU NIVEAU SUPÉRIEUR (4 critères objectifs Mines-Ponts)
+      const promoGradeTarget = lvl === "A2" ? 11.0 : lvl === "B1" ? 13.0 : 15.0;
+      const closedLvlDays = Object.keys(state.history || {}).sort().map(dt => {
+        const hDay = state.history[dt];
+        if (!hDay || !hDay.planCompleted) return null;
+        const entry = hDay.readinessByLevel?.[lvl];
+        if (entry && typeof entry.score === "number") return { date: dt, score: entry.score };
+        if (hDay.planLevel === lvl && typeof hDay.readinessScore === "number") return { date: dt, score: hDay.readinessScore };
+        return null;
+      }).filter(Boolean);
+      const last3Days = closedLvlDays.slice(-3);
+      const avgLast3 = last3Days.length ? (last3Days.reduce((s, d) => s + d.score, 0) / last3Days.length) : 0;
+      const recentProdGrades = [...khList.slice(0, 4), ...esList.slice(0, 4)]
+        .map(x => Number(x.grade20) || 0)
+        .filter(g => g > 0);
+      const avgProd20 = recentProdGrades.length
+        ? (recentProdGrades.reduce((s, g) => s + g, 0) / recentProdGrades.length)
+        : 0;
+      const promoChecks = [
+        {
+          id: "readiness",
+          ok: total >= 80,
+          label: `Indice global ≥ 80/100`,
+          status: `${total.toFixed(1)} / 80`
+        },
+        {
+          id: "regularity",
+          ok: last3Days.length >= 3 && avgLast3 >= 80,
+          label: `3 dernières séances ≥ 80/100`,
+          status: last3Days.length >= 3 ? `moy. ${avgLast3.toFixed(1)}/100` : `${last3Days.length}/3 séances`
+        },
+        {
+          id: "production",
+          ok: khList.length >= 2 && esList.length >= 2 && avgProd20 >= promoGradeTarget,
+          label: `≥ 2 Khôlles + 2 Essais (moy ≥ ${promoGradeTarget}/20)`,
+          status: `${khList.length}K · ${esList.length}E${avgProd20 ? ` · moy ${avgProd20.toFixed(1)}/20` : ""}`
+        },
+        {
+          id: "accuracy",
+          ok: speakSamples.length >= 10 && drillSamples.length >= 15 && speakQual >= 0.80 && drillAcc >= 0.82,
+          label: `Bases propres (Oral ≥ 80 % · Drills ≥ 82 %)`,
+          status: `Oral ${speakSamples.length ? Math.round(speakQual * 100) + "%" : "—"} · Drills ${drillSamples.length ? Math.round(drillAcc * 100) + "%" : "—"}`
+        }
+      ];
+      const promoMet = promoChecks.filter(c => c.ok).length;
+      const promotion = {
+        ready: promoMet === promoChecks.length,
+        metCount: promoMet,
+        totalCount: promoChecks.length,
+        nextLevel: nextLevelMap[lvl] || "C1 (Concours)",
+        canSwitchTo: lvl === "A2" ? "B1" : lvl === "B1" ? "B2" : null,
+        checks: promoChecks
+      };
 
       return {
         level: lvl,
         nextLevel: nextLevelMap[lvl] || "C1",
         total,
+        promotion,
         pillarsSnapshot: {
           speak: fmt2(pSpeak),
           listen: fmt2(pListen),
@@ -9759,8 +9817,8 @@ Retourne STRICTEMENT ce JSON :
             id: "listen",
             label: "🎧 Écoute & Monologues Longs",
             pts: fmt2(pListen),
-            max: 22,
-            pct: fmt2((pListen / 22) * 100),
+            max: 12,
+            pct: fmt2((pListen / 12) * 100),
             detail: `Compréhension récente : ${listenSamples.length ? Math.round(listenQual * 100) + "%" : "—"} · Longs : ${longMastered}/${longTarget} · Courts : ${shortMastered}/${shortTarget}`
           },
           {
@@ -9775,16 +9833,16 @@ Retourne STRICTEMENT ce JSON :
             id: "srs",
             label: "🃏 Vocabulaire & Rétention SRS",
             pts: fmt2(pSrs),
-            max: 15,
-            pct: fmt2((pSrs / 15) * 100),
+            max: 13,
+            pct: fmt2((pSrs / 13) * 100),
             detail: `Rétention saine : ${startedSrs ? Math.round(srsHealthyRatio * 100) + "%" : "—"} · Équiv. matures : ${sumMat.toFixed(1)}/${Math.round(srsTarget * 0.85)}`
           },
           {
             id: "prod",
-            label: "🎓 Fiabilité, Zéro-Erreur & Khôlle/Essai",
+            label: "🎓 Production Mines-Ponts & Fiabilité",
             pts: fmt2(pProd),
-            max: 18,
-            pct: fmt2((pProd / 18) * 100),
+            max: 30,
+            pct: fmt2((pProd / 30) * 100),
             detail: `Erreurs à revoir : ${missedTotalL} · Fautes 10j : ${activeErrsL} · Khôlles (${khList.length}) & Essais (${esList.length}) cible ${targetBar20}/20`
           }
         ]
@@ -9851,7 +9909,7 @@ Retourne STRICTEMENT ce JSON :
         : 0;
       const pSpeak = clampVal(25.0 * speakVol * speakQual, 0, 25.0);
 
-      // 2. COMPRÉHENSION ORALE & MONOLOGUES LONGS (22.00 pts)
+      // 2. COMPRÉHENSION ORALE & MONOLOGUES LONGS (12.00 pts)
       const listenTarget = Math.max(1, preset.listen);
       const longTarget = preset.useLong ? 1 : 0;
       const listenCount = listenArr.length;
@@ -9866,7 +9924,7 @@ Retourne STRICTEMENT ce JSON :
       const listenQual = lWeightTot > 0 ? (lWeightedSum / lWeightTot) : 0;
       const listenQualNorm = clampVal(listenQual / 0.90, 0, 1);
       const longFactor = longTarget > 0 ? (0.80 + 0.20 * Math.min(1, longCount / longTarget)) : 1.0;
-      const pListen = clampVal(22.0 * listenVol * listenQualNorm * longFactor, 0, 22.0);
+      const pListen = clampVal(12.0 * listenVol * listenQualNorm * longFactor, 0, 12.0);
 
       // 3. GRAMMAIRE & VERBES DRILLS (20.00 pts)
       const drillTarget = Math.max(1, preset.drill);
@@ -9874,23 +9932,23 @@ Retourne STRICTEMENT ce JSON :
       const drillAcc = drillTot > 0 ? clampVal(drillOk / drillTot, 0, 1) : 0;
       const pDrill = clampVal(20.0 * drillVol * drillAcc, 0, 20.0);
 
-      // 4. VOCABULAIRE & RÉTENTION SRS (15.00 pts)
+      // 4. VOCABULAIRE & RÉTENTION SRS (13.00 pts — Bien 3j & Facile 7j = 100 %)
       const srsTarget = Math.max(1, preset.srs);
       const srsCount = srsIvs.length;
       const srsVol = Math.min(1, srsCount / srsTarget);
       const srsQual = srsCount
         ? srsIvs.reduce((s, ivRaw) => {
             const iv = Number(ivRaw) || 0;
-            return s + (iv >= 7 ? 1.0 : iv >= 3 ? 0.88 : iv >= 1 ? 0.60 : 0.15);
+            return s + (iv >= 3 ? 1.0 : iv >= 1 ? 0.70 : 0.15);
           }, 0) / srsCount
         : 0;
-      const pSrs = clampVal(15.0 * srsVol * srsQual, 0, 15.0);
+      const pSrs = clampVal(13.0 * srsVol * srsQual, 0, 13.0);
 
-      // 5. PRODUCTION PRÉPA & PROPRETÉ DU JOUR (18.00 pts)
-      // - Mode 45 min Optimal (alternance 1 Essai OU 1 Khôlle) : 14 pts Production + 4 pts Propreté -> 100.00/100 possible
-      // - Mode 1h+ Complet (Essai + Khôlle) : 8 pts Khôlle + 6 pts Essai + 4 pts Propreté
-      // Barre d'excellence pour 100/100 (prêt niveau suivant) : A2 -> 14/20, B1 -> 15.5/20, B2 -> 17/20
-      const targetBar20 = lvl === "A2" ? 14.0 : lvl === "B1" ? 15.5 : 17.0;
+      // 5. PRODUCTION MINES-PONTS & PROPRETÉ DU JOUR (30.00 pts)
+      // - Mode 45 min Optimal (alternance 1 Essai OU 1 Khôlle) : 25 pts Production + 5 pts Propreté -> 100.00/100
+      // - Mode 1h+ Complet (Essai + Khôlle) : 14 pts Khôlle + 11 pts Essai + 5 pts Propreté
+      // Cibles strictes CPGE alignées : A2 -> 12/20, B1 -> 14/20, B2 -> 16/20
+      const targetBar20 = lvl === "A2" ? 12.0 : lvl === "B1" ? 14.0 : 16.0;
       const toBarNorm = g => clampVal(((Number(g) || 0) - 2) / (targetBar20 - 2), 0, 1);
       const khNorm = dayKholles.length
         ? dayKholles.reduce((s, k) => s + toBarNorm(k.grade20), 0) / dayKholles.length
@@ -9902,15 +9960,15 @@ Retourne STRICTEMENT ce JSON :
       let pKholle = 0, pEssay = 0, pSingleProd = 0;
       if (isAlternance45) {
         if (dayKholles.length && dayEssays.length) {
-          pSingleProd = clampVal(14.0 * (0.55 * khNorm + 0.45 * esNorm), 0, 14.0);
+          pSingleProd = clampVal(25.0 * (0.55 * khNorm + 0.45 * esNorm), 0, 25.0);
         } else if (dayKholles.length) {
-          pSingleProd = clampVal(14.0 * khNorm, 0, 14.0);
+          pSingleProd = clampVal(25.0 * khNorm, 0, 25.0);
         } else if (dayEssays.length) {
-          pSingleProd = clampVal(14.0 * esNorm, 0, 14.0);
+          pSingleProd = clampVal(25.0 * esNorm, 0, 25.0);
         }
       } else {
-        pKholle = clampVal(8.0 * khNorm, 0, 8.0);
-        pEssay = clampVal(6.0 * esNorm, 0, 6.0);
+        pKholle = clampVal(14.0 * khNorm, 0, 14.0);
+        pEssay = clampVal(11.0 * esNorm, 0, 11.0);
       }
 
       const nonDrillCount = speakCount + listenCount + dayKholles.length + dayEssays.length + missedOk;
@@ -9923,15 +9981,15 @@ Retourne STRICTEMENT ce JSON :
         if (effTot > 0) {
           const effCleanSl = effSlTot > 0 ? Math.min(effSlTot, speakClean + listenClean + 0.5 * missedOk) : 0;
           const cleanRate = (effCleanSl + drillOk) / effTot;
-          pClean = clampVal(4.0 * cleanRate, 0, 4.0);
+          pClean = clampVal(5.0 * cleanRate, 0, 5.0);
         } else {
           const avgProdNorm = (dayKholles.length + dayEssays.length) > 0
             ? ((dayKholles.length ? khNorm * dayKholles.length : 0) + (dayEssays.length ? esNorm * dayEssays.length : 0)) / (dayKholles.length + dayEssays.length)
             : 0;
-          pClean = clampVal(4.0 * avgProdNorm, 0, 4.0);
+          pClean = clampVal(5.0 * avgProdNorm, 0, 5.0);
         }
       }
-      const pProd = clampVal((isAlternance45 ? pSingleProd : (pKholle + pEssay)) + pClean, 0, 18.0);
+      const pProd = clampVal((isAlternance45 ? pSingleProd : (pKholle + pEssay)) + pClean, 0, 30.0);
 
       const sSpeak = fmt2(pSpeak), sListen = fmt2(pListen), sDrill = fmt2(pDrill), sSrs = fmt2(pSrs), sProd = fmt2(pProd);
       const total = fmt2(Math.min(100, sSpeak + sListen + sDrill + sSrs + sProd));
@@ -9942,16 +10000,16 @@ Retourne STRICTEMENT ce JSON :
             if (dayKholles.length) parts.push(`Khôlle ${dayKholles.map(k => `${k.grade20}/20`).join(", ")}`);
             if (dayEssays.length) parts.push(`Essai ${dayEssays.map(e => `${e.grade20}/20`).join(", ")}`);
             const doneTxt = parts.length ? parts.join(" + ") : (preset.altMode === "essay" ? "Essai du jour : —" : "Khôlle du jour : —");
-            return `Alternance 45m (${doneTxt} · ${fmt2(pSingleProd).toFixed(2)}/14) · Propreté ${fmt2(pClean).toFixed(2)}/4 (cible ${targetBar20}/20)`;
+            return `Alternance 45m (${doneTxt} · ${fmt2(pSingleProd).toFixed(2)}/25) · Propreté ${fmt2(pClean).toFixed(2)}/5 (cible ${targetBar20}/20)`;
           })()
         : (() => {
             const khSummary = dayKholles.length
-              ? `Khôlle ${dayKholles.map(k => `${k.grade20}/20`).join(", ")} (${fmt2(pKholle).toFixed(2)}/8)`
-              : "Khôlle : — (/8)";
+              ? `Khôlle ${dayKholles.map(k => `${k.grade20}/20`).join(", ")} (${fmt2(pKholle).toFixed(2)}/14)`
+              : "Khôlle : — (/14)";
             const esSummary = dayEssays.length
-              ? `Essai ${dayEssays.map(e => `${e.grade20}/20`).join(", ")} (${fmt2(pEssay).toFixed(2)}/6)`
-              : "Essai : — (/6)";
-            return `${khSummary} · ${esSummary} · Propreté ${fmt2(pClean).toFixed(2)}/4 (cible ${targetBar20}/20)`;
+              ? `Essai ${dayEssays.map(e => `${e.grade20}/20`).join(", ")} (${fmt2(pEssay).toFixed(2)}/11)`
+              : "Essai : — (/11)";
+            return `${khSummary} · ${esSummary} · Propreté ${fmt2(pClean).toFixed(2)}/5 (cible ${targetBar20}/20)`;
           })();
 
       return {
@@ -9977,8 +10035,8 @@ Retourne STRICTEMENT ce JSON :
             id: "listen",
             label: "🎧 Écoute & Monologues Longs",
             pts: sListen,
-            max: 22,
-            pct: fmt2((sListen / 22) * 100),
+            max: 12,
+            pct: fmt2((sListen / 12) * 100),
             detail: listenCount
               ? `Aujourd'hui : ${listenCount}/${listenTarget} audio(s) · moy. ${Math.round(listenQual * 100)}%${longTarget > 0 ? ` · longs ${longCount}/${longTarget}` : ""}`
               : `0/${listenTarget} audio réalisé ce jour`
@@ -9997,18 +10055,18 @@ Retourne STRICTEMENT ce JSON :
             id: "srs",
             label: "🃏 Vocabulaire & Rétention SRS",
             pts: sSrs,
-            max: 15,
-            pct: fmt2((sSrs / 15) * 100),
+            max: 13,
+            pct: fmt2((sSrs / 13) * 100),
             detail: srsCount
               ? `Aujourd'hui : ${srsCount}/${srsTarget} cartes · rappel ${Math.round(srsQual * 100)}%`
               : `0/${srsTarget} carte SRS révisée ce jour`
           },
           {
             id: "prod",
-            label: "🎓 Production Prépa & Propreté du jour",
+            label: "🎓 Production Mines-Ponts & Propreté du jour",
             pts: sProd,
-            max: 18,
-            pct: fmt2((sProd / 18) * 100),
+            max: 30,
+            pct: fmt2((sProd / 30) * 100),
             detail: prodSummary
           }
         ]
@@ -11955,6 +12013,43 @@ Retourne STRICTEMENT ce JSON :
       if ($("cal-kpi-promote")) $("cal-kpi-promote").textContent = `100.00 = prêt ${dailyScore.nextLevel}`;
       if ($("cal-readiness-pill")) $("cal-readiness-pill").textContent = `🎯 Niveau global ${lvl} → ${readiness.nextLevel} : ${readiness.total.toFixed(2)}/100`;
 
+      const promoCard = $("cal-promotion-card");
+      if (promoCard && readiness.promotion) {
+        const pr = readiness.promotion;
+        const badgeStyle = pr.ready
+          ? "background:#ecfdf5;color:#065f46;border-color:#6ee7b7;"
+          : pr.metCount >= 2
+            ? "background:#fffbeb;color:#92400e;border-color:#fcd34d;"
+            : "background:var(--surface);color:var(--text-muted);border-color:var(--border);";
+        const headline = pr.ready
+          ? `🟢 FEU VERT : Tu es prêt à passer en ${pr.nextLevel} !`
+          : pr.metCount >= 2
+            ? `🟡 Presque prêt pour ${pr.nextLevel} (${pr.metCount}/${pr.totalCount} critères validés)`
+            : `🎯 Objectif passage ${lvl} → ${pr.nextLevel} (${pr.metCount}/${pr.totalCount} critères validés)`;
+        const promoteBtnHtml = (pr.ready && pr.canSwitchTo && state.level === lvl)
+          ? `<button type="button" class="btn btn-primary btn-sm" data-promote-level="${pr.canSwitchTo}" style="width:auto;padding:7px 12px;font-size:12px;box-shadow:none;">🚀 Passer en ${pr.canSwitchTo}</button>`
+          : "";
+        promoCard.style.borderColor = pr.ready ? "#10b981" : (pr.metCount >= 2 ? "#f59e0b" : "var(--border)");
+        promoCard.style.background = pr.ready ? "#f0fdf4" : "var(--surface-soft)";
+        promoCard.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <span style="font-size:13px;font-weight:900;color:${pr.ready ? "#065f46" : "var(--text)"};">${headline}</span>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span class="badge" style="${badgeStyle}border:1px solid;font-size:11px;">Barème Mines-Ponts 30·25·20·13·12</span>
+              ${promoteBtnHtml}
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px;">
+            ${pr.checks.map(c => `
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;border-radius:10px;background:var(--surface);border:1px solid ${c.ok ? "#a7f3d0" : "var(--border)"};font-size:11.5px;">
+                <span style="font-weight:700;color:${c.ok ? "#065f46" : "var(--text)"};">${c.ok ? "✅" : "⬜"} ${esc(c.label)}</span>
+                <span style="font-weight:800;color:${c.ok ? "#059669" : "var(--text-muted)"};white-space:nowrap;">${esc(c.status)}</span>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      }
+
       if ($("btn-cal-today")) $("btn-cal-today").classList.toggle("hidden", isToday);
       if ($("cal-hero-date-pill")) {
         $("cal-hero-date-pill").textContent = isToday
@@ -13839,6 +13934,24 @@ ${errs}`;
           const btn = e.target.closest("[data-cal-jump-today]");
           if (!btn) return;
           renderCalendarTab(todayISO());
+        });
+      }
+      if ($("cal-promotion-card")) {
+        $("cal-promotion-card").addEventListener("click", e => {
+          const btn = e.target.closest("[data-promote-level]");
+          if (!btn) return;
+          const nextLvl = btn.dataset.promoteLevel;
+          if (!["A2", "B1", "B2"].includes(nextLvl)) return;
+          state.level = nextLvl;
+          calendarRuntime.viewLevel = nextLvl;
+          document.querySelectorAll(".lvl-btn").forEach(b => b.classList.toggle("active", b.dataset.level === nextLvl));
+          saveState();
+          updateHeader();
+          loadSpeakItem(pickNextItem("speak", null));
+          loadListenItem(pickNextItem("listen", null));
+          renderDailyPlan();
+          renderCalendarTab(todayISO());
+          showToast(`🚀 Félicitations ! Niveau supérieur ${nextLvl} activé !`);
         });
       }
 
