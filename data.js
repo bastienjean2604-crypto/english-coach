@@ -1,4 +1,4 @@
-// Dataset calibré English Coach : 815 phrases 100% uniques (215 A2, 300 B1, 300 B2), 150 audios, 80 questions prépa, 518 drills grammaire
+// Dataset calibré English Coach : 880 phrases 100% uniques (235 A2, 325 B1, 320 B2), 150 audios, 80 questions prépa, 13 annales Mines-Ponts (2014-2026), 518 drills grammaire
 window.EC_THEMES = [
   "Vie quotidienne",
   "Voyage",
@@ -10,7 +10,8 @@ window.EC_THEMES = [
   "Environnement & Climat",
   "Science & Éthique",
   "Énergie & Transition",
-  "Choix sociaux & Économie"
+  "Choix sociaux & Économie",
+  "Thèmes Mines-Ponts"
 ];
 window.EC_PREPA_THEMES = [
   "Tourisme, Ville & Culture",
@@ -4024,10 +4025,10 @@ window.EC_BUILTIN_SPEAK = [
     "id": "s-a2-201",
     "mode": "speak",
     "level": "A2",
-    "theme": "Vie quotidienne",
+    "theme": "Thèmes Mines-Ponts",
     "fr": "Un dimanche après la messe, j'ai monté le grand escalier de la mairie avec mon père.",
     "en": "One Sunday after Mass, I walked up the grand stairs of the town hall with my father.",
-    "grammarTitle": "One Sunday + Prétérit (walked up) & stairs ≠ stars",
+    "grammarTitle": "Mines-Ponts 2016 · One Sunday + Prétérit & stairs ≠ stars",
     "grammarNote": "Récit passé daté ('Un dimanche') -> 'One Sunday' + Prétérit ('walked up', jamais 'have get up'). 'Stairs' = marches/escalier ('stars' = étoiles).",
     "vocab": [
       [
@@ -4044,10 +4045,10 @@ window.EC_BUILTIN_SPEAK = [
     "id": "s-a2-202",
     "mode": "speak",
     "level": "A2",
-    "theme": "Loisirs & Culture",
+    "theme": "Thèmes Mines-Ponts",
     "fr": "Nous avons cherché la porte de la bibliothèque municipale pendant cinq minutes.",
     "en": "We looked for the door of the municipal library for five minutes.",
-    "grammarTitle": "Look for (chercher) ≠ search (fouiller)",
+    "grammarTitle": "Mines-Ponts 2016 · Look for (chercher) ≠ search (fouiller)",
     "grammarNote": "Chercher quelque chose = 'look for' ('search' signifie fouiller). 'Municipal' s'écrit avec un seul 'l'.",
     "vocab": [
       [
@@ -4064,10 +4065,10 @@ window.EC_BUILTIN_SPEAK = [
     "id": "s-a2-203",
     "mode": "speak",
     "level": "A2",
-    "theme": "Loisirs & Culture",
+    "theme": "Thèmes Mines-Ponts",
     "fr": "Nous n'étions jamais allés dans cette bibliothèque auparavant.",
     "en": "We had never been to that library before.",
-    "grammarTitle": "Past Perfect : had never been (jamais 'were gone')",
+    "grammarTitle": "Mines-Ponts 2016 · Past Perfect : had never been (jamais 'were gone')",
     "grammarNote": "Le plus-que-parfait se forme TOUJOURS avec 'had' en anglais (jamais 'were'). Pour une expérience d'aller-retour, on dit 'been to'.",
     "vocab": [
       [
@@ -4084,10 +4085,10 @@ window.EC_BUILTIN_SPEAK = [
     "id": "s-a2-204",
     "mode": "speak",
     "level": "A2",
-    "theme": "Vie quotidienne",
+    "theme": "Thèmes Mines-Ponts",
     "fr": "Je m'en faisais vraiment une fête ce matin-là.",
     "en": "I was really looking forward to it that morning.",
-    "grammarTitle": "Look forward to + nom/V-ing & Past Continuous",
+    "grammarTitle": "Mines-Ponts 2016 · Look forward to + nom/V-ing & Past Continuous",
     "grammarNote": "'Se faire une fête de / avoir hâte de' = 'look forward to'. 'Really' prend toujours deux 'l'.",
     "vocab": [
       [
@@ -4104,10 +4105,10 @@ window.EC_BUILTIN_SPEAK = [
     "id": "s-a2-205",
     "mode": "speak",
     "level": "A2",
-    "theme": "Vie quotidienne",
+    "theme": "Thèmes Mines-Ponts",
     "fr": "Nous n'entendions aucun bruit derrière la porte en bois.",
     "en": "We could not hear any noise behind the wooden door.",
-    "grammarTitle": "Could not hear any / heard no (pas 'heard any') & behind",
+    "grammarTitle": "Mines-Ponts 2016 · Could not hear any / heard no & behind",
     "grammarNote": "En phrase négative : 'couldn't hear any noise' (ou affirmatif 'heard no noise'). Prétérit irrégulier : 'hear -> heard' (jamais 'heared').",
     "vocab": [
       [
@@ -4124,10 +4125,10 @@ window.EC_BUILTIN_SPEAK = [
     "id": "s-a2-206",
     "mode": "speak",
     "level": "A2",
-    "theme": "Vie quotidienne",
+    "theme": "Thèmes Mines-Ponts",
     "fr": "Mon père a toutefois poussé la porte pour l'ouvrir.",
     "en": "However, my father pushed the door open.",
-    "grammarTitle": "Prétérit soutenu ('pushed open') & cohérence des temps",
+    "grammarTitle": "Mines-Ponts 2016 · Prétérit soutenu ('pushed open') & cohérence",
     "grammarNote": "Ne jamais retomber au présent ('open') dans un récit au passé ! 'Pousser pour ouvrir' = 'push open'.",
     "vocab": [
       [
@@ -4144,10 +4145,10 @@ window.EC_BUILTIN_SPEAK = [
     "id": "s-a2-207",
     "mode": "speak",
     "level": "A2",
-    "theme": "Loisirs & Culture",
+    "theme": "Thèmes Mines-Ponts",
     "fr": "Deux hommes nous regardaient venir depuis un comptoir très haut.",
     "en": "Two men were watching us come in from behind a very high counter.",
-    "grammarTitle": "Past Continuous + watch + objet + BV (sans to)",
+    "grammarTitle": "Mines-Ponts 2016 · Past Continuous + watch + objet + BV",
     "grammarNote": "Imparfait en cours d'action -> 'were watching'. 'Watch someone + base verbale' (sans 'to'). 'Comptoir' = 'counter'.",
     "vocab": [
       [
@@ -4164,10 +4165,10 @@ window.EC_BUILTIN_SPEAK = [
     "id": "s-a2-208",
     "mode": "speak",
     "level": "A2",
-    "theme": "Loisirs & Culture",
+    "theme": "Thèmes Mines-Ponts",
     "fr": "Un grand meuble bloquait l'accès aux rayons de livres.",
     "en": "A tall piece of furniture was blocking access to the bookshelves.",
-    "grammarTitle": "Furniture indénombrable (sans 'o') & access (2 's')",
+    "grammarTitle": "Mines-Ponts 2016 · Furniture indénombrable (sans 'o') & access",
     "grammarNote": "'Furniture' (meubles) est toujours singulier indénombrable -> 'a piece of furniture'. 'Rayons' = 'shelves / bookshelves'.",
     "vocab": [
       [
@@ -4184,10 +4185,10 @@ window.EC_BUILTIN_SPEAK = [
     "id": "s-a2-209",
     "mode": "speak",
     "level": "A2",
-    "theme": "Loisirs & Culture",
+    "theme": "Thèmes Mines-Ponts",
     "fr": "Mon père m'a laissé demander si nous pouvions emprunter des livres.",
     "en": "My father let me ask if we could borrow some books.",
-    "grammarTitle": "Let + objet + BV (jamais 'let me asked') & borrow",
+    "grammarTitle": "Mines-Ponts 2016 · Let + objet + BV (jamais 'let me asked')",
     "grammarNote": "Après 'let + personne', toujours la base verbale sans 'to' ('let me ask'). 'Emprunter' = 'borrow' (pas 'take').",
     "vocab": [
       [
@@ -4204,10 +4205,10 @@ window.EC_BUILTIN_SPEAK = [
     "id": "s-a2-210",
     "mode": "speak",
     "level": "A2",
-    "theme": "Loisirs & Culture",
+    "theme": "Thèmes Mines-Ponts",
     "fr": "L'un des hommes a aussitôt demandé quels livres nous voulions.",
     "en": "One of the men immediately asked which books we wanted.",
-    "grammarTitle": "Pluriel irrégulier 'men' (sans -s) & interrogative indirecte",
+    "grammarTitle": "Mines-Ponts 2016 · Pluriel 'men' & interrogative indirecte",
     "grammarNote": "'Men' est déjà au pluriel (jamais 'mens' !). Dans une question indirecte, pas d'inversion ni de 'did' : 'which books we wanted'.",
     "vocab": [
       [
@@ -4224,10 +4225,10 @@ window.EC_BUILTIN_SPEAK = [
     "id": "s-a2-211",
     "mode": "speak",
     "level": "A2",
-    "theme": "Vie quotidienne",
+    "theme": "Thèmes Mines-Ponts",
     "fr": "À la maison, nous n'avions pas pensé qu'il fallait savoir d'avance.",
     "en": "At home, we had not thought that we had to know in advance.",
-    "grammarTitle": "Hadn't thought / didn't think + had to (il fallait)",
+    "grammarTitle": "Mines-Ponts 2016 · Hadn't thought + had to (il fallait)",
     "grammarNote": "Ne jamais écrire 'didn't thought' (toujours 'didn't think' ou 'hadn't thought'). 'Il fallait' = 'we had to'. 'D'avance' = 'in advance'.",
     "vocab": [
       [
@@ -4244,10 +4245,10 @@ window.EC_BUILTIN_SPEAK = [
     "id": "s-a2-212",
     "mode": "speak",
     "level": "A2",
-    "theme": "Loisirs & Culture",
+    "theme": "Thèmes Mines-Ponts",
     "fr": "Nous ne savions pas exactement ce que nous voulions lire.",
     "en": "We did not know exactly what we wanted to read.",
-    "grammarTitle": "Interrogative indirecte : what we wanted (jamais 'what did we want')",
+    "grammarTitle": "Mines-Ponts 2016 · Interrogative indirecte : what we wanted",
     "grammarNote": "Dans une subordonnée ('ce que nous voulions'), on garde l'ordre normal Sujet + Verbe sans 'did' : 'what we wanted'.",
     "vocab": [
       [
@@ -4264,10 +4265,10 @@ window.EC_BUILTIN_SPEAK = [
     "id": "s-a2-213",
     "mode": "speak",
     "level": "A2",
-    "theme": "Loisirs & Culture",
+    "theme": "Thèmes Mines-Ponts",
     "fr": "Je voulais être capable de citer des titres aussi facilement que des marques de biscuits.",
     "en": "I wanted to be able to name titles as easily as biscuit brands.",
-    "grammarTitle": "To be able to (jamais 'to be can') & adverbe 'as easily as'",
+    "grammarTitle": "Mines-Ponts 2016 · To be able to & adverbe 'as easily as'",
     "grammarNote": "'Can' n'a pas d'infinitif -> toujours 'to be able to'. Après un verbe ('name'), on utilise l'adverbe 'easily' (pas 'easy').",
     "vocab": [
       [
@@ -4284,10 +4285,10 @@ window.EC_BUILTIN_SPEAK = [
     "id": "s-a2-214",
     "mode": "speak",
     "level": "A2",
-    "theme": "Vie quotidienne",
+    "theme": "Thèmes Mines-Ponts",
     "fr": "C'est ma mère qui a dû rendre les livres à la bibliothèque.",
     "en": "It was my mother who had to return the books to the library.",
-    "grammarTitle": "Relatif humain 'who' (jamais 'which') & 'It was' au passé",
+    "grammarTitle": "Mines-Ponts 2016 · Relatif humain 'who' & 'It was' au passé",
     "grammarNote": "Pour une personne, le pronom relatif est TOUJOURS 'who' (jamais 'which'). Dans un récit passé, 'c'est' devient 'It was'.",
     "vocab": [
       [
@@ -4304,10 +4305,10 @@ window.EC_BUILTIN_SPEAK = [
     "id": "s-a2-215",
     "mode": "speak",
     "level": "A2",
-    "theme": "Vie quotidienne",
+    "theme": "Thèmes Mines-Ponts",
     "fr": "Ma mère a probablement dû rendre les livres en retard.",
     "en": "My mother must have returned the books late.",
-    "grammarTitle": "Must have + participe passé (probabilité passée) & late/overdue",
+    "grammarTitle": "Mines-Ponts 2016 · Must have + participe passé & late/overdue",
     "grammarNote": "'A dû faire' (supposition sur le passé) = 'must have + V-en' ('must have returned'). 'En retard' = 'late' ou 'overdue' (jamais 'with the late').",
     "vocab": [
       [
@@ -4317,6 +4318,406 @@ window.EC_BUILTIN_SPEAK = [
       [
         "overdue",
         "en retard (livre/facture)"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-216",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Ils étaient à la fin de leur voyage, au point le plus au sud des États-Unis.",
+    "en": "They were at the end of their journey, at the southernmost point of the United States.",
+    "grammarTitle": "Mines-Ponts 2014 · Past Simple & superlatif géographique",
+    "grammarNote": "Récit au passé : 'They were'. 'Voyage' = 'journey / trip' ; 'the United States' prend toujours 'the'.",
+    "vocab": [
+      [
+        "journey",
+        "voyage"
+      ],
+      [
+        "United States",
+        "États-Unis"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-217",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Ils garèrent la voiture au bord de la mer et marchèrent quelques pas sur la plage.",
+    "en": "They parked the car by the sea and walked a few steps on the beach.",
+    "grammarTitle": "Mines-Ponts 2014 · Past Simple & a few + pluriel",
+    "grammarNote": "'Quelques pas' = 'a few steps' (dénombrable pluriel). 'Au bord de la mer' = 'by the sea'.",
+    "vocab": [
+      [
+        "by the sea",
+        "au bord de la mer"
+      ],
+      [
+        "a few steps",
+        "quelques pas"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-218",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Les deux jeunes acceptèrent et le suivirent jusqu'à sa maison.",
+    "en": "The two young people agreed and followed him to his house.",
+    "grammarTitle": "Mines-Ponts 2014 · 'young people' (jamais 'the youngs')",
+    "grammarNote": "En anglais, un adjectif substantivé prend 'people' : 'the two young people' (jamais 'the two youngs').",
+    "vocab": [
+      [
+        "young people",
+        "les jeunes"
+      ],
+      [
+        "followed him",
+        "le suivirent"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-219",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Les frais de scolarité à l'université ont doublé depuis 2012.",
+    "en": "University tuition fees have doubled since 2012.",
+    "grammarTitle": "Mines-Ponts 2015 · Present Perfect + since",
+    "grammarNote": "'Depuis + date précise' ('since 2012') impose le Present Perfect ('have doubled').",
+    "vocab": [
+      [
+        "tuition fees",
+        "frais de scolarité"
+      ],
+      [
+        "since 2012",
+        "depuis 2012"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-220",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Je ne peux même pas me permettre d'acheter de la peinture.",
+    "en": "I cannot even afford to buy paint.",
+    "grammarTitle": "Mines-Ponts 2015 · afford to + BV & 'paint' indénombrable",
+    "grammarNote": "'Se permettre de' = 'afford to + BV'. 'Paint' (peinture) est indénombrable (sans 'a').",
+    "vocab": [
+      [
+        "afford to",
+        "se permettre de"
+      ],
+      [
+        "even",
+        "même"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-221",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Il est arrivé sans faire de bruit et j'ai sursauté quand il m'a parlé.",
+    "en": "He arrived without making a noise and I jumped when he spoke to me.",
+    "grammarTitle": "Mines-Ponts 2017 · without + V-ing & spoke to me",
+    "grammarNote": "'Sans faire' = 'without making' (préposition + V-ing). 'Speak -> spoke to someone'.",
+    "vocab": [
+      [
+        "without making a noise",
+        "sans faire de bruit"
+      ],
+      [
+        "spoke to me",
+        "m'a parlé"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-222",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Il tenait deux tasses de café et en posa une devant moi.",
+    "en": "He was holding two cups of coffee and put one down in front of me.",
+    "grammarTitle": "Mines-Ponts 2017 · Past Continuous (décor) + Past Simple",
+    "grammarNote": "Action en cours dans le passé ('tenait') -> 'was holding' ; action ponctuelle ('posa') -> 'put down'.",
+    "vocab": [
+      [
+        "was holding",
+        "tenait"
+      ],
+      [
+        "in front of me",
+        "devant moi"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-223",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Tu m'as déjà posé cette question hier.",
+    "en": "You already asked me that question yesterday.",
+    "grammarTitle": "Mines-Ponts 2017 · Yesterday -> Past Simple obligatoire",
+    "grammarNote": "Même avec 'already', la présence de 'yesterday' impose le Past Simple ('asked', jamais 'have asked').",
+    "vocab": [
+      [
+        "asked me",
+        "m'as posé"
+      ],
+      [
+        "that question",
+        "cette question"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-224",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Mon oncle avait quitté Baltimore en 2006 pour venir vivre dans cette maison.",
+    "en": "My uncle had left Baltimore in 2006 to come and live in this house.",
+    "grammarTitle": "Mines-Ponts 2017 · Past Perfect ('had left') & but ('to + BV')",
+    "grammarNote": "Antériorité dans le récit -> 'had left' (leave -> left). But -> 'to come and live'.",
+    "vocab": [
+      [
+        "had left",
+        "avait quitté"
+      ],
+      [
+        "to come and live",
+        "pour venir vivre"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-225",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Ce n'est pas le moment de plaisanter, dit-il.",
+    "en": "This is not the time to joke, he said.",
+    "grammarTitle": "Mines-Ponts 2018 · 'the time to + BV' & incise 'he said'",
+    "grammarNote": "'Le moment de + infinitif' = 'the time to + BV'. En anglais, on préfère 'he said' après un pronom.",
+    "vocab": [
+      [
+        "the time to joke",
+        "le moment de plaisanter"
+      ],
+      [
+        "he said",
+        "dit-il"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-226",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Cet objet spatial mesure environ quatre cents mètres de long et quarante mètres de large.",
+    "en": "This space object is about four hundred meters long and forty meters wide.",
+    "grammarTitle": "Mines-Ponts 2019 · Dimensions (be + mesure + long/wide)",
+    "grammarNote": "Pour les dimensions : 'be + chiffre + unité + long/wide/high' ; 'four hundred' sans -s après un chiffre.",
+    "vocab": [
+      [
+        "meters long",
+        "mètres de long"
+      ],
+      [
+        "meters wide",
+        "mètres de large"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-227",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "À neuf heures du matin, quand il a raccroché le téléphone, il a compris que quelque chose n'allait pas.",
+    "en": "At nine in the morning, when he hung up the phone, he realized that something was wrong.",
+    "grammarTitle": "Mines-Ponts 2020 · 'hang up -> hung up' & 'something was wrong'",
+    "grammarNote": "Raccrocher = 'hang up' (prétérit 'hung up'). 'Quelque chose clochait' = 'something was wrong'.",
+    "vocab": [
+      [
+        "hung up",
+        "a raccroché"
+      ],
+      [
+        "something was wrong",
+        "quelque chose clochait"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-228",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Hier, nous l'attendions pour l'anniversaire de sa sœur et il n'est jamais venu.",
+    "en": "Yesterday, we were waiting for him for his sister's birthday and he never came.",
+    "grammarTitle": "Mines-Ponts 2020 · wait FOR + possessif 's + never came",
+    "grammarNote": "'Attendre quelqu'un' = 'wait FOR someone'. 'L'anniversaire de sa sœur' = 'his sister's birthday'.",
+    "vocab": [
+      [
+        "were waiting for",
+        "attendions"
+      ],
+      [
+        "his sister's birthday",
+        "l'anniversaire de sa sœur"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-229",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Je pensais que vous le saviez déjà.",
+    "en": "I thought that you already knew.",
+    "grammarTitle": "Mines-Ponts 2020 · Concordance des temps au passé ('thought / knew')",
+    "grammarNote": "Prétérit irrégulier : think -> thought, know -> knew.",
+    "vocab": [
+      [
+        "I thought",
+        "je pensais"
+      ],
+      [
+        "already knew",
+        "saviez déjà"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-230",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Je suis sa fille unique, je l'aime mais je ne sais rien de lui.",
+    "en": "I am his only daughter, I love him, but I know nothing about him.",
+    "grammarTitle": "Mines-Ponts 2021 · 'only daughter' & 'know nothing about'",
+    "grammarNote": "'Fille unique' = 'only daughter'. Pas de double négation : 'know nothing' ou 'don't know anything'.",
+    "vocab": [
+      [
+        "only daughter",
+        "fille unique"
+      ],
+      [
+        "know nothing about",
+        "ne sais rien de"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-231",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Tu ne vas pas te sentir seule ? En août, nous travaillons à plein temps.",
+    "en": "Are you not going to feel lonely? In August, we work full-time.",
+    "grammarTitle": "Mines-Ponts 2023 · 'feel lonely' (≠ alone) & 'full-time'",
+    "grammarNote": "'Se sentir seul(e)' (sentiment) = 'feel lonely' ('alone' = simplement sans compagnie). Mois : 'In August'.",
+    "vocab": [
+      [
+        "feel lonely",
+        "te sentir seule"
+      ],
+      [
+        "full-time",
+        "à plein temps"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-232",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "C'était son sixième été ici et elle se sentait chez elle.",
+    "en": "It was her sixth summer here and she felt at home.",
+    "grammarTitle": "Mines-Ponts 2023 · Ordinaux ('sixth') & 'feel at home'",
+    "grammarNote": "Se sentir chez soi = 'feel at home' (prétérit 'felt').",
+    "vocab": [
+      [
+        "sixth summer",
+        "sixième été"
+      ],
+      [
+        "felt at home",
+        "se sentait chez elle"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-233",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Un soldat m'arrête, il veut voir ma pièce d'identité et me demande ce que je fais ici.",
+    "en": "A soldier stops me, wants to see my ID card, and asks me what I am doing here.",
+    "grammarTitle": "Mines-Ponts 2024 · Présent narratif (-s) & indirecte ('what I am doing')",
+    "grammarNote": "Présent simple 3e pers. ('stops', 'wants', 'asks'). Interrogative indirecte sans inversion : 'what I am doing'.",
+    "vocab": [
+      [
+        "ID card",
+        "pièce d'identité"
+      ],
+      [
+        "what I am doing",
+        "ce que je fais"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-234",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "C'était trop beau pour être vrai, pensa-t-elle.",
+    "en": "It was too good to be true, she thought.",
+    "grammarTitle": "Mines-Ponts 2025 · 'too + adj + to + BV'",
+    "grammarNote": "Expression idiomatique exacte : 'too good to be true'.",
+    "vocab": [
+      [
+        "too good to be true",
+        "trop beau pour être vrai"
+      ],
+      [
+        "she thought",
+        "pensa-t-elle"
+      ]
+    ]
+  },
+  {
+    "id": "s-a2-235",
+    "mode": "speak",
+    "level": "A2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Depuis plusieurs semaines, son comportement inquiétait ses parents.",
+    "en": "For several weeks, her behavior had been worrying her parents.",
+    "grammarTitle": "Mines-Ponts 2026 · 'For + durée' (≠ since) & comportement",
+    "grammarNote": "'Depuis + durée' ('plusieurs semaines') = 'for several weeks' (jamais 'since several weeks' !).",
+    "vocab": [
+      [
+        "for several weeks",
+        "depuis plusieurs semaines"
+      ],
+      [
+        "behavior",
+        "comportement"
       ]
     ]
   },
@@ -10321,6 +10722,506 @@ window.EC_BUILTIN_SPEAK = [
     ]
   },
   {
+    "id": "s-b1-301",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Ils rejoignirent un petit café où les anciens avaient l'habitude de se réunir.",
+    "en": "They walked to a small café where the old locals used to gather.",
+    "grammarTitle": "Mines-Ponts 2014 · 'used to + BV' (habitude passée)",
+    "grammarNote": "'Avaient l'habitude de' = 'used to + base verbale' ('used to gather / meet').",
+    "vocab": [
+      [
+        "used to gather",
+        "avaient l'habitude de se réunir"
+      ],
+      [
+        "old locals",
+        "les anciens"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-302",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "La municipalité avait racheté la maison pour en faire un musée.",
+    "en": "The town council had bought the house back to turn it into a museum.",
+    "grammarTitle": "Mines-Ponts 2014 · Past Perfect & 'turn X into Y'",
+    "grammarNote": "'Transformer X en Y / en faire Y' = 'turn it into a museum'.",
+    "vocab": [
+      [
+        "town council",
+        "municipalité"
+      ],
+      [
+        "turn it into",
+        "en faire"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-303",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Il insista pour qu'ils logent chez lui plutôt qu'à l'hôtel.",
+    "en": "He insisted that they stay at his place rather than at a hotel.",
+    "grammarTitle": "Mines-Ponts 2014 · 'insist that + BV' & 'rather than'",
+    "grammarNote": "Après 'insist that', subjonctif = base verbale ('stay') ou 'should stay'. 'Plutôt que' = 'rather than'.",
+    "vocab": [
+      [
+        "rather than",
+        "plutôt que"
+      ],
+      [
+        "at his place",
+        "chez lui"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-304",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Des milliers d'étudiants ont manifesté contre les coupes budgétaires dans l'éducation.",
+    "en": "Thousands of students protested against budget cuts in education.",
+    "grammarTitle": "Mines-Ponts 2015 · 'Thousands of' & zéro 'the' devant 'education'",
+    "grammarNote": "'Des milliers de' = 'thousands of' (avec -s). Généralité 'education' sans article 'the'.",
+    "vocab": [
+      [
+        "budget cuts",
+        "coupes budgétaires"
+      ],
+      [
+        "protested against",
+        "ont manifesté contre"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-305",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Le collectif milite pour la gratuité totale de l'enseignement supérieur.",
+    "en": "The group is campaigning for completely free higher education.",
+    "grammarTitle": "Mines-Ponts 2015 · Vocabulaire université & adverbe + adj",
+    "grammarNote": "'Militer pour' = 'campaign for'. 'Enseignement supérieur' = 'higher education' (sans 'the').",
+    "vocab": [
+      [
+        "campaign for",
+        "militer pour"
+      ],
+      [
+        "higher education",
+        "enseignement supérieur"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-306",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Cela faisait déjà quatre ans qu'il s'était installé dans cette maison.",
+    "en": "He had already been living in that house for four years.",
+    "grammarTitle": "Mines-Ponts 2017 · Past Perfect Continuous + for",
+    "grammarNote": "'Il y avait quatre ans que' dans un récit passé -> Past Perfect Continuous ('had been living for four years').",
+    "vocab": [
+      [
+        "had been living",
+        "vivait / s'était installé depuis"
+      ],
+      [
+        "for four years",
+        "depuis quatre ans"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-307",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Il m'a regardé écrire un moment avant de partir.",
+    "en": "He watched me write for a while before leaving.",
+    "grammarTitle": "Mines-Ponts 2017 · watch + objet + BV & before + V-ing",
+    "grammarNote": "'Watch someone + BV' (sans 'to'). 'Avant de partir' = 'before leaving'.",
+    "vocab": [
+      [
+        "watched me write",
+        "m'a regardé écrire"
+      ],
+      [
+        "for a while",
+        "un moment"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-308",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Tout en buvant mon café noir, j'ai décidé de me passer de son approbation.",
+    "en": "While drinking my black coffee, I decided to do without his approval.",
+    "grammarTitle": "Mines-Ponts 2018 · 'While + V-ing' & 'do without'",
+    "grammarNote": "'Tout en + participe présent' = 'while + V-ing'. 'Se passer de' = 'do without'.",
+    "vocab": [
+      [
+        "do without",
+        "se passer de"
+      ],
+      [
+        "approval",
+        "approbation"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-309",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Nager longtemps dans une mer fraîche a apaisé mes craintes.",
+    "en": "Swimming for a long time in a cool sea calmed my fears.",
+    "grammarTitle": "Mines-Ponts 2018 · Gérondif sujet ('Swimming...')",
+    "grammarNote": "Un infinitif français sujet en début de phrase se traduit par le gérondif V-ing ('Swimming...').",
+    "vocab": [
+      [
+        "calmed my fears",
+        "apaisa mes craintes"
+      ],
+      [
+        "for a long time",
+        "longtemps"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-310",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Le chauffeur se disait prêt à nous conduire à Paris s'il trouvait assez d'essence.",
+    "en": "The driver said he was ready to drive us to Paris if he found enough fuel.",
+    "grammarTitle": "Mines-Ponts 2018 · Conditionnel/discours indirect ('if he found')",
+    "grammarNote": "Après 'if' dans le passé, on utilise le prétérit ('if he found'), jamais 'would'.",
+    "vocab": [
+      [
+        "enough fuel",
+        "assez d'essence"
+      ],
+      [
+        "drive us to",
+        "nous conduire à"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-311",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "L'objet repéré en 2017 pourrait avoir été envoyé par une autre civilisation.",
+    "en": "The object spotted in 2017 could have been sent by another civilization.",
+    "grammarTitle": "Mines-Ponts 2019 · Modal passé passif ('could have been + V-en')",
+    "grammarNote": "'Pourrait avoir été envoyé' = 'could / might have been sent' (voix passive au passé modal).",
+    "vocab": [
+      [
+        "could have been sent",
+        "pourrait avoir été envoyé"
+      ],
+      [
+        "spotted",
+        "repéré"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-312",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Les deux chercheurs ont été vivement critiqués par la communauté scientifique.",
+    "en": "The two researchers were sharply criticized by the scientific community.",
+    "grammarTitle": "Mines-Ponts 2019 · Passif au Past Simple ('were criticized')",
+    "grammarNote": "Passif passé : 'were + participe passé'. 'Vivement critiqués' = 'sharply / heavily criticized'.",
+    "vocab": [
+      [
+        "sharply criticized",
+        "vivement critiqués"
+      ],
+      [
+        "scientific community",
+        "communauté scientifique"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-313",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Elijah venait de lui indiquer que Luther avait pris un congé.",
+    "en": "Elijah had just told him that Luther had taken leave.",
+    "grammarTitle": "Mines-Ponts 2020 · 'Venir de' au passé = 'had just + V-en'",
+    "grammarNote": "'Venait de faire' se traduit toujours par 'had just + participe passé' ('had just told').",
+    "vocab": [
+      [
+        "had just told",
+        "venait d'indiquer"
+      ],
+      [
+        "taken leave",
+        "pris un congé"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-314",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Il m'a dit qu'il allait probablement devoir arrêter de travailler pour moi.",
+    "en": "He told me that he would probably have to stop working for me.",
+    "grammarTitle": "Mines-Ponts 2020 · 'would have to' + 'stop + V-ing'",
+    "grammarNote": "'Devoir' au conditionnel/futur dans le passé = 'would have to' (jamais 'would must'). 'Stop working'.",
+    "vocab": [
+      [
+        "would have to",
+        "allait devoir"
+      ],
+      [
+        "stop working",
+        "arrêter de travailler"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-315",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Lorsque Miranda eut cinq ans, sa mère disparut brutalement.",
+    "en": "When Miranda was five years old, her mother suddenly disappeared.",
+    "grammarTitle": "Mines-Ponts 2021 · Âge ('be + nombre') & Past Simple",
+    "grammarNote": "En anglais, on 'est' un âge ('When Miranda was five'), jamais 'had five'.",
+    "vocab": [
+      [
+        "was five years old",
+        "eut cinq ans"
+      ],
+      [
+        "disappeared",
+        "disparut"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-316",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Il ne voulait jamais parler de ses parents qui étaient morts pendant la guerre.",
+    "en": "He never wanted to talk about his parents who had died during the war.",
+    "grammarTitle": "Mines-Ponts 2021 · Relatif humain 'who' & Past Perfect",
+    "grammarNote": "Pour une personne -> 'who' ; antériorité -> 'had died'.",
+    "vocab": [
+      [
+        "talk about",
+        "parler de"
+      ],
+      [
+        "had died",
+        "étaient morts"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-317",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Il lui avait envoyé plusieurs mails, mais elle ne lui avait donné aucun signe de vie.",
+    "en": "He had sent her several emails, but she had given him no sign of life.",
+    "grammarTitle": "Mines-Ponts 2022 · Past Perfect ('had sent', 'had given no')",
+    "grammarNote": "Send -> sent, give -> given. 'Aucun signe' avec verbe affirmatif = 'no sign'.",
+    "vocab": [
+      [
+        "had sent her",
+        "lui avait envoyé"
+      ],
+      [
+        "no sign of life",
+        "aucun signe de vie"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-318",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "J'ai cru que vous étiez partie en vacances avec l'argent que je vous ai envoyé.",
+    "en": "I thought you had gone away on holiday with the money I sent you.",
+    "grammarTitle": "Mines-Ponts 2022 · Concordance ('thought you had gone')",
+    "grammarNote": "Antériorité après 'I thought' -> Past Perfect ('had gone away'). 'En vacances' = 'on holiday / on vacation'.",
+    "vocab": [
+      [
+        "gone away on holiday",
+        "partie en vacances"
+      ],
+      [
+        "the money I sent",
+        "l'argent que j'ai envoyé"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-319",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Les choses ont été plus compliquées que prévu.",
+    "en": "Things turned out to be more complicated than expected.",
+    "grammarTitle": "Mines-Ponts 2022 · 'more complicated than expected'",
+    "grammarNote": "Pas de 'the' devant 'things' en généralité. 'Que prévu' = 'than expected'.",
+    "vocab": [
+      [
+        "than expected",
+        "que prévu"
+      ],
+      [
+        "turned out to be",
+        "se sont révélées être"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-320",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Il était agréable d'être traitée comme une enfant gâtée.",
+    "en": "It was pleasant to be treated like a spoiled child.",
+    "grammarTitle": "Mines-Ponts 2023 · Passif infinitif ('to be treated')",
+    "grammarNote": "'Être traitée' à l'infinitif passif = 'to be + participe passé' ('to be treated').",
+    "vocab": [
+      [
+        "to be treated",
+        "d'être traitée"
+      ],
+      [
+        "spoiled child",
+        "enfant gâtée"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-321",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Je viens justement de lui dire le contraire !",
+    "en": "I have just told her the exact opposite!",
+    "grammarTitle": "Mines-Ponts 2023 · 'Venir de' au présent = 'have just + V-en'",
+    "grammarNote": "'Je viens de dire' = 'I have just told / said' (Present Perfect + 'just').",
+    "vocab": [
+      [
+        "have just told",
+        "viens de dire"
+      ],
+      [
+        "the opposite",
+        "le contraire"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-322",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "J'ai failli dire que j'accompagnais ma petite amie.",
+    "en": "I almost said that I was accompanying my girlfriend.",
+    "grammarTitle": "Mines-Ponts 2024 · 'Faillir faire' = 'almost / nearly + Past Simple'",
+    "grammarNote": "'J'ai failli dire' se traduit très naturellement par 'I almost said' ou 'I nearly said'.",
+    "vocab": [
+      [
+        "almost said",
+        "ai failli dire"
+      ],
+      [
+        "girlfriend",
+        "petite amie"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-323",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "C'était la première fois qu'elle entrait dans une aussi belle maison à Paris.",
+    "en": "It was the first time she had ever entered such a beautiful house in Paris.",
+    "grammarTitle": "Mines-Ponts 2025 · 'It was the first time + Past Perfect'",
+    "grammarNote": "Règle d'or concours : 'It is the first time + Present Perfect' / 'It was the first time + Past Perfect' !",
+    "vocab": [
+      [
+        "the first time she had",
+        "la première fois qu'elle"
+      ],
+      [
+        "such a beautiful",
+        "une aussi belle"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-324",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Il devait y avoir une erreur dans l'annonce.",
+    "en": "There must have been a mistake in the advert.",
+    "grammarTitle": "Mines-Ponts 2025 · 'There must have been' (probabilité passée)",
+    "grammarNote": "'Il devait y avoir' (supposition) = 'There must have been' (jamais 'It must be').",
+    "vocab": [
+      [
+        "there must have been",
+        "il devait y avoir"
+      ],
+      [
+        "advert",
+        "annonce"
+      ]
+    ]
+  },
+  {
+    "id": "s-b1-325",
+    "mode": "speak",
+    "level": "B1",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Sa mère ne cessait de lui demander s'il s'était passé quelque chose.",
+    "en": "Her mother kept asking her if anything had happened.",
+    "grammarTitle": "Mines-Ponts 2026 · 'keep + V-ing' & 'if anything had happened'",
+    "grammarNote": "'Ne cesser de' = 'keep + V-ing' ('kept asking'). Dans une interrogative indirecte avec 'if', utiliser 'anything'.",
+    "vocab": [
+      [
+        "kept asking",
+        "ne cessait de demander"
+      ],
+      [
+        "if anything had happened",
+        "s'il s'était passé quelque chose"
+      ]
+    ]
+  },
+  {
     "id": "s-b2-1",
     "mode": "speak",
     "level": "B2",
@@ -16319,6 +17220,406 @@ window.EC_BUILTIN_SPEAK = [
         "étendue / richesse"
       ]
     ]
+  },
+  {
+    "id": "s-b2-301",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Avec ses rues étroites et ses maisons coloniales, l'endroit avait quelque chose d'intemporel.",
+    "en": "With its narrow streets and colonial houses, there was something timeless about the place.",
+    "grammarTitle": "Mines-Ponts 2014 · 'there was something + adj + about'",
+    "grammarNote": "Tournure idiomatique B2/C1 pour 'avoir quelque chose de...' : 'there was something timeless about...'.",
+    "vocab": [
+      [
+        "narrow streets",
+        "rues étroites"
+      ],
+      [
+        "timeless",
+        "intemporel"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-302",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Il avait été l'homme à tout faire d'Hemingway lorsque l'écrivain avait séjourné à Key West dans les années trente.",
+    "en": "He had been Hemingway's handyman when the writer stayed in Key West in the 1930s.",
+    "grammarTitle": "Mines-Ponts 2014 · Past Perfect vs Past Simple + décennies",
+    "grammarNote": "'Dans les années 30' = 'in the 1930s / in the thirties'. 'Homme à tout faire' = 'handyman'.",
+    "vocab": [
+      [
+        "handyman",
+        "homme à tout faire"
+      ],
+      [
+        "in the 1930s",
+        "dans les années trente"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-303",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Le collectif s'inquiète de l'endettement des étudiants qui peut atteindre quarante mille livres.",
+    "en": "The group is concerned about student debt, which can reach up to forty thousand pounds.",
+    "grammarTitle": "Mines-Ponts 2015 · 'be concerned about' & nombres composés",
+    "grammarNote": "'S'inquiéter de' = 'be concerned / worried about'. 'Forty thousand' sans -s.",
+    "vocab": [
+      [
+        "concerned about",
+        "inquiet de"
+      ],
+      [
+        "student debt",
+        "endettement étudiant"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-304",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Les étudiants ont défilé avec des pancartes sur lesquelles on pouvait lire : taxons les riches.",
+    "en": "Students marched carrying placards that read: let us tax the rich.",
+    "grammarTitle": "Mines-Ponts 2015 · 'placards that read' & 'the rich'",
+    "grammarNote": "'On pouvait lire sur des pancartes' = 'placards that read' (prétérit /red/). 'The rich' = catégorie sociale.",
+    "vocab": [
+      [
+        "placards",
+        "pancartes"
+      ],
+      [
+        "tax the rich",
+        "taxons les riches"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-305",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Avant de partir, tout en rentrant sa chemise dans son pantalon, il me posa une question d'un air solennel.",
+    "en": "Before leaving, while tucking his shirt into his trousers, he asked me a question solemnly.",
+    "grammarTitle": "Mines-Ponts 2017 · Participe présent & verbe précis ('tuck in')",
+    "grammarNote": "'Rentrer sa chemise' = 'tuck one's shirt in'. 'Trousers' toujours pluriel en anglais.",
+    "vocab": [
+      [
+        "tucking his shirt",
+        "rentrant sa chemise"
+      ],
+      [
+        "solemnly",
+        "d'un air solennel"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-306",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Il s'empara du téléphone et passa une série d'appels à des gens dont j'ignorais l'identité.",
+    "en": "He grabbed the phone and made a series of calls to people whose identities I did not know.",
+    "grammarTitle": "Mines-Ponts 2018 · Relatif possessif 'whose' & 'make calls'",
+    "grammarNote": "'Dont l'identité' = 'whose identities' (jamais 'of who'). 'Passer un appel' = 'make a call'.",
+    "vocab": [
+      [
+        "whose identities",
+        "dont l'identité"
+      ],
+      [
+        "grabbed the phone",
+        "s'empara du téléphone"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-307",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Ils avaient tous les quatre l'air de tenir un conseil de guerre.",
+    "en": "All four of them looked as if they were holding a council of war.",
+    "grammarTitle": "Mines-Ponts 2018 · 'All four of them' & 'look as if + passé'",
+    "grammarNote": "'Tous les quatre' = 'all four of them'. 'Avoir l'air de' = 'look as if / as though'.",
+    "vocab": [
+      [
+        "all four of them",
+        "tous les quatre"
+      ],
+      [
+        "as if",
+        "comme si"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-308",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "L'hypothèse extraterrestre est loin de faire l'unanimité parmi les astronomes.",
+    "en": "The alien hypothesis is far from achieving unanimity among astronomers.",
+    "grammarTitle": "Mines-Ponts 2019 · 'be far from + V-ing' & 'among'",
+    "grammarNote": "'Loin de' = 'far from + V-ing'. 'Parmi' (+ pluriel) = 'among'.",
+    "vocab": [
+      [
+        "far from",
+        "loin de"
+      ],
+      [
+        "unanimity",
+        "unanimité"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-309",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Après avoir été qualifié d'astéroïde, l'objet a été considéré comme une comète.",
+    "en": "After being described as an asteroid, the object was thought to be a comet.",
+    "grammarTitle": "Mines-Ponts 2019 · 'After being + V-en' & passif d'opinion",
+    "grammarNote": "'Après avoir été + V-en' = 'After being / having been + V-en'. 'Considéré comme' = 'thought to be'.",
+    "vocab": [
+      [
+        "described as",
+        "qualifié de"
+      ],
+      [
+        "thought to be",
+        "considéré comme"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-310",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Immédiatement après avoir reposé le combiné, il le reprit pour prévenir la police.",
+    "en": "No sooner had he put the receiver down than he picked it up again to alert the police.",
+    "grammarTitle": "Mines-Ponts 2020 · Inversion B2 'No sooner had... than'",
+    "grammarNote": "Tournure très valorisée à Mines-Ponts : 'No sooner + auxiliaire + sujet + V-en + than...'.",
+    "vocab": [
+      [
+        "no sooner had",
+        "à peine eut-il"
+      ],
+      [
+        "receiver",
+        "combiné"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-311",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Quoique son comportement ait été exemplaire, mon père demeure un inconnu pour moi.",
+    "en": "Although his behavior was exemplary, my father remains a stranger to me.",
+    "grammarTitle": "Mines-Ponts 2021 · Concession 'Although' & 'stranger' (≠ foreigner)",
+    "grammarNote": "'Un inconnu' = 'a stranger' (pas 'a foreigner' = étranger d'un autre pays). 'Although + indicatif'.",
+    "vocab": [
+      [
+        "exemplary",
+        "exemplaire"
+      ],
+      [
+        "a stranger",
+        "un inconnu"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-312",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Il aura tout fait pour moi, sauf me dire qui il était vraiment.",
+    "en": "He will have done everything for me except tell me who he really was.",
+    "grammarTitle": "Mines-Ponts 2021 · Futur antérieur ('will have done') & indirecte",
+    "grammarNote": "'Except + BV' après 'do everything'. Question indirecte : 'who he really was' (sans inversion).",
+    "vocab": [
+      [
+        "will have done",
+        "aura fait"
+      ],
+      [
+        "except tell me",
+        "sauf me dire"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-313",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Andrew remarqua que plus le temps passait, plus les souvenirs s'éloignaient.",
+    "en": "Andrew noticed that the more time passed, the further his memories faded.",
+    "grammarTitle": "Mines-Ponts 2022 · Double comparatif 'The more..., the + comp.'",
+    "grammarNote": "Structure incontournable CPGE : 'Plus... plus...' = 'The more..., the more / the -er...'.",
+    "vocab": [
+      [
+        "the more... the further",
+        "plus... plus loin"
+      ],
+      [
+        "faded",
+        "s'effaçaient / s'éloignaient"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-314",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Le club de vacances qu'ils géraient se trouvait au bout d'une longue route.",
+    "en": "The holiday resort they ran was located at the end of a long road.",
+    "grammarTitle": "Mines-Ponts 2023 · 'run a business' (gérer) & omission de 'that'",
+    "grammarNote": "'Gérer un établissement' = 'run' (prétérit 'ran'). On peut omettre le relatif objet ('the resort they ran').",
+    "vocab": [
+      [
+        "holiday resort",
+        "club de vacances"
+      ],
+      [
+        "they ran",
+        "qu'ils géraient"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-315",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "J'ai à peine sorti ma carte d'identité qu'il commence à me bousculer.",
+    "en": "Hardly have I taken out my ID card when he starts pushing me around.",
+    "grammarTitle": "Mines-Ponts 2024 · Inversion 'Hardly... when'",
+    "grammarNote": "'À peine... que' = 'Hardly + auxiliaire + sujet + V-en + when...' (ou 'Scarcely... when').",
+    "vocab": [
+      [
+        "hardly have I",
+        "j'ai à peine"
+      ],
+      [
+        "pushing me around",
+        "me bousculer"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-316",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Si j'avais eu les moyens d'acheter cet appartement, mes parents n'auraient pas survécu à l'explosion.",
+    "en": "Had I been able to afford that flat, my parents would not have survived the blast.",
+    "grammarTitle": "Mines-Ponts 2024 · Conditionnel Type 3 inversé ('Had I...')",
+    "grammarNote": "Irréel du passé : 'If I had been able to...' ou inversion élégante 'Had I been able to..., would not have + V-en'.",
+    "vocab": [
+      [
+        "had I been able to",
+        "si j'avais eu les moyens de"
+      ],
+      [
+        "blast",
+        "explosion"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-317",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Quand elle arriva au rendez-vous, elle s'étonna qu'il y ait autant de monde.",
+    "en": "When she arrived at the appointment, she was surprised that there were so many people.",
+    "grammarTitle": "Mines-Ponts 2025 · Concordance + 'so many people' (pluriel)",
+    "grammarNote": "'Autant de monde' = 'so many people' (pluriel -> 'there were', jamais 'there was so much people').",
+    "vocab": [
+      [
+        "so many people",
+        "autant de monde"
+      ],
+      [
+        "was surprised that",
+        "s'étonna que"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-318",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Comme elle avait pris sa matinée, elle résolut néanmoins de patienter.",
+    "en": "As she had taken the morning off, she nevertheless resolved to wait patiently.",
+    "grammarTitle": "Mines-Ponts 2025 · 'take the morning off' & 'nevertheless'",
+    "grammarNote": "'Prendre sa matinée (de congé)' = 'take the morning off'. 'Néanmoins' = 'nevertheless'.",
+    "vocab": [
+      [
+        "taken the morning off",
+        "pris sa matinée"
+      ],
+      [
+        "nevertheless",
+        "néanmoins"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-319",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Camille venait alors d'avoir seize ans et rechignait à aller au lycée.",
+    "en": "Camille had just turned sixteen and was reluctant to go to high school.",
+    "grammarTitle": "Mines-Ponts 2026 · 'turn + âge' & 'be reluctant to'",
+    "grammarNote": "'Avoir seize ans' (anniversaire) = 'turn sixteen'. 'Rechigner à' = 'be reluctant to + BV'.",
+    "vocab": [
+      [
+        "had just turned",
+        "venait d'avoir (âge)"
+      ],
+      [
+        "reluctant to",
+        "rechignait à"
+      ]
+    ]
+  },
+  {
+    "id": "s-b2-320",
+    "mode": "speak",
+    "level": "B2",
+    "theme": "Thèmes Mines-Ponts",
+    "fr": "Je te connais depuis que tu es toute petite, alors dis-moi ce qui ne va pas.",
+    "en": "I have known you since you were a little girl, so tell me what is wrong.",
+    "grammarTitle": "Mines-Ponts 2026 · Present Perfect + since + Past Simple",
+    "grammarNote": "Structure phare Mines-Ponts : 'have known' (Present Perfect) + 'since' + 'you were' (Past Simple) !",
+    "vocab": [
+      [
+        "have known you since",
+        "te connais depuis que"
+      ],
+      [
+        "what is wrong",
+        "ce qui ne va pas"
+      ]
+    ]
   }
 ];
 window.EC_BUILTIN_LISTEN = [
@@ -19803,6 +21104,190 @@ window.EC_BUILTIN_PREPA = [
     "theme": "Numérique, IA & Société",
     "questionEn": "Do video medical appointments improve healthcare in rural areas, or worsen the loss of human contact?",
     "questionFr": "La téléconsultation médicale améliore-t-elle l'accès aux soins à la campagne, ou dégrade-t-elle le lien humain ?"
+  }
+];
+window.EC_MINES_PONTS_ESSAYS = [
+  {
+    "id": "mp-2026",
+    "year": 2026,
+    "theme": "Mines-Ponts 2026 · Consommation & Fast Fashion",
+    "articleTitle": "Fast fashion's quick decline: Asos and Boohoo have that post-Covid feeling",
+    "articleText": "Fast fashion’s quick decline: Asos and Boohoo have that post-Covid feeling\n\nOnce the feared enemy of the high street and worth more than £5bn, the online fashion retailer Asos has seen its value slump as it faces difficulties that could herald the demise of fast fashion. Four years ago Asos, and its fellow online fast fashion purveyor Boohoo, were booming as the high street suffered from Covid pandemic lockdowns, and largely housebound shoppers had cash to spare for slouchy leisurewear. They thought shoppers had been permanently converted to online shopping, and stocked up accordingly, only for Asos to find itself lumbered with a £1bn stock hangover as, post-pandemic, young and old alike once again enjoyed the freedom to try on clothes and stalk the high street.\n\nThe pivot comes as Asos and Boohoo face much sharper competition, whether that’s from Zara’s edgy and rapid fashion shoots, Shein’s cheap prices and mastery of social media, the second-hand specialist Vinted’s one-off bargains or Next’s mix of broad choice and delivery options. The market is also tough. Online fashion sales bounced back to outstrip the high street last year, with sales up 3%. Price has become important as shoppers have less to spend and fashion is competing with plenty of other options, from holidays and music festivals to phone bills and streaming services.\n\nIn that environment, the China-founded marketplace Shein has undercut the likes of Boohoo and Asos on price and proved more nimble on marketing and fashion so that it now accounts for £2bn of UK sales. Today, a third of women aged 16 to 24 buy their clothing from Shein, according to Mintel, a big bite out of Asos’s twentysomething heartland. Shein has partly benefited from a tax break on import duty on goods worth less than £135 sent direct to consumers, while items valued at £39 or less also do not attract import VAT.\n\nHowever, price is not its only weapon. Shein has invested heavily in technology and supply chain systems, which enables it to spot and react to trends extremely rapidly. It is also very tuned into the way young people use their phones, using social media, search and video marketing to put products at the forefront of shoppers’ minds. With profits under pressure from falling sales, inflation on wages and new regulatory demands, such as packaging and European textile waste rules, more established retailers are struggling to invest sufficiently to keep up with Shein’s digital innovation.\n\nInnovation of another kind is also in play. The second-hand marketplace Vinted has taken another big bite of the market, with a mix of easy drop-off and collection services using lockers, addictive app-based marketing and the ability to make money to spend from trading your wardrobe. That comes with the feelgood factors of buying more sustainable second-hand goods and finding one-off outfits to impress friends.\n\nAsos has clamped down on unprofitable shoppers who sent back more than they bought, cleared its stock backlog, ended its reliance on heavy discounts and tightened its ranges. The next phase is to prove it can still be relevant to its shoppers with the right collaborations, exclusive products and good design.\n\nAdapted from The Guardian, September 5, 2025",
+    "q1En": "According to the text, why is Asos currently struggling to remain competitive? Answer in your own words.",
+    "q1Fr": "Selon le texte, pourquoi Asos peine-t-elle actuellement à rester compétitive ?",
+    "q1Words": "80 ± 10%",
+    "questionEn": "In your opinion, should price be the only criterion consumers take into consideration when making purchases?",
+    "questionFr": "Selon vous, le prix devrait-il être le seul critère pris en compte par les consommateurs lors de leurs achats ?",
+    "q2Words": "180 ± 10%",
+    "themeFullFr": "Camille venait alors d’avoir seize ans. Depuis plusieurs semaines, son comportement inquiétait ses parents. Elle qui avait toujours été une élève brillante rechignait à aller au lycée. Sa mère ne cessait de lui demander s’il s’était passé quelque chose. Non rien, non rien, répétait-elle. Elle ne voulait plus se lever. Un jour, elle avait fini par murmurer : « Je sens en moi un poids impossible à soulever. » Sa mère avait déjà entendu ce genre de propos à l’hôpital, de la part de patients en dépression. Isabelle s’imagina qu’il fallait aider sa fille au quotidien, elle pourrait ainsi retrouver son énergie. […] Assis près de Camille, le docteur ne savait pas quoi dire. - Tu peux tout me dire. Tu sais bien que suis un ami de la famille. Je te connais depuis que tu es toute petite. - Je sais. - Alors dis-moi ce que tu as. Dis-moi où tu as mal. - Je n’ai pas mal, fit Camille. […] Elle voulait qu’on la laisse tranquille. David Foenkinos, Vers la Beauté, Folio, 2018"
+  },
+  {
+    "id": "mp-2025",
+    "year": 2025,
+    "theme": "Mines-Ponts 2025 · Éducation supérieure & Coût",
+    "articleTitle": "Britain should let university tuition fees rise",
+    "articleText": "Britain should let university tuition fees rise\n\nDomestic students have been paying less in real terms every year.\n\nThe Labour Party, which took power in July and has campaigned in the past to abolish tuition fees, will find it difficult to raise the cap [on tuition fees universities can charge] again. That is nonetheless what it should do.\n\nThe financial strains on British universities are becoming hard to ignore. In the academic year just gone 40% of British universities ran deficits. The effect of tighter immigration rules on numbers of foreign students, who pay higher fees than native ones, is one reason why the universities are under pressure. But the sinking value of tuition fees is another. Inflation has eaten away at its value: it is now worth less than £6,500 in 2012 money.\n\nSome argue that charging for higher education is wrong, and England should go back to the old days of free tuition, courtesy of the taxpayer. In fact, England’s student-finance regime offers a lot to like. Britons with degrees earn 35% more than their peers who stop studying after secondary school. Given these high private returns, it is fair that they should pay a big chunk of the cost of their education. Student-loan repayments do not end in bankruptcy: graduates in England start paying only when their annual income exceeds a threshold (currently £25,000 for this year’s borrowers). The previous jump in tuition fees has not put off poorer students; and most graduates in a recent poll said their debts had not had a “negative impact” on their lives.\n\nFrom learners to earners\n\nEvery way of funding degrees has its flaws. Countries that pour a lot of public money into higher education generally limit how many students can go to university (as did England, until 2015). It is hard to argue that higher-earning graduates are the worthiest recipients of any new government spending. And relying on ever more foreign students to subsidise domestic ones is also not a sustainable solution. If fees for home students remain stuck, higher-paying foreigners will eventually start displacing them. Flows of foreign cash are volatile, and benefit universities in famous cities such as London more than others. Also, voters like immigration even less than they like fees.\n\nUniversities say that if fees had tracked inflation, the cap would now be more than £12,000. A sudden increase on that scale would be unwise. But neither students nor the country are well served by allowing the real value of fees to fall for ever. Labour should let them rise.\n\nAdapted from The Economist, September 18, 2024.",
+    "q1En": "According to the text, what are the arguments for a rise in tuition fees in Britain? Answer in your own words.",
+    "q1Fr": "Selon le texte, quels sont les arguments en faveur d'une hausse des frais universitaires au Royaume-Uni ?",
+    "q1Words": "80 ± 10%",
+    "questionEn": "In your opinion, who should finance higher education and why?",
+    "questionFr": "Selon vous, qui devrait financer l'enseignement supérieur et pourquoi ?",
+    "q2Words": "180 ± 10%",
+    "themeFullFr": "Quand Saturnine arriva au lieu du rendez-vous, elle s’étonna qu’il y ait tant de monde. Certes, elle s’était doutée qu’elle ne serait pas l’unique candidate ; de là à être reçue dans une salle d’attente, où quinze personnes la précédaient, il y avait de la marge. « C’était trop beau pour être vrai, pensa-t-elle. Je ne l’aurai jamais, cette colocation. » Comme elle avait pris sa matinée, elle résolut néanmoins de patienter. La magnifique pièce l’y invitait. C’était la première fois qu’elle entrait dans un hôtel de maître du VIIe arrondissement de Paris et elle n’en revenait pas du faste, de la hauteur sous plafond, de la tranquille splendeur de ce qui constituait à peine une antichambre. L’annonce précisait : « Une chambre de 40m2 avec salle de bains, accès libre à une grande cuisine équipée », pour un loyer de 500 €. Il devait y avoir une erreur. Amélie Nothomb, Barbe bleue Albin Michel, 2012"
+  },
+  {
+    "id": "mp-2024",
+    "year": 2024,
+    "theme": "Mines-Ponts 2024 · Alimentation durable",
+    "articleTitle": "Sales at vegan burger maker Beyond Meat fall by almost a third",
+    "articleText": "Sales at vegan burger maker Beyond Meat fall by almost a third\n\nIt launched with the promise to “eat what you love”, but consumers’ love affair with Beyond Meat’s pricey meat substitutes is waning. Quarterly sales at the vegan burger maker have slumped by almost a third as shoppers shift away from expensive meat substitutes amid the cost of living crisis.\n\nThe US company, whose plant-based products include “burgers that appear to bleed” and imitations of sausages and meatballs, has cut its annual revenue forecast in the latest sign that the fake meat food bubble is bursting. After several years of rapid expansion fuelled by a splurge of private equity investment, meat substitutes have dropped off many menus. Sales unexpectedly slid 6% in the UK last year.\n\nVegan specialists including Meatless Farm of Leeds and Lincolnshire-based Plant & Bean, which supplied companies including Quorn and Tesco’s Wicked Kitchen, called in administrators earlier this year as they battled lacklustre sales and hefty cost increases. Meanwhile, Sweden’s Oatly, the Swiss food company Nestlé and the London-based Innocent Drinks, which is owned by Coca-Cola, are among those that have pulled vegan products from sale in the UK this year.\n\nAs the cost of living crisis has put pressure on household budgets, shoppers have turned to cheaper proteins including processed meat and traditional vegan or vegetarian options such as chickpeas, lentils and beans.\n\nAlice Pilkington, a food analyst at Mintel, said people expected that cutting down on meat would save them money but the price of fake meat products was becoming “increasingly a barrier as they were on a par or more expensive than meat or more traditional alternatives”.\n\nEnthusiasm has also been dampened by concerns about the highly processed nature of some fake meats, highlighted by recent investigations into the health impacts of ultra-processed foods, as well as a shift towards cooking from scratch using basic ingredients during the Covid pandemic lockdowns.\n\nEthan Brown, the chief executive of Beyond Meat, said the ambiguity around the health benefits of eating plant- based meat had held back sales.\n\n“This change in perception is not without encouragement from interest groups who have succeeded in seeding doubt and fear around the ingredients and process used to create our and other plant-based meats,” he said. The company is now forecasting that sales will fall by at least 9% this year to no more than $380m, down from previous hopes of up to $415m.\n\nAdapted from The Financial Express, August 28, 2023",
+    "q1En": "According to the article, what are the main reasons why consumers are shifting away from alternatives to meat consumption? Answer in your own words.",
+    "q1Fr": "Selon l'article, quelles sont les principales raisons pour lesquelles les consommateurs se détournent des alternatives à la viande ?",
+    "q1Words": "80 ± 10%",
+    "questionEn": "In your opinion, to what extent should ethical and sustainable eating be further encouraged?",
+    "questionFr": "Selon vous, dans quelle mesure une alimentation éthique et durable devrait-elle être davantage encouragée ?",
+    "q2Words": "180 ± 10%",
+    "themeFullFr": "Nous traversons avec Alma, sa mère et sa sœur cadette, une rue de Beyrouth détruite. Un soldat m’arrête, il veut voir ma pièce d’identité et me demande ce que je fais ici. J’ai à peine sorti ma carte qu’il commence à me bousculer. Je ne sais pas quoi lui répondre. J’ai failli dire : « J’accompagne ma petite amie Alma qui est venue voir le cabinet médical de son père en miettes ». Sa mère prend alors la parole et hurle au policier : « C’est son pays, il marche où il veut ! » Je vois le premier studio où j’ai habité quand je m’étais installé à Beyrouth. (...) Je vois l’appartement dévasté que je voulais offrir à mes parents. Il est parfois bon de rater des projets, de ne pas gagner trop d’argent. Si j’avais eu les moyens de l’acheter, mon père et ma mère auraient été probablement déchiquetés par l’explosion. Sabyl Ghoussoub, Beyrouth-sur-Seine, 2022"
+  },
+  {
+    "id": "mp-2023",
+    "year": 2023,
+    "theme": "Mines-Ponts 2023 · Culture & Inégalités",
+    "articleTitle": "Prescot's Elizabethan playhouse",
+    "articleText": "Prescot, near Liverpool, is thought to be the site of the only Elizabethan-era indoor playhouse outside London. The theatre opening there on July 15th, a timber-framed replica of a 17th- century playhouse, is meant to have greater impact. The idea is for the Shakespeare North Playhouse to become one corner of a theatrical triangle along with Stratford-on-Avon, where the Royal Shakespeare Company has its base, and Shakespeare’s Globe theatre in London. The venue is central to plans to revive Prescot, which is in one of the most deprived areas of Britain. It is expected to bring in 140,000 visitors and add £5.4m ($6.4m) to the local economy each year. Shakespeare-themed businesses are cropping up; a pub called 'The Bard’ now graces the high street.\n\nUnder Boris Johnson, the government has been keen on using cultural attractions to advance its 'levelling up’ agenda, to reduce inequalities between the south-east and the rest of the country. But when it comes to winning funding for projects, cultural institutions can be at a disadvantage. As well as creating jobs and luring tourists, these venues claim many intangible benefits. Melanie Lewis, the boss of the new theatre in Prescot, lists social activities to reduce loneliness among the elderly, educational programmes for local children and, most unquantifiable of all, enhanced pride in the city. Pricing such benefits is tricky, especially if admission is free (as it is at most national museums). One technique is to ask people how much they would be willing to pay for something. The answers can be used to assess what people get out of a cultural asset and to test out hypothetical scenarios that might inform funding decisions.\n\nIn 2021 the government launched a multi-year research project into how to value the benefits of culture and heritage. But the real constraint on new projects is limited budgets. Most arts funding in England comes from local government; the bulk of the money to pay for the theatre in Prescot was from local authorities. A wobbly economy, and a new prime minister who is less wedded than Mr Johnson to the idea of levelling up, may mean fewer curtains going up. The course of cultural regeneration never did run smooth.\n\nAdapted from The Economist, 14th July 2022",
+    "q1En": "According to the article, what benefits is Prescot's theatre expected to bring to the local community and what major question does it raise? Answer in your own words.",
+    "q1Fr": "Selon l'article, quels bénéfices le théâtre de Prescot doit-il apporter à la communauté locale et quelle grande question soulève-t-il ?",
+    "q1Words": "80 ± 10%",
+    "questionEn": "In your opinion, to what extent can culture (in its widest meaning) lead to a reduction in social inequalities? Illustrate your answer with relevant examples.",
+    "questionFr": "Selon vous, dans quelle mesure la culture (au sens large) peut-elle réduire les inégalités sociales ?",
+    "q2Words": "180 ± 10%",
+    "themeFullFr": "Irina avait trouvé un prétexte pour se débarrasser de sa fille et se noyer dans le vin et le whisky bon marché. « Tu ne vas pas te sentir seule ? En août on travaille à plein temps. — Oh non. J’ai apporté des livres. Et je vous aiderai au restaurant. — Pas question. Ici tu es en vacances. » Il était agréable d’être traitée en enfant gâtée. Le club de vacances que géraient Jacques et Paulette se trouvait sur une petite péninsule au bout d’une longue route. Paulette se gara devant le bâtiment principal. Clarisse descendit de voiture. C’était son sixième été ici. Elle se sentait chez elle. Jacques se précipita hors du bureau et la serra contre lui. « Et voilà la plus belle ! Tu n’as pas changé du tout ! » Paulette rit. « Je viens de lui dire le contraire ! » D’après Catherine Cusset, La Définition du bonheur, 2021"
+  },
+  {
+    "id": "mp-2022",
+    "year": 2022,
+    "theme": "Mines-Ponts 2022 · Éducation & Entreprises",
+    "articleTitle": "Amazon pays tuition fees for warehouse workers",
+    "articleText": "Starting in January, Amazon for the first time will pay for tuition, fees and books for warehouse, transportation and other hourly employees who want to pursue bachelor's degrees. It will also begin covering high school diploma programs, *GEDs and English as a Second Language certifications for employees. Amazon employees who have been with the company for at least 90 days are able to use the benefit, and employees must continue working part-time or full-time at Amazon while taking classes. Workers at Whole Foods, which Amazon owns, are not eligible. Its move to add four-year degrees to its package comes as rival employers such as Walmart and Target beef up their college benefit programs for workers. Walmart said in July that it was dropping a previous $1 a day tuition fee paid by its workers who want to earn a degree at 10 academic partners and also begin covering the costs of their books. Walmart has around 1.5 million workers. Target in August said it will pay full tuition and books for its more than 340,000 workers at around 40 partner schools. Target also said it will pay up to $10,000 a year for master's programs within its network of partners. Amazon's move also comes as retailers and warehouses around the country face challenges hiring employees to staff stores and warehouses. In July, there were 879,000 unfilled jobs in the retail industry and 222,000 in the transportation and warehouse industry, according to the latest data from the Bureau of Labor Statistics. Amazon said in May that it was hiring 75,000 workers across its logistics network and bumping starting pay from its $15 minimum rate to an average of $17 an hour. The company is also offering sign-on bonuses of up to $1,000 to attract workers. \"We're spending a lot of money on signing and incentives,\" said Brian Olsavsky, Amazon's chief financial officer, in July. \"It's a very competitive labor market out there. And certainly, the biggest contributor to inflationary pressures that we're seeing in the business.\" Amazon also announced Thursday that it plans to retrain 300,000 employees for higher-skilled, fast-growing jobs within the company over the next four years, upping a prior pledge it made in 2019 to train 100,000 workers for new positions. Amazon offers internal retraining programs for roles such as software and IT engineers, data center technicians, and researchers and designers.\n\n*GED = General Educational Development\n\nAdapted from www.cnn.com September 9, 2021.",
+    "q1En": "According to the article, what were the motivations behind Amazon's decisions? Answer in your own words.",
+    "q1Fr": "Selon l'article, quelles étaient les motivations derrière les décisions d'Amazon ?",
+    "q1Words": "80 ± 10%",
+    "questionEn": "In your opinion, to what extent is it the role of private companies to finance higher education? Illustrate your answer with relevant examples.",
+    "questionFr": "Selon vous, dans quelle mesure est-ce le rôle des entreprises privées de financer l'enseignement supérieur ?",
+    "q2Words": "180 ± 10%",
+    "themeFullFr": "L’avion à bord duquel Andrew avait pris place se posa en début de soirée à l’aéroport international d’Ezeiza. À sa grande surprise, Marisa était venue le chercher. Il lui avait envoyé plusieurs mails, mais elle ne lui avait donné aucun signe de vie depuis leur dernière conversation téléphonique. Lors de son précédent voyage, ils s’étaient retrouvés à l’hôtel, le lendemain de son arrivée. Andrew remarqua que plus le temps passait, plus il avait l’impression que les événements s’éloignaient de l’ordre dans lequel ils s’étaient déroulés précédemment. Il reconnut la vielle Coccinelle* dont les bas de caisses* étaient si corrodés qu’il s’était demandé à chaque soubresaut si son fauteuil ne finirait pas par traverser le plancher. - J’ai cru que vous étiez partie pour de bon en vacances avec l’argent que je vous ai envoyé, vous m’aviez promis de me donner des nouvelles. - Les choses ont été plus compliquées que prévu, Antonio est à l’hôpital. Marc Levy, Si c’était à refaire, 2012. *Aides à la traduction : Coccinelle = Beetle. bas de caisses = side skirts."
+  },
+  {
+    "id": "mp-2021",
+    "year": 2021,
+    "theme": "Mines-Ponts 2021 · Espace & Privé/Public",
+    "articleTitle": "NASA's private lunar exploration programme",
+    "articleText": "Nasa has announced it is looking for private companies to collect dust and rocks from the surface of the Moon and bring them back to Earth. The American space agency would then buy the moon samples in amounts between 50 to 500 grams for between $15,000 and $25,000. The Nasa administrator, Jim Bridenstine, has announced that the moon material collection would become part of a technology development programme that would help astronauts ‘live off the land’ for future manned missions to the moon or elsewhere. Bridenstine said Nasa “is buying lunar soil from a commercial provider as it’s time to establish the regulatory certainty to extract and trade space resources.” The collection is part of Nasa’s Artemis lunar exploration programme to land US astronauts, including the first woman, on the moon by 2024. The agency has indicated that missions further afield, to Mars for instance, will require the use of locally mined resources. Bridenstine said the effort would comply with the Outer Space Treaty of 1967, which says that no country may lay sovereign claim to the moon or other celestial bodies in much the same way that the Antarctic continent is off-limits for territorial conquest. In May, Nasa unveiled a legal framework that would govern the behaviour of countries and companies in space and on the moon. The legal framework, known as the Artemis Accords, include the creation of ‘safety zones’ around sites where mining and exploration would take place on the lunar surface. Nasa’s top administrator has also said that the policies that will govern mining from celestial bodies would be much the same as those that currently exist for the world’s oceans. “We do believe we can extract and utilize the resources of the moon, just as we can extract and utilize tuna from the ocean,” Bridenstine said. Unlike fisheries, however, participating celestial mining companies would be required to provide imagery of the material and the location from which it was recovered. Nasa already has a separate programme to contract companies to fly science experiments and cargo to the moon ahead of a human landing. Those include Astrobotic, SpaceX, Blue Origin, Sierra Nevada Corp and Lockheed Martin. Nasa’s announcement has been criticized for establishing the legal precedent that private companies can collect and sell celestial materials with the explicit blessing of Nasa and the U.S. government. Adapted from an article in The Guardian, 11 September, 2020",
+    "q1En": "According to the journalist, what is specific about NASA's new lunar exploration programme? Answer in your own words.",
+    "q1Fr": "Selon le journaliste, quelle est la spécificité du nouveau programme d'exploration lunaire de la NASA ?",
+    "q1Words": "80 ± 10%",
+    "questionEn": "In your opinion, what advantages and disadvantages would this private lunar exploration programme entail for the US and the rest of the world?",
+    "questionFr": "Selon vous, quels avantages et inconvénients ce programme d'exploration lunaire privé impliquerait-il pour les États-Unis et le reste du monde ?",
+    "q2Words": "180 ± 10%",
+    "themeFullFr": "Je m’assis et lui avouai que, malgré mes efforts, nos conversations n’avaient jamais pu prendre un tour personnel. Miranda semblait exaspérée : - Je suis sa fille unique, je l’aime mais je ne sais rien de lui. Quoique son comportement ait été exemplaire, mon père demeure un inconnu. Voici mon seul reproche : il aura tout fait pour moi sauf me dire qui il était. De son panier, elle extirpa un encombrant album. Sur les clichés de groupe souriait une famille constituée de quatre personnes. Lorsque Miranda eut cinq ans, Édith disparut. - Qu’est-il arrivé à votre mère ? - Une tumeur au cerveau. Que remarquez-vous ? s’exclama-t-elle, brutale. - Euh…il n’y a pas de photographies datant de l’enfance de votre père. - Ses parents sont morts. Il ne voulait jamais en parler, ainsi que beaucoup de Juifs dont la famille a été assassinée … J’ignore tout de mes grands-parents, oncles et tantes. Lui seul a survécu. Eric-Emmanuel Schmitt, Les deux messieurs de Bruxelles, 2012"
+  },
+  {
+    "id": "mp-2020",
+    "year": 2020,
+    "theme": "Mines-Ponts 2020 · Santé & Rôle de l'État",
+    "articleTitle": "It's time to stop vaping",
+    "articleText": "“It’s time to stop vaping,” says Lee Norman, a Kansas health official. Six people are dead in America, apparently from smoking e-cigarettes. More than 450 have contracted a serious lung disease. Mr Norman’s advice sounds reasonable. The Centres for Disease Control and the American Medical Association agree: the country’s 11m vapers should quit. A new idea is circulating, that vaping is worse than smoking. On September 11th the Trump administration said it intends to ban non-tobacco flavoured vaping fluid. Some politicians want a ban on all e- cigarettes. Although more research is needed, the evidence suggests the recent deaths in America did not come from shop-bought products but from badly-made items sold on the street. In five out of six cases, the tainted vaping products were bought illicitly; the other involved liquid bought in a legal cannabis shop in Oregon. E-cigarettes are not good for you. The vapour inhaled is laced with addictive nicotine. Some other chemicals in it may be harmful. But vaping is less dangerous than smoking tobacco. If people turn to e-cigarettes as a substitute, the health benefits are potentially huge. Smoking kills 450,000 Americans annually and 7m people worldwide. Anything that weans people off tobacco is likely to save lives. The worry is that e-cigarettes will create a new generation of nicotine addicts. Some people who have never smoked have taken up vaping, including a worrying number of children. In America, 25% of high-school pupils vape. This is alarming and helps explain why many governments have banned e-cigarettes. They should not. Prohibition usually causes more harm than good. Forbidding e-cigarettes will lead vapers to buy illicit products, more likely to poison them. It will also deter many law-abiding smokers from switching to something less deadly. Regulating vaping is wiser than trying to eliminate it. Governments should carefully control what goes into vape fluid, following the European Union, which restricts the amount of nicotine it may contain. America’s Food and Drug Administration, by contrast, seems constantly to change its mind about how to regulate vaping. Governments should also regulate how e- cigarettes are advertised. Marketing aimed at children is unacceptable. So, perhaps, are fruity flavours appealing to young palates. Government health warnings should be clear and measured. Vaping may be a dangerous habit, but it is vastly less deadly than lighting up.\n\nAdapted from The Economist, 12 September, 2019.",
+    "q1En": "According to the journalist, what approach should governments adopt towards e-cigarettes and vaping? Answer in your own words.",
+    "q1Fr": "Selon le journaliste, quelle approche les gouvernements devraient-ils adopter face aux cigarettes électroniques et au vapotage ?",
+    "q1Words": "80 ± 10%",
+    "questionEn": "\"Health is a matter for the individual and not for the State.\" Discuss, illustrating your answer with relevant examples.",
+    "questionFr": "« La santé est une affaire individuelle et non une affaire d'État. » Discutez avec des exemples pertinents.",
+    "q2Words": "180 ± 10%",
+    "themeFullFr": "À neuf heures du matin, lorsque Jay Caleb raccrocha le téléphone, il comprit que quelque chose clochait. Elijah Stern venait de lui indiquer que Luther avait pris un congé pour une durée indéterminée. « Vous cherchez Luther ? s’était étonné Stern. Mais il n’est pas ici. Je pensais que vous saviez. – Pas ici ? Mais où est-il ? Hier, nous l’attendions pour l’anniversaire de sa sœur et il n’est jamais venu. Je suis très inquiet. Que vous a-t-il dit exactement ? – Il m’a dit qu’il allait probablement devoir arrêter de travailler pour moi. C’était il y a deux jours. – Arrêter de travailler pour vous ? Mais pourquoi ? – Je l’ignore. Je pensais que vous, vous le saviez. » Immédiatement après avoir reposé le combiné, Jay le reprit en main pour prévenir la police. Mais il ne termina pas son geste. Il avait un étrange pressentiment. Nadia, sa femme, fit irruption dans le bureau. Joël Dicker, La vérité sur l’affaire Harry Quebert, 2012."
+  },
+  {
+    "id": "mp-2019",
+    "year": 2019,
+    "theme": "Mines-Ponts 2019 · IA, Art & Culture",
+    "articleTitle": "AI-generated portrait at auction (NPR)",
+    "articleText": "A new portrait that is vaguely reminiscent of something painted by an old master is headed to Christie's New York auction block later this week, making it the first computer-generated artwork up for sale at a prestigious art house.\n\nThe print, called ‘Edmond de Belamy’, is a blurry depiction of what could be a ‘man of the church’ against a dark background, floating in the upper left corner of a gilt frame. It was created by Obvious, a Paris-based art collective that has been using artificial intelligence to make a series of ‘paintings’ since they began the project last year. Each image is printed on canvas with inkjet then ‘framed and signed with the math formula’ used to create it in the lower right corner, the group explains on its website.\n\n\"The whole process is about humans having as little input as possible in the finished piece,\" Gauthier Vernier, one of three 25-year-olds who comprise Obvious, told Time.\n\nChristie's says the trio – Vernier, Hugo Caselles-Dupré and Pierre Fautrel – are \"engaged in exploring the interface between art and artificial intelligence.\" Their primary method is the use of Generative Adversarial Networks. These are algorithms composed of two competing parts that ultimately teach themselves through trial and error, as opposed to being programmed by humans.\n\nCaselles-Dupré explained the process has two programs — on one side, the Generator and on the other the Discriminator: \"We fed the system with a data set of 15,000 portraits painted between the 14th century and the 20th. The Generator makes a new image based on the set, then the Discriminator tries to spot the difference between a human-made image and one created by the Generator. The aim is to fool the Discriminator into thinking that the new images are real- life portraits. Then we have a result.\"\n\nObvious sold its first piece, ’Le Comte de Belamy’, directly to a Paris-based art collector Nicolas Laugero-Lasserre, for €10,000 (more than $11,000) in February.\n\n\"I just find it amazing that some young people built a program allowing the creation of an original artwork, based on a selection of the 'bests' from past art history,\" Laugero-Lasserre, said in an interview with Artnet News. He also called the approach \"grotesque and amazing at the same time.\" Adapted from www.npr.org, October 22, 2018",
+    "q1En": "According to the journalist, how was the AI portrait created? Answer in your own words.",
+    "q1Fr": "Selon le journaliste, comment le portrait généré par IA a-t-il été créé ?",
+    "q1Words": "80 ± 10%",
+    "questionEn": "What impact do you think artificial intelligence (AI) is likely to have on art and culture (painting, sculpture, music, cinema, literature, etc.)?",
+    "questionFr": "Quel impact pensez-vous que l'intelligence artificielle risque d'avoir sur l'art et la culture ?",
+    "q2Words": "180 ± 10%",
+    "themeFullFr": "L’hypothèse extraterrestre ne fait décidément pas l’unanimité. Oumuamua, un *bolide en forme de cigare repéré en 2017 pendant sa traversée du système solaire, pourrait avoir été envoyé par des extraterrestres, ont suggéré deux chercheurs d’Harvard dans un article savant. Ils ont été vivement critiqués par la communauté scientifique. Oumuamua a été repéré à l’automne 2017 par le télescope Pan-STARRS1 à Hawaï, d’où son nom, qui signifie « messager » en hawaïen. Il mesure environ 400m de longueur et 40m de largeur, et a été traqué par plusieurs télescopes, en sa qualité de premier objet détecté venant d’un autre système stellaire. Après avoir été qualifié d’astéroïde, une équipe de l’Agence spatiale européenne a estimé en juin qu’il s’agissait plus probablement d’une comète. Un « scénario exotique », selon les propres mots des auteurs du nouvel article, serait que « Oumuamua pourrait être une sonde totalement opérationnelle envoyée volontairement près de la Terre par une civilisation extraterrestre ». L’idée a rapidement enflammé Twitter et la communauté scientifique. D’après 20 Minutes Tech, 8 novembre 2018 * Aide à la traduction : bolide = fireball"
+  },
+  {
+    "id": "mp-2018",
+    "year": 2018,
+    "theme": "Mines-Ponts 2018 · Alimentation & Climat",
+    "articleTitle": "Goodbye – and good riddance – to livestock farming",
+    "articleText": "Goodbye – and good riddance – to livestock farming\n\nWhat will future generations, looking back on our age, see as its monstrosities? There are plenty to choose from. But one of them will be the mass incarceration of animals, to enable us to eat their flesh or eggs, or drink their milk. While we call ourselves animal lovers, and lavish kindness on our dogs and cats, we inflict brutal deprivations on billions of animals that are just as capable of suffering.\n\nThe shift will occur with the advent of cheap artificial meat. Technological change has often helped to catalyse ethical change. The $300m deal China signed last month to buy lab-grown meat marks the beginning of the end of livestock farming. But it won’t happen quickly: the great suffering is likely to continue for many years.\n\nThe answer, we are told by celebrity chefs and food writers, is to keep livestock outdoors: eat free- range beef or lamb, not battery pork. But all this does is to swap one disaster – mass cruelty – for another: mass destruction. Almost all forms of animal farming cause environmental damage, but none more so than keeping animals outdoors. The reason is inefficiency. Grazing is not just slightly inefficient, it is stupendously wasteful. Roughly twice as much of the world’s surface is used for grazing as for growing crops, yet animals fed entirely on pasture produce just one gram out of the 81g of protein consumed per person per day.\n\nA paper in Science of the Total Environment reports that “livestock production is the single largest driver of habitat loss”. Grass-eating livestock are a fully automated system for ecological destruction: you need only release them on to the land and they do the rest, eating tree seedlings, simplifying complex ecosystems. Their keepers augment this assault by slaughtering large predators.\n\nOne study suggests that if we were all to switch to a plant-based diet, 15m hectares of land in Britain currently used for farming could be returned to nature. Alternatively, this country could feed 200 million people. An end to animal farming would be the salvation of the world’s wildlife, our natural wonders and magnificent habitats.\n\nAdapted from www.guardian.co.uk, 4 October 2017\n\nQuestion 1 According to the journalist, why should livestock farming be stopped? (80 words, ± 10%) Answer the question in your own words.\n\nQuestion 2 In your opinion, are our eating habits likely to change over the coming decades? (180 words, ± 10%) Illustrate your answer with pertinent examples.",
+    "q1En": "According to the journalist, why should livestock farming be stopped? Answer in your own words.",
+    "q1Fr": "Selon le journaliste, pourquoi devrait-on mettre fin à l'élevage ?",
+    "q1Words": "80 ± 10%",
+    "questionEn": "In your opinion, are our eating habits likely to change over the coming decades? Illustrate your answer with pertinent examples.",
+    "questionFr": "Selon vous, nos habitudes alimentaires sont-elles susceptibles de changer dans les prochaines décennies ?",
+    "q2Words": "180 ± 10%",
+    "themeFullFr": "Il s’empara du téléphone et commença une série d’appels destinés à des gens dont j’ignorais l’identité. Tout en buvant mon café noir, je décidai de me passer de son approbation et de continuer à aller sur la plage pour profiter au mieux de cette parenthèse. Nager longtemps dans une mer pure et fraîche apaisa momentanément mes craintes. Je remontai à la maison à l’heure du déjeuner et les retrouvai à l’ombre, sur la terrasse. Ils avaient l’air tous les quatre de tenir un conseil de guerre. Quand je le leur dis, Jean-Luc me lança un regard noir. — C’est pas le moment de plaisanter, dit-il. Cournot me sourit gentiment. Rosier et Bambam me firent un résumé de leurs démarches matinales. Ils étaient allés voir le chauffeur de taxi attitré d’Hélène Lazareff, Émile, qui se disait prêt à nous conduire jusqu’à Paris s’il se procurait suffisamment d’essence. Selon lui, c’était possible mais pas avant deux, trois jours. Jean-Luc en fulminait d’impatience. D’après Anne Wiazemsky, Un an après, 2015"
+  },
+  {
+    "id": "mp-2017",
+    "year": 2017,
+    "theme": "Mines-Ponts 2017 · Travail, Attention & Numérique",
+    "articleTitle": "Multitasking Is Killing Your Brain",
+    "articleText": "Multitasking Is Killing Your Brain\n\nOur brains weren’t built to multitask, they are designed to focus on one thing at a time, and bombarding them with information only slows them down. MIT neuroscientist Earl Miller notes when people switch from one task to another, there’s a cognitive cost. When we complete a tiny task (sending an email, answering a text message, posting a tweet), we are hit with a dollop of dopamine, our reward hormone. Our brains love that dopamine, and so we’re encouraged to keep switching between small mini-tasks that give us instant gratification. This makes us feel like we’re accomplishing a ton, when we’re really not doing much at all (or at least nothing requiring much critical thinking). In fact, some even refer to email/Twitter/Facebook- checking as a neural addiction. Multitasking lowers our work quality and efficiency as it makes it more difficult to organize thoughts and filter out irrelevant information, and it reduces the efficiency and quality of our work. A study at the University of London showed that subjects who multitasked while performing cognitive tasks experienced significant IQ drops which were similar to what you see in individuals who skip a night of sleep or who smoke marijuana. Multitasking has also been found to increase production of cortisol, the stress hormone. Having our brain constantly shift gears pumps up stress and tires us out, leaving us feeling mentally exhausted. Some studies have shown that even the opportunity to multitask, such as knowledge of an unread email in your inbox, can reduce your effective IQ by 10 points. The constant thrill of a new email in our inbox keeps us ever-distracted. A McKinsey Global Institute Study found that employees spend 28% of their workweek checking emails. Cognitive damage associated with multi-tasking could be permanent. A study from the University of Sussex (U.K.) ran MRI scans on the brains of individuals who spent time on multiple devices at once (texting while watching TV, for example). The scans showed that subjects who multitasked more often had less brain density in the anterior cortex. That’s the area responsible for empathy and emotional control. No matter how you spin it, multitasking is no good.\n\nAdapted from an article by Larry Kim in Observer.com, 2 February, 2016",
+    "q1En": "According to the journalist, what are the negative effects of multitasking? Answer in your own words.",
+    "q1Fr": "Selon le journaliste, quels sont les effets négatifs du multitâche ?",
+    "q1Words": "80 ± 10%",
+    "questionEn": "\"Whether imposed or chosen, multitasking is a defining feature of modern society.\" Discuss and illustrate with relevant examples.",
+    "questionFr": "« Qu'il soit subi ou choisi, le multitâche est un trait marquant de la société moderne. » Discutez avec des exemples pertinents.",
+    "q2Words": "180 ± 10%",
+    "themeFullFr": "C’était l’aube. J’étais installé sur la terrasse de la maison où vivait désormais mon oncle, à Coconut Grove. Il y avait déjà quatre ans qu’il s’était installé ici. Il arriva sans faire de bruit et je sursautai lorsqu’il me dit : - Déjà debout ? - Bonjour, Oncle Saul. Il tenait deux tasses de café et en déposa une devant moi. Il remarqua mes feuillets annotés. J’étais en train d’écrire. - Quel est le sujet de ton nouveau roman, Markie ? - Je ne peux pas te le dire, Oncle Saul. Tu m’as déjà posé cette question hier. Il sourit. Me regarda écrire un moment. Puis, avant de partir, alors qu’il rentrait sa chemise dans son pantalon et serrait sa ceinture, il me demanda d’un air solennel : - Un jour je serai dans un de tes livres, hein ? - Bien sûr, lui répondis-je. Mon oncle avait quitté Baltimore en 2006 pour venir vivre dans cette maison au sud de Miami. D’après Joël Dicker, Le Livre des Baltimore, 2015"
+  },
+  {
+    "id": "mp-2016",
+    "year": 2016,
+    "theme": "Mines-Ponts 2016 · Espace & Science",
+    "articleTitle": "Jeff Bezos, Rocket Man",
+    "articleText": "Jeff Bezos, Rocket Man\n\nFifty-eight years after Sputnik, a new space race is unfolding. This time, instead of nuclear-armed superpowers, the protagonists are trash-talking billionaires. But the outcome may one day prove as electrifying as the moon landings.\n\nThis week, Blue Origin LLC, the secretive space company backed by Jeff Bezos of Amazon.com, launched an unmanned vehicle called the New Shepherd to the edge of outer space. A short time later, the rocket that propelled it parachuted down in the West Texas desert – four feet from where it took off, and all in one piece.\n\nIt was, Bezos declared, \"a game changer.\" That's only a slight exaggeration.\n\nSince the dawn of the Space Age, rockets have been treated as a regrettably disposable byproduct of getting a payload into orbit. The cost of this waste has been an impediment to expanding travel and business opportunities in space. A reliably reusable rocket could change that calculus drastically. Elon Musk – proprietor of SpaceX, one of Blue Origin's competitors – thinks it could reduce expenses by a factor of 100.\n\nAs clashes of billionaires go, this is a tame and encouraging one. And it comes at a propitious time.\n\nSpace is suddenly brimming with commercial possibilities, spurred by a new generation of small and cheap satellites. A company called Planet Labs is connecting a network of satellites for use in agriculture and disaster relief. PlanetiQ wants to improve climate monitoring and weather forecasting. Other companies hope to validate insurance claims, analyze retail trends and offer worldwide Internet access from space.\n\nReusable rockets could make such endeavors far cheaper. They may even make more esoteric pursuits – from asteroid mining to colonizing the cosmos – more realistic. And their best uses probably haven't occurred to anyone yet.\n\nBezos and Musk are at the vanguard of this revolution. They’re exporting Silicon Valley’s competitive ethos to outer space, spurring creative new industries and giving government space agencies a much-needed jolt. They’ll surely have setbacks along the way. But that’s how progress works.\n\nhttp://www.bloombergview.com, November 25, 2015",
+    "q1En": "According to the article, how are current developments in the space industry 'a game changer'? Answer in your own words.",
+    "q1Fr": "Selon l'article, en quoi les avancées actuelles de l'industrie spatiale changent-elles la donne ?",
+    "q1Words": "80 ± 10%",
+    "questionEn": "In your opinion, why does mankind continue to be fascinated by space? Illustrate your answer with relevant examples.",
+    "questionFr": "Selon vous, pourquoi l'humanité continue-t-elle d'être fascinée par l'espace ? Illustrez avec des exemples pertinents.",
+    "q2Words": "180 ± 10%",
+    "themeFullFr": "Un dimanche après la messe, j’avais douze ans, avec mon père, j’ai monté le grand escalier de la mairie. On a cherché la porte de la bibliothèque municipale. Jamais nous n’y étions allés. Je m’en faisais une fête. On n’entendait aucun bruit derrière la porte. Mon père l‘a poussée, toutefois. C’était silencieux, le parquet craquait. Deux hommes nous regardaient venir depuis un comptoir très haut barrant l’accès aux rayons. Mon père m’a laissé demander : « On voudrait emprunter des livres. » L’un des hommes aussitôt : « Qu’est-ce que vous voulez comme livres ? » A la maison, on n’avait pas pensé qu’il fallait savoir d’avance ce qu’on voulait, être capable de citer des titres aussi facilement que des marques de biscuits. On a choisi à notre place. Nous ne sommes pas retournés à la bibliothèque. C’est ma mère qui a dû rendre les livres, peut-être, avec du retard. Annie Ernaux, La place (1983)"
+  },
+  {
+    "id": "mp-2015",
+    "year": 2015,
+    "theme": "Mines-Ponts 2015 · Ville & Qualité de vie",
+    "articleTitle": "A suburban world (The Economist)",
+    "articleText": "A suburban world\n\nIn the West, suburbs could hardly be less fashionable. Singers and film-makers ridicule them as the haunts of bored teenagers and desperate housewives. Ferguson, Missouri, torched by its residents following the police shooting of an unarmed black teenager, epitomizes the failure of many American suburbs.\n\nUntil a decade or two ago, the centres of many American cities were emptying while their edges were spreading. This was not for the reasons commonly given. Neither the car nor the motorway caused urban sprawl, though they sped it up: cities were spreading before either came along. Nor was the flight to the suburbs caused by racism. Whites fled inner-city neighbourhoods that were becoming black, but they also fled ones that were not. The real cause was mass affluence. As people grew richer, they demanded more privacy and space. Only a few could afford that in city centres, so the rest moved out.\n\nThe planet as a whole is fast becoming suburban. In the emerging world almost every metropolis is growing faster in size than in population. This is welcome, given the squalor and lack of privacy in overcrowded cities like Kinshasa or Mumbai. Many of them are far too dense for dignified living and need to spread out.\n\nThe suburbs to which so many aspire are healthier than their detractors say. No longer white monocultures, there are many American suburbs that have quietly become Black, Hispanic or Asian, or a blend of everyone. America’s suburbs are half as criminal and a little more than half as poor as central cities.\n\nBut the West has also made mistakes, from which the rest of the world can learn. The first lesson is that suburban sprawl imposes costs on everyone. Suburbanites tend to use more roads and consume more carbon than urbanites. But this damage can be alleviated by encouraging public transport.\n\nThe second is that it is foolish to try to stop the spread of suburbs. Green belts push up property prices and encourage long-distance commuting. The cost of living in London is astronomical, reflecting not just the city’s strong economy but also the impossibility of building on the surrounding green land. A wiser policy would be to plan for expansion, acquiring some land for roads and railways and some areas for parks before the city sprawls on to them.\n\nAdapted from The Economist, 6 December, 2014",
+    "q1En": "According to the article, why is the negative image of suburbs unjustified? Answer in your own words.",
+    "q1Fr": "Selon l'article, pourquoi l'image négative des banlieues est-elle injustifiée ?",
+    "q1Words": "70–120",
+    "questionEn": "In your opinion, what factors contribute to the quality of life in an urban environment? Illustrate your answer with relevant examples.",
+    "questionFr": "Selon vous, quels facteurs contribuent à la qualité de vie en milieu urbain ? Illustrez avec des exemples pertinents.",
+    "q2Words": "110–200",
+    "themeFullFr": "Les étudiants anglais dans la rue pour dénoncer les frais d’inscription Ce mercredi après-midi, l'organisation « Student Assembly Against Austerity » a mobilisé dans la rue une dizaine de milliers d'étudiants contre les coupes budgétaires dans l'éducation et les frais de scolarité à l'université. Ces derniers ont doublé depuis 2012, pouvant atteindre 9 000 livres soit 10 500 euros par an dans certaines universités anglaises. Depuis septembre, les membres de cette organisation affichent et distribuent des tracts à King's College comme dans les autres universités londoniennes. Le collectif milite pour la gratuité totale de l'enseignement supérieur et s'inquiète de l'endettement des étudiants anglais qui peut atteindre selon l'organisation 40 000 livres soit 50 000 euros environ […]. Les étudiants ont défilé avec des multitudes de pancartes : un bout de carton avec un ironique « Je ne peux même pas me permettre d'acheter de la peinture » ; « Éducation gratuite, taxons les riches », « X-Factor est plus démocratique que le Parlement » pouvait-on lire sur d'autres pancartes. http://londonblogging.blog.lemonde.fr, 20 septembre 2014"
+  },
+  {
+    "id": "mp-2014",
+    "year": 2014,
+    "theme": "Mines-Ponts 2014 · Numérique & Lecture",
+    "articleTitle": "Books are gone, but screens are bright in tomorrow's library",
+    "articleText": "Books are gone, but screens are bright in tomorrow's library\n\nIn 2002, Arizona’s Tucson-Pima Public Library system opened a branch without books, the first in the U.S. to attempt an all-digital existence. But just a few years later, the library phased in printed materials. Patrons demanded them. “I don't think people could really envision a library without any books in it,” says Susan Husband, the Santa Rosa Branch manager.\n\nThe bookless library may have been ahead of its time a decade ago. Back then, libraries still had one overriding mission: lending books. There were no Kindles, no Nooks, no iPads. The few e-books that existed weren't held by public libraries and made up just 0.5% of trade revenue. [...] But with a quarter of Americans 16 and older now reading e-books, those behind San Antonio's new Bexar County Digital Library, touted as the nation's only all-digital public library, are convinced its time has come.\n\nThe $2.4 million, 370m2 space, also known as BiblioTech, opened Sept. 14 and has been likened to an orange-hued Apple Store. Stocked with 10,000 e-books, 500 e-readers, 48 computers and 20 iPads and laptops, the digital library includes a children's area, community rooms and a Starbucksesque café to encourage collaboration among patrons in an inviting space. And it will have zero print materials.\n\nThe notion of a bookless library no longer seems so daring, considering our drift toward all things digital. But it raises a basic question: What's the point of a library without books?\n\n“The library is no longer the place where you walk in and the thing you pay the most attention to is the book collection,” says American Library Association president Maureen Sullivan. “It’s now a place where you're immediately attuned to the variety of ways that people are making use of that space.”\n\nAcross the U.S., public library systems have undergone radical transformations, often moving and consolidating book collections to make way for collaborative, digital-ready spaces that can adapt to emerging technologies. They are also trying to serve low-income Americans.\n\nAdapted from an article by Josh Sanburn in Time, October 14, 2013",
+    "q1En": "According to the journalist, how have U.S. libraries and their vocation evolved over the past decade? Answer in your own words.",
+    "q1Fr": "Selon le journaliste, comment les bibliothèques américaines et leur vocation ont-elles évolué au cours de la dernière décennie ?",
+    "q1Words": "70–120",
+    "questionEn": "In your opinion, how far can technology influence the way we read? Discuss, giving precise examples.",
+    "questionFr": "Selon vous, jusqu'à quel point la technologie peut-elle influencer notre façon de lire ? Discutez avec des exemples précis.",
+    "q2Words": "110–200",
+    "themeFullFr": "Ils étaient au terme de leur voyage, le point le plus au sud des Etats-Unis, là où commence et ﬁnit la Floride. Avec ses rues étroites, ses jardins tropicaux et ses maisons coloniales, l’endroit avait quelque chose d’intemporel. Ils garèrent la Thunderbird sur le bord de mer et ﬁrent quelques pas sur la plage avant de rejoindre un petit café où les anciens avaient l’habitude de se réunir. Ils avaient rendez-vous avec Roberto Cruz, l’oncle d’Ilena, un vieil habitant de l’île qui avait été l’homme à tout faire d’Hemingway lorsque le grand écrivain avait séjourné à Key West, dans les années trente. Depuis, la municipalité avait racheté la maison pour en faire un musée et Roberto faisait office de gardien. Il habitait une petite dépendance juste à côté de la maison du maître et insista pour qu’Elliot et Ilena logent chez lui plutôt qu’à l’hôtel. Les deux jeunes acceptèrent et le suivirent jusqu’à leur destination. — Bienvenue chez Hemingway ! dit-il. Guillaume Musso, Seras-tu là ? XO Editions 2006, pp 179-180."
   }
 ];
 window.EC_DRILL_BANK = [
