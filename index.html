@@ -2460,12 +2460,17 @@
 
           <div class="duration-pills" role="group" aria-label="Durée du programme">
             <button type="button" class="duration-pill" data-duration="20">⚡ 20 min</button>
-            <button type="button" class="duration-pill" data-duration="40">🎯 40 min</button>
-            <button type="button" class="duration-pill active" data-duration="60">🔥 1h (Max)</button>
+            <button type="button" class="duration-pill active" data-duration="40">🎯 45 min (Optimal)</button>
+            <button type="button" class="duration-pill" data-duration="60">🔥 1h+ (Complet)</button>
+          </div>
+
+          <div id="plan-alt-bar" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:7px 10px;border-radius:12px;background:rgba(255,253,248,0.16);border:1px solid rgba(255,253,248,0.28);">
+            <span id="plan-alt-label" style="font-size:12px;font-weight:800;color:#FFFDF8;">🔄 Alternance du jour : ✍️ Essai Mines-Ponts</span>
+            <button id="btn-plan-swap-alt" type="button" class="tool-btn" style="background:rgba(255,253,248,0.22);color:#FFFDF8;border-color:rgba(255,253,248,0.36);padding:4px 10px;font-size:11.5px;white-space:nowrap;" title="Échanger Essai et Khôlle pour aujourd'hui">⇄ Inverser</button>
           </div>
 
           <button id="btn-start-guided" type="button" class="btn" style="width:100%;padding:13px 16px;background:#FFFDF8;color:var(--primary);font-size:15px;box-shadow:0 4px 14px rgba(45,27,18,0.18);">
-            🚀 Démarrer ma séance guidée (1h)
+            🚀 Démarrer ma séance guidée (45 min Optimal)
           </button>
           <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
             <button id="btn-cut-guided" type="button" class="tool-btn hidden" style="flex:1;background:rgba(16,185,129,0.28);color:#D1FAE5;border-color:rgba(110,231,183,0.45);justify-content:center;">
@@ -2486,6 +2491,19 @@
           <div class="plan-progress-track">
             <div id="plan-progress-fill" class="plan-progress-fill" style="width:0%;"></div>
           </div>
+        </div>
+
+        <div id="weekly-focus-card" class="card" style="padding:14px 16px;margin-bottom:14px;background:var(--surface-soft);border:1px solid var(--border);">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+            <span style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;color:var(--primary);">🎯 Défi de la semaine (1 règle zéro-faute)</span>
+            <select id="weekly-focus-select" class="select-input" style="max-width:280px;font-size:12.5px;padding:6px 10px;" aria-label="Défi de la semaine">
+              <option value="S1">S1 · Temps & Passé Mines-Ponts</option>
+              <option value="S2">S2 · Modaux, Relatifs & Infinitifs</option>
+              <option value="S3">S3 · Articles, Prépositions & Faux-Amis PC*</option>
+              <option value="S4">S4 · Connecteurs, Nuance & Concision B2</option>
+            </select>
+          </div>
+          <div id="weekly-focus-rule" style="font-size:12.5px;color:var(--text-muted);line-height:1.45;"></div>
         </div>
 
         <div id="plan-missions-list"></div>
@@ -2649,14 +2667,22 @@
               <div class="prompt-label" style="color:var(--rose);">🔍 Fautes corrigées</div>
               <div id="essay-errors-list"></div>
             </div>
+            <div id="essay-redire-wrap" class="hidden" style="margin-top:10px;padding:12px 14px;border-radius:12px;background:#ecfdf5;border:1.5px solid #a7f3d0;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                <span style="font-size:12.5px;font-weight:900;color:#065f46;">🔁 Boucle Re-Dire (2 min · mémoire procédurale)</span>
+                <span id="essay-redire-count" class="badge badge-emerald" style="font-size:11px;">0/3</span>
+              </div>
+              <div style="font-size:12px;color:#047857;margin-bottom:8px;">Écoute chaque correction puis <strong>redis-la 2× à voix haute</strong> avant de cocher.</div>
+              <div id="essay-redire-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+            </div>
             <div class="grammar-box">
               <div class="grammar-title" style="color:var(--violet);">💡 Bilan structure & style</div>
               <div id="essay-feedback-text" class="grammar-text"></div>
             </div>
             <div class="ref-box">
-              <div class="prompt-label" style="color:var(--primary);">✨ Version modèle B2/C1 (écoute possible)</div>
+              <div class="prompt-label" style="color:var(--primary);">✨ Version modèle B2/C1 (Shadowing audio)</div>
               <div id="essay-model-rewrite" style="font-size:14px;line-height:1.6;color:#1e293b;margin-top:4px;"></div>
-              <button id="btn-essay-play-model" type="button" class="btn btn-primary btn-sm" style="width:auto;margin-top:8px;box-shadow:none;">🔊 Écouter le modèle</button>
+              <button id="btn-essay-play-model" type="button" class="btn btn-primary btn-sm" style="width:auto;margin-top:8px;box-shadow:none;">🔊 Écouter le modèle B2 (Shadowing)</button>
             </div>
             <div class="groq-qa-mount" data-groq-scope="essay"></div>
           </div>
@@ -3066,6 +3092,10 @@
     <section id="tab-prepa" class="tab-panel">
       <div class="card">
         <div class="prepa-controls-row">
+          <select id="prepa-source-select" class="select-input" style="max-width:230px;" aria-label="Source de khôlle">
+            <option value="prepa">🎲 Questions Prépa (80)</option>
+            <option value="mines_ponts">📰 Article Mines-Ponts (2014–2026)</option>
+          </select>
           <select id="prepa-theme-select" class="select-input" style="flex:1; min-width:150px;" aria-label="Thème Prépa">
             <option value="ALL">🎲 Tous les thèmes Prépa (Aléatoire)</option>
           </select>
@@ -3088,6 +3118,20 @@
             <button id="btn-prepa-next" type="button" class="tool-btn" title="Changer de sujet">🔀 Autre sujet</button>
           </div>
         </div>
+
+        <!-- ARTICLE OFFICIEL MINES-PONTS (MODE KHÔLLE SUR ARTICLE) -->
+        <details id="prepa-article-wrap" class="calm-details hidden" open style="margin-bottom:14px;background:var(--surface-soft);border:1px solid var(--border);border-radius:14px;padding:12px 14px;">
+          <summary style="font-weight:800;font-size:13px;color:var(--primary);cursor:pointer;">
+            <span id="prepa-article-summary">📰 Article officiel Mines-Ponts</span>
+          </summary>
+          <div style="margin-top:10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <div id="prepa-article-meta" style="font-size:11.5px;font-weight:700;color:var(--text-muted);"></div>
+              <button id="btn-prepa-play-article" type="button" class="tool-btn" style="font-size:11.5px;padding:4px 10px;">🔊 Écouter l'intro</button>
+            </div>
+            <div id="prepa-article-body" style="font-size:13.5px;line-height:1.6;color:var(--text);max-height:240px;overflow-y:auto;padding-right:6px;white-space:pre-line;"></div>
+          </div>
+        </details>
 
         <!-- FIL DE DISCUSSION DE LA KHÔLLE -->
         <div id="prepa-discussion-feed" class="kholle-container"></div>
@@ -3112,6 +3156,7 @@
           </div>
           <h2 id="prepa-question-text" class="sentence-display prepa-q-blurred" style="font-size:17px;margin:6px 0 4px 0;"></h2>
           <div id="prepa-blur-hint" style="font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:10px;">🎧 Écoute la question du colleur sans lire — appuie sur 👁️ seulement si c'est trop dur.</div>
+          <div id="prepa-repair-checklist" class="hidden" style="margin:10px 0 12px 0;padding:12px 14px;border-radius:12px;background:#fffbeb;border:1.5px solid #fcd34d;"></div>
 
           <div class="kholle-action-bar">
             <button id="btn-prepa-record" type="button" class="btn btn-primary" style="font-size:15px;box-shadow:var(--shadow-sm);">
@@ -3706,6 +3751,54 @@
       TRAPS_PREPA: "Faux-amis, Indénombrables & Prépa"
     };
 
+    const WEEKLY_FOCUS_OPTIONS = {
+      S1: {
+        id: "S1",
+        short: "S1 · Temps & Passé Mines-Ponts",
+        grammarCat: "TENSES",
+        rule: "Zéro faute sur Prétérit (action datée) vs Present Perfect, Past Perfect (had + V-en), did + base verbale, verbes irréguliers et accords (-s / were).",
+        promptRule: "DÉFI DE LA SEMAINE (S1 — Temps & Passé Mines-Ponts) : vérifie en priorité les temps du passé (Prétérit vs Present Perfect vs Past Perfect, did + base verbale, verbes irréguliers, accords sujet-verbe) et indique explicitement dans le bilan si le défi de la semaine est réussi."
+      },
+      S2: {
+        id: "S2",
+        short: "S2 · Modaux, Relatifs & Infinitifs",
+        grammarCat: "MODALS_COND",
+        rule: "Modaux + base verbale sans 'to' (can/could/must/should), pronoms relatifs (who = personne / which = chose), let/make + BV, questions indirectes (ordre S+V).",
+        promptRule: "DÉFI DE LA SEMAINE (S2 — Modaux & Syntaxe) : vérifie en priorité les modaux + base verbale sans 'to', les pronoms relatifs (who/which), let/make + BV et l'ordre des mots dans les questions indirectes, et indique explicitement si le défi est réussi."
+      },
+      S3: {
+        id: "S3",
+        short: "S3 · Articles, Prépositions & Faux-Amis PC*",
+        grammarCat: "TRAPS_PREPA",
+        rule: "Ø article devant les généralités et indénombrables (information, advice, research, progress), prépositions exactes (depend on, listen to, in/at), zéro faux-ami.",
+        promptRule: "DÉFI DE LA SEMAINE (S3 — Articles & Pièges PC*) : vérifie en priorité les articles (Ø devant généralités et indénombrables), les prépositions courantes et les faux-amis FR→EN, et indique explicitement si le défi est réussi."
+      },
+      S4: {
+        id: "S4",
+        short: "S4 · Connecteurs, Nuance & Concision B2",
+        grammarCat: "SYNTAX_B2",
+        rule: "Phrases plus courtes et nettes, connecteurs de nuance variés (however, although, whereas, admittedly... yet), éviter les calques français.",
+        promptRule: "DÉFI DE LA SEMAINE (S4 — Nuance & Concision B2) : vérifie en priorité la clarté syntaxique, les connecteurs de nuance (although, whereas, admittedly) et l'absence de calques français, et indique explicitement si le défi est réussi."
+      }
+    };
+
+    function getActiveWeeklyFocus() {
+      return WEEKLY_FOCUS_OPTIONS[state.weeklyFocus] || WEEKLY_FOCUS_OPTIONS.S1;
+    }
+
+    function getDailyAlternanceMode(dateKey = null) {
+      const dt = dateKey || todayISO();
+      if (state.planAltOverride && state.planAltOverride.date === dt &&
+          (state.planAltOverride.mode === "essay" || state.planAltOverride.mode === "prepa")) {
+        return state.planAltOverride.mode;
+      }
+      const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dt));
+      const dayNum = m
+        ? Math.floor(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])) / 86400000)
+        : Math.floor(Date.now() / 86400000);
+      return (dayNum % 2 === 0) ? "essay" : "prepa";
+    }
+
     function getGrammarCategory(item) {
       const txt = `${item?.grammarTitle || ""} ${item?.grammarNote || ""}`.toLowerCase();
       if (/inversion|subjonctif|mandatif|high time|about time|passif|passive|causatif|discours indirect|would rather|however \+|no matter how|much as|for all|albeit|notwithstanding|had \+ s|were \+ s/.test(txt)) {
@@ -3818,7 +3911,9 @@
     function createDefaultProfileData(profileId) {
       return {
         level: "B1",
-        planDuration: 60,
+        planDuration: 40,
+        weeklyFocus: "S1",
+        planAltOverride: null,
         guidedSession: null,
         readinessCalibratedV3: true,
         readinessCalibratedV4: true,
@@ -3859,13 +3954,16 @@
       profileId: "bastien",
       tab: "plan",
       subtab: "daily",
-      planDuration: 60,
+      planDuration: 40,
+      weeklyFocus: "S1",
+      planAltOverride: null,
       guided: null,
       level: "B1",
       theme: "ALL",
       grammarFilter: "ALL",
       speakMode: "normal",
       listenMode: "normal",
+      prepaSource: "prepa",
       prepaTheme: "ALL",
       prepaLang: "en",
       accent: "en-US",
@@ -4102,7 +4200,12 @@
         if (otherSynced) d.syncToken = readRawProfile(otherSynced).syncToken;
       }
       state.level = ["A2", "B1", "B2"].includes(d.level) ? d.level : "B1";
-      state.planDuration = [20, 40, 60].includes(d.planDuration) ? d.planDuration : 60;
+      state.planDuration = [20, 40, 60].includes(d.planDuration) ? d.planDuration : 40;
+      state.weeklyFocus = WEEKLY_FOCUS_OPTIONS[d.weeklyFocus] ? d.weeklyFocus : "S1";
+      state.planAltOverride = (d.planAltOverride && d.planAltOverride.date === todayISO() &&
+        (d.planAltOverride.mode === "essay" || d.planAltOverride.mode === "prepa"))
+        ? { date: d.planAltOverride.date, mode: d.planAltOverride.mode }
+        : null;
       state.guided = normalizeGuidedState(d.guidedSession);
       state.lastGuidedToday = normalizeGuidedState(d.lastGuidedToday);
       state.savedPlans = normalizeSavedPlansList(d.savedPlans);
@@ -4463,6 +4566,8 @@
       return {
         level: state.level,
         planDuration: state.planDuration,
+        weeklyFocus: state.weeklyFocus,
+        planAltOverride: (state.planAltOverride && state.planAltOverride.date === todayISO()) ? state.planAltOverride : null,
         guidedSession: serializedGuided,
         lastGuidedToday: (state.lastGuidedToday && state.lastGuidedToday.date === todayISO()) ? state.lastGuidedToday : null,
         savedPlans: normalizeSavedPlansList(state.savedPlans),
@@ -4782,9 +4887,24 @@
       return chosen;
     }
 
+    function buildMinesPontsPrepaPool() {
+      if (!Array.isArray(MINES_PONTS_ESSAYS) || !MINES_PONTS_ESSAYS.length) return [];
+      return MINES_PONTS_ESSAYS.map(m => ({
+        id: `mp-kholle-${m.year}`,
+        theme: `Mines-Ponts ${m.year} · ${m.theme || "Article"}`,
+        isMinesPontsArticle: true,
+        year: m.year,
+        articleTitle: m.articleTitle || `Mines-Ponts ${m.year}`,
+        articleSource: m.articleSource || `Annales Mines-Ponts ${m.year}`,
+        articleText: m.articleText || "",
+        questionEn: `Present the main issue raised in this ${m.year} Mines-Ponts article ("${m.articleTitle || ""}") in 3–4 clear sentences, then give your personal opinion on: ${m.q2 || m.q1 || "the author's thesis."}`,
+        questionFr: `Présente le problème central de cet article Mines-Ponts ${m.year} (« ${m.articleTitle || ""} ») en 3–4 phrases, puis donne ton avis sur : ${m.q2 || m.q1 || "la thèse de l'auteur."}`
+      }));
+    }
+
     function pickNextPrepa(excludeId) {
-      let pool = BUILTIN_PREPA;
-      if (state.prepaTheme !== "ALL") {
+      let pool = state.prepaSource === "mines_ponts" ? buildMinesPontsPrepaPool() : BUILTIN_PREPA;
+      if (state.prepaSource !== "mines_ponts" && state.prepaTheme !== "ALL") {
         const byTheme = pool.filter(x => x.theme === state.prepaTheme);
         if (byTheme.length) pool = byTheme;
       }
@@ -7109,6 +7229,25 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
     // ==================== KHÔLLE INTERACTIVE TYPE CPGE (DISCUSSION & RELANCES) ====================
     const MAX_PREPA_ROUNDS = 4;
 
+    function pickPrepaRepairTarget(rounds) {
+      const list = Array.isArray(rounds) ? rounds.filter(Boolean) : [];
+      if (!list.length) return { roundNum: 1, question: "", badWords: [], betterAnswer: "" };
+      const withErrors = list.filter(r => Array.isArray(r.badWords) && r.badWords.length > 0);
+      const pool = withErrors.length ? withErrors : list;
+      const sorted = pool.slice().sort((a, b) => {
+        const sDiff = (Number(a.scoreRound) || 0) - (Number(b.scoreRound) || 0);
+        if (sDiff !== 0) return sDiff;
+        return (b.badWords?.length || 0) - (a.badWords?.length || 0);
+      });
+      const target = sorted[0];
+      return {
+        roundNum: target.roundNum || 1,
+        question: target.question || "",
+        badWords: (Array.isArray(target.badWords) ? target.badWords : []).slice(0, 5),
+        betterAnswer: String(target.betterAnswer || "").trim()
+      };
+    }
+
     function syncPrepaBlurUI() {
       const revealed = !!(state.prepaSession && state.prepaSession.questionRevealed);
       const qEl = $("prepa-question-text");
@@ -7143,8 +7282,19 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
       if (adaptBadge) {
         const det = session.detectedLevel || state.level || "B1";
         adaptBadge.textContent = session.rounds.length
-          ? `🎯 Niveau détecté : ${det} · Relances adaptées`
-          : `🎯 Cible : ${det} · Relances adaptatives`;
+          ? `🎯 Niveau détecté : ${det} · 3+1 Repair`
+          : `🎯 Cible : ${det} · 3+1 Repair`;
+      }
+
+      const artWrap = $("prepa-article-wrap");
+      if (artWrap) {
+        const isArt = !!(session.item && session.item.isMinesPontsArticle && session.item.articleText);
+        artWrap.classList.toggle("hidden", !isArt);
+        if (isArt) {
+          if ($("prepa-article-summary")) $("prepa-article-summary").textContent = `📰 Article Mines-Ponts ${session.item.year} — ${session.item.articleTitle || ""}`;
+          if ($("prepa-article-meta")) $("prepa-article-meta").textContent = session.item.articleSource || `Concours Mines-Ponts ${session.item.year}`;
+          if ($("prepa-article-body")) $("prepa-article-body").textContent = session.item.articleText;
+        }
       }
 
       const feed = $("prepa-discussion-feed");
@@ -7217,10 +7367,28 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
           </div>`;
         }
 
+        let repairedHtml = "";
+        if (r.isRepairRound && r.repairedCheck) {
+          repairedHtml = `<div style="font-size:12.5px;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:8px 10px;">
+            <strong>🔁 Bilan Réparation (Second Take) :</strong> ${esc(r.repairedCheck)}
+          </div>`;
+        }
+
+        let betterHtml = "";
+        if (r.betterAnswer) {
+          betterHtml = `<div style="font-size:12.5px;color:#1e293b;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:9px 11px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
+              <strong style="color:#1d4ed8;">✨ Ta réponse en anglais B1+/B2 propre (Shadowing) :</strong>
+              <button type="button" class="tool-btn" data-speak="${esc(r.betterAnswer)}" style="font-size:11.5px;padding:3px 9px;background:#fff;color:#1d4ed8;border-color:#93c5fd;" title="Écouter et répéter à voix haute (Shadowing)">🔊 Écouter (Shadowing)</button>
+            </div>
+            <div style="line-height:1.5;">${esc(r.betterAnswer)}</div>
+          </div>`;
+        }
+
         roundCard.innerHTML = `
           <div class="kholle-msg kholle-examiner">
             <div class="kholle-header">
-              <span class="kholle-author" style="color:var(--violet);">🎓 Khôlleur (Question ${r.roundNum}/${MAX_PREPA_ROUNDS})</span>
+              <span class="kholle-author" style="color:var(--violet);">${r.isRepairRound ? `🔁 Réparation Orale (Tour ${r.roundNum}/${MAX_PREPA_ROUNDS})` : `🎓 Khôlleur (Tour ${r.roundNum}/${MAX_PREPA_ROUNDS})`}</span>
               <button type="button" class="tool-btn" data-action="speak-kholle-q" data-text="${esc(r.question)}" title="Écouter avec Jenny Neural">🔊 Écouter</button>
             </div>
             <div class="kholle-text" style="color:var(--text);">${esc(r.question)}</div>
@@ -7236,6 +7404,8 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
           </div>
 
           <div class="kholle-feedback-box">
+            ${repairedHtml}
+            ${betterHtml}
             ${goodHtml}
             ${badHtml}
             ${reactionHtml}
@@ -7254,6 +7424,7 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
       const activeCard = $("prepa-active-prompt-card");
       const finishBtn = $("btn-prepa-finish-early");
       const finalReport = $("prepa-final-report");
+      const repairBox = $("prepa-repair-checklist");
 
       if (session.status === "finished") {
         activeCard.classList.add("hidden");
@@ -7263,14 +7434,53 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
         finalReport.classList.add("hidden");
 
         const isFirst = session.rounds.length === 0;
-        $("prepa-prompt-label").textContent = isFirst
-          ? `🎯 Sujet de khôlle d'ouverture (1/${MAX_PREPA_ROUNDS}) :`
-          : `🎯 Relance du colleur (Question ${turnNum}/${MAX_PREPA_ROUNDS}) :`;
+        const isRepairNext = !!(session.repairTarget && turnNum === MAX_PREPA_ROUNDS);
+        if (isRepairNext) {
+          session.questionRevealed = true;
+          $("prepa-prompt-label").textContent = `🔁 Tour ${turnNum}/${MAX_PREPA_ROUNDS} · RÉPARATION ORALE (Second Take du Tour ${session.repairTarget.roundNum}) :`;
+          $("btn-prepa-record-label").textContent = `Refaire ma réponse proprement (${turnNum}/${MAX_PREPA_ROUNDS})`;
+          if (repairBox) {
+            const targetErrs = Array.isArray(session.repairTarget.badWords) ? session.repairTarget.badWords : [];
+            const errItemsHtml = targetErrs.length
+              ? targetErrs.map(b => `
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;background:#fff;border:1px solid #fde68a;border-radius:8px;font-size:12.5px;">
+                    <div><span class="chip-wrong">${esc(b.wrong)}</span> → <span class="chip-ok">${esc(b.right)}</span></div>
+                    <button type="button" class="tool-btn" data-speak="${esc(b.right)}" style="font-size:11px;padding:2px 7px;" title="Écouter la correction">🔊</button>
+                  </div>`).join("")
+              : `<div style="font-size:12.5px;color:#92400e;">Objectif : rends ta réponse plus fluide, précise et idiomatique B1+/B2 à l'oral !</div>`;
+            const modelHintHtml = session.repairTarget.betterAnswer
+              ? `<details style="margin-top:8px;font-size:12px;">
+                   <summary style="cursor:pointer;font-weight:700;color:#92400e;">💡 Écouter/voir le modèle B1+/B2 avant de recommencer (Shadowing)</summary>
+                   <div style="margin-top:6px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid #fde68a;line-height:1.5;color:#1e293b;">
+                     ${esc(session.repairTarget.betterAnswer)}
+                     <div style="margin-top:6px;"><button type="button" class="tool-btn" data-speak="${esc(session.repairTarget.betterAnswer)}" style="font-size:11.5px;padding:3px 9px;">🔊 Écouter (Shadowing)</button></div>
+                   </div>
+                 </details>`
+              : "";
+            repairBox.innerHTML = `
+              <div style="font-size:12.5px;font-weight:800;color:#92400e;margin-bottom:6px;">
+                🎯 Corrige à voix haute ces fautes du Tour ${session.repairTarget.roundNum} (sans réciter par cœur) :
+              </div>
+              <div style="display:flex;flex-direction:column;gap:5px;">${errItemsHtml}</div>
+              ${modelHintHtml}
+            `;
+            repairBox.classList.remove("hidden");
+          }
+        } else {
+          if (repairBox) repairBox.classList.add("hidden");
+          const isArt = !!(session.item && session.item.isMinesPontsArticle);
+          $("prepa-prompt-label").textContent = isFirst
+            ? (isArt ? `📰 Présentation & commentaire d'article (1/${MAX_PREPA_ROUNDS}) :` : `🎯 Sujet d'ouverture (1/${MAX_PREPA_ROUNDS}) :`)
+            : turnNum === 2
+              ? `🎯 Relance 2/${MAX_PREPA_ROUNDS} (Avocat du diable + Exemple UK/US) :`
+              : `🎯 Relance 3/${MAX_PREPA_ROUNDS} (Nuance finale & Compromis) :`;
+          $("btn-prepa-record-label").textContent = isFirst
+            ? `Répondre au colleur (1/${MAX_PREPA_ROUNDS})`
+            : `Répondre à cette question (${turnNum}/${MAX_PREPA_ROUNDS})`;
+        }
+
         $("prepa-question-text").textContent = session.currentQuestion;
         syncPrepaBlurUI();
-        $("btn-prepa-record-label").textContent = isFirst
-          ? `Répondre au colleur (1/${MAX_PREPA_ROUNDS})`
-          : `Répondre à cette question (${turnNum}/${MAX_PREPA_ROUNDS})`;
 
         // Validation uniquement à la fin de toutes les questions (Tour MAX_PREPA_ROUNDS)
         if (finishBtn) finishBtn.classList.add("hidden");
@@ -7348,22 +7558,37 @@ Commentaire colleur : "${r.examinerReaction || ""}"`;
         }).join("\n\n");
 
         const isLastRound = currentRoundNum >= MAX_PREPA_ROUNDS;
+        const isRepairRound = isLastRound && !!session.repairTarget;
         const prevHookGoal = session.pendingHookGoal || "";
         const hintLevel = session.detectedLevel || state.level || "B1";
+        const wf = getActiveWeeklyFocus();
         let steeringDirective = "";
         if (currentRoundNum === 1) {
-          steeringDirective = `TOUR 1 -> RELANCE 2 (Avocat du diable & angle mort) : Repère ce que l'étudiant a oublié ou trop simplifié (coût économique, effet négatif concret, vie quotidienne, limite pratique) et formule DANS LE CHAMP "followUpQuestion" UNE nouvelle question directe adaptée à son niveau oral réel ("detectedLevel") qui l'amène sur CE point précis qu'il n'a pas encore abordé.`;
+          steeringDirective = `TOUR 1 -> RELANCE 2 (Avocat du diable + Exemple UK/US) : Repère une limite pratique ou un contre-argument à la thèse de l'étudiant ET pousse-le vers un exemple concret (Royaume-Uni, États-Unis ou vie réelle) dans "followUpQuestion", adapté strictement à son "detectedLevel".`;
         } else if (currentRoundNum === 2) {
-          steeringDirective = `TOUR 2 -> RELANCE 3 (Comparaison monde anglo-saxon UK / US & exemple concret) : En vrai colleur d'anglais, formule DANS LE CHAMP "followUpQuestion" UNE nouvelle question directe adaptée à son niveau oral réel ("detectedLevel") qui pousse l'étudiant à sortir du cadre franco-français vers un exemple concret britannique, américain ou international (ex: en A2, "Do you think the UK or the US has the same problem? Why?").`;
-        } else if (currentRoundNum === 3) {
-          steeringDirective = `TOUR 3 -> RELANCE 4 (Nuance finale & compromis) : Formule DANS LE CHAMP "followUpQuestion" UNE ultime question directe adaptée à son niveau oral réel ("detectedLevel") qui oblige l'étudiant à nuancer une vision trop simple et à conclure (en A2 : question claire "What is the best solution for both sides?"; en B2/C1 : "Where do you draw the line to balance both sides?").`;
+          steeringDirective = `TOUR 2 -> RELANCE 3 (Nuance finale & compromis) : Formule DANS LE CHAMP "followUpQuestion" une question directe adaptée à son "detectedLevel" qui oblige l'étudiant à nuancer et proposer une solution équilibrée (en A2 : "What is the best practical solution for both sides?"; en B2 : "Where would you draw the line to balance both sides?").`;
         } else {
-          steeringDirective = `C'est le dernier tour (${MAX_PREPA_ROUNDS}/${MAX_PREPA_ROUNDS}) : laisse "followUpQuestion" et "nextHookGoal" vides ("").`;
+          steeringDirective = `Le Tour 4 est réservé au Tour de Réparation (Second Take) : laisse "followUpQuestion" et "nextHookGoal" vides ("").`;
         }
 
+        const repairTargetsText = isRepairRound
+          ? (session.repairTarget.badWords || []).map(b => `"${b.wrong}" -> "${b.right}"`).join(" ; ")
+          : "";
+        const repairDirective = isRepairRound
+          ? `\nMODE TOUR 4 — RÉPARATION ORALE (Second Take du Tour ${session.repairTarget.roundNum}) :
+- L'étudiant refait sa réponse à la question du Tour ${session.repairTarget.roundNum} pour corriger ces fautes précises : ${repairTargetsText || "fluidité et justesse B1+/B2"}.
+- Remplis le champ "repairedCheck" (en français, 1 à 2 phrases précises) en listant explicitement quelles fautes ciblées ont bien été corrigées et lesquelles persistent encore.
+- Valorise clairement dans "scoreRound" les fautes ciblées qui ont été éliminées à l'oral.\n`
+          : "";
+        const articleCtx = (session.item && session.item.isMinesPontsArticle && session.item.articleText)
+          ? `\nArticle officiel Mines-Ponts ${session.item.year} ("${session.item.articleTitle || ""}") :\n"""${session.item.articleText.slice(0, 2000)}"""\n`
+          : "";
+
         const sysPrompt = `Tu es un VRAI colleur d'anglais angliciste (professeur de CPGE : Polytechnique, Mines-Ponts, Centrale) : exigeant, fin psychologue, parfois un peu provocateur ("avocat du diable"), mais pédagogue.
-Tu animes une vraie khôlle orale en ${MAX_PREPA_ROUNDS} questions où tu adaptes la difficulté linguistique de TES QUESTIONS au niveau réel détecté chez l'étudiant, TOUT EN GARDANT UN BARÈME DE NOTE CPGE IMPITOYABLE ET STRICT !
+Tu animes une khôlle 3+1 Repair (3 tours de discussion + 1 tour de réparation orale) où tu adaptes la difficulté linguistique de TES QUESTIONS au niveau réel détecté chez l'étudiant, TOUT EN GARDANT UN BARÈME DE NOTE CPGE STRICT !
 ${langPrompt}
+${wf.promptRule}
+${repairDirective}
 RÈGLE D'OR D'ADAPTATION DU QUESTIONNEMENT ("detectedLevel") :
 - Commence par évaluer le niveau CECRL RÉELLEMENT parlé dans cette réponse ("detectedLevel" parmi "A2", "B1", "B2", "C1") en regardant la syntaxe, les temps et le lexique employés (sans te fier aveuglément à son niveau déclaré ${hintLevel}).
 - Adapte STRICTEMENT "followUpQuestion" (et "nextHookGoal") à ce "detectedLevel" détecté :
@@ -7374,15 +7599,16 @@ RÈGLE D'OR D'ADAPTATION DU QUESTIONNEMENT ("detectedLevel") :
 
 Consignes pour ce tour (${currentRoundNum}/${MAX_PREPA_ROUNDS}) :
 1. Diagnostique le niveau réel de cette prise de parole dans "detectedLevel" ("A2" | "B1" | "B2" | "C1").
-2. Détecte les 6 à 8 fautes grammaticales/lexicales LES PLUS IMPORTANTES uniquement ("badWords": max 8 éléments [{"wrong":"...","right":"...","why":"..."}]). Évalue la langue globalement sur toute la réponse.
-3. Relève 1 à 3 points forts ou tournures bien trouvées ("goodPoints").
-4. Rédige une réaction directe et courte ("examinerReaction") en 1 ou 2 phrases qui réagit à ses arguments comme un vrai colleur.
-5. ${prevHookGoal ? `L'étudiant vient de répondre à ta relance dont l'intention cachée était : "${prevHookGoal}". Dans "hookFeedback" (en français, 1 à 2 phrases), décode pour lui ce que tu cherchais à lui faire dire derrière ta question, et dis-lui franchement s'il a bien saisi ta perche ou s'il est resté à côté.` : 'Laisse "hookFeedback" vide ("").'}
-6. Propose 2 ou 3 pistes argumentatives ou exemples concrets PERTINENTS adaptés à son niveau ("missedAngles": ["Piste 1 en français...", "Piste 2 en français..."]).
-7. ${steeringDirective}
-8. ${isLastRound ? 'Laisse "nextHookGoal" vide ("").' : 'Décris en 1 phrase en français ("nextHookGoal") l\'idée précise vers laquelle ta "followUpQuestion" essaie secrètement d\'amener l\'étudiant.'}
-9. Propose 1 ou 2 expressions utiles et réalistes pour son niveau actuel ou juste au-dessus ("suggestedVocab": [{"en":"...","fr":"..."}]).
-10. Note ce tour sur 100 ("scoreRound") avec un VRAI BARÈME EXIGEANT DE KHÔLLE CPGE (50 % Langue / 50 % Idées & Réactivité) — ZÉRO complaisance :
+2. Détecte les 5 à 7 fautes grammaticales/lexicales LES PLUS IMPORTANTES uniquement ("badWords": max 7 éléments [{"wrong":"...","right":"...","why":"..."}]). Évalue la langue globalement sur toute la réponse.
+3. Rédige "betterAnswer" : la PROPRE IDÉE de l'étudiant réécrite en anglais propre, naturel et concis (2 à 4 phrases, niveau B1+/B2 accessible pour qu'il puisse l'écouter et la répéter en shadowing).
+4. Relève 1 à 3 points forts ou tournures bien trouvées ("goodPoints").
+5. Rédige une réaction directe et courte ("examinerReaction") en 1 ou 2 phrases qui réagit à ses arguments (et mentionne le Défi de la semaine ${wf.id}).
+6. ${prevHookGoal && !isRepairRound ? `L'étudiant vient de répondre à ta relance dont l'intention cachée était : "${prevHookGoal}". Dans "hookFeedback" (en français, 1 à 2 phrases), décode pour lui ce que tu cherchais à lui faire dire derrière ta question, et dis-lui franchement s'il a bien saisi ta perche ou s'il est resté à côté.` : 'Laisse "hookFeedback" vide ("").'}
+7. Propose 2 pistes argumentatives ou exemples concrets PERTINENTS adaptés à son niveau ("missedAngles": ["Piste 1 en français...", "Piste 2 en français..."]).
+8. ${steeringDirective}
+9. ${currentRoundNum >= 3 ? 'Laisse "nextHookGoal" vide ("").' : 'Décris en 1 phrase en français ("nextHookGoal") l\'idée précise vers laquelle ta "followUpQuestion" essaie secrètement d\'amener l\'étudiant.'}
+10. Propose 1 ou 2 expressions utiles et réalistes pour son niveau actuel ou juste au-dessus ("suggestedVocab": [{"en":"...","fr":"..."}]).
+11. Note ce tour sur 100 ("scoreRound") avec un VRAI BARÈME EXIGEANT DE KHÔLLE CPGE (50 % Langue / 50 % Idées & Réactivité) — ZÉRO complaisance :
     - Langue (sur 50) : niveau B2/C1 <=1 faute bénigne -> 42-50 ; niveau correct 2 fautes -> 30-40 ; niveau A2/B1 ou 3-4 fautes (accords, temps, prépositions, calques) -> 16-28 ; >=5 fautes ou syntaxe très hachée A2 -> 5-16. (Avoir de bonnes idées NE COMPENSE PAS une grammaire faible.)
     - Idées, nuance & réactivité à la relance (sur 50) : réponse précise + exemple concret UK/US + perche saisie -> 40-50 ; idées justes mais simples/vagues -> 22-37 ; superficiel ou à côté -> 0-21.
     Additionne les deux pour obtenir "scoreRound".
@@ -7390,24 +7616,26 @@ Consignes pour ce tour (${currentRoundNum}/${MAX_PREPA_ROUNDS}) :
 Réponds STRICTEMENT en JSON valide.`;
 
         const userPrompt = `Thème général : ${session.topic}.
-Niveau actif de travail dans l'app : ${state.level} | Dernier niveau oral repéré : ${hintLevel}.
+Niveau actif de travail dans l'app : ${state.level} | Dernier niveau oral repéré : ${hintLevel} | Défi de la semaine : ${wf.short}.${articleCtx}
 ${historyText ? `Historique des échanges précédents :\n${historyText}\n\n` : ""}
-[Tour ${currentRoundNum}/${MAX_PREPA_ROUNDS}]
+[Tour ${currentRoundNum}/${MAX_PREPA_ROUNDS}${isRepairRound ? " — RÉPARATION ORALE (Second Take)" : ""}]
 Question posée par le colleur : "${currentQ}"
-${prevHookGoal ? `Perche cachée attendue par le colleur sur cette question : "${prevHookGoal}"\n` : ""}Réponse de l'étudiant : "${finalAnswerText}"
+${prevHookGoal && !isRepairRound ? `Perche cachée attendue par le colleur sur cette question : "${prevHookGoal}"\n` : ""}${isRepairRound ? `Fautes ciblées à réparer : ${repairTargetsText || "fluidité B1+/B2"}\n` : ""}Réponse de l'étudiant : "${finalAnswerText}"
 
 Retourne l'objet JSON :
 {
   "detectedLevel": "A2",
   "scoreRound": 48,
   "verdictRound": "court commentaire réaliste de niveau prépa",
+  "betterAnswer": "Natural concise B1+/B2 English rewrite of the student's own ideas (2-4 sentences) ready for shadowing.",
+  "repairedCheck": ${isRepairRound ? '"Bilan précis en français des fautes corrigées vs restantes"' : '""'},
   "goodPoints": ["point fort 1", "expression 2"],
   "badWords": [{"wrong":"...","right":"...","why":"..."}],
   "examinerReaction": "Réaction naturelle du colleur sur la réponse...",
-  "hookFeedback": ${prevHookGoal ? '"Explication directe : ce que le colleur voulait te faire dire et si tu as bien saisi la perche"' : '""'},
+  "hookFeedback": ${prevHookGoal && !isRepairRound ? '"Explication directe : ce que le colleur voulait te faire dire et si tu as bien saisi la perche"' : '""'},
   "missedAngles": ["Angle / exemple non abordé 1 qui aurait enrichi la réponse", "Angle / nuance non abordé 2"],
-  "followUpQuestion": ${isLastRound ? '""' : '"Question de relance naturelle adaptée au detectedLevel (sans vocabulaire C2 si A2/B1)"'},
-  "nextHookGoal": ${isLastRound ? '""' : '"Ce que le colleur cherche secrètement à amener comme idée/exemple avec cette relance"'},
+  "followUpQuestion": ${currentRoundNum >= 3 ? '""' : '"Question de relance naturelle adaptée au detectedLevel (sans vocabulaire C2 si A2/B1)"'},
+  "nextHookGoal": ${currentRoundNum >= 3 ? '""' : '"Ce que le colleur cherche secrètement à amener comme idée/exemple avec cette relance"'},
   "suggestedVocab": [{"en":"terme EN","fr":"sens FR"}]
 }`;
 
@@ -7423,12 +7651,15 @@ Retourne l'objet JSON :
 
         session.rounds.push({
           roundNum: currentRoundNum,
+          isRepairRound: isRepairRound,
           detectedLevel: detectedLevel,
           question: currentQ,
           studentText: finalAnswerText,
           audioUrl: audioPlaybackUrl,
           scoreRound: scoreRound,
           verdictRound: data.verdictRound || "Tour complété",
+          betterAnswer: String(data.betterAnswer || "").trim(),
+          repairedCheck: isRepairRound ? String(data.repairedCheck || "").trim() : "",
           goodPoints: Array.isArray(data.goodPoints) ? data.goodPoints : [],
           badWords: Array.isArray(data.badWords) ? data.badWords : [],
           examinerReaction: data.examinerReaction || "",
@@ -7462,6 +7693,23 @@ Retourne l'objet JSON :
           saveState();
           renderPrepaSessionUI();
           await concludePrepaSession();
+          return;
+        }
+
+        // Passage automatique au Tour 4 = Tour de Réparation Orale (Second Take) sur le tour le plus fragile des Tours 1 à 3
+        if (currentRoundNum === MAX_PREPA_ROUNDS - 1) {
+          const repairTarget = pickPrepaRepairTarget(session.rounds);
+          session.repairTarget = repairTarget;
+          session.currentQuestion = repairTarget.question;
+          session.pendingHookGoal = `Corriger à voix haute les fautes ciblées du Tour ${repairTarget.roundNum}`;
+          session.questionRevealed = true;
+          saveState();
+          renderPrepaSessionUI();
+          showToast(`🔁 Tour 4/${MAX_PREPA_ROUNDS} : Reprends le Tour ${repairTarget.roundNum} proprement en corrigeant tes fautes !`);
+          setTimeout(() => {
+            const card = $("prepa-active-prompt-card");
+            if (card) card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }, 150);
           return;
         }
 
@@ -7539,10 +7787,10 @@ Retourne l'objet JSON :
           const errs = Array.isArray(r.badWords) ? r.badWords : [];
           const errsTxt = errs.length ? errs.slice(0, 6).map(e => `"${e.wrong}" -> "${e.right}"`).join(" ; ") : "aucune";
           return `
-[Tour ${i + 1}]
+[Tour ${i + 1}${r.isRepairRound ? " — RÉPARATION ORALE (Second Take)" : ""}]
 Question : "${r.question}"
 Réponse de l'étudiant : "${r.studentText}"
-Score du tour : ${r.scoreRound}/100 | Fautes relevées (${errs.length}) : ${errsTxt}
+Score du tour : ${r.scoreRound}/100 | Fautes relevées (${errs.length}) : ${errsTxt}${r.repairedCheck ? `\nBilan réparation : ${r.repairedCheck}` : ""}
 `;
         }).join("\n");
 
@@ -7813,8 +8061,9 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         item: item,
         topic: item.theme,
         rounds: [],
+        repairTarget: null,
         currentQuestion: state.prepaLang === "en" ? item.questionEn : item.questionFr,
-        questionRevealed: false,
+        questionRevealed: !!item.isMinesPontsArticle,
         pendingHookGoal: "",
         detectedLevel: state.level || "B1",
         status: "ongoing",
@@ -9160,9 +9409,36 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       if (forceNew || mismatchMode) {
         if ($("essay-textarea")) $("essay-textarea").value = "";
         if ($("essay-result")) $("essay-result").classList.add("hidden");
+        if ($("essay-redire-wrap")) $("essay-redire-wrap").classList.add("hidden");
         resetGroqAsk("essay");
       }
       updateEssayWordCount();
+    }
+
+    function renderEssayRedireLoop(errs) {
+      const wrap = $("essay-redire-wrap");
+      const list = $("essay-redire-list");
+      const countEl = $("essay-redire-count");
+      if (!wrap || !list) return;
+      const topErrs = (Array.isArray(errs) ? errs : []).filter(e => e && e.right).slice(0, 3);
+      if (!topErrs.length) {
+        wrap.classList.add("hidden");
+        list.innerHTML = "";
+        return;
+      }
+      if (countEl) countEl.textContent = `0/${topErrs.length}`;
+      list.innerHTML = topErrs.map((e, idx) => `
+        <div class="redire-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 10px;border-radius:10px;background:#fff;border:1px solid #a7f3d0;">
+          <div style="flex:1;min-width:160px;font-size:12.5px;line-height:1.4;">
+            <span class="chip-wrong">${esc(e.wrong || "")}</span> → <span class="chip-ok">${esc(e.right)}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <button type="button" class="tool-btn" data-speak="${esc(e.right)}" style="font-size:11.5px;padding:3px 8px;" title="Écouter la correction">🔊</button>
+            <button type="button" class="tool-btn" data-redire-check="${idx}" data-done="0" style="font-size:11.5px;padding:4px 9px;background:#f0fdf4;color:#065f46;border-color:#6ee7b7;">⬜ Redit 2×</button>
+          </div>
+        </div>
+      `).join("");
+      wrap.classList.remove("hidden");
     }
 
     async function evaluateEssay() {
@@ -9186,13 +9462,15 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       if (state.apiKey) {
         try {
           const r = getEssayWordRange();
-          const sysPrompt = isQ1
+          const wf = getActiveWeeklyFocus();
+          const sysPrompt = (isQ1
             ? "Tu es un correcteur exigeant et bienveillant du concours Mines-Ponts (PC*/MP) en anglais. Tu corriges une Question 1 de compréhension/reformulation d'article (80 mots ±10%). Réponds STRICTEMENT en JSON valide."
-            : "Tu es un correcteur exigeant et bienveillant de concours CPGE (Mines-Ponts / Centrale / ENS) en anglais. Tu corriges un essai argumenté (objectif " + r.label + " mots). Réponds STRICTEMENT en JSON valide.";
+            : "Tu es un correcteur exigeant et bienveillant de concours CPGE (Mines-Ponts / Centrale / ENS) en anglais. Tu corriges un essai argumenté (objectif " + r.label + " mots). Réponds STRICTEMENT en JSON valide.")
+            + "\n" + wf.promptRule;
           const artCtx = (isQ1 && currentEssayPrompt.articleText)
             ? `\nArticle officiel de référence :\n"""${currentEssayPrompt.articleText.slice(0, 2600)}"""\nVérifie que l'élève répond avec ses propres mots sans copier l'article et sans contresens.\n`
             : "";
-          const userPrompt = `Sujet : "${currentEssayPrompt.questionEn}" (Thème : ${currentEssayPrompt.theme})${artCtx}
+          const userPrompt = `Sujet : "${currentEssayPrompt.questionEn}" (Thème : ${currentEssayPrompt.theme} | Défi de la semaine : ${wf.short})${artCtx}
 Texte de l'étudiant (${wc} mots, cible ${r.label} mots) :
 "${text}"
 
@@ -9226,9 +9504,11 @@ Retourne STRICTEMENT ce JSON :
               </div>
             `).join("");
             $("essay-errors-wrap").classList.remove("hidden");
+            renderEssayRedireLoop(errs);
             logPersonalErrors("essay", errs);
           } else {
             $("essay-errors-wrap").classList.add("hidden");
+            renderEssayRedireLoop([]);
           }
 
           $("essay-feedback-text").textContent = data.feedback || "Structure claire et argumentation pertinente.";
@@ -9283,6 +9563,7 @@ Retourne STRICTEMENT ce JSON :
       $("essay-grade").textContent = `${estGrade}/20`;
       $("essay-grade").className = "score-circle bg-mid";
       $("essay-errors-wrap").classList.add("hidden");
+      renderEssayRedireLoop([]);
       $("essay-feedback-text").textContent = `Longueur : ${wc} mots. Connecteurs détectés : ${usedConns.length ? usedConns.join(", ") : "aucun connecteur B2 détecté (pense à placer 'however', 'whereas', 'consequently', 'insofar as')"}.`;
       lastEssayModelText = "";
       $("essay-model-rewrite").textContent = "Connectez votre clé Groq gratuite dans ⚙️ Réglages pour recevoir une réécriture personnalisée niveau B2/C1.";
@@ -9559,7 +9840,7 @@ Retourne STRICTEMENT ce JSON :
           ? (Number(byLvlDur) || Number(h.planDurationTarget) || 60)
           : ((isToday && lvl === state.level) ? (Number(state.planDuration) || 60) : (Number(byLvlDur) || Number(h?.planDurationTarget) || 60))
       );
-      const preset = getDurationPreset(durTarget);
+      const preset = getDurationPreset(durTarget, dt);
 
       // 1. ORAL ACTIF FR -> EN (25.00 pts)
       const speakTarget = Math.max(1, preset.speak);
@@ -9605,7 +9886,9 @@ Retourne STRICTEMENT ce JSON :
         : 0;
       const pSrs = clampVal(15.0 * srsVol * srsQual, 0, 15.0);
 
-      // 5. PRODUCTION PRÉPA & PROPRETÉ DU JOUR (18.00 pts = 8 Khôlle + 6 Essai + 4 Propreté)
+      // 5. PRODUCTION PRÉPA & PROPRETÉ DU JOUR (18.00 pts)
+      // - Mode 45 min Optimal (alternance 1 Essai OU 1 Khôlle) : 14 pts Production + 4 pts Propreté -> 100.00/100 possible
+      // - Mode 1h+ Complet (Essai + Khôlle) : 8 pts Khôlle + 6 pts Essai + 4 pts Propreté
       // Barre d'excellence pour 100/100 (prêt niveau suivant) : A2 -> 14/20, B1 -> 15.5/20, B2 -> 17/20
       const targetBar20 = lvl === "A2" ? 14.0 : lvl === "B1" ? 15.5 : 17.0;
       const toBarNorm = g => clampVal(((Number(g) || 0) - 2) / (targetBar20 - 2), 0, 1);
@@ -9615,8 +9898,20 @@ Retourne STRICTEMENT ce JSON :
       const esNorm = dayEssays.length
         ? dayEssays.reduce((s, e) => s + toBarNorm(e.grade20), 0) / dayEssays.length
         : 0;
-      const pKholle = clampVal(8.0 * khNorm, 0, 8.0);
-      const pEssay = clampVal(6.0 * esNorm, 0, 6.0);
+      const isAlternance45 = (preset.essay + preset.prepa) === 1;
+      let pKholle = 0, pEssay = 0, pSingleProd = 0;
+      if (isAlternance45) {
+        if (dayKholles.length && dayEssays.length) {
+          pSingleProd = clampVal(14.0 * (0.55 * khNorm + 0.45 * esNorm), 0, 14.0);
+        } else if (dayKholles.length) {
+          pSingleProd = clampVal(14.0 * khNorm, 0, 14.0);
+        } else if (dayEssays.length) {
+          pSingleProd = clampVal(14.0 * esNorm, 0, 14.0);
+        }
+      } else {
+        pKholle = clampVal(8.0 * khNorm, 0, 8.0);
+        pEssay = clampVal(6.0 * esNorm, 0, 6.0);
+      }
 
       const nonDrillCount = speakCount + listenCount + dayKholles.length + dayEssays.length + missedOk;
       let pClean = 0;
@@ -9636,17 +9931,28 @@ Retourne STRICTEMENT ce JSON :
           pClean = clampVal(4.0 * avgProdNorm, 0, 4.0);
         }
       }
-      const pProd = clampVal(pKholle + pEssay + pClean, 0, 18.0);
+      const pProd = clampVal((isAlternance45 ? pSingleProd : (pKholle + pEssay)) + pClean, 0, 18.0);
 
       const sSpeak = fmt2(pSpeak), sListen = fmt2(pListen), sDrill = fmt2(pDrill), sSrs = fmt2(pSrs), sProd = fmt2(pProd);
       const total = fmt2(Math.min(100, sSpeak + sListen + sDrill + sSrs + sProd));
 
-      const khSummary = dayKholles.length
-        ? `Khôlle ${dayKholles.map(k => `${k.grade20}/20`).join(", ")} (${fmt2(pKholle).toFixed(2)}/8)`
-        : "Khôlle : — (/8)";
-      const esSummary = dayEssays.length
-        ? `Essai ${dayEssays.map(e => `${e.grade20}/20`).join(", ")} (${fmt2(pEssay).toFixed(2)}/6)`
-        : "Essai : — (/6)";
+      const prodSummary = isAlternance45
+        ? (() => {
+            const parts = [];
+            if (dayKholles.length) parts.push(`Khôlle ${dayKholles.map(k => `${k.grade20}/20`).join(", ")}`);
+            if (dayEssays.length) parts.push(`Essai ${dayEssays.map(e => `${e.grade20}/20`).join(", ")}`);
+            const doneTxt = parts.length ? parts.join(" + ") : (preset.altMode === "essay" ? "Essai du jour : —" : "Khôlle du jour : —");
+            return `Alternance 45m (${doneTxt} · ${fmt2(pSingleProd).toFixed(2)}/14) · Propreté ${fmt2(pClean).toFixed(2)}/4 (cible ${targetBar20}/20)`;
+          })()
+        : (() => {
+            const khSummary = dayKholles.length
+              ? `Khôlle ${dayKholles.map(k => `${k.grade20}/20`).join(", ")} (${fmt2(pKholle).toFixed(2)}/8)`
+              : "Khôlle : — (/8)";
+            const esSummary = dayEssays.length
+              ? `Essai ${dayEssays.map(e => `${e.grade20}/20`).join(", ")} (${fmt2(pEssay).toFixed(2)}/6)`
+              : "Essai : — (/6)";
+            return `${khSummary} · ${esSummary} · Propreté ${fmt2(pClean).toFixed(2)}/4 (cible ${targetBar20}/20)`;
+          })();
 
       return {
         date: dt,
@@ -9703,19 +10009,33 @@ Retourne STRICTEMENT ce JSON :
             pts: sProd,
             max: 18,
             pct: fmt2((sProd / 18) * 100),
-            detail: `${khSummary} · ${esSummary} · Propreté ${fmt2(pClean).toFixed(2)}/4 (cible ${targetBar20}/20)`
+            detail: prodSummary
           }
         ]
       };
     }
 
-    // PROGRAMME GUIDÉ PILOTE AUTOMATIQUE (20 / 40 / 60 MIN)
+    // PROGRAMME GUIDÉ PILOTE AUTOMATIQUE (20 / 45 OPTIMAL / 1H+ COMPLET)
     let guidedTimerInterval = null;
 
-    function getDurationPreset(dur) {
+    function getDurationPreset(dur, dateKey = null) {
       if (dur === 20) return { drill: 4, srs: 5, speak: 4, listen: 1, useLong: false, essay: 0, prepa: 0, missedMax: 2, label: "20 min" };
-      if (dur === 40) return { drill: 6, srs: 6, speak: 5, listen: 1, useLong: true, essay: 0, prepa: 1, missedMax: 2, label: "40 min" };
-      return { drill: 8, srs: 7, speak: 6, listen: 2, useLong: true, essay: 1, prepa: 1, missedMax: 3, label: "60 min" };
+      if (dur === 40) {
+        const alt = getDailyAlternanceMode(dateKey);
+        return {
+          drill: 8,
+          srs: 7,
+          speak: 6,
+          listen: 2,
+          useLong: true,
+          essay: alt === "essay" ? 1 : 0,
+          prepa: alt === "prepa" ? 1 : 0,
+          missedMax: 3,
+          label: "45 min (Optimal)",
+          altMode: alt
+        };
+      }
+      return { drill: 8, srs: 7, speak: 6, listen: 2, useLong: true, essay: 1, prepa: 1, missedMax: 3, label: "1h+ (Complet)" };
     }
 
     function getWeakestGrammarCategory() {
@@ -9771,13 +10091,14 @@ Retourne STRICTEMENT ce JSON :
       const missedCount = getMissedItems("speak").length + getMissedItems("listen").length;
       const missedDone = src.missed || (isSess ? 0 : (state.daily.missedDone || 0));
       const missedTarget = missedCount === 0 ? missedDone : Math.min(p.missedMax, missedDone + missedCount);
-      const weakCat = getWeakestGrammarCategory();
+      const wf = getActiveWeeklyFocus();
+      const targetCat = wf.grammarCat || getWeakestGrammarCategory();
 
       const blocks = [
         {
           id: "drill",
           title: `🔥 Bloc 1 : Verbes & Grammaire (${p.drill} questions)`,
-          sub: "Échauffement rapide (~3 min)",
+          sub: "Échauffement ciblé (~3 min)",
           target: p.drill,
           done: src.drill || (isSess ? 0 : (state.daily.drillDone || 0)),
           launch: () => { switchTab("plan"); switchPlanSubtab("drill"); renderDrillQuestion(true); }
@@ -9793,13 +10114,13 @@ Retourne STRICTEMENT ce JSON :
         {
           id: "speak",
           title: `🎙️ Bloc 3 : Oral FR → EN (${p.speak} phrases)`,
-          sub: `Terminer ${p.speak} phrases (${GRAMMAR_LABELS[weakCat]}) — les ratées passent en correction à la fin`,
+          sub: `${p.speak} phrases (${GRAMMAR_LABELS[targetCat]} · ${wf.id}) — ~10 min`,
           target: p.speak,
           done: src.speak || (isSess ? 0 : (state.daily.speakDone || 0)),
           launch: () => {
             state.speakMode = "normal";
-            state.grammarFilter = weakCat;
-            if ($("grammar-select")) $("grammar-select").value = weakCat;
+            state.grammarFilter = targetCat;
+            if ($("grammar-select")) $("grammar-select").value = targetCat;
             updatePracticeModeUI();
             loadSpeakItem(pickNextItem("speak", null));
             switchTab("speak");
@@ -9809,8 +10130,8 @@ Retourne STRICTEMENT ce JSON :
           id: "listen",
           title: `🎧 Bloc 4 : Écoute & Résumé (${p.listen} audio${p.listen > 1 ? "s" : ""})`,
           sub: p.useLong
-            ? (p.listen >= 2 ? "1 monologue long calibré + 1 audio court (résumé FR)" : "1 monologue long calibré (résumé FR)")
-            : "Compréhension orale en français",
+            ? (p.listen >= 2 ? "1 monologue A2/B1 calibré + 1 audio court (~8 min)" : "1 monologue long calibré (~5 min)")
+            : "Compréhension orale en français (~4 min)",
           target: p.listen,
           done: src.listen || (isSess ? 0 : (state.daily.listenDone || 0)),
           launch: () => {
@@ -9830,8 +10151,8 @@ Retourne STRICTEMENT ce JSON :
       if (p.essay > 0) {
         blocks.push({
           id: "essay",
-          title: `✍️ Bloc ${nextNum} : Mini-Essai Prépa (1 écrit)`,
-          sub: "110–150 mots structurés (~12 min)",
+          title: `✍️ Bloc ${nextNum} : Essai Mines-Ponts + Boucle Re-Dire (1 écrit)`,
+          sub: "Q1 (80m) ou Q2 (180m) + shadowing & re-dire fautes (~15 min)",
           target: p.essay,
           done: src.essay || (isSess ? 0 : (state.daily.essayDone || 0)),
           launch: () => { switchTab("plan"); switchPlanSubtab("essay"); loadEssayPrompt(false); }
@@ -9842,8 +10163,8 @@ Retourne STRICTEMENT ce JSON :
       if (p.prepa > 0) {
         blocks.push({
           id: "prepa",
-          title: `🎓 Bloc ${nextNum} : Khôlle Interactive (${MAX_PREPA_ROUNDS} questions)`,
-          sub: `Discussion guidée en ${MAX_PREPA_ROUNDS} tours (~10 min)`,
+          title: `🎓 Bloc ${nextNum} : Khôlle PC* 3+1 Repair (${MAX_PREPA_ROUNDS} tours)`,
+          sub: "3 tours + modèle audio + Tour 4 Réparation (~14 min)",
           target: p.prepa,
           done: src.prepa || (isSess ? 0 : (state.daily.prepaDone || 0)),
           launch: () => {
@@ -9896,7 +10217,7 @@ Retourne STRICTEMENT ce JSON :
       }
 
       banner.classList.remove("hidden");
-      $("guided-duration-lbl").textContent = g.duration;
+      $("guided-duration-lbl").textContent = g.duration === 40 ? "45" : (g.duration === 60 ? "60+" : String(g.duration));
       $("guided-step-num").textContent = `${g.idx + 1}`;
       $("guided-step-total").textContent = `${blocks.length}`;
       $("guided-step-title").textContent = g.paused ? `⏸️ EN PAUSE · ${cur.title}` : cur.title;
@@ -10540,6 +10861,24 @@ Retourne STRICTEMENT ce JSON :
         b.classList.toggle("active", Number(b.dataset.duration) === activeDuration);
       });
 
+      const altBar = $("plan-alt-bar");
+      if (altBar) {
+        altBar.classList.toggle("hidden", activeDuration !== 40);
+        if (activeDuration === 40) {
+          const altMode = getDailyAlternanceMode(todayISO());
+          const altLbl = $("plan-alt-label");
+          if (altLbl) {
+            altLbl.textContent = altMode === "essay"
+              ? "🔄 Alternance 45 min : ✍️ Essai Mines-Ponts (+ Re-Dire)"
+              : "🔄 Alternance 45 min : 🎓 Khôlle PC* 3+1 Repair";
+          }
+        }
+      }
+
+      const wf = getActiveWeeklyFocus();
+      if ($("weekly-focus-select")) $("weekly-focus-select").value = wf.id;
+      if ($("weekly-focus-rule")) $("weekly-focus-rule").textContent = wf.rule;
+
       const startBtn = $("btn-start-guided");
       const cutBtn = $("btn-cut-guided");
       const resetBtn = $("btn-reset-guided");
@@ -10551,7 +10890,8 @@ Retourne STRICTEMENT ce JSON :
           const secs = Math.floor(getGuidedElapsedMs() / 1000);
           startBtn.textContent = `▶️ Reprendre ma séance (${formatChrono(secs)} · Étape ${state.guided.idx + 1})`;
         } else {
-          startBtn.textContent = `🚀 Démarrer ma séance guidée (${state.planDuration} min)`;
+          const durDisp = getDurationPreset(state.planDuration).label;
+          startBtn.textContent = `🚀 Démarrer ma séance guidée (${durDisp})`;
         }
       }
 
@@ -11901,6 +12241,8 @@ Retourne STRICTEMENT ce JSON :
         updatedAt: new Date().toISOString(),
         level: state.level,
         planDuration: state.planDuration,
+        weeklyFocus: state.weeklyFocus,
+        planAltOverride: (state.planAltOverride && state.planAltOverride.date === todayISO()) ? state.planAltOverride : null,
         guidedSession: (state.guided && state.guided.active && state.guided.date === todayISO()) ? {
           ...state.guided,
           elapsedMs: (typeof getGuidedElapsedMs === "function") ? getGuidedElapsedMs() : (Number(state.guided.elapsedMs) || 0),
@@ -12196,6 +12538,16 @@ Retourne STRICTEMENT ce JSON :
           const mv = Math.max(Number(state.daily[k]) || 0, Number(remote.daily[k]) || 0);
           if (mv !== (Number(state.daily[k]) || 0)) { state.daily[k] = mv; changed = true; }
         });
+      }
+      if (remote.weeklyFocus && WEEKLY_FOCUS_OPTIONS[remote.weeklyFocus] && !state.weeklyFocus) {
+        state.weeklyFocus = remote.weeklyFocus;
+        changed = true;
+      }
+      if (remote.planAltOverride && remote.planAltOverride.date === todayISO() &&
+          (remote.planAltOverride.mode === "essay" || remote.planAltOverride.mode === "prepa") &&
+          !state.planAltOverride) {
+        state.planAltOverride = { date: remote.planAltOverride.date, mode: remote.planAltOverride.mode };
+        changed = true;
       }
 
       if (remote.guidedSession && remote.guidedSession.active && remote.guidedSession.date === todayISO()) {
@@ -12985,21 +13337,33 @@ ${errs}`;
         syncListenPlayerUI();
       } else {
         const turn = state.prepaSession ? Math.min(state.prepaSession.rounds.length + 1, MAX_PREPA_ROUNDS) : 1;
+        const isRepairModal = !!(state.prepaSession && state.prepaSession.repairTarget && turn === MAX_PREPA_ROUNDS);
         const qText = state.prepaSession
           ? state.prepaSession.currentQuestion
           : (state.currentPrepa ? (state.prepaLang === "en" ? state.currentPrepa.questionEn : state.currentPrepa.questionFr) : "");
-        $("modal-title").textContent = `🎓 Khôlle Prépa (Tour ${turn} / ${MAX_PREPA_ROUNDS})`;
-        $("modal-sub").textContent = "Écoutez la question et répondez à l'oral (👁️ pour déflouter si besoin)";
+        $("modal-title").textContent = isRepairModal
+          ? `🔁 Tour ${turn}/${MAX_PREPA_ROUNDS} — Réparation Orale (Second Take)`
+          : `🎓 Khôlle Prépa (Tour ${turn} / ${MAX_PREPA_ROUNDS})`;
+        $("modal-sub").textContent = isRepairModal
+          ? `Reprends le Tour ${state.prepaSession.repairTarget.roundNum} en corrigeant les fautes listées ci-dessous !`
+          : "Écoutez la question et répondez à l'oral (👁️ pour déflouter si besoin)";
+        const modalRepairHtml = isRepairModal && (state.prepaSession.repairTarget.badWords || []).length
+          ? `<div style="margin-top:6px;padding:8px 10px;border-radius:10px;background:#fffbeb;border:1px solid #fcd34d;font-size:12px;display:flex;flex-direction:column;gap:4px;">
+               <div style="font-weight:800;color:#92400e;">🎯 Fautes à corriger à voix haute :</div>
+               ${state.prepaSession.repairTarget.badWords.map(b => `<div><span class="chip-wrong">${esc(b.wrong)}</span> → <span class="chip-ok">${esc(b.right)}</span></div>`).join("")}
+             </div>`
+          : "";
         $("modal-prompt").innerHTML = `
           <div style="display:flex;flex-direction:column;gap:8px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-              <span style="font-size:11.5px;font-weight:800;color:var(--text-muted);">🎧 Question du colleur :</span>
+              <span style="font-size:11.5px;font-weight:800;color:var(--text-muted);">${isRepairModal ? "🔁 Question à reprendre proprement :" : "🎧 Question du colleur :"}</span>
               <div style="display:flex;gap:6px;">
                 <button id="btn-modal-prepa-play" type="button" class="tool-btn" style="font-size:12px;">🔊 Écouter</button>
                 <button id="btn-modal-prepa-eye" type="button" class="tool-btn" style="font-size:12px;">👁️</button>
               </div>
             </div>
             <div id="modal-prepa-text" style="font-size:14px;font-weight:700;line-height:1.45;"></div>
+            ${modalRepairHtml}
           </div>`;
         $("modal-prepa-text").textContent = qText;
         $("btn-modal-prepa-play").addEventListener("click", () => {
@@ -13293,14 +13657,36 @@ ${errs}`;
         }
       });
 
-      // Séance Guidée Pilote Automatique (20/40/60 min)
+      // Séance Guidée Pilote Automatique (20 / 45 Optimal / 1h+ Complet)
       document.querySelectorAll(".duration-pill").forEach(btn => {
         btn.addEventListener("click", () => {
-          state.planDuration = Number(btn.dataset.duration) || 60;
+          state.planDuration = Number(btn.dataset.duration) || 40;
           saveState();
           renderDailyPlan();
         });
       });
+      if ($("btn-plan-swap-alt")) {
+        $("btn-plan-swap-alt").addEventListener("click", () => {
+          const cur = getDailyAlternanceMode(todayISO());
+          const next = cur === "essay" ? "prepa" : "essay";
+          state.planAltOverride = { date: todayISO(), mode: next };
+          saveState();
+          renderDailyPlan();
+          updateGuidedUI();
+          showToast(next === "essay" ? "🔄 Alternance inversée : ✍️ Essai Mines-Ponts aujourd'hui" : "🔄 Alternance inversée : 🎓 Khôlle PC* 3+1 aujourd'hui");
+        });
+      }
+      if ($("weekly-focus-select")) {
+        $("weekly-focus-select").addEventListener("change", () => {
+          const v = $("weekly-focus-select").value;
+          if (WEEKLY_FOCUS_OPTIONS[v]) {
+            state.weeklyFocus = v;
+            saveState();
+            renderDailyPlan();
+            showToast(`🎯 Défi actif : ${WEEKLY_FOCUS_OPTIONS[v].short}`);
+          }
+        });
+      }
       $("btn-start-guided").addEventListener("click", () => startGuidedSession(false));
       if ($("btn-cut-guided")) $("btn-cut-guided").addEventListener("click", finishGuidedSession);
       $("btn-reset-guided").addEventListener("click", resetGuidedSession);
@@ -13473,6 +13859,23 @@ ${errs}`;
       $("btn-essay-play-model").addEventListener("click", () => {
         if (lastEssayModelText) speakEnglish(lastEssayModelText, 0.95);
       });
+      if ($("essay-redire-list")) {
+        $("essay-redire-list").addEventListener("click", e => {
+          const chk = e.target.closest("[data-redire-check]");
+          if (!chk) return;
+          const isDone = chk.dataset.done === "1";
+          chk.dataset.done = isDone ? "0" : "1";
+          chk.textContent = isDone ? "⬜ Redit 2×" : "✅ Ancré !";
+          chk.style.background = isDone ? "#f0fdf4" : "#10b981";
+          chk.style.color = isDone ? "#065f46" : "#fff";
+          const allBtns = Array.from($("essay-redire-list").querySelectorAll("[data-redire-check]"));
+          const doneCnt = allBtns.filter(b => b.dataset.done === "1").length;
+          if ($("essay-redire-count")) $("essay-redire-count").textContent = `${doneCnt}/${allBtns.length}`;
+          if (doneCnt === allBtns.length && allBtns.length > 0) {
+            showToast("🎯 Boucle Re-Dire validée ! Tes bons réflexes sont ancrés.");
+          }
+        });
+      }
 
       // Modes Normal vs Monologues Longs vs Réviser mes erreurs (Speak & Listen)
       $("btn-speak-mode-normal").addEventListener("click", () => {
@@ -13557,6 +13960,22 @@ ${errs}`;
         loadListenItem(pickNextItem("listen", state.currentListen?.id));
         showToast(state.theme === "ALL" ? "🎲 Mode aléatoire (tous thèmes)" : `Thème : ${state.theme}`);
       });
+
+      const prepaSourceSel = $("prepa-source-select");
+      if (prepaSourceSel) {
+        prepaSourceSel.addEventListener("change", () => {
+          state.prepaSource = prepaSourceSel.value === "mines_ponts" ? "mines_ponts" : "prepa";
+          if (prepaThemeSel) prepaThemeSel.classList.toggle("hidden", state.prepaSource === "mines_ponts");
+          loadPrepaItem(pickNextPrepa(null));
+          showToast(state.prepaSource === "mines_ponts" ? "📰 Mode Khôlle sur Article Mines-Ponts (2014–2026)" : "🎲 Mode Questions Prépa (80 sujets)");
+        });
+      }
+      if ($("btn-prepa-play-article")) {
+        $("btn-prepa-play-article").addEventListener("click", () => {
+          const txt = state.prepaSession?.item?.articleText || "";
+          if (txt) speakEnglish(txt.slice(0, 420), 0.95);
+        });
+      }
 
       prepaThemeSel.addEventListener("change", () => {
         state.prepaTheme = prepaThemeSel.value;
