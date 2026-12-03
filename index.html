@@ -1224,12 +1224,15 @@
 
     .subtabs-row {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(6, 1fr);
       gap: 4px;
       background: #E8D7BE;
       padding: 4px;
       border-radius: 14px;
       margin-bottom: 14px;
+    }
+    @media (max-width: 520px) {
+      .subtabs-row { grid-template-columns: repeat(3, 1fr); }
     }
     .subtab-btn {
       border: none;
@@ -1248,6 +1251,83 @@
       color: var(--primary);
       box-shadow: 0 2px 6px rgba(45, 27, 18, 0.08);
     }
+
+    /* FICHE GOODNOTES CONJUGAISON MINES-PONTS */
+    .gn-sheet {
+      background-color: #FFFDF7;
+      background-image:
+        linear-gradient(to right, rgba(166, 146, 128, 0.15) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(166, 146, 128, 0.15) 1px, transparent 1px);
+      background-size: 20px 20px;
+      border: 1.5px solid #DFD2C3;
+      border-radius: 20px;
+      padding: 18px 16px;
+      box-shadow: var(--shadow);
+    }
+    .gn-card {
+      background: rgba(255, 253, 248, 0.94);
+      border: 1.5px solid #E5D6C5;
+      border-radius: 14px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+    .gn-card h4 {
+      font-size: 14.5px;
+      font-weight: 900;
+      margin: 0 0 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .gn-code {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      background: #2D1B12;
+      color: #FEF3C7;
+      padding: 2px 8px;
+      border-radius: 7px;
+      font-weight: 800;
+    }
+    .gn-hl-y { background: #FEF08A; padding: 1px 5px; border-radius: 5px; }
+    .gn-hl-m { background: #BBF7D0; padding: 1px 5px; border-radius: 5px; }
+    .gn-hl-p { background: #FECDD3; padding: 1px 5px; border-radius: 5px; }
+    .gn-hl-l { background: #DDD6FE; padding: 1px 5px; border-radius: 5px; }
+    .gn-hl-s { background: #BAE6FD; padding: 1px 5px; border-radius: 5px; }
+    .gn-why {
+      font-size: 12px;
+      background: #FFFBEB;
+      border-left: 3.5px solid #F59E0B;
+      padding: 7px 10px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .gn-two {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 580px) { .gn-two { grid-template-columns: 1fr; } }
+    .gn-ok {
+      background: #F0FDF4;
+      border: 1px solid #86EFAC;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .gn-ko {
+      background: #FEF2F2;
+      border: 1px solid #FCA5A5;
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 12px;
+    }
+    .gn-ok ul, .gn-ko ul { margin: 4px 0 0; padding-left: 15px; }
+    .gn-ok li, .gn-ko li { margin-bottom: 3px; }
+    .gn-bad { color: #B91C1C; text-decoration: line-through; font-weight: 700; }
+    .gn-good { color: #15803D; font-weight: 800; }
 
     .plan-hero {
       background: linear-gradient(135deg, #A65C43, #7D422E);
@@ -2358,6 +2438,7 @@
         <button type="button" class="subtab-btn" data-subtab="drill">⚡ Verbes</button>
         <button type="button" class="subtab-btn" data-subtab="essay">✍️ Essai</button>
         <button type="button" class="subtab-btn" data-subtab="errors">📓 Erreurs</button>
+        <button type="button" class="subtab-btn" data-subtab="grammar">📝 Fiche</button>
       </div>
 
       <!-- SOUS-VUE 1 : PLAN DU JOUR & CIRCUIT GUIDÉ 1H -->
@@ -2576,6 +2657,124 @@
             <button id="btn-err-view-archived" type="button" class="mode-switch-btn">✅ Guéries (<span id="err-healed-count">0</span>)</button>
           </div>
           <div id="error-notebook-list"></div>
+        </div>
+      </div>
+
+      <!-- SOUS-VUE 6 : FICHE CONJUGAISON MINES-PONTS (STYLE GOODNOTES) -->
+      <div id="subpanel-grammar" class="hidden">
+        <div class="gn-sheet">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;border-bottom:2px dashed #D6C3AE;padding-bottom:12px;margin-bottom:14px;">
+            <div>
+              <h3 style="font-size:18px;font-weight:900;margin:0;color:var(--text);">📓 Fiche Conjugaison — Spécial Mines-Ponts</h3>
+              <p style="font-size:12px;color:var(--text-muted);margin:3px 0 0;">Le pourquoi du comment · Quand l'utiliser · Quand NE PAS l'utiliser (version cahier GoodNotes)</p>
+            </div>
+            <a href="./fiche-conjugaison.html" target="_blank" rel="noopener" class="tool-btn" style="background:#2D1B12;color:#FEF3C7;border-color:#2D1B12;text-decoration:none;font-size:12px;">
+              🖨️ Version PDF / GoodNotes A4 ↗
+            </a>
+          </div>
+
+          <div class="gn-card" style="border-color:#F59E0B;background:rgba(255,251,235,0.96);">
+            <h4><span>🧭 Réflexe en 5 secondes avant de conjuguer</span><span class="gn-code">Mines-Ponts PC*</span></h4>
+            <ul style="margin:0;padding-left:16px;font-size:12.5px;line-height:1.55;">
+              <li><strong>Récit passé / date / « Un dimanche »</strong> → <span class="gn-hl-y"><strong>Past Simple</strong></span> (jamais Present Perfect ni présent !).</li>
+              <li><strong>Décor / action en cours dans le passé</strong> → <span class="gn-hl-s"><strong>Past Continuous</strong></span> (<em>were watching</em>).</li>
+              <li><strong>Antériorité dans le passé (« n'étions jamais allés »)</strong> → <span class="gn-hl-l"><strong>Past Perfect</strong></span> (<em>had + V-en</em>, jamais <em>were</em> !).</li>
+              <li><strong>Vérité générale / Synthèse / Essai</strong> → <span class="gn-hl-m"><strong>Present Simple</strong></span> (+ <strong>-s</strong> à he/she/it !).</li>
+              <li><strong>Passé non daté + lien avec maintenant</strong> (<em>since, yet, ever, so far</em>) → <strong>Present Perfect</strong>.</li>
+              <li><strong>Après <code>did / didn't / does / modal / let / make / watch</code></strong> → <span class="gn-hl-p"><strong>BASE VERBALE PURE</strong></span> (zéro -s, zéro -ed !).</li>
+            </ul>
+          </div>
+
+          <div class="gn-card">
+            <h4><span>1. <span class="gn-hl-y">Past Simple</span> vs Present Perfect</span><span class="gn-code">V-ed ≠ have + V-en</span></h4>
+            <div class="gn-why"><strong>Pourquoi :</strong> Le français met du passé composé partout. L'anglais coupe net : dès qu'il y a rupture avec le présent (récit passé, <em>One Sunday</em>, <em>yesterday</em>, <em>ago</em>, <em>in 1983</em>), c'est <strong>100 % Past Simple</strong>.</div>
+            <div class="gn-two">
+              <div class="gn-ok">
+                <strong style="color:#15803D;">✅ Utiliser Past Simple</strong>
+                <ul>
+                  <li>Récit littéraire : <em>One Sunday I <strong>walked up</strong> the stairs.</em></li>
+                  <li>Date / moment révolu : <em>yesterday, last week, ago, When...?</em></li>
+                  <li>Present Perfect = uniquement <strong>bilan actuel non daté</strong> (<em>since, yet, ever, has increased</em>).</li>
+                </ul>
+              </div>
+              <div class="gn-ko">
+                <strong style="color:#B91C1C;">❌ À ne JAMAIS faire</strong>
+                <ul>
+                  <li><span class="gn-bad">One Sunday I have get up</span> → <span class="gn-good">One Sunday I walked up</span></li>
+                  <li><span class="gn-bad">we didn't thought</span> → <span class="gn-good">we didn't think</span> (BV après <em>didn't</em> !)</li>
+                  <li><span class="gn-bad">We heared any sound</span> → <span class="gn-good">We couldn't hear any / heard no</span></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="gn-card">
+            <h4><span>2. <span class="gn-hl-s">Past Continuous</span> &amp; <span class="gn-hl-l">Past Perfect</span></span><span class="gn-code">was/were + ing | had + V-en</span></h4>
+            <div class="gn-why"><strong>Pourquoi :</strong> L'imparfait français couvre 2 temps anglais : une action en train de se faire dans le passé = <strong>Past Continuous</strong> ; un fait encore plus ancien que le récit = <strong>Past Perfect (had + V-en)</strong>.</div>
+            <div class="gn-two">
+              <div class="gn-ok">
+                <strong style="color:#15803D;">✅ Quand les utiliser</strong>
+                <ul>
+                  <li>Action en cours au passé : <em>Two men <strong>were watching</strong> us come in.</em></li>
+                  <li>Passé du passé : <em>We <strong>had never been</strong> there.</em> / <em>We <strong>hadn't thought</strong>...</em></li>
+                </ul>
+              </div>
+              <div class="gn-ko">
+                <strong style="color:#B91C1C;">❌ Pièges fatals</strong>
+                <ul>
+                  <li><span class="gn-bad">Two men are looking</span> → <span class="gn-good">Two men were watching</span></li>
+                  <li><span class="gn-bad">We never were gone it</span> → <span class="gn-good">We had never been there</span> (jamais <em>were</em> !)</li>
+                  <li>Jamais de <em>-ing</em> avec verbes d'état (<em>know, want, believe</em>).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="gn-card">
+            <h4><span>3. <span class="gn-hl-m">Present Simple</span> vs Present Continuous</span><span class="gn-code">V(+s) ≠ is/are + ing</span></h4>
+            <div class="gn-two">
+              <div class="gn-ok">
+                <strong style="color:#15803D;">✅ Present Simple (Essais &amp; Synthèses)</strong>
+                <ul>
+                  <li>Vérités générales, habitudes, analyses de textes.</li>
+                  <li><strong>+ -s obligatoire</strong> avec <em>he/she/it, everyone, each, the number of + pl., Gérondif sujet</em>.</li>
+                </ul>
+              </div>
+              <div class="gn-ko">
+                <strong style="color:#B91C1C;">❌ À ne JAMAIS faire</strong>
+                <ul>
+                  <li><span class="gn-bad">It is detect / ChatGPT detect</span> → <span class="gn-good">It detects</span></li>
+                  <li>Ne jamais retomber au présent dans un récit au passé (<span class="gn-bad">my father open it</span> → <span class="gn-good">pushed it open</span>).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="gn-card">
+            <h4><span>4. <span class="gn-hl-p">Modaux &amp; Structures Assassines</span></span><span class="gn-code">Mines-Ponts Top Pièges</span></h4>
+            <div class="gn-two">
+              <div class="gn-ok">
+                <strong style="color:#15803D;">✅ Modaux &amp; équivalents</strong>
+                <ul>
+                  <li>Infinitif/futur de <em>can</em> : <strong>to be able to</strong> (<span class="gn-bad">to be can</span>).</li>
+                  <li>Obligation passée : <strong>had to + BV</strong> (<span class="gn-bad">must + passé</span>).</li>
+                  <li>Probabilité passée (« a dû rendre ») : <strong>must have returned</strong> (<span class="gn-bad">has probability return</span>).</li>
+                  <li>Souhait poli (« on voudrait ») : <strong>we would like to</strong> (pas <em>we could</em>).</li>
+                  <li>Jamais de <code>will</code> après <em>if, when, as soon as, before</em>.</li>
+                </ul>
+              </div>
+              <div class="gn-ko" style="background:#FAF5FF;border-color:#D8B4FE;">
+                <strong style="color:#6B21A8;">🎯 Syntaxe verbale zéro-faute</strong>
+                <ul>
+                  <li><strong>let / make / watch + obj + BV</strong> : <span class="gn-good">let me ask</span> (<span class="gn-bad">let me asked</span>).</li>
+                  <li><strong>Interrogative indirecte = SANS did</strong> : <span class="gn-good">what we wanted</span> (<span class="gn-bad">what did we want</span>).</li>
+                  <li><strong>allow + qqn + to + BV</strong> : <span class="gn-good">allows us to avoid</span>.</li>
+                  <li><strong>Préposition + V-ing</strong> : <em>before leaving, looking forward to going</em>.</li>
+                  <li><strong>Humain = who</strong> : <span class="gn-good">my mother who</span> (<span class="gn-bad">wich</span>).</li>
+                </ul>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -9244,7 +9443,7 @@ Retourne STRICTEMENT ce JSON :
 
       // 2. COMPRÉHENSION ORALE & MONOLOGUES LONGS (22.00 pts)
       const listenTarget = Math.max(1, preset.listen);
-      const longTarget = preset.useLong ? (durTarget >= 60 ? 2 : 1) : 0;
+      const longTarget = preset.useLong ? 1 : 0;
       const listenCount = listenArr.length;
       const listenVol = Math.min(1, listenCount / listenTarget);
       let lWeightedSum = 0, lWeightTot = 0, longCount = 0;
@@ -9386,8 +9585,8 @@ Retourne STRICTEMENT ce JSON :
 
     function getDurationPreset(dur) {
       if (dur === 20) return { drill: 4, srs: 5, speak: 4, listen: 1, useLong: false, essay: 0, prepa: 0, missedMax: 2, label: "20 min" };
-      if (dur === 40) return { drill: 7, srs: 7, speak: 5, listen: 2, useLong: true, essay: 0, prepa: 1, missedMax: 3, label: "40 min" };
-      return { drill: 10, srs: 9, speak: 8, listen: 2, useLong: true, essay: 1, prepa: 1, missedMax: 5, label: "60 min" };
+      if (dur === 40) return { drill: 6, srs: 6, speak: 5, listen: 1, useLong: true, essay: 0, prepa: 1, missedMax: 2, label: "40 min" };
+      return { drill: 8, srs: 7, speak: 6, listen: 2, useLong: true, essay: 1, prepa: 1, missedMax: 3, label: "60 min" };
     }
 
     function getWeakestGrammarCategory() {
@@ -9481,14 +9680,14 @@ Retourne STRICTEMENT ce JSON :
           id: "listen",
           title: `🎧 Bloc 4 : Écoute & Résumé (${p.listen} audio${p.listen > 1 ? "s" : ""})`,
           sub: p.useLong
-            ? (dur >= 60 ? "2 monologues longs + compréhension en français" : "1 monologue long + compréhension en français")
+            ? (p.listen >= 2 ? "1 monologue long calibré + 1 audio court (résumé FR)" : "1 monologue long calibré (résumé FR)")
             : "Compréhension orale en français",
           target: p.listen,
           done: src.listen || (isSess ? 0 : (state.daily.listenDone || 0)),
           launch: () => {
             state.grammarFilter = "ALL";
             if ($("grammar-select")) $("grammar-select").value = "ALL";
-            const longTarget = p.useLong ? (dur >= 60 ? 2 : 1) : 0;
+            const longTarget = p.useLong ? 1 : 0;
             const longDoneCount = isSess ? (src.longListen || 0) : (state.daily.longListenDone || 0);
             state.listenMode = longDoneCount < longTarget ? "long" : "normal";
             updatePracticeModeUI();
@@ -12290,7 +12489,7 @@ ${errs}`;
     function switchPlanSubtab(sub) {
       state.subtab = sub;
       document.querySelectorAll(".subtab-btn").forEach(b => b.classList.toggle("active", b.dataset.subtab === sub));
-      ["daily", "srs", "drill", "essay", "errors"].forEach(s => {
+      ["daily", "srs", "drill", "essay", "errors", "grammar"].forEach(s => {
         const el = $(`subpanel-${s}`);
         if (el) el.classList.toggle("hidden", s !== sub);
       });
