@@ -1,4 +1,4 @@
-// Dataset calibré English Coach : 880 phrases 100% uniques (235 A2, 325 B1, 320 B2), 150 audios, 80 questions prépa, 13 annales Mines-Ponts (2014-2026), 518 drills grammaire
+// Dataset calibré English Coach : 880 phrases 100% uniques (235 A2, 325 B1, 320 B2), 150 audios, 80 questions prépa, 13 annales Mines-Ponts (2014-2026), 538 drills grammaire
 window.EC_THEMES = [
   "Vie quotidienne",
   "Voyage",
@@ -24560,6 +24560,306 @@ window.EC_DRILL_BANK = [
     ],
     "ans": 0,
     "rule": "'Se faire une fête de / avoir très hâte de' = 'look forward to + nom/V-ing' ('looking forward to going')."
+  },
+  {
+    "id": "d-a2-219",
+    "level": "A2",
+    "cat": "Prépositions",
+    "q": "There is a nice little ___ on the corner of the street.",
+    "fr": "Il y a un joli petit café au coin de la rue.",
+    "opts": [
+      "coffee",
+      "coffe",
+      "cafe",
+      "cafes"
+    ],
+    "ans": 2,
+    "rule": "'Cafe' = le lieu où l'on s'assoit ; 'coffee' = la boisson (indénombrable, sans 'the' en généralité)."
+  },
+  {
+    "id": "d-a2-220",
+    "level": "A2",
+    "cat": "Prépositions",
+    "q": "The bakery is ___ the corner of the main street.",
+    "fr": "La boulangerie est au coin de la rue principale.",
+    "opts": [
+      "to the corner of",
+      "at corner of",
+      "in corner of",
+      "on the corner of"
+    ],
+    "ans": 3,
+    "rule": "Expression fixe : 'on the corner of the street' (préposition 'on' + article 'the' obligatoire)."
+  },
+  {
+    "id": "d-a2-221",
+    "level": "A2",
+    "cat": "Prépositions",
+    "q": "Why was the forest ___ the lake closed last Sunday?",
+    "fr": "Pourquoi la forêt près du lac était-elle fermée dimanche dernier ?",
+    "opts": [
+      "next",
+      "near",
+      "near of",
+      "close of"
+    ],
+    "ans": 1,
+    "rule": "JAMAIS 'near of' ! On dit directement 'near the lake' (ou 'close to the lake' / 'next to the lake')."
+  },
+  {
+    "id": "d-a2-222",
+    "level": "A2",
+    "cat": "Articles",
+    "q": "The park near our house was closed ___.",
+    "fr": "Le parc près de chez nous était fermé dimanche dernier.",
+    "opts": [
+      "last Sunday",
+      "the last Sunday",
+      "at the last Sunday",
+      "in last Sunday"
+    ],
+    "ans": 0,
+    "rule": "JAMAIS 'the' devant 'last / next + jour, semaine, mois, année' -> 'last Sunday', 'next Monday'."
+  },
+  {
+    "id": "d-a2-223",
+    "level": "A2",
+    "cat": "Syntaxe verbale",
+    "q": "___ closed last weekend after the storm?",
+    "fr": "Pourquoi la forêt près du lac était-elle fermée le week-end dernier après la tempête ?",
+    "opts": [
+      "Why did the forest was",
+      "Why was the forest",
+      "It was why the forest",
+      "Why the forest was"
+    ],
+    "ans": 1,
+    "rule": "Question directe en anglais = inversion auxiliaire + sujet ('Why WAS the forest closed?')."
+  },
+  {
+    "id": "d-a2-224",
+    "level": "A2",
+    "cat": "Articles",
+    "q": "Are there any free museums in ___?",
+    "fr": "Y a-t-il des musées gratuits dans le centre de Londres ?",
+    "opts": [
+      "the central London",
+      "the central of London",
+      "central London",
+      "center of the London"
+    ],
+    "ans": 2,
+    "rule": "On place directement l'adjectif avant le nom de ville : 'in central London' (ou 'in the center of London')."
+  },
+  {
+    "id": "d-a2-225",
+    "level": "A2",
+    "cat": "Articles",
+    "q": "___ is mandatory in Australia for every adult citizen.",
+    "fr": "Le vote obligatoire existe en Australie pour chaque citoyen adulte.",
+    "opts": [
+      "Compulsory votings",
+      "The compulsory voting",
+      "A compulsory voting",
+      "Compulsory voting"
+    ],
+    "ans": 3,
+    "rule": "'Voting' (le fait de voter) est un nom abstrait indénombrable -> zéro article ('Compulsory voting')."
+  },
+  {
+    "id": "d-a2-226",
+    "level": "A2",
+    "cat": "Articles",
+    "q": "___ measures four hundred meters long and forty meters wide.",
+    "fr": "Cet objet spatial mesure quatre cents mètres de long et quarante de large.",
+    "opts": [
+      "The space objects",
+      "Space object",
+      "This space object",
+      "Is space object"
+    ],
+    "ans": 2,
+    "rule": "Un nom singulier dénombrable ('space object') exige un déterminant ('This / The space object') + verbe avec -s ('measures')."
+  },
+  {
+    "id": "d-a2-227",
+    "level": "A2",
+    "cat": "Temps & Conjugaison",
+    "q": "___ been the key factors behind the high turnout.",
+    "fr": "Ceux-ci ont été les facteurs clés derrière cette forte participation.",
+    "opts": [
+      "This have",
+      "These have",
+      "These is",
+      "These has"
+    ],
+    "ans": 1,
+    "rule": "'These' est toujours PLURIEL -> auxiliaire pluriel 'have' ('These have been')."
+  },
+  {
+    "id": "d-a2-228",
+    "level": "A2",
+    "cat": "Catégories GR (Copie PC*)",
+    "q": "Compulsory voting reaches every social ___ in the country.",
+    "fr": "Le vote obligatoire touche chaque catégorie sociale du pays.",
+    "opts": [
+      "a category",
+      "categories",
+      "the categories",
+      "category"
+    ],
+    "ans": 3,
+    "rule": "'Every' et 'each' sont TOUJOURS suivis d'un nom SINGULIER ('every social category', jamais 'every categories')."
+  },
+  {
+    "id": "d-a2-229",
+    "level": "A2",
+    "cat": "Temps & Conjugaison",
+    "q": "In a democracy, ___ free to express their opinion.",
+    "fr": "Dans une démocratie, tout le monde est libre d'exprimer son opinion.",
+    "opts": [
+      "everybody are",
+      "all people is",
+      "everyone is",
+      "every people are"
+    ],
+    "ans": 2,
+    "rule": "JAMAIS 'every people' ! On dit 'everyone / everybody' + verbe SINGULIER ('everyone is')."
+  },
+  {
+    "id": "d-a2-230",
+    "level": "A2",
+    "cat": "Comparatifs",
+    "q": "Voter turnout in Australia is ___ than in France.",
+    "fr": "La participation électorale en Australie est bien plus élevée qu'en France.",
+    "opts": [
+      "more higher",
+      "much higher",
+      "many higher",
+      "very higher"
+    ],
+    "ans": 1,
+    "rule": "Devant un comparatif ('higher'), JAMAIS 'very' ni 'more' -> toujours 'much higher' / 'far higher'."
+  },
+  {
+    "id": "d-a2-231",
+    "level": "A2",
+    "cat": "Prépositions",
+    "q": "Voter turnout usually stays ___ 90% and 94%.",
+    "fr": "La participation reste généralement entre 90 % et 94 %.",
+    "opts": [
+      "among",
+      "between",
+      "from",
+      "during"
+    ],
+    "ans": 1,
+    "rule": "Fourchette avec 'and' -> 'between 90% and 94%' (ou 'from 90% to 94%', jamais 'between ... to')."
+  },
+  {
+    "id": "d-a2-232",
+    "level": "A2",
+    "cat": "Prépositions",
+    "q": "Young citizens are deeply concerned ___ climate policy.",
+    "fr": "Les jeunes citoyens sont profondément préoccupés par la politique climatique.",
+    "opts": [
+      "of",
+      "by",
+      "about",
+      "in"
+    ],
+    "ans": 2,
+    "rule": "Collocation naturelle : 'be concerned ABOUT something' (se préoccuper de)."
+  },
+  {
+    "id": "d-a2-233",
+    "level": "A2",
+    "cat": "Prépositions",
+    "q": "Many young Europeans move ___ Australia to work for a year.",
+    "fr": "Beaucoup de jeunes Européens vont en Australie travailler pendant un an.",
+    "opts": [
+      "in",
+      "into",
+      "at",
+      "to"
+    ],
+    "ans": 3,
+    "rule": "Mouvement / destination après 'go / move / travel' -> toujours 'TO' ('go to Australia', jamais 'go in')."
+  },
+  {
+    "id": "d-a2-234",
+    "level": "A2",
+    "cat": "Calques FR → EN",
+    "q": "They worked part-time during the summer to ___ money.",
+    "fr": "Ils ont travaillé à temps partiel pendant l'été pour gagner de l'argent.",
+    "opts": [
+      "gain the",
+      "earn",
+      "win the",
+      "touch"
+    ],
+    "ans": 1,
+    "rule": "'Gagner de l'argent (par son travail)' = 'earn money' / 'make money' (sans 'the', jamais 'gain the money')."
+  },
+  {
+    "id": "d-a2-235",
+    "level": "A2",
+    "cat": "Calques FR → EN",
+    "q": "The severe storm ___ the electricity in three neighborhoods.",
+    "fr": "La violente tempête a coupé l'électricité dans trois quartiers.",
+    "opts": [
+      "cut off",
+      "cut",
+      "stopped off",
+      "cutted off"
+    ],
+    "ans": 0,
+    "rule": "Couper l'électricité/l'eau = phrasal verb 'cut off the electricity' (ou 'knock out the power')."
+  },
+  {
+    "id": "d-a2-236",
+    "level": "A2",
+    "cat": "Modaux",
+    "q": "Citizens cannot ___ their freedom at risk without reacting.",
+    "fr": "Les citoyens ne peuvent pas mettre leur liberté en danger sans réagir.",
+    "opts": [
+      "to put",
+      "put",
+      "puts",
+      "putting"
+    ],
+    "ans": 1,
+    "rule": "Après un modal ('can / cannot / must / should'), TOUJOURS la base verbale pure ('cannot put', jamais '-ing')."
+  },
+  {
+    "id": "d-a2-237",
+    "level": "A2",
+    "cat": "Syntaxe verbale",
+    "q": "This reform ___ to vote more easily from abroad.",
+    "fr": "Cette réforme permet à davantage de gens de voter plus facilement depuis l'étranger.",
+    "opts": [
+      "allow to",
+      "allow more people",
+      "allows more people",
+      "allows to"
+    ],
+    "ans": 2,
+    "rule": "'Allow' exige : 1) le '-s' (3e pers. sg) et 2) un complément avant 'to' -> 'allows more people to vote'."
+  },
+  {
+    "id": "d-a2-238",
+    "level": "A2",
+    "cat": "Temps & Conjugaison",
+    "q": "There ___ also a small fine for citizens who do not vote.",
+    "fr": "Il y a aussi une petite amende pour les citoyens qui ne votent pas.",
+    "opts": [
+      "have",
+      "were been",
+      "is",
+      "are"
+    ],
+    "ans": 2,
+    "rule": "Accord de 'There is / There are' avec le nom qui suit : 'a small fine' est singulier -> 'There is also a small fine'."
   },
   {
     "id": "d-b1-1",
