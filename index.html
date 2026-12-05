@@ -2915,7 +2915,18 @@
         <div class="result-body">
           <div id="speak-ai-loading" class="ai-loading-box hidden">
             <div class="spinner"></div>
-            <span id="speak-ai-loading-text">Transcription Whisper + analyse Groq en cours...</span>
+            <span id="speak-ai-loading-text">Transcription Double Oreille + analyse Groq en cours...</span>
+          </div>
+
+          <div id="speak-heard-edit-wrap" class="hidden" style="background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:8px 10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span id="speak-asr-engine-badge" class="badge badge-muted" style="font-size:10.5px;">🎙️ Transcription</span>
+              <button id="btn-speak-edit-heard" type="button" class="tool-btn" style="font-size:11px;padding:3px 9px;">✏️ Corriger l'entendu</button>
+            </div>
+            <div id="speak-heard-edit-form" class="hidden" style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+              <input id="speak-heard-edit-input" type="text" class="text-input" style="flex:1;min-width:180px;font-size:13px;padding:7px 10px;" placeholder="Corrige juste le mot mal entendu...">
+              <button id="btn-speak-recheck" type="button" class="btn btn-primary btn-sm" style="width:auto;box-shadow:none;">🔄 Réévaluer</button>
+            </div>
           </div>
 
           <div>
@@ -3042,7 +3053,18 @@
         <div class="result-body">
           <div id="listen-ai-loading" class="ai-loading-box hidden">
             <div class="spinner"></div>
-            <span id="listen-ai-loading-text">Transcription Whisper + analyse Groq en cours...</span>
+            <span id="listen-ai-loading-text">Transcription Double Oreille + analyse Groq en cours...</span>
+          </div>
+
+          <div id="listen-heard-edit-wrap" class="hidden" style="background:var(--surface-soft);border:1px solid var(--border);border-radius:12px;padding:8px 10px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span id="listen-asr-engine-badge" class="badge badge-muted" style="font-size:10.5px;">🎙️ Transcription</span>
+              <button id="btn-listen-edit-heard" type="button" class="tool-btn" style="font-size:11px;padding:3px 9px;">✏️ Corriger l'entendu</button>
+            </div>
+            <div id="listen-heard-edit-form" class="hidden" style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+              <input id="listen-heard-edit-input" type="text" class="text-input" style="flex:1;min-width:180px;font-size:13px;padding:7px 10px;" placeholder="Corrige juste le mot mal entendu...">
+              <button id="btn-listen-recheck" type="button" class="btn btn-primary btn-sm" style="width:auto;box-shadow:none;">🔄 Réévaluer</button>
+            </div>
           </div>
 
           <div class="transcript-box">
@@ -3413,6 +3435,14 @@
           <div id="modal-mic-status" class="mic-status">Touchez pour enregistrer</div>
         </div>
 
+        <div id="modal-live-asr" class="hidden" style="background:var(--surface-soft);border:1.5px solid var(--border);border-radius:12px;padding:9px 11px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px;flex-wrap:wrap;">
+            <span id="modal-live-asr-badge" class="badge badge-emerald" style="font-size:10.5px;">⚡ Nova-3 Live</span>
+            <span id="modal-live-asr-conf" style="font-size:11px;font-weight:700;color:var(--text-muted);">En écoute...</span>
+          </div>
+          <div id="modal-live-asr-text" style="font-size:13.5px;line-height:1.45;color:var(--text);font-weight:700;min-height:20px;"></div>
+        </div>
+
         <div id="modal-clips-wrap" class="modal-clips-wrap hidden">
           <div class="modal-clips-head">
             <span id="modal-clips-count">🎙️ 1 prise enregistrée (seront assemblées à l'envoi)</span>
@@ -3555,6 +3585,10 @@
             <label style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;font-weight:700;color:var(--text);cursor:pointer;">
               <input id="chk-fast-stream-long" type="checkbox" checked style="width:15px;height:15px;accent-color:var(--emerald);">
               <span>⚡ Démarrage rapide (1–3 s) sur longs monologues (streaming phrase par phrase sans clé)</span>
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;font-weight:700;color:var(--text);cursor:pointer;">
+              <input id="chk-stt-live-nova3" type="checkbox" checked style="width:15px;height:15px;accent-color:var(--emerald);">
+              <span>🧠 Double Oreille STT : Deepgram Nova-3 Live (~0.4s) + Whisper-v3 (mots douteux)</span>
             </label>
 
             <details id="tts-keys-details" style="margin-top:10px;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:10px 12px;">
@@ -3934,6 +3968,7 @@
         jennyVoiceUK: "kokoro:bm_george",
         voiceMix: false,
         ttsFastStream: true,
+        sttLiveNova3: true,
         ttsDeepgramKeys: [],
         ttsElevenKeys: [],
         voiceUpgradedV10: true,
@@ -3983,6 +4018,7 @@
       jennyVoiceUK: "kokoro:bm_george",
       voiceMix: false,
       ttsFastStream: true,
+      sttLiveNova3: true,
       ttsDeepgramKeys: [],
       ttsElevenKeys: [],
       voiceUpgradedV10: true,
@@ -4243,6 +4279,7 @@
       }
       state.voiceUpdatedAt = typeof d.voiceUpdatedAt === "string" ? d.voiceUpdatedAt : "";
       state.ttsFastStream = d.ttsFastStream !== false;
+      state.sttLiveNova3 = d.sttLiveNova3 !== false;
       state.ttsDeepgramKeys = normalizeKeyList(d.ttsDeepgramKeys);
       state.ttsElevenKeys = normalizeKeyList(d.ttsElevenKeys);
       if (!state.ttsDeepgramKeys.length || !state.ttsElevenKeys.length) {
@@ -4591,6 +4628,7 @@
         voiceMix: !!state.voiceMix,
         voiceUpdatedAt: state.voiceUpdatedAt || "",
         ttsFastStream: state.ttsFastStream !== false,
+        sttLiveNova3: state.sttLiveNova3 !== false,
         ttsDeepgramKeys: state.ttsDeepgramKeys || [],
         ttsElevenKeys: state.ttsElevenKeys || [],
         voiceUpgradedV10: true,
@@ -6517,43 +6555,194 @@
       return "webm";
     }
 
-    async function transcribeWithGroq(audioBlob, langCode, customKey) {
+    async function transcribeWithGroq(audioBlob, langCode, customKey, opts = {}) {
       const key = (customKey || state.apiKey || "").trim();
       const ext = getAudioExtension(audioBlob.type);
-      const formData = new FormData();
-      formData.append("file", audioBlob, `recording.${ext}`);
-      formData.append("model", "whisper-large-v3-turbo");
-      if (langCode) formData.append("language", langCode);
-      formData.append("response_format", "json");
+      const preferredModel = opts.model || "whisper-large-v3";
 
-      const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 45000);
-      const t0 = performance.now();
+      const runWhisperModel = async (modelName) => {
+        const formData = new FormData();
+        formData.append("file", audioBlob, `recording.${ext}`);
+        formData.append("model", modelName);
+        formData.append("temperature", "0");
+        if (langCode) formData.append("language", langCode);
+        if (opts.prompt && String(opts.prompt).trim()) {
+          formData.append("prompt", String(opts.prompt).trim().slice(0, 220));
+        }
+        formData.append("response_format", "json");
+
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 45000);
+        const t0 = performance.now();
+
+        try {
+          const resp = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
+            method: "POST",
+            headers: { "Authorization": `Bearer ${key}` },
+            signal: controller.signal,
+            body: formData
+          });
+          clearTimeout(timer);
+
+          if (!resp.ok) {
+            let detail = `Whisper HTTP ${resp.status}`;
+            try {
+              const errJson = await resp.json();
+              if (errJson?.error?.message) detail = `Whisper HTTP ${resp.status} — ${errJson.error.message}`;
+            } catch (_) {}
+            const err = new Error(detail);
+            err.status = resp.status;
+            throw err;
+          }
+
+          const json = await resp.json();
+          return { text: String(json.text || "").trim(), ms: Math.round(performance.now() - t0), model: modelName };
+        } catch (err) {
+          clearTimeout(timer);
+          throw err;
+        }
+      };
 
       try {
-        const resp = await fetch("https://api.groq.com/openai/v1/audio/transcriptions", {
-          method: "POST",
-          headers: { "Authorization": `Bearer ${key}` },
-          signal: controller.signal,
-          body: formData
-        });
-        clearTimeout(timer);
-
-        if (!resp.ok) {
-          let detail = `Whisper HTTP ${resp.status}`;
-          try {
-            const errJson = await resp.json();
-            if (errJson?.error?.message) detail = `Whisper HTTP ${resp.status} — ${errJson.error.message}`;
-          } catch (_) {}
-          throw new Error(detail);
-        }
-
-        const json = await resp.json();
-        return { text: String(json.text || "").trim(), ms: Math.round(performance.now() - t0) };
+        return await runWhisperModel(preferredModel);
       } catch (err) {
-        clearTimeout(timer);
+        // Si whisper-large-v3 atteint un quota (429) ou surcharge (503), repli instantané vers turbo
+        if (preferredModel === "whisper-large-v3" && (err?.status === 429 || err?.status === 503)) {
+          try {
+            return await runWhisperModel("whisper-large-v3-turbo");
+          } catch (fallbackErr) {
+            throw new Error(formatNetworkError(fallbackErr));
+          }
+        }
         throw new Error(formatNetworkError(err));
       }
+    }
+
+    function normalizeAsrCompare(str) {
+      return String(str || "")
+        .toLowerCase()
+        .replace(/[’'`]/g, "'")
+        .replace(/[^a-z0-9àâäéèêëïîôùûüç'\s-]/gi, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    async function transcribeClipsDualEar(rawClips, langCode, opts = {}) {
+      const clips = (Array.isArray(rawClips) ? rawClips : [rawClips])
+        .map(c => (c && c.blob ? c : (c && c.size > 100 ? { blob: c } : null)))
+        .filter(Boolean);
+      if (!clips.length) {
+        return { text: "", secondaryText: "", lowConfWords: [], usedDualEar: false, hasDisagreement: false, engineLabel: "", ms: 0 };
+      }
+
+      const primaryParts = [];
+      const secondaryParts = [];
+      const allLowWords = [];
+      let totalMs = 0;
+      let usedNova = false;
+      let usedWhisper = false;
+      let hasDisagreement = false;
+      let usedDualEar = false;
+      const onStatus = typeof opts.onStatus === "function" ? opts.onStatus : () => {};
+
+      for (let i = 0; i < clips.length; i++) {
+        const clip = clips[i];
+        const multiPrefix = clips.length > 1 ? `prise ${i + 1}/${clips.length} ` : "";
+        const dgText = String(clip.dgText || "").trim();
+        const dgOk = !!clip.dgOk && dgText.length > 0;
+        const dgLow = Array.isArray(clip.dgLowConfWords) ? clip.dgLowConfWords : [];
+        const dgAvg = typeof clip.dgAvgConf === "number" ? clip.dgAvgConf : 1;
+
+        if (dgOk && dgLow.length === 0 && dgAvg >= 0.88) {
+          // Voie rapide Nova-3 haute confiance : 0 ms après Stop !
+          usedNova = true;
+          primaryParts.push(dgText);
+          secondaryParts.push(dgText);
+          totalMs += Number(clip.dgMs) || 0;
+          continue;
+        }
+
+        if (dgOk && state.apiKey && clip.blob && clip.blob.size > 100) {
+          // Double Oreille conditionnelle : mots douteux (<82%) -> 2e oreille Whisper-large-v3 (32 couches)
+          usedNova = true;
+          usedDualEar = true;
+          onStatus(`1/2 Double Oreille ${multiPrefix}(mots incertains → vérification Whisper-v3)...`);
+          try {
+            const wRes = await transcribeWithGroq(clip.blob, langCode, null, { model: "whisper-large-v3", prompt: opts.prompt || "" });
+            usedWhisper = true;
+            totalMs += (Number(clip.dgMs) || 0) + (wRes.ms || 0);
+            const wTxt = String(wRes.text || "").trim();
+            primaryParts.push(dgText);
+            secondaryParts.push(wTxt || dgText);
+            if (wTxt && normalizeAsrCompare(dgText) !== normalizeAsrCompare(wTxt)) {
+              hasDisagreement = true;
+              dgLow.forEach(lw => allLowWords.push(lw));
+            }
+          } catch (wErr) {
+            // Si Whisper échoue, on garde Nova-3 sans bloquer !
+            primaryParts.push(dgText);
+            secondaryParts.push(dgText);
+            dgLow.forEach(lw => allLowWords.push(lw));
+          }
+          continue;
+        }
+
+        if (dgOk) {
+          usedNova = true;
+          primaryParts.push(dgText);
+          secondaryParts.push(dgText);
+          dgLow.forEach(lw => allLowWords.push(lw));
+          totalMs += Number(clip.dgMs) || 0;
+          continue;
+        }
+
+        // Secours automatique : Whisper-large-v3 (complet 32 couches)
+        if (clip.blob && clip.blob.size > 100 && state.apiKey) {
+          onStatus(`1/2 Transcription ${multiPrefix}(Whisper-v3 complet)...`);
+          const wRes = await transcribeWithGroq(clip.blob, langCode, null, { model: "whisper-large-v3", prompt: opts.prompt || "" });
+          usedWhisper = true;
+          totalMs += wRes.ms || 0;
+          if (wRes.text) {
+            primaryParts.push(wRes.text);
+            secondaryParts.push(wRes.text);
+          }
+        }
+      }
+
+      const primaryText = primaryParts.join(" ").trim();
+      const secondaryText = secondaryParts.join(" ").trim();
+      const engineLabel = usedDualEar
+        ? (hasDisagreement ? "🧠 Double Oreille (Nova-3 + Whisper-v3 · fusionné)" : "⚡ Nova-3 + Whisper-v3 ✓")
+        : usedNova
+          ? "⚡ Nova-3 Live"
+          : usedWhisper
+            ? "🎙️ Whisper-v3 (32c)"
+            : "";
+
+      return {
+        text: primaryText,
+        secondaryText,
+        lowConfWords: allLowWords.slice(0, 12),
+        usedDualEar,
+        hasDisagreement,
+        engineLabel,
+        ms: totalMs
+      };
+    }
+
+    function buildDualAsrFusionBlock(asrRes) {
+      if (!asrRes || (!asrRes.hasDisagreement && !(asrRes.lowConfWords && asrRes.lowConfWords.length))) return "";
+      const lowList = (asrRes.lowConfWords || [])
+        .map(w => `"${w.word}" (${Math.round((Number(w.confidence) || 0) * 100)}%)`)
+        .join(", ");
+      const secLine = asrRes.hasDisagreement && asrRes.secondaryText
+        ? `\n- Oreille 2 (Whisper-large-v3) : "${asrRes.secondaryText}"`
+        : "";
+      return `\nDOUBLE OREILLE ASR (anti-hallucination d'accent francophone) :
+- Oreille 1 (Deepgram Nova-3) : "${asrRes.text}"${secLine}${lowList ? `\n- Mots acoustiquement incertains (<82%) : ${lowList}` : ""}
+RÈGLE STRICTE DE FUSION :
+1. Si les DEUX oreilles entendent la MÊME faute de grammaire/conjugaison/article (ex: oubli de -s, temps faux, "near of", "the" en trop), c'est une VRAIE faute de l'élève : compte-la normalement, NE LA LISSES JAMAIS !
+2. En revanche, si les deux oreilles DIVERGENT phonétiquement sur un mot incertain (ex: "hotels" vs "voters", "three" vs "free", "is" vs "this", "section" vs "sanction", "word" vs "vote"), retiens le mot cohérent avec le contexte voulu par l'élève dans "resolvedTranscript" SANS le pénaliser comme une faute de vocabulaire/grammaire.\n`;
     }
 
     function parseRobustJson(raw) {
@@ -6929,19 +7118,19 @@
       lp.seeded = true;
     }
 
-    function applyEvaluationOutcome(mode, item, score, isLocal) {
+    function applyEvaluationOutcome(mode, item, score, isLocal, isRecheck = false) {
       ensureDailyFresh();
       const wasMissed = !!(state.reviews[item.id] && state.reviews[item.id].missed);
       const isReviewFlow = (mode === "speak" ? state.speakMode : state.listenMode) === "review";
       const passThreshold = mode === "listen" ? 51 : 80;
       recordLevelAttempt(mode, item, score, { isReview: isReviewFlow });
-      awardXP(score);
+      if (!isRecheck) awardXP(score);
 
       if (score >= passThreshold) {
         markExerciseCompleted(mode, item.id, score);
         if (wasMissed) {
           markReview(item.id, { missed: false, lastScore: score });
-          if (isReviewFlow) {
+          if (isReviewFlow && !isRecheck) {
             state.daily.missedDone = (state.daily.missedDone || 0) + 1;
             if (typeof recordDayPerf === "function") {
               const itemLvl = ["A2", "B1", "B2"].includes(item?.level) ? item.level : state.level;
@@ -6959,8 +7148,8 @@
           : "🔁 < 80% : ajoutée aux erreurs à corriger en fin de séance");
       }
 
-      // Compter la phrase/audio pratiqué(e) dès qu'il/elle est terminé(e) hors mode révision
-      if (!isReviewFlow) {
+      // Compter la phrase/audio pratiqué(e) dès qu'il/elle est terminé(e) hors mode révision (jamais en double lors d'une réévaluation)
+      if (!isReviewFlow && !isRecheck) {
         if (mode === "speak") {
           state.daily.speakDone = (state.daily.speakDone || 0) + 1;
           if (typeof recordGuidedProgress === "function") recordGuidedProgress("speak");
@@ -7023,7 +7212,8 @@
       return `<div style="font-size:13px;color:var(--ink);line-height:1.5;"><strong>Votre résumé :</strong> « ${esc(studentSummary)} »</div>${hitHtml}${missHtml}`;
     }
 
-    async function evaluateWithGroqOrLocal(mode, item, userText, audioBlob, seq) {
+    async function evaluateWithGroqOrLocal(mode, item, userText, audioBlob, seq, opts = {}) {
+      const isRecheck = !!opts.isRecheck;
       const loadEl = $(`${mode}-ai-loading`);
       const loadTxt = $(`${mode}-ai-loading-text`);
       loadEl.classList.remove("hidden");
@@ -7040,27 +7230,26 @@
 
       let finalAnswerText = userText || "";
       let totalMs = 0;
-      const audioBlobs = Array.isArray(audioBlob)
-        ? audioBlob.filter(b => b && b.size > 100)
-        : (audioBlob && audioBlob.size > 100 ? [audioBlob] : []);
+      let asrRes = null;
+      const clipInputs = (Array.isArray(audioBlob) ? audioBlob : [audioBlob])
+        .filter(c => c && ((c.blob && c.blob.size > 100) || (c.size > 100) || (c.dgOk && c.dgText)));
+
+      const editWrap = $(`${mode}-heard-edit-wrap`);
+      const editForm = $(`${mode}-heard-edit-form`);
+      if (editWrap) editWrap.classList.add("hidden");
+      if (editForm) editForm.classList.add("hidden");
 
       if (state.apiKey) {
         try {
-          if (audioBlobs.length) {
+          if (clipInputs.length) {
             const expectedLang = mode === "speak" ? "en" : "fr";
-            const parts = [];
-            for (let i = 0; i < audioBlobs.length; i++) {
-              loadTxt.textContent = audioBlobs.length > 1
-                ? `1/2 Transcription prise ${i + 1}/${audioBlobs.length} (Whisper)...`
-                : "1/2 Transcription vocale (Whisper)...";
-              const tr = await transcribeWithGroq(audioBlobs[i], expectedLang);
-              if (seq !== state.correctionSeq) return;
-              totalMs += tr.ms;
-              if (tr.text && tr.text.trim()) parts.push(tr.text.trim());
-            }
-            const joinedAudio = parts.join(" ").trim();
-            if (joinedAudio) {
-              finalAnswerText = finalAnswerText ? `${finalAnswerText} ${joinedAudio}` : joinedAudio;
+            asrRes = await transcribeClipsDualEar(clipInputs, expectedLang, {
+              onStatus: msg => { loadTxt.textContent = msg; }
+            });
+            if (seq !== state.correctionSeq) return;
+            totalMs += asrRes.ms || 0;
+            if (asrRes.text) {
+              finalAnswerText = finalAnswerText ? `${finalAnswerText} ${asrRes.text}` : asrRes.text;
             }
           }
 
@@ -7072,6 +7261,7 @@
             ? `2/2 Évaluation de compréhension (${state.groqModel})...`
             : `2/2 Analyse grammaticale (${state.groqModel})...`;
           const wfSpeak = getActiveWeeklyFocus();
+          const dualBlock = buildDualAsrFusionBlock(asrRes);
           const sysPrompt = mode === "listen"
             ? `Tu es un coach de compréhension orale d'anglais pour un étudiant francophone. Tu réponds toujours en objet JSON valide.
 RÈGLE FONDAMENTALE D'ÉVALUATION PAR RÉSUMÉ (TRÈS IMPORTANT) :
@@ -7099,20 +7289,24 @@ BARÈME DU SCORE (0-100%) :
             ? `Niveau : ${item.level}.
 Phrase française à traduire : "${item.fr}"
 Exemple de référence anglaise : "${item.en}"
-Réponse de l'élève (anglais) : "${finalAnswerText}"
+Réponse de l'élève (anglais) : "${finalAnswerText}"${dualBlock}
 Évalue la justesse réelle (grammaire, temps, sens) sans exiger le mot-à-mot avec l'exemple. Réponds STRICTEMENT en JSON :
-{"score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle (ou garde celle de l'élève si parfaite)","alternatives":["alt EN 1"],"errors":[{"wrong":"erreur réelle","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
+{"resolvedTranscript":"texte final retenu (garde celui de l'élève sauf fusion Double Oreille)","score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle (ou garde celle de l'élève si parfaite)","alternatives":["alt EN 1"],"errors":[{"wrong":"erreur réelle","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
             : `Niveau : ${item.level}.
 Texte exact de l'audio anglais : "${item.en}"
 Résumé / sens français de référence : "${item.fr}"
-Résumé de l'élève en français : "${finalAnswerText}"
+Résumé de l'élève en français : "${finalAnswerText}"${dualBlock}
 Indique à combien de pourcent ("score") l'élève a compris l'audio en te basant sur les GRANDES IDÉES (dès >50% avec les idées principales, c'est déjà bien ; ne compare PAS mot à mot). Réponds STRICTEMENT en JSON :
-{"score":0,"verdict":"court en français (ex: Grandes idées bien comprises !)","keyIdeasHit":["grande idée comprise 1"],"keyIdeasMissed":["détail ou idée manquée éventuelle"],"better":"résumé clair et naturel en français","alternatives":["autre formulation courte"],"errors":[{"wrong":"contresens ou oubli majeur éventuel","right":"sens réel de l'audio","why":"explication courte en français"}],"grammar":{"title":"point clé EN de l'audio","rule":"explication courte en français"}}`;
+{"resolvedTranscript":"résumé final retenu","score":0,"verdict":"court en français (ex: Grandes idées bien comprises !)","keyIdeasHit":["grande idée comprise 1"],"keyIdeasMissed":["détail ou idée manquée éventuelle"],"better":"résumé clair et naturel en français","alternatives":["autre formulation courte"],"errors":[{"wrong":"contresens ou oubli majeur éventuel","right":"sens réel de l'audio","why":"explication courte en français"}],"grammar":{"title":"point clé EN de l'audio","rule":"explication courte en français"}}`;
 
           const { data, ms } = await callGroqChat(sysPrompt, userPrompt);
           if (seq !== state.correctionSeq) return;
           totalMs += ms;
           loadEl.classList.add("hidden");
+
+          if (asrRes && asrRes.hasDisagreement && typeof data.resolvedTranscript === "string" && data.resolvedTranscript.trim().length >= 3) {
+            finalAnswerText = data.resolvedTranscript.trim();
+          }
 
           const score = typeof data.score === "number" ? Math.max(0, Math.min(100, Math.round(data.score))) : 80;
           const th = (mode === "listen" && score >= 51 && score < 85)
@@ -7125,6 +7319,17 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
           $(`${mode}-latency`).textContent = `⚡ ${totalMs} ms`;
           $(`${mode}-score`).textContent = `${score}%`;
           $(`${mode}-score`).className = `score-circle ${th.bg}`;
+
+          if (editWrap) {
+            editWrap.classList.remove("hidden");
+            const engBadge = $(`${mode}-asr-engine-badge`);
+            if (engBadge) {
+              engBadge.textContent = (asrRes && asrRes.engineLabel) ? asrRes.engineLabel : "⌨️ Texte / Édité";
+              engBadge.className = (asrRes && asrRes.engineLabel && asrRes.engineLabel.includes("Nova-3")) ? "badge badge-emerald" : "badge badge-muted";
+            }
+            const editInp = $(`${mode}-heard-edit-input`);
+            if (editInp) editInp.value = finalAnswerText;
+          }
 
           if (mode === "listen") {
             $(`${mode}-diff`).innerHTML = renderListenSummaryDiff(finalAnswerText, data.keyIdeasHit, data.keyIdeasMissed);
@@ -7194,7 +7399,7 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
           resetGroqAsk(mode, false);
           setGroqQaSnapshot(mode, qaSnap);
 
-          applyEvaluationOutcome(mode, item, score, false);
+          applyEvaluationOutcome(mode, item, score, false, isRecheck);
           return;
         } catch (e) {
           console.warn("Erreur Groq, repli local :", e);
@@ -7236,7 +7441,7 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
         : `Type : Compréhension orale\nAudio anglais exact : ${item.en}\nSens de référence (FR) : ${item.fr}\nRésumé de l'élève (FR) : ${finalAnswerText}\nScore local : ${localScore}%\nPoint clé (${item.grammarTitle}) : ${item.grammarNote}`;
       resetGroqAsk(mode, false);
       setGroqQaSnapshot(mode, qaSnapLocal);
-      applyEvaluationOutcome(mode, item, localScore, true);
+      applyEvaluationOutcome(mode, item, localScore, true, isRecheck);
     }
 
     // ==================== KHÔLLE INTERACTIVE TYPE CPGE (DISCUSSION & RELANCES) ====================
@@ -7522,25 +7727,26 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
       const session = state.prepaSession;
       let finalAnswerText = userText || "";
       let audioPlaybackUrl = null;
-      const audioBlobs = Array.isArray(audioBlob)
-        ? audioBlob.filter(b => b && b.size > 100)
-        : (audioBlob && audioBlob.size > 100 ? [audioBlob] : []);
+      let asrRes = null;
+      const clipInputs = (Array.isArray(audioBlob) ? audioBlob : [audioBlob])
+        .filter(c => c && ((c.blob && c.blob.size > 100) || (c.size > 100) || (c.dgOk && c.dgText)));
 
       try {
-        if (audioBlobs.length) {
-          audioPlaybackUrl = URL.createObjectURL(audioBlobs[audioBlobs.length - 1]);
-          const parts = [];
-          for (let i = 0; i < audioBlobs.length; i++) {
-            loadTxt.textContent = audioBlobs.length > 1
-              ? `1/2 Transcription prise ${i + 1}/${audioBlobs.length} (Whisper)...`
-              : "1/2 Transcription vocale de vos arguments (Whisper)...";
-            const tr = await transcribeWithGroq(audioBlobs[i], state.prepaLang);
-            if (seq !== state.correctionSeq) return;
-            if (tr.text && tr.text.trim()) parts.push(tr.text.trim());
+        if (clipInputs.length) {
+          const lastClipWithBlob = [...clipInputs].reverse().find(c => (c.blob && c.blob.size > 100) || c.size > 100);
+          if (lastClipWithBlob) {
+            audioPlaybackUrl = URL.createObjectURL(lastClipWithBlob.blob || lastClipWithBlob);
           }
-          const joinedAudio = parts.join(" ").trim();
-          if (joinedAudio) {
-            finalAnswerText = finalAnswerText ? `${finalAnswerText} ${joinedAudio}` : joinedAudio;
+          const prepaPromptHint = state.prepaLang === "en"
+            ? `${session.topic || ""}. ${session.currentQuestion || ""}`.slice(0, 200)
+            : "";
+          asrRes = await transcribeClipsDualEar(clipInputs, state.prepaLang, {
+            prompt: prepaPromptHint,
+            onStatus: msg => { loadTxt.textContent = msg; }
+          });
+          if (seq !== state.correctionSeq) return;
+          if (asrRes.text) {
+            finalAnswerText = finalAnswerText ? `${finalAnswerText} ${asrRes.text}` : asrRes.text;
           }
         }
 
@@ -7628,15 +7834,17 @@ Consignes pour ce tour (${currentRoundNum}/${MAX_PREPA_ROUNDS}) :
 
 Réponds STRICTEMENT en JSON valide.`;
 
+        const dualBlockPrepa = buildDualAsrFusionBlock(asrRes);
         const userPrompt = `Thème général : ${session.topic}.
 Niveau actif de travail dans l'app : ${state.level} | Dernier niveau oral repéré : ${hintLevel} | Défi de la semaine : ${wf.short}.${articleCtx}
 ${historyText ? `Historique des échanges précédents :\n${historyText}\n\n` : ""}
 [Tour ${currentRoundNum}/${MAX_PREPA_ROUNDS}${isRepairRound ? " — RÉPARATION ORALE (Second Take)" : ""}]
 Question posée par le colleur : "${currentQ}"
-${prevHookGoal && !isRepairRound ? `Perche cachée attendue par le colleur sur cette question : "${prevHookGoal}"\n` : ""}${isRepairRound ? `Fautes ciblées à réparer : ${repairTargetsText || "fluidité B1+/B2"}\n` : ""}Réponse de l'étudiant : "${finalAnswerText}"
+${prevHookGoal && !isRepairRound ? `Perche cachée attendue par le colleur sur cette question : "${prevHookGoal}"\n` : ""}${isRepairRound ? `Fautes ciblées à réparer : ${repairTargetsText || "fluidité B1+/B2"}\n` : ""}Réponse de l'étudiant : "${finalAnswerText}"${dualBlockPrepa}
 
 Retourne l'objet JSON :
 {
+  "resolvedTranscript": "texte final retenu (garde la réponse de l'étudiant telle quelle sauf fusion Double Oreille sur mot incertain)",
   "detectedLevel": "A2",
   "scoreRound": 48,
   "verdictRound": "court commentaire réaliste de niveau prépa",
@@ -7656,6 +7864,10 @@ Retourne l'objet JSON :
         if (seq !== state.correctionSeq) return;
         state.pendingPrepaDraft = "";
         loadEl.classList.add("hidden");
+
+        if (asrRes && asrRes.hasDisagreement && typeof data.resolvedTranscript === "string" && data.resolvedTranscript.trim().length >= 3) {
+          finalAnswerText = data.resolvedTranscript.trim();
+        }
 
         const scoreRound = typeof data.scoreRound === "number" ? Math.max(0, Math.min(100, Math.round(data.scoreRound))) : 55;
         const detLvlRaw = String(data.detectedLevel || "").trim().toUpperCase();
@@ -13409,20 +13621,282 @@ ${errs}`;
     }
 
     // -------------------------------------------------------------------------
-    // 8. ENREGISTREMENT AUDIO RÉEL (MEDIARECORDER)
+    // 8. ENREGISTREMENT AUDIO RÉEL (MEDIARECORDER + DEEPGRAM NOVA-3 LIVE STREAMING)
     // -------------------------------------------------------------------------
     let mediaRecorder = null;
     let audioChunks = [];
     let recordedClips = [];
     let clipRecStartedAt = 0;
     let isRecording = false;
+    let isFinalizingRecording = false;
+    let finalizingRecordingPromise = null;
     let micStream = null;
+    let activeDgLive = null;
+
+    const KEYTERM_STOPWORDS = new Set([
+      "about","above","after","again","against","almost","although","always","among","another","around","because","before","being","below","between","could","during","every","first","found","great","however","instead","might","never","other","people","present","question","really","right","second","should","since","small","still","their","there","these","thing","think","those","through","today","under","using","where","which","while","without","would","opinion","personal","sentences","clear","article","main","issue","raised","mines","ponts"
+    ]);
+
+    function extractPrepaKeyterms() {
+      if (state.modalMode !== "prepa" || state.prepaLang !== "en" || !state.prepaSession) return [];
+      const src = `${state.prepaSession.topic || ""} ${state.prepaSession.currentQuestion || ""} ${state.prepaSession.item?.articleTitle || ""}`;
+      const words = src.match(/[A-Za-z][A-Za-z'-]{4,}/g) || [];
+      const out = [];
+      const seen = new Set();
+      for (const w of words) {
+        const clean = w.replace(/^'+|'+$/g, "");
+        const lo = clean.toLowerCase();
+        if (clean.length < 5 || KEYTERM_STOPWORDS.has(lo) || seen.has(lo)) continue;
+        seen.add(lo);
+        out.push(clean);
+        if (out.length >= 12) break;
+      }
+      return out;
+    }
+
+    function getActiveRecordLang() {
+      if (state.modalMode === "speak") return "en";
+      if (state.modalMode === "listen") return "fr";
+      return state.prepaLang === "fr" ? "fr" : "en";
+    }
+
+    function pickActiveDeepgramKey() {
+      const keys = state.ttsDeepgramKeys || [];
+      if (!keys.length) return null;
+      const now = Date.now();
+      const start = (ttsPoolCursors.dg || 0) % keys.length;
+      for (let i = 0; i < keys.length; i++) {
+        const idx = (start + i) % keys.length;
+        const k = keys[idx];
+        if ((ttsKeyCooldownUntil.get(`dg:${k}`) || 0) <= now) {
+          ttsPoolCursors.dg = (idx + 1) % keys.length;
+          return k;
+        }
+      }
+      return keys[0];
+    }
+
+    function updateModalLiveAsrUI(visible, finalTxt = "", interimTxt = "", metaText = "", badgeText = "⚡ Nova-3 Live", isWarn = false) {
+      const box = $("modal-live-asr");
+      if (!box) return;
+      if (!visible) {
+        box.classList.add("hidden");
+        if ($("modal-live-asr-text")) $("modal-live-asr-text").innerHTML = "";
+        return;
+      }
+      box.classList.remove("hidden");
+      const badgeEl = $("modal-live-asr-badge");
+      if (badgeEl) {
+        badgeEl.textContent = badgeText;
+        badgeEl.className = isWarn ? "badge badge-amber" : "badge badge-emerald";
+      }
+      if ($("modal-live-asr-conf")) $("modal-live-asr-conf").textContent = metaText || "";
+      const txtEl = $("modal-live-asr-text");
+      if (txtEl) {
+        const fin = String(finalTxt || "").trim();
+        const intm = String(interimTxt || "").trim();
+        if (!fin && !intm) {
+          txtEl.innerHTML = `<span style="color:var(--text-muted);font-weight:600;font-style:italic;">Parle normalement, la transcription apparaît en direct...</span>`;
+        } else {
+          txtEl.innerHTML = `${esc(fin)}${fin && intm ? " " : ""}${intm ? `<span style="color:var(--text-muted);font-style:italic;font-weight:600;">${esc(intm)}</span>` : ""}`;
+        }
+      }
+    }
+
+    function startDgLiveSession(stream, precreatedAudioCtx, langCode) {
+      if (state.sttLiveNova3 === false) return null;
+      const apiKey = pickActiveDeepgramKey();
+      if (!apiKey || typeof WebSocket !== "function") return null;
+
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = precreatedAudioCtx || (Ctx ? new Ctx({ sampleRate: 16000 }) : null);
+        if (!audioCtx) return null;
+        if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+
+        const actualRate = Math.round(audioCtx.sampleRate || 16000);
+        const params = new URLSearchParams({
+          model: "nova-3",
+          language: langCode || "en",
+          encoding: "linear16",
+          sample_rate: String(actualRate),
+          channels: "1",
+          smart_format: "true",
+          punctuate: "true",
+          interim_results: "true",
+          endpointing: "400"
+        });
+        const keyterms = extractPrepaKeyterms();
+        keyterms.forEach(kt => params.append("keyterm", kt));
+
+        const wsUrl = `wss://api.deepgram.com/v1/listen?${params.toString()}`;
+        const ws = new WebSocket(wsUrl, ["token", apiKey]);
+
+        const finalSegs = [];
+        const finalWords = [];
+        let interimText = "";
+        let opened = false;
+        let failed = false;
+        let closed = false;
+        let pendingPcm = [];
+        let finalizeResolver = null;
+        let audioStopped = false;
+
+        const sourceNode = audioCtx.createMediaStreamSource(stream);
+        const processorNode = audioCtx.createScriptProcessor(4096, 1, 1);
+        const silentGain = audioCtx.createGain();
+        silentGain.gain.value = 0;
+
+        processorNode.onaudioprocess = (e) => {
+          if (audioStopped || failed || closed) return;
+          const input = e.inputBuffer.getChannelData(0);
+          const int16 = new Int16Array(input.length);
+          for (let i = 0; i < input.length; i++) {
+            const s = Math.max(-1, Math.min(1, input[i]));
+            int16[i] = s < 0 ? (s * 0x8000) : (s * 0x7FFF);
+          }
+          if (ws.readyState === WebSocket.OPEN) {
+            try { ws.send(int16.buffer); } catch (_) {}
+          } else if (ws.readyState === WebSocket.CONNECTING && pendingPcm.length < 45) {
+            pendingPcm.push(int16.buffer);
+          }
+        };
+
+        sourceNode.connect(processorNode);
+        processorNode.connect(silentGain);
+        silentGain.connect(audioCtx.destination);
+
+        const paintLive = () => {
+          const finJoined = finalSegs.join(" ").trim();
+          const lowCnt = finalWords.filter(w => (Number(w.confidence) || 1) < 0.82).length;
+          const avgConf = finalWords.length
+            ? Math.round((finalWords.reduce((s, w) => s + (Number(w.confidence) || 1), 0) / finalWords.length) * 100)
+            : null;
+          const meta = avgConf !== null
+            ? (lowCnt > 0 ? `Confiance ${avgConf}% · ${lowCnt} mot${lowCnt > 1 ? "s" : ""} vérifié(s) 2e oreille` : `Confiance ${avgConf}% ✓`)
+            : (opened ? "En écoute en direct..." : "Connexion Nova-3...");
+          updateModalLiveAsrUI(true, finJoined, interimText, meta, "⚡ Nova-3 Live", lowCnt > 0);
+        };
+
+        paintLive();
+
+        ws.onopen = () => {
+          opened = true;
+          while (pendingPcm.length && ws.readyState === WebSocket.OPEN) {
+            try { ws.send(pendingPcm.shift()); } catch (_) { break; }
+          }
+          paintLive();
+        };
+
+        ws.onmessage = (evt) => {
+          try {
+            const msg = JSON.parse(evt.data);
+            const alt = msg?.channel?.alternatives?.[0];
+            if (alt) {
+              const t = String(alt.transcript || "").trim();
+              if (msg.is_final) {
+                if (t) finalSegs.push(t);
+                if (Array.isArray(alt.words)) {
+                  alt.words.forEach(w => {
+                    if (w && (w.punctuated_word || w.word)) {
+                      finalWords.push({
+                        word: String(w.punctuated_word || w.word),
+                        confidence: typeof w.confidence === "number" ? w.confidence : 1
+                      });
+                    }
+                  });
+                }
+                interimText = "";
+              } else {
+                interimText = t;
+              }
+              paintLive();
+            }
+            if (msg.from_finalize && finalizeResolver) {
+              const r = finalizeResolver;
+              finalizeResolver = null;
+              r();
+            }
+          } catch (_) {}
+        };
+
+        ws.onerror = () => {
+          failed = true;
+          pendingPcm = [];
+          updateModalLiveAsrUI(false);
+          if (finalizeResolver) { const r = finalizeResolver; finalizeResolver = null; r(); }
+        };
+
+        ws.onclose = () => {
+          closed = true;
+          if (finalizeResolver) { const r = finalizeResolver; finalizeResolver = null; r(); }
+        };
+
+        const cleanupAudio = () => {
+          if (audioStopped) return;
+          audioStopped = true;
+          try { processorNode.disconnect(); } catch (_) {}
+          try { sourceNode.disconnect(); } catch (_) {}
+          try { silentGain.disconnect(); } catch (_) {}
+          try { audioCtx.close(); } catch (_) {}
+        };
+
+        return {
+          abort() {
+            cleanupAudio();
+            pendingPcm = [];
+            try { if (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING) ws.close(); } catch (_) {}
+            updateModalLiveAsrUI(false);
+          },
+          async finalizeAndStop() {
+            const tStop = performance.now();
+            cleanupAudio();
+            if (!failed && ws.readyState === WebSocket.OPEN) {
+              await new Promise(resolve => {
+                finalizeResolver = resolve;
+                const timer = setTimeout(() => {
+                  if (finalizeResolver === resolve) {
+                    finalizeResolver = null;
+                    resolve();
+                  }
+                }, 460);
+                try { ws.send(JSON.stringify({ type: "Finalize" })); } catch (_) { clearTimeout(timer); resolve(); }
+              });
+              try { ws.send(JSON.stringify({ type: "CloseStream" })); } catch (_) {}
+            }
+            try { if (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING) ws.close(); } catch (_) {}
+            const fullText = [...finalSegs, ...(interimText ? [interimText] : [])].join(" ").replace(/\s+/g, " ").trim();
+            const lowConfWords = finalWords.filter(w => w.confidence < 0.82 && w.word.length >= 2);
+            const avgConf = finalWords.length
+              ? (finalWords.reduce((s, w) => s + w.confidence, 0) / finalWords.length)
+              : (fullText ? 0.92 : 0);
+            const minConf = finalWords.length
+              ? Math.min(...finalWords.map(w => w.confidence))
+              : avgConf;
+            return {
+              ok: !failed && opened && fullText.length > 0,
+              text: fullText,
+              words: finalWords,
+              avgConf,
+              minConf,
+              lowConfWords,
+              ms: Math.round(performance.now() - tStop)
+            };
+          }
+        };
+      } catch (err) {
+        console.warn("Deepgram Live indisponible, repli Whisper-v3:", err);
+        try { if (precreatedAudioCtx) precreatedAudioCtx.close(); } catch (_) {}
+        return null;
+      }
+    }
 
     function clearRecordedClips() {
       recordedClips.forEach(c => {
         try { if (c.url) URL.revokeObjectURL(c.url); } catch (e) {}
       });
       recordedClips = [];
+      updateModalLiveAsrUI(false);
       renderModalClips();
     }
 
@@ -13444,6 +13918,8 @@ ${errs}`;
       }
       list.innerHTML = "";
       recordedClips.forEach((clip, idx) => {
+        const container = document.createElement("div");
+        container.style.cssText = "display:flex;flex-direction:column;gap:4px;";
         const row = document.createElement("div");
         row.className = "clip-row";
         const tag = document.createElement("span");
@@ -13464,7 +13940,16 @@ ${errs}`;
           setMicUI(isRecording);
         });
         row.append(tag, aud, del);
-        list.appendChild(row);
+        container.appendChild(row);
+        if (clip.dgOk && clip.dgText) {
+          const pct = Math.round((Number(clip.dgAvgConf) || 0.95) * 100);
+          const lowN = (clip.dgLowConfWords || []).length;
+          const cap = document.createElement("div");
+          cap.style.cssText = "font-size:11.5px;color:var(--text);background:#fff;border:1px solid var(--border);border-radius:8px;padding:5px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;";
+          cap.innerHTML = `<span style="flex:1;min-width:140px;">⚡ « ${esc(clip.dgText)} »</span><span class="badge ${lowN ? "badge-amber" : "badge-emerald"}" style="font-size:10px;">${lowN ? `🧠 2e oreille (${lowN})` : `Nova-3 ${pct}%`}</span>`;
+          container.appendChild(cap);
+        }
+        list.appendChild(container);
       });
     }
 
@@ -13485,16 +13970,84 @@ ${errs}`;
       }
     }
 
-    async function toggleRecording() {
-      if (isRecording) {
-        if (mediaRecorder && mediaRecorder.state !== "inactive") {
-          mediaRecorder.stop();
-        }
+    async function stopRecordingGraceful() {
+      if (finalizingRecordingPromise) return await finalizingRecordingPromise;
+      if (!isRecording) return;
+      finalizingRecordingPromise = (async () => {
+        isFinalizingRecording = true;
         isRecording = false;
         setMicUI(false);
+        const st = $("modal-mic-status");
+        if (st) st.textContent = "⏳ Finalisation audio...";
+
+        // Marge 220 ms pour ne JAMAIS couper la dernière syllabe (-s / -ed)
+        await new Promise(r => setTimeout(r, 220));
+
+        const rec = mediaRecorder;
+        const dgHandle = activeDgLive;
+        activeDgLive = null;
+
+        const blobPromise = new Promise(resolve => {
+          if (!rec || rec.state === "inactive") {
+            resolve(new Blob(audioChunks, { type: (rec && rec.mimeType) || "audio/webm" }));
+            return;
+          }
+          rec.onstop = () => {
+            resolve(new Blob(audioChunks, { type: rec.mimeType || "audio/webm" }));
+          };
+          try { rec.stop(); } catch (_) { resolve(new Blob(audioChunks, { type: "audio/webm" })); }
+        });
+
+        const dgPromise = dgHandle
+          ? dgHandle.finalizeAndStop().catch(() => null)
+          : Promise.resolve(null);
+
+        const [blob, dgRes] = await Promise.all([blobPromise, dgPromise]);
+
         if (micStream) {
           micStream.getTracks().forEach(t => t.stop());
           micStream = null;
+        }
+
+        if (blob && blob.size > 100) {
+          const url = URL.createObjectURL(blob);
+          const elapsedSec = Math.max(1, Math.round((Date.now() - clipRecStartedAt) / 1000));
+          recordedClips.push({
+            id: `clip-${Date.now()}-${recordedClips.length + 1}`,
+            blob: blob,
+            url: url,
+            durationLabel: formatTimeSec(elapsedSec),
+            dgOk: !!(dgRes && dgRes.ok),
+            dgText: dgRes?.text || "",
+            dgWords: dgRes?.words || [],
+            dgAvgConf: typeof dgRes?.avgConf === "number" ? dgRes.avgConf : 0,
+            dgMinConf: typeof dgRes?.minConf === "number" ? dgRes.minConf : 0,
+            dgLowConfWords: dgRes?.lowConfWords || [],
+            dgMs: dgRes?.ms || 0
+          });
+        }
+
+        updateModalLiveAsrUI(false);
+        renderModalClips();
+        isFinalizingRecording = false;
+        setMicUI(false);
+      })();
+      try {
+        await finalizingRecordingPromise;
+      } finally {
+        finalizingRecordingPromise = null;
+      }
+    }
+
+    async function toggleRecording() {
+      if (isFinalizingRecording) return;
+      if (isRecording) {
+        await stopRecordingGraceful();
+        if (recordedClips.length) {
+          const lastC = recordedClips[recordedClips.length - 1];
+          showToast(lastC.dgOk
+            ? `⚡ Prise ${recordedClips.length} transcrite en direct !`
+            : (recordedClips.length > 1 ? `🎤 Prise ${recordedClips.length} ajoutée !` : "🎤 Prise 1 prête !"));
         }
         return;
       }
@@ -13509,34 +14062,37 @@ ${errs}`;
         audioChunks = [];
         $("modal-mic-alert").classList.add("hidden");
 
-        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        mediaRecorder = new MediaRecorder(micStream);
+        // Créer l'AudioContext de façon synchrone dans le clic utilisateur (obligatoire sur Safari iOS)
+        let preCtx = null;
+        if (state.sttLiveNova3 !== false && (state.ttsDeepgramKeys || []).length > 0) {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (Ctx) {
+            try { preCtx = new Ctx({ sampleRate: 16000 }); } catch (_) {
+              try { preCtx = new Ctx(); } catch (__) { preCtx = null; }
+            }
+          }
+        }
 
+        try {
+          micStream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 }
+          });
+        } catch (_) {
+          micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        }
+
+        mediaRecorder = new MediaRecorder(micStream);
         mediaRecorder.ondataavailable = e => {
           if (e.data && e.data.size > 0) audioChunks.push(e.data);
         };
 
-        mediaRecorder.onstop = () => {
-          const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" });
-          const url = URL.createObjectURL(blob);
-          const elapsedSec = Math.max(1, Math.round((Date.now() - clipRecStartedAt) / 1000));
-          recordedClips.push({
-            id: `clip-${Date.now()}-${recordedClips.length + 1}`,
-            blob: blob,
-            url: url,
-            durationLabel: formatTimeSec(elapsedSec)
-          });
-          renderModalClips();
-          setMicUI(false);
-          showToast(recordedClips.length > 1
-            ? `🎤 Prise ${recordedClips.length} ajoutée !`
-            : "🎤 Prise 1 prête ! Vous pouvez réécouter puis ajouter la suite.");
-        };
-
         clipRecStartedAt = Date.now();
-        mediaRecorder.start();
+        mediaRecorder.start(250);
         isRecording = true;
         setMicUI(true);
+
+        // Démarrer l'oreille 1 Deepgram Nova-3 en streaming live (en parallèle de MediaRecorder)
+        activeDgLive = startDgLiveSession(micStream, preCtx, getActiveRecordLang());
       } catch (e) {
         showToast("Impossible d'accéder au micro.");
         $("modal-mic-alert").textContent = "Erreur micro : vérifiez les autorisations de votre navigateur.";
@@ -13659,10 +14215,16 @@ ${errs}`;
     }
 
     function closeRecordModal() {
+      if (activeDgLive) {
+        try { activeDgLive.abort(); } catch (_) {}
+        activeDgLive = null;
+      }
       if (isRecording && mediaRecorder && mediaRecorder.state !== "inactive") {
-        mediaRecorder.stop();
+        try { mediaRecorder.stop(); } catch (_) {}
       }
       isRecording = false;
+      isFinalizingRecording = false;
+      updateModalLiveAsrUI(false);
       if (micStream) {
         micStream.getTracks().forEach(t => t.stop());
         micStream = null;
@@ -13713,6 +14275,7 @@ ${errs}`;
       }
       if ($("chk-voice-mix")) $("chk-voice-mix").checked = !!state.voiceMix;
       if ($("chk-fast-stream-long")) $("chk-fast-stream-long").checked = state.ttsFastStream !== false;
+      if ($("chk-stt-live-nova3")) $("chk-stt-live-nova3").checked = state.sttLiveNova3 !== false;
       if ($("input-deepgram-keys")) $("input-deepgram-keys").value = (state.ttsDeepgramKeys || []).join("\n");
       if ($("input-eleven-keys")) $("input-eleven-keys").value = (state.ttsElevenKeys || []).join("\n");
       if ($("input-sync-token")) $("input-sync-token").value = state.syncToken || "";
@@ -14462,11 +15025,8 @@ ${errs}`;
       });
 
       $("btn-submit-answer").addEventListener("click", async () => {
-        if (isRecording) {
-          if (mediaRecorder && mediaRecorder.state !== "inactive") mediaRecorder.stop();
-          isRecording = false;
-          setMicUI(false);
-          await new Promise(r => setTimeout(r, 250));
+        if (isRecording || finalizingRecordingPromise) {
+          await stopRecordingGraceful();
         }
         const textVal = $("modal-textarea").value.trim();
         if (!textVal && !recordedClips.length) {
@@ -14474,7 +15034,7 @@ ${errs}`;
           return;
         }
         const mode = state.modalMode;
-        const clipsToProcess = recordedClips.map(c => c.blob);
+        const clipsToProcess = recordedClips.map(c => ({ ...c }));
         closeRecordModal();
 
         state.correctionSeq += 1;
@@ -14486,8 +15046,9 @@ ${errs}`;
         }
 
         const item = mode === "speak" ? state.currentSpeak : state.currentListen;
-        if (mode === "speak" && clipsToProcess.length) {
-          state.lastAudioUrl = URL.createObjectURL(clipsToProcess[clipsToProcess.length - 1]);
+        const lastWithBlob = [...clipsToProcess].reverse().find(c => c.blob && c.blob.size > 100);
+        if (mode === "speak" && lastWithBlob) {
+          state.lastAudioUrl = URL.createObjectURL(lastWithBlob.blob);
           $("speak-user-audio").src = state.lastAudioUrl;
           $("speak-user-audio-wrap").classList.remove("hidden");
         } else if (mode === "speak") {
@@ -14499,6 +15060,36 @@ ${errs}`;
         card.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
         await evaluateWithGroqOrLocal(mode, item, textVal, clipsToProcess, seq);
+      });
+
+      ["speak", "listen"].forEach(m => {
+        const btnEdit = $(`btn-${m}-edit-heard`);
+        const formEl = $(`${m}-heard-edit-form`);
+        const inpEl = $(`${m}-heard-edit-input`);
+        const btnRecheck = $(`btn-${m}-recheck`);
+        if (btnEdit && formEl) {
+          btnEdit.addEventListener("click", () => {
+            formEl.classList.toggle("hidden");
+            if (!formEl.classList.contains("hidden") && inpEl) {
+              inpEl.focus();
+              inpEl.select();
+            }
+          });
+        }
+        const runRecheck = async () => {
+          const fixed = (inpEl?.value || "").trim();
+          const item = m === "speak" ? state.currentSpeak : state.currentListen;
+          if (!fixed || !item) return;
+          if (formEl) formEl.classList.add("hidden");
+          state.correctionSeq += 1;
+          await evaluateWithGroqOrLocal(m, item, fixed, null, state.correctionSeq, { isRecheck: true });
+        };
+        if (btnRecheck) btnRecheck.addEventListener("click", runRecheck);
+        if (inpEl) {
+          inpEl.addEventListener("keydown", e => {
+            if (e.key === "Enter") { e.preventDefault(); runRecheck(); }
+          });
+        }
       });
 
       $("btn-open-settings").addEventListener("click", openSettingsModal);
@@ -14608,6 +15199,16 @@ ${errs}`;
         updateVoiceUIState();
         showToast(state.ttsFastStream ? "⚡ Streaming rapide (~2s) activé sur les longs monologues" : "🎭 Priorité Kokoro CPU classique");
       });
+
+      if ($("chk-stt-live-nova3")) {
+        $("chk-stt-live-nova3").addEventListener("change", (e) => {
+          state.sttLiveNova3 = !!e.target.checked;
+          saveState();
+          showToast(state.sttLiveNova3
+            ? "🧠 Double Oreille activée (Deepgram Nova-3 Live + Whisper-v3)"
+            : "🎙️ Mode Whisper-v3 complet seul activé");
+        });
+      }
 
       $("btn-save-tts-keys").addEventListener("click", () => {
         const parseKeys = txt => String(txt || "")
