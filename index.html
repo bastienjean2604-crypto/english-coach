@@ -2506,6 +2506,8 @@
           <div id="weekly-focus-rule" style="font-size:12.5px;color:var(--text-muted);line-height:1.45;"></div>
         </div>
 
+        <div id="plan-purge-card" class="card hidden" style="padding:14px 16px;margin-bottom:14px;background:#FFF7ED;border:1.5px solid #FDBA74;"></div>
+
         <div id="plan-missions-list"></div>
 
         <details class="card calm-details" style="background:var(--surface-soft);padding:16px 18px;">
@@ -2576,7 +2578,8 @@
               <span id="drill-pool-badge" class="badge badge-muted">0/0 vues</span>
             </div>
             <select id="drill-level-select" class="select-input" style="padding:6px 10px;font-size:12px;">
-              <option value="CURRENT">Niveau actif</option>
+              <option value="CURRENT">Niveau actif (+ Mes fautes)</option>
+              <option value="ERRORS">🔥 Mes fautes actives (Carnet)</option>
               <option value="A2">A2</option>
               <option value="B1">B1</option>
               <option value="B2">B2 Prépa</option>
@@ -2591,8 +2594,11 @@
           <div id="drill-options" style="display:flex;flex-direction:column;gap:8px;"></div>
 
           <div id="drill-feedback" class="grammar-box hidden" style="margin-top:14px;">
-            <div id="drill-fb-title" class="grammar-title"></div>
-            <div id="drill-fb-note" class="grammar-text"></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+              <div id="drill-fb-title" class="grammar-title" style="margin-bottom:0;"></div>
+              <button id="btn-drill-speak" type="button" class="tool-btn" style="font-size:11.5px;padding:4px 10px;" title="Écouter la phrase correcte">🔊 Écouter la bonne forme</button>
+            </div>
+            <div id="drill-fb-note" class="grammar-text" style="margin-top:6px;"></div>
             <div class="groq-qa-mount" data-groq-scope="drill"></div>
             <button id="btn-drill-next" type="button" class="btn btn-emerald" style="margin-top:12px;">Question suivante ➡️</button>
           </div>
@@ -4831,9 +4837,11 @@
           updatePracticeModeUI();
           showToast("🎉 Bravo, aucune erreur en attente ! Retour au mode normal.");
         } else {
-          let filtered = missedPool.filter(x => x.id !== excludeId);
-          if (!filtered.length) filtered = missedPool;
-          // Prioriser celles dont le dernier score est le plus bas
+          const sameLvlMissed = missedPool.filter(x => x.level === state.level);
+          const priorityPool = sameLvlMissed.length ? sameLvlMissed : missedPool;
+          let filtered = priorityPool.filter(x => x.id !== excludeId);
+          if (!filtered.length) filtered = priorityPool;
+          // Prioriser celles dont le dernier score est le plus bas sur le niveau actif
           filtered.sort((a, b) => (state.reviews[a.id]?.lastScore || 0) - (state.reviews[b.id]?.lastScore || 0));
           const topSlice = filtered.slice(0, Math.min(5, filtered.length));
           return topSlice[cryptoRandomInt(0, topSlice.length - 1)];
@@ -4899,8 +4907,8 @@
         articleTitle: m.articleTitle || `Mines-Ponts ${m.year}`,
         articleSource: m.articleSource || `Annales Mines-Ponts ${m.year}`,
         articleText: m.articleText || "",
-        questionEn: `Present the main issue raised in this ${m.year} Mines-Ponts article ("${m.articleTitle || ""}") in 3–4 clear sentences, then give your personal opinion on: ${m.q2 || m.q1 || "the author's thesis."}`,
-        questionFr: `Présente le problème central de cet article Mines-Ponts ${m.year} (« ${m.articleTitle || ""} ») en 3–4 phrases, puis donne ton avis sur : ${m.q2 || m.q1 || "la thèse de l'auteur."}`
+        questionEn: `Present the main issue raised in this ${m.year} Mines-Ponts article ("${m.articleTitle || ""}") in 3–4 clear sentences, then give your personal opinion on: ${m.questionEn || m.q1En || "the author's thesis."}`,
+        questionFr: `Présente le problème central de cet article Mines-Ponts ${m.year} (« ${m.articleTitle || ""} ») en 3–4 phrases, puis donne ton avis sur : ${m.questionFr || m.q1Fr || "la thèse de l'auteur."}`
       }));
     }
 
@@ -7063,6 +7071,7 @@
           loadTxt.textContent = mode === "listen"
             ? `2/2 Évaluation de compréhension (${state.groqModel})...`
             : `2/2 Analyse grammaticale (${state.groqModel})...`;
+          const wfSpeak = getActiveWeeklyFocus();
           const sysPrompt = mode === "listen"
             ? `Tu es un coach de compréhension orale d'anglais pour un étudiant francophone. Tu réponds toujours en objet JSON valide.
 RÈGLE FONDAMENTALE D'ÉVALUATION PAR RÉSUMÉ (TRÈS IMPORTANT) :
@@ -7074,10 +7083,12 @@ RÈGLE FONDAMENTALE D'ÉVALUATION PAR RÉSUMÉ (TRÈS IMPORTANT) :
   * 35-54% : Compréhension partielle (une idée centrale manque ou reste floue).
   * < 35% : Contresens majeur ou hors-sujet.
 - Ne pénalise JAMAIS l'absence de traduction littérale si l'idée est comprise !`
-            : `Tu es un coach d'anglais pédagogique et bienveillant pour un étudiant francophone. Tu réponds toujours en objet JSON valide.
+            : `Tu es un coach d'anglais pédagogique et bienveillant pour un étudiant francophone (objectif CPGE PC*). Tu réponds toujours en objet JSON valide.
+${wfSpeak.promptRule}
 RÈGLE DE TOLÉRANCE SÉMANTIQUE (TRÈS IMPORTANT) :
 - La phrase de référence fournie n'est QU'UN EXEMPLE parmi d'autres.
 - Si la traduction de l'élève est grammaticalement correcte, naturelle et fidèle au sens, même avec d'autres synonymes (ex: car/automobile, flat/apartment, movie/film, begin/start, although/even though), une autre structure équivalente, des contractions (I'm/I am, don't/do not) ou de l'anglais UK/US, ATTRIBUE 95-100% SANS PÉNALITÉ et NE SIGNALE PAS ces choix valides dans "errors".
+- En revanche, sois très clair et précis sur les « fautes cadeaux » éliminatoires (article 'the' en trop devant généralités/temps, -s 3e pers., accord pluriel/singulier, inversion interrogative, prépositions 'near' sans 'of', calques FR).
 BARÈME DU SCORE (0-100%) :
 - 95-100% : Traduction juste et naturelle (même différente de la référence !).
 - 85-94% : Très bonne réponse avec une faute mineure (article, préposition, petite inattention).
@@ -7601,10 +7612,10 @@ RÈGLE D'OR D'ADAPTATION DU QUESTIONNEMENT ("detectedLevel") :
 
 Consignes pour ce tour (${currentRoundNum}/${MAX_PREPA_ROUNDS}) :
 1. Diagnostique le niveau réel de cette prise de parole dans "detectedLevel" ("A2" | "B1" | "B2" | "C1").
-2. Détecte les 5 à 7 fautes grammaticales/lexicales LES PLUS IMPORTANTES uniquement ("badWords": max 7 éléments [{"wrong":"...","right":"...","why":"..."}]). Évalue la langue globalement sur toute la réponse.
-3. Rédige "betterAnswer" : la PROPRE IDÉE de l'étudiant réécrite en anglais propre, naturel et concis (2 à 4 phrases, niveau B1+/B2 accessible pour qu'il puisse l'écouter et la répéter en shadowing).
+2. Détecte les 5 à 7 fautes grammaticales/lexicales LES PLUS IMPORTANTES uniquement ("badWords": max 7 éléments [{"wrong":"...","right":"...","why":"..."}]). Priorise les fautes élémentaires éliminatoires qui bloquent le passage > 11/20 (-s 3e pers., accords 'there is/are' / 'these have' / 'everyone is' / 'every + sg', Ø 'the' devant généralités/indénombrables, modal + BV, 'who' humain, 'allow + qqn + to + BV', calques FR). Ne mets PAS de simples reformulations stylistiques dans "badWords" s'il y a de vraies fautes de grammaire.
+3. Rédige "betterAnswer" : la PROPRE IDÉE de l'étudiant réécrite en anglais propre, naturel et CONCIS (2 à 4 phrases courtes de 12 à 18 mots max chacune, niveau B1+/B2 accessible pour qu'il puisse l'écouter et la répéter en shadowing).
 4. Relève 1 à 3 points forts ou tournures bien trouvées ("goodPoints").
-5. Rédige une réaction directe et courte ("examinerReaction") en 1 ou 2 phrases qui réagit à ses arguments (et mentionne le Défi de la semaine ${wf.id}).
+5. Rédige une réaction directe et courte ("examinerReaction") en 1 ou 2 phrases qui réagit à ses arguments, mentionne le Défi de la semaine ${wf.id}, et — si son anglais comporte des phrases trop longues cassées — rappelle-lui de couper en phrases courtes (Sujet + Verbe + Complément, 12–15 mots max) pour faire chuter le nombre de fautes sous 10 et dépasser 11/20.
 6. ${prevHookGoal && !isRepairRound ? `L'étudiant vient de répondre à ta relance dont l'intention cachée était : "${prevHookGoal}". Dans "hookFeedback" (en français, 1 à 2 phrases), décode pour lui ce que tu cherchais à lui faire dire derrière ta question, et dis-lui franchement s'il a bien saisi ta perche ou s'il est resté à côté.` : 'Laisse "hookFeedback" vide ("").'}
 7. Propose 2 pistes argumentatives ou exemples concrets PERTINENTS adaptés à son niveau ("missedAngles": ["Piste 1 en français...", "Piste 2 en français..."]).
 8. ${steeringDirective}
@@ -8202,13 +8213,62 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
 
     let currentDrill = null;
     let drillAnswered = false;
+    let drillSessionCounter = 0;
 
     function getDrillId(d) {
       return d && d.id ? String(d.id) : `d-idx-${DRILL_BANK.indexOf(d)}`;
     }
 
+    function buildPersonalErrorDrills() {
+      const nowMs = Date.now();
+      const modeLbls = { speak: "Oral", prepa: "Khôlle", essay: "Essai", listen: "Écoute", drill: "Drill" };
+      const raw = (state.errorLog || []).filter(e => {
+        if (!e || isErrorArchived(e, nowMs)) return false;
+        const w = String(e.wrong || "").trim();
+        const r = String(e.right || "").trim();
+        if (!w || !r || w.length < 2 || r.length < 2) return false;
+        if (w.length > 95 || r.length > 95) return false;
+        if (w.toLowerCase() === r.toLowerCase()) return false;
+        if (/^(no |missing |manque |aucun)/i.test(w)) return false;
+        return true;
+      });
+      raw.sort((a, b) => {
+        const cDiff = (Number(b.count) || 1) - (Number(a.count) || 1);
+        if (cDiff !== 0) return cDiff;
+        const sDiff = (Number(a.personalDrillStreak) || 0) - (Number(b.personalDrillStreak) || 0);
+        if (sDiff !== 0) return sDiff;
+        return String(b.lastAt || "").localeCompare(String(a.lastAt || ""));
+      });
+      return raw.slice(0, 40).map(e => {
+        const rightFirst = cryptoRandomInt(0, 1) === 0;
+        const w = String(e.wrong).trim();
+        const r = String(e.right).trim();
+        const cnt = Number(e.count) || 1;
+        const mLbl = modeLbls[e.mode] || "Carnet";
+        const streak = Number(e.personalDrillStreak) || 0;
+        return {
+          id: `d-err-${e.key}`,
+          isPersonalError: true,
+          errorKey: e.key,
+          level: e.level || state.level,
+          cat: `🎯 TA FAUTE RÉELLE (×${cnt} · ${mLbl})${streak ? ` · ${streak}/2` : ""}`,
+          q: "Choisis la formulation 100 % correcte (faute issue de ton carnet) :",
+          fr: `Objectif : 2 réussites d'affilée pour passer cette faute en « Guéries » (${streak}/2)`,
+          opts: rightFirst ? [r, w] : [w, r],
+          ans: rightFirst ? 0 : 1,
+          rule: e.why ? `${e.why} → Forme juste : "${r}".` : `Forme correcte à automatiser : "${r}" (et non "${w}").`,
+          speakText: r
+        };
+      });
+    }
+
     function getFilteredDrills() {
       const sel = $("drill-level-select") ? $("drill-level-select").value : "CURRENT";
+      if (sel === "ERRORS") {
+        const pDrills = buildPersonalErrorDrills();
+        if (pDrills.length) return pDrills;
+        return DRILL_BANK.filter(d => d.level === state.level);
+      }
       const lvl = sel === "CURRENT" ? state.level : sel;
       return lvl === "ALL" ? DRILL_BANK : DRILL_BANK.filter(d => d.level === lvl);
     }
@@ -8223,36 +8283,69 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
     function updateDrillPoolBadge(pool) {
       const badge = $("drill-pool-badge");
       if (!badge || !pool) return;
+      const sel = $("drill-level-select") ? $("drill-level-select").value : "CURRENT";
+      if (sel === "ERRORS") {
+        const pCnt = buildPersonalErrorDrills().length;
+        badge.textContent = pCnt ? `🔥 ${pCnt} fautes actives` : `0 faute active`;
+        return;
+      }
       badge.textContent = `${countSeenInPool(pool)}/${pool.length} vues`;
     }
 
     function renderDrillQuestion(forceNew = false) {
+      const sel = $("drill-level-select") ? $("drill-level-select").value : "CURRENT";
       const pool = getFilteredDrills();
       if (!pool.length) return;
       if (!state.drillSeenIds || typeof state.drillSeenIds !== "object") state.drillSeenIds = {};
       if (!currentDrill || forceNew) {
-        let allUnseen = pool.filter(d => !state.drillSeenIds[getDrillId(d)]);
-        let unseen = allUnseen.filter(d => d !== currentDrill);
-        if (!unseen.length && allUnseen.length) {
-          unseen = allUnseen;
-        } else if (!unseen.length) {
-          pool.forEach(d => delete state.drillSeenIds[getDrillId(d)]);
-          saveState();
-          unseen = pool.filter(d => d !== currentDrill);
-          showToast(`🎉 Tout le stock ${currentDrill ? currentDrill.level : ""} vu ! Nouveau cycle sans répétition.`);
+        drillSessionCounter += 1;
+        let pickedPersonal = null;
+        if (sel === "ERRORS") {
+          const pDrills = buildPersonalErrorDrills();
+          if (pDrills.length) {
+            const pCandidates = pDrills.filter(d => d.errorKey !== currentDrill?.errorKey);
+            const pTop = (pCandidates.length ? pCandidates : pDrills).slice(0, Math.min(8, pDrills.length));
+            pickedPersonal = pTop[cryptoRandomInt(0, pTop.length - 1)];
+          } else {
+            showToast("🏆 Zéro faute active dans le carnet ! Retour aux drills du niveau.");
+          }
+        } else if (sel === "CURRENT" && drillSessionCounter % 3 === 2) {
+          // Injection ciblée : 1 question sur 3 dans le Bloc 1 / Drill vient des vraies fautes actives
+          const pDrills = buildPersonalErrorDrills();
+          if (pDrills.length) {
+            const pCandidates = pDrills.filter(d => d.errorKey !== currentDrill?.errorKey);
+            const pTop = (pCandidates.length ? pCandidates : pDrills).slice(0, Math.min(10, pDrills.length));
+            pickedPersonal = pTop[cryptoRandomInt(0, pTop.length - 1)];
+          }
         }
-        const pickFrom = unseen.length ? unseen : pool;
-        currentDrill = pickFrom[cryptoRandomInt(0, pickFrom.length - 1)];
+
+        if (pickedPersonal) {
+          currentDrill = pickedPersonal;
+        } else {
+          let allUnseen = pool.filter(d => !state.drillSeenIds[getDrillId(d)]);
+          let unseen = allUnseen.filter(d => d !== currentDrill);
+          if (!unseen.length && allUnseen.length) {
+            unseen = allUnseen;
+          } else if (!unseen.length) {
+            pool.forEach(d => delete state.drillSeenIds[getDrillId(d)]);
+            saveState();
+            unseen = pool.filter(d => d !== currentDrill);
+            showToast(`🎉 Tout le stock ${currentDrill ? currentDrill.level : ""} vu ! Nouveau cycle sans répétition.`);
+          }
+          const pickFrom = unseen.length ? unseen : pool;
+          currentDrill = pickFrom[cryptoRandomInt(0, pickFrom.length - 1)];
+        }
         drillAnswered = false;
         resetGroqAsk("drill");
       }
 
-      $("drill-lvl-badge").textContent = currentDrill.level;
+      $("drill-lvl-badge").textContent = currentDrill.isPersonalError ? "🔥 Carnet" : currentDrill.level;
       $("drill-score-badge").textContent = `${state.drillStats.correct}/${state.drillStats.total} justes`;
       updateDrillPoolBadge(pool);
       $("drill-topic").textContent = currentDrill.cat;
+      $("drill-topic").style.color = currentDrill.isPersonalError ? "var(--rose)" : "var(--violet)";
       $("drill-question").textContent = currentDrill.q;
-      $("drill-fr-hint").textContent = `🇫🇷 ${currentDrill.fr}`;
+      $("drill-fr-hint").textContent = currentDrill.isPersonalError ? `🎯 ${currentDrill.fr}` : `🇫🇷 ${currentDrill.fr}`;
       $("drill-feedback").classList.add("hidden");
 
       const wrap = $("drill-options");
@@ -8280,18 +8373,47 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
 
       ensureDailyFresh();
       if (!state.drillSeenIds || typeof state.drillSeenIds !== "object") state.drillSeenIds = {};
-      state.drillSeenIds[getDrillId(currentDrill)] = true;
+      if (!currentDrill.isPersonalError) {
+        state.drillSeenIds[getDrillId(currentDrill)] = true;
+      }
       state.drillStats.total += 1;
       if (isOk) state.drillStats.correct += 1;
       recordLevelAttempt("drill", currentDrill, isOk);
       state.daily.drillDone = (state.daily.drillDone || 0) + 1;
+
+      let healedPersonalMsg = "";
+      if (currentDrill.isPersonalError && currentDrill.errorKey) {
+        const targetErr = (state.errorLog || []).find(x => x && x.key === currentDrill.errorKey);
+        if (targetErr) {
+          if (isOk) {
+            targetErr.personalDrillStreak = (Number(targetErr.personalDrillStreak) || 0) + 1;
+            if (targetErr.personalDrillStreak >= 2) {
+              targetErr.archived = true;
+              targetErr.archivedAt = new Date().toISOString();
+              healedPersonalMsg = " 🏆 Faute guérie (2/2) ! Elle rejoint tes « Guéries ».";
+              showToast("🏆 Faute personnelle guérie (2/2 sans erreur) !");
+            } else {
+              healedPersonalMsg = " (1/2 : encore 1 bonne réponse pour la guérir !)";
+            }
+          } else {
+            targetErr.personalDrillStreak = 0;
+            targetErr.lastAt = new Date().toISOString();
+          }
+          if (typeof renderErrorNotebook === "function") renderErrorNotebook();
+        }
+      }
+
       if (!isOk) {
         const dDate = todayISO();
         if (!state.history) state.history = {};
         if (!state.history[dDate]) state.history[dDate] = {};
         if (!Array.isArray(state.history[dDate].drillMistakes)) state.history[dDate].drillMistakes = [];
-        const dWrong = String(currentDrill.q || "").replace("___", currentDrill.opts?.[chosenIdx] || "?");
-        const dRight = String(currentDrill.q || "").replace("___", currentDrill.opts?.[currentDrill.ans] || "?");
+        const dWrong = currentDrill.isPersonalError
+          ? (currentDrill.opts?.[chosenIdx] || "?")
+          : String(currentDrill.q || "").replace("___", currentDrill.opts?.[chosenIdx] || "?");
+        const dRight = currentDrill.isPersonalError
+          ? (currentDrill.opts?.[currentDrill.ans] || "?")
+          : String(currentDrill.q || "").replace("___", currentDrill.opts?.[currentDrill.ans] || "?");
         const dKey = `drill__${getDrillId(currentDrill)}`;
         const dList = state.history[dDate].drillMistakes;
         const exD = dList.find(x => x.key === dKey);
@@ -8312,12 +8434,14 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         }
       }
       if (typeof recordGuidedProgress === "function") recordGuidedProgress("drill");
-      awardXP(isOk ? 15 : 5);
+      awardXP(isOk ? (currentDrill.isPersonalError ? 20 : 15) : 5);
       saveState();
 
       $("drill-score-badge").textContent = `${state.drillStats.correct}/${state.drillStats.total} justes`;
       updateDrillPoolBadge(getFilteredDrills());
-      $("drill-fb-title").textContent = isOk ? "✅ Exact ! Bien joué !" : "❌ Attention à la règle :";
+      $("drill-fb-title").textContent = isOk
+        ? `✅ Exact ! Bien joué !${healedPersonalMsg}`
+        : "❌ Attention à la règle :";
       $("drill-fb-title").style.color = isOk ? "var(--emerald)" : "var(--rose)";
       $("drill-fb-note").textContent = currentDrill.rule;
       const chosenOpt = currentDrill.opts?.[chosenIdx] ?? "";
@@ -9400,8 +9524,8 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       }
       if ($("essay-plan-tip")) {
         $("essay-plan-tip").innerHTML = currentEssayPrompt.mpMode === "MP_Q1"
-          ? "<strong>Consigne Q1 Mines-Ponts :</strong> Reformule les idées clés de l'article <em>avec tes propres mots</em> (zéro copier-coller) en 72–88 mots."
-          : "<strong>Plan express conseillé :</strong> 1) Phrase d'accroche + thèse · 2) Argument 1 + exemple · 3) Nuance (\"However...\") · 4) Conclusion.";
+          ? "<strong>Consigne Q1 Mines-Ponts :</strong> Reformule les idées clés de l'article <em>avec tes propres mots</em> (zéro copier-coller) en 72–88 mots.<br><span style=\"color:#9A5208;\">🛡️ <strong>Bouclier Zéro-Faute :</strong> phrases courtes (12–18 mots) · -s 3e pers. · Ø <em>the</em> devant généralités · modal + BV · <em>who</em> = personne.</span>"
+          : "<strong>Plan express conseillé :</strong> 1) Phrase d'accroche + thèse · 2) Argument 1 + exemple · 3) Nuance (\"However...\") · 4) Conclusion.<br><span style=\"color:#9A5208;\">🛡️ <strong>Bouclier Zéro-Faute :</strong> phrases courtes (12–18 mots) · -s 3e pers. · Ø <em>the</em> devant généralités · modal + BV · <em>who</em> = personne.</span>";
       }
 
       const pickedVocab = cryptoShuffle(ESSAY_CONNECTORS).slice(0, 5);
@@ -10148,7 +10272,8 @@ Retourne STRICTEMENT ce JSON :
       const src = prog || state.daily;
       const missedCount = getMissedItems("speak").length + getMissedItems("listen").length;
       const missedDone = src.missed || (isSess ? 0 : (state.daily.missedDone || 0));
-      const missedTarget = missedCount === 0 ? missedDone : Math.min(p.missedMax, missedDone + missedCount);
+      const dynamicMissedCap = missedCount >= 10 ? Math.max(p.missedMax, dur === 20 ? 3 : 5) : p.missedMax;
+      const missedTarget = missedCount === 0 ? missedDone : Math.min(dynamicMissedCap, missedDone + missedCount);
       const wf = getActiveWeeklyFocus();
       const targetCat = wf.grammarCat || getWeakestGrammarCategory();
 
@@ -10600,7 +10725,7 @@ Retourne STRICTEMENT ce JSON :
       if (cur) {
         g.blockDone = g.progress[cur.id] || 0;
         const preset = getDurationPreset(g.duration);
-        const longTarget = preset.useLong ? (g.duration >= 60 ? 2 : 1) : 0;
+        const longTarget = preset.useLong ? 1 : 0;
         if (kind === "listen" && state.listenMode === "long" && (g.progress.longListen || 0) >= longTarget && (g.progress.listen || 0) < (blocks.find(b => b.id === "listen")?.target || 2)) {
           state.listenMode = "normal";
           updatePracticeModeUI();
@@ -10937,6 +11062,36 @@ Retourne STRICTEMENT ce JSON :
       if ($("weekly-focus-select")) $("weekly-focus-select").value = wf.id;
       if ($("weekly-focus-rule")) $("weekly-focus-rule").textContent = wf.rule;
 
+      const purgeCard = $("plan-purge-card");
+      if (purgeCard) {
+        const missedSpAll = getMissedItems("speak");
+        const missedLsAll = getMissedItems("listen");
+        const missedSpLvl = missedSpAll.filter(x => x.level === state.level).length;
+        const missedLsLvl = missedLsAll.filter(x => x.level === state.level).length;
+        const totalMissedAll = missedSpAll.length + missedLsAll.length;
+        const activeCarnetCount = (state.errorLog || []).filter(e => !isErrorArchived(e)).length;
+        if (totalMissedAll > 5) {
+          const nextLvlLbl = state.level === "A2" ? "B1" : state.level === "B1" ? "B2" : "C1";
+          purgeCard.classList.remove("hidden");
+          purgeCard.innerHTML = `
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+              <span style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:0.04em;color:#C2410C;">🧹 Purge File de Révision (${totalMissedAll} en attente → objectif ≤ 3 pour ${nextLvlLbl})</span>
+              <span class="badge badge-amber">${state.level} : ${missedSpLvl} Oral · ${missedLsLvl} Écoute</span>
+            </div>
+            <div style="font-size:12px;color:#7C2D12;line-height:1.45;margin-bottom:10px;">
+              Liquider cette file est le levier n°1 pour passer au-dessus de <strong>11–12/20</strong>. Le Bloc final en purge 5 par séance, ou lance un sprint express :
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              ${missedSpAll.length ? `<button type="button" class="btn btn-primary btn-sm" data-purge-action="speak" style="width:auto;padding:7px 12px;font-size:12px;box-shadow:none;">🎙️ Purger Oral (${missedSpLvl || missedSpAll.length})</button>` : ""}
+              ${missedLsAll.length ? `<button type="button" class="btn btn-secondary btn-sm" data-purge-action="listen" style="width:auto;padding:7px 12px;font-size:12px;">🎧 Purger Écoute (${missedLsLvl || missedLsAll.length})</button>` : ""}
+              ${activeCarnetCount ? `<button type="button" class="btn btn-secondary btn-sm" data-purge-action="drill-errors" style="width:auto;padding:7px 12px;font-size:12px;border-color:#FDBA74;color:#9A3412;background:#fff;">🔥 Drill Mes Fautes (${activeCarnetCount})</button>` : ""}
+            </div>
+          `;
+        } else {
+          purgeCard.classList.add("hidden");
+        }
+      }
+
       const startBtn = $("btn-start-guided");
       const cutBtn = $("btn-cut-guided");
       const resetBtn = $("btn-reset-guided");
@@ -11074,10 +11229,10 @@ Retourne STRICTEMENT ce JSON :
 
     const CAL_PILLAR_META = [
       { id: "speak", label: "🎙️ Oral Actif (FR → EN)", max: 25 },
-      { id: "listen", label: "🎧 Écoute & Monologues Longs", max: 22 },
+      { id: "listen", label: "🎧 Écoute & Monologues Longs", max: 12 },
       { id: "drill", label: "⚡ Grammaire & Verbes (Drills)", max: 20 },
-      { id: "srs", label: "🃏 Vocabulaire & Rétention SRS", max: 15 },
-      { id: "prod", label: "🎓 Production Prépa & Propreté du jour", max: 18 }
+      { id: "srs", label: "🃏 Vocabulaire & Rétention SRS", max: 13 },
+      { id: "prod", label: "🎓 Production Mines-Ponts & Propreté du jour", max: 30 }
     ];
 
     function formatCalShortDate(dateKey) {
@@ -11325,16 +11480,19 @@ Retourne STRICTEMENT ce JSON :
       const reasons = [];
 
       // 1. Notes Khôlle / Essai du jour qui tirent la moyenne vers le bas
+      const targetBar20Diag = lvl === "A2" ? 12 : lvl === "B1" ? 14 : 16;
+      const durDiag = Number(entry?.durationTarget || dailyScore?.durationTarget || state.planDuration || 40);
+      const isAlt45Diag = durDiag === 40;
       if (dayKholles.length) {
         const worstK = [...dayKholles].sort((a, b) => (a.grade20 || 0) - (b.grade20 || 0))[0];
-        if ((worstK.grade20 || 0) < 14) {
-          reasons.push(`🎓 <strong>Khôlle à ${worstK.grade20}/20</strong> (${worstK.errorsCount || 0} fautes · moy. ${worstK.avgRoundScore || 0}%/tour) : sur le barème du jour (cible ${lvl === "A2" ? 14 : lvl === "B1" ? 15.5 : 17}/20), ce pilier ne prend qu'une fraction des 8 pts.`);
+        if ((worstK.grade20 || 0) < targetBar20Diag) {
+          reasons.push(`🎓 <strong>Khôlle à ${worstK.grade20}/20</strong> (${worstK.errorsCount || 0} fautes · moy. ${worstK.avgRoundScore || 0}%/tour) : sur le barème Mines-Ponts (cible ${targetBar20Diag}/20), ce pilier pèse ${isAlt45Diag ? "25" : "14"} pts.`);
         }
       }
       if (dayEssays.length) {
         const worstE = [...dayEssays].sort((a, b) => (a.grade20 || 0) - (b.grade20 || 0))[0];
-        if ((worstE.grade20 || 0) < 14) {
-          reasons.push(`✍️ <strong>Essai à ${worstE.grade20}/20</strong> (${worstE.wordCount || 0} mots) : les fautes de syntaxe et d'accords sur des phrases longues limitent la note écrite.`);
+        if ((worstE.grade20 || 0) < targetBar20Diag) {
+          reasons.push(`✍️ <strong>Essai à ${worstE.grade20}/20</strong> (${worstE.wordCount || 0} mots) : les fautes de syntaxe et d'accords sur des phrases longues limitent la note écrite (poids ${isAlt45Diag ? "25" : "11"} pts).`);
         }
       }
 
@@ -11910,10 +12068,10 @@ Retourne STRICTEMENT ce JSON :
       const topErrorsHtml = renderDayTopErrorsHtml(dateKey, errorStats);
       const renderPillarBadges = p => `<div style="display:flex;flex-wrap:wrap;gap:6px;">
         <span class="badge badge-muted">🎙️ Oral ${Number(p.speak || 0).toFixed(2)}/25</span>
-        <span class="badge badge-muted">🎧 Écoute ${Number(p.listen || 0).toFixed(2)}/22</span>
+        <span class="badge badge-muted">🎧 Écoute ${Number(p.listen || 0).toFixed(2)}/12</span>
         <span class="badge badge-muted">⚡ Drills ${Number(p.drill || 0).toFixed(2)}/20</span>
-        <span class="badge badge-muted">🃏 SRS ${Number(p.srs || 0).toFixed(2)}/15</span>
-        <span class="badge badge-muted">🎓 Prépa/Propreté ${Number(p.prod || 0).toFixed(2)}/18</span>
+        <span class="badge badge-muted">🃏 SRS ${Number(p.srs || 0).toFixed(2)}/13</span>
+        <span class="badge badge-muted">🎓 Mines-Ponts/Propreté ${Number(p.prod || 0).toFixed(2)}/30</span>
       </div>`;
 
       if (entry) {
@@ -12739,10 +12897,12 @@ Retourne STRICTEMENT ce JSON :
                 mergedDates[dt] = Math.max(Number(mergedDates[dt]) || 0, Number(re.dates[dt]) || 0);
               });
             }
-            if (mc !== le.count || useRemote || rArch !== lArch || Object.keys(mergedDates).length !== Object.keys(le.dates || {}).length) {
+            const mergedStreak = Math.max(Number(le.personalDrillStreak) || 0, Number(re.personalDrillStreak) || 0);
+            if (mc !== le.count || useRemote || rArch !== lArch || mergedStreak !== (Number(le.personalDrillStreak) || 0) || Object.keys(mergedDates).length !== Object.keys(le.dates || {}).length) {
               map.set(re.key, {
                 ...le,
                 count: mc,
+                personalDrillStreak: mergedStreak || undefined,
                 lastAt: latestAt,
                 dates: Object.keys(mergedDates).length ? mergedDates : undefined,
                 archived: reactivatedAfterArchive ? false : latestArchived,
@@ -13384,6 +13544,31 @@ ${errs}`;
       }
     }
 
+    function buildPreSpeakChecklistHtml(mode) {
+      const nowMs = Date.now();
+      const activeErrs = (state.errorLog || [])
+        .filter(e => e && !isErrorArchived(e, nowMs) && e.wrong && e.right && String(e.wrong).length <= 55 && String(e.right).length <= 55 && !/^(no |missing |manque )/i.test(String(e.wrong)))
+        .sort((a, b) => (Number(b.count) || 1) - (Number(a.count) || 1) || String(b.lastAt || "").localeCompare(String(a.lastAt || "")))
+        .slice(0, 3);
+
+      const bullets = [];
+      if (mode === "prepa") {
+        bullets.push(`<div>✂️ <strong>Phrases courtes (12–15 mots max · S+V+C)</strong> : mieux vaut 3 phrases simples sans faute qu'une longue phrase cassée (vise &lt;10 fautes → <strong>12+/20</strong>).</div>`);
+      }
+      if (activeErrs.length) {
+        activeErrs.forEach(e => {
+          bullets.push(`<div>🛡️ <span class="chip-wrong" style="font-size:11px;padding:1px 5px;">${esc(e.wrong)}</span> → <span class="chip-ok" style="font-size:11px;padding:1px 5px;">${esc(e.right)}</span></div>`);
+        });
+      } else {
+        bullets.push(`<div>🛡️ <strong>Check éclair :</strong> -s 3e pers. · Ø <em>the</em> devant généralités · <em>modal + BV</em> · <em>who</em> pour personnes.</div>`);
+      }
+
+      return `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#FFFBEB;border:1px solid #FCD34D;font-size:11.5px;line-height:1.45;color:#78350F;display:flex;flex-direction:column;gap:4px;">
+        <div style="font-weight:900;color:#92400E;">⚡ Bouclier Zéro-Faute avant de parler (${esc(state.level)}) :</div>
+        ${bullets.join("")}
+      </div>`;
+    }
+
     function openRecordModal(mode) {
       pauseListenPlayer();
       if (activeAudio) {
@@ -13402,7 +13587,8 @@ ${errs}`;
       if (mode === "speak") {
         $("modal-title").textContent = "Traduire à l'oral (EN)";
         $("modal-sub").textContent = "Enregistrez votre voix en anglais";
-        $("modal-prompt").textContent = state.currentSpeak ? state.currentSpeak.fr : "";
+        const frTxt = state.currentSpeak ? state.currentSpeak.fr : "";
+        $("modal-prompt").innerHTML = `<div>${esc(frTxt)}</div>${buildPreSpeakChecklistHtml("speak")}`;
       } else if (mode === "listen") {
         $("modal-title").textContent = "Résumer l'audio en français";
         $("modal-sub").textContent = "Écoutez par morceaux, déplacez la barre et ajoutez plusieurs prises";
@@ -13459,6 +13645,7 @@ ${errs}`;
             </div>
             <div id="modal-prepa-text" style="font-size:14px;font-weight:700;line-height:1.45;"></div>
             ${modalRepairHtml}
+            ${isRepairModal ? "" : buildPreSpeakChecklistHtml("prepa")}
           </div>`;
         $("modal-prepa-text").textContent = qText;
         $("btn-modal-prepa-play").addEventListener("click", () => {
@@ -13670,6 +13857,38 @@ ${errs}`;
       // Drill Conjugaison
       $("drill-level-select").addEventListener("change", () => { currentDrill = null; renderDrillQuestion(true); });
       $("btn-drill-next").addEventListener("click", () => renderDrillQuestion(true));
+      if ($("btn-drill-speak")) {
+        $("btn-drill-speak").addEventListener("click", () => {
+          if (!currentDrill) return;
+          const rightOpt = currentDrill.opts?.[currentDrill.ans] || "";
+          const txt = currentDrill.speakText || String(currentDrill.q || "").replace(/_{2,}/, rightOpt);
+          if (txt) speakEnglish(txt, 0.95);
+        });
+      }
+      if ($("plan-purge-card")) {
+        $("plan-purge-card").addEventListener("click", e => {
+          const btn = e.target.closest("[data-purge-action]");
+          if (!btn) return;
+          const act = btn.dataset.purgeAction;
+          if (act === "speak") {
+            state.speakMode = "review";
+            updatePracticeModeUI();
+            loadSpeakItem(pickNextItem("speak", null));
+            switchTab("speak");
+          } else if (act === "listen") {
+            state.listenMode = "review";
+            updatePracticeModeUI();
+            loadListenItem(pickNextItem("listen", null));
+            switchTab("listen");
+          } else if (act === "drill-errors") {
+            if ($("drill-level-select")) $("drill-level-select").value = "ERRORS";
+            currentDrill = null;
+            switchTab("plan");
+            switchPlanSubtab("drill");
+            renderDrillQuestion(true);
+          }
+        });
+      }
 
       // Feed Infini (TikTok-style par niveau strict)
       $("feed-level-select").addEventListener("change", () => {
