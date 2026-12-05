@@ -3453,10 +3453,10 @@
 
         <div>
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-            <label for="modal-textarea" class="prompt-label" style="margin:0;">Votre texte (optionnel ou modifiable)</label>
+            <label for="modal-textarea" class="prompt-label" style="margin:0;">✏️ Ta phrase transcrite (touche pour modifier ou effacer un mot)</label>
             <button id="btn-clear-textarea" type="button" style="border:none;background:none;color:var(--text-muted);font-size:12px;font-weight:700;cursor:pointer;">Effacer</button>
           </div>
-          <textarea id="modal-textarea" class="textarea-input" placeholder="Écrivez votre réponse ici si vous préférez taper au clavier..."></textarea>
+          <textarea id="modal-textarea" class="textarea-input" placeholder="Ta transcription apparaît ici dès que tu arrêtes le micro : tu peux modifier ou effacer n'importe quel mot avant d'envoyer..."></textarea>
         </div>
 
         <button id="btn-submit-answer" type="button" class="btn btn-emerald">✅ Valider et corriger</button>
@@ -6651,37 +6651,35 @@
         const dgText = String(clip.dgText || "").trim();
         const dgOk = !!clip.dgOk && dgText.length > 0;
         const dgLow = Array.isArray(clip.dgLowConfWords) ? clip.dgLowConfWords : [];
-        const dgAvg = typeof clip.dgAvgConf === "number" ? clip.dgAvgConf : 1;
 
-        if (dgOk && dgLow.length === 0 && dgAvg >= 0.88) {
-          // Voie rapide Nova-3 haute confiance : 0 ms après Stop !
-          usedNova = true;
-          primaryParts.push(dgText);
-          secondaryParts.push(dgText);
-          totalMs += Number(clip.dgMs) || 0;
-          continue;
+        // Toujours croiser avec l'oreille 2 (Whisper-large-v3 32c, déjà pré-lancée à l'arrêt du micro !) pour éliminer les contresens sur 1 mot
+        let wRes = null;
+        if (state.apiKey && clip.blob && clip.blob.size > 100) {
+          if (clip.whisperPromise) {
+            if (!clip.whisperDone) {
+              onStatus(dgOk
+                ? `1/2 Double Oreille ${multiPrefix}(croisement Nova-3 + Whisper-v3)...`
+                : `1/2 Transcription ${multiPrefix}(Whisper-v3 complet)...`);
+            }
+            wRes = await clip.whisperPromise.catch(() => null);
+          } else {
+            onStatus(dgOk
+              ? `1/2 Double Oreille ${multiPrefix}(vérification Whisper-v3)...`
+              : `1/2 Transcription ${multiPrefix}(Whisper-v3 complet)...`);
+            wRes = await transcribeWithGroq(clip.blob, langCode, null, { model: "whisper-large-v3", prompt: opts.prompt || "" }).catch(() => null);
+          }
         }
 
-        if (dgOk && state.apiKey && clip.blob && clip.blob.size > 100) {
-          // Double Oreille conditionnelle : mots douteux (<82%) -> 2e oreille Whisper-large-v3 (32 couches)
+        const wTxt = String(wRes?.text || "").trim();
+        if (dgOk && wTxt) {
           usedNova = true;
+          usedWhisper = true;
           usedDualEar = true;
-          onStatus(`1/2 Double Oreille ${multiPrefix}(mots incertains → vérification Whisper-v3)...`);
-          try {
-            const wRes = await transcribeWithGroq(clip.blob, langCode, null, { model: "whisper-large-v3", prompt: opts.prompt || "" });
-            usedWhisper = true;
-            totalMs += (Number(clip.dgMs) || 0) + (wRes.ms || 0);
-            const wTxt = String(wRes.text || "").trim();
-            primaryParts.push(dgText);
-            secondaryParts.push(wTxt || dgText);
-            if (wTxt && normalizeAsrCompare(dgText) !== normalizeAsrCompare(wTxt)) {
-              hasDisagreement = true;
-              dgLow.forEach(lw => allLowWords.push(lw));
-            }
-          } catch (wErr) {
-            // Si Whisper échoue, on garde Nova-3 sans bloquer !
-            primaryParts.push(dgText);
-            secondaryParts.push(dgText);
+          totalMs += (Number(clip.dgMs) || 0) + (clip.whisperDone ? 0 : (wRes?.ms || 0));
+          primaryParts.push(dgText);
+          secondaryParts.push(wTxt);
+          if (normalizeAsrCompare(dgText) !== normalizeAsrCompare(wTxt)) {
+            hasDisagreement = true;
             dgLow.forEach(lw => allLowWords.push(lw));
           }
           continue;
@@ -6696,23 +6694,18 @@
           continue;
         }
 
-        // Secours automatique : Whisper-large-v3 (complet 32 couches)
-        if (clip.blob && clip.blob.size > 100 && state.apiKey) {
-          onStatus(`1/2 Transcription ${multiPrefix}(Whisper-v3 complet)...`);
-          const wRes = await transcribeWithGroq(clip.blob, langCode, null, { model: "whisper-large-v3", prompt: opts.prompt || "" });
+        if (wTxt) {
           usedWhisper = true;
-          totalMs += wRes.ms || 0;
-          if (wRes.text) {
-            primaryParts.push(wRes.text);
-            secondaryParts.push(wRes.text);
-          }
+          totalMs += clip.whisperDone ? 0 : (wRes?.ms || 0);
+          primaryParts.push(wTxt);
+          secondaryParts.push(wTxt);
         }
       }
 
       const primaryText = primaryParts.join(" ").trim();
       const secondaryText = secondaryParts.join(" ").trim();
       const engineLabel = usedDualEar
-        ? (hasDisagreement ? "🧠 Double Oreille (Nova-3 + Whisper-v3 · fusionné)" : "⚡ Nova-3 + Whisper-v3 ✓")
+        ? (hasDisagreement ? "🧠 Double Oreille (Nova-3 + Whisper-v3 · fusionné)" : "🧠 Double Oreille ✓ (accord 100%)")
         : usedNova
           ? "⚡ Nova-3 Live"
           : usedWhisper
@@ -6736,13 +6729,13 @@
         .map(w => `"${w.word}" (${Math.round((Number(w.confidence) || 0) * 100)}%)`)
         .join(", ");
       const secLine = asrRes.hasDisagreement && asrRes.secondaryText
-        ? `\n- Oreille 2 (Whisper-large-v3) : "${asrRes.secondaryText}"`
+        ? `\n- Oreille 2 (Whisper-large-v3, 32 couches) : "${asrRes.secondaryText}"`
         : "";
-      return `\nDOUBLE OREILLE ASR (anti-hallucination d'accent francophone) :
-- Oreille 1 (Deepgram Nova-3) : "${asrRes.text}"${secLine}${lowList ? `\n- Mots acoustiquement incertains (<82%) : ${lowList}` : ""}
+      return `\nDOUBLE OREILLE ASR (fusion phonétique anti-hallucination d'accent francophone) :
+- Oreille 1 (Deepgram Nova-3) : "${asrRes.text}"${secLine}${lowList ? `\n- Mots acoustiquement incertains (<85%) : ${lowList}` : ""}
 RÈGLE STRICTE DE FUSION :
-1. Si les DEUX oreilles entendent la MÊME faute de grammaire/conjugaison/article (ex: oubli de -s, temps faux, "near of", "the" en trop), c'est une VRAIE faute de l'élève : compte-la normalement, NE LA LISSES JAMAIS !
-2. En revanche, si les deux oreilles DIVERGENT phonétiquement sur un mot incertain (ex: "hotels" vs "voters", "three" vs "free", "is" vs "this", "section" vs "sanction", "word" vs "vote"), retiens le mot cohérent avec le contexte voulu par l'élève dans "resolvedTranscript" SANS le pénaliser comme une faute de vocabulaire/grammaire.\n`;
+1. Si les DEUX oreilles entendent la MÊME faute de grammaire/conjugaison/article (ex: oubli de -s, temps faux, "near of", "the" en trop), c'est une VRAIE faute de l'élève : compte-la normalement, NE LA LISSE JAMAIS !
+2. En revanche, dès que les deux oreilles DIVERGENT phonétiquement sur un mot (ex: "hotels" vs "voters", "three" vs "free", "is" vs "this", "section" vs "sanction", "word" vs "vote", ou tout mot absurde qui crée un contresens), choisis le mot cohérent avec le sens voulu par l'élève dans "resolvedTranscript" SANS le pénaliser comme une faute de vocabulaire/grammaire.\n`;
     }
 
     function parseRobustJson(raw) {
@@ -7266,7 +7259,7 @@ RÈGLE STRICTE DE FUSION :
             ? `Tu es un coach de compréhension orale d'anglais pour un étudiant francophone. Tu réponds toujours en objet JSON valide.
 RÈGLE FONDAMENTALE D'ÉVALUATION PAR RÉSUMÉ (TRÈS IMPORTANT) :
 - Cet exercice teste la COMPRÉHENSION ORALE globale, PAS la traduction mot à mot !
-- L'élève résume en français ce qu'il a compris de l'audio anglais (même de manière concise ou reformulée).
+- L'élève résume À L'ORAL en français ce qu'il a compris : ignore les hésitations, faux départs et auto-corrections (« enfin… je voulais dire… ») et évalue ses idées finales.
 - Estime à combien de pourcent ("score" entre 0 et 100) l'élève a compris le sens et les grandes idées de l'audio :
   * 80-100% : Les grandes idées essentielles de l'audio sont comprises et restituées fidèlement (même si des détails secondaires manquent ou si la formulation est très libre).
   * 55-79% : C'est DÉJÀ BIEN (>50%) ! L'élève a saisi les grandes idées principales / le cœur du message, même s'il manque quelques précisions ou exemples.
@@ -7275,6 +7268,10 @@ RÈGLE FONDAMENTALE D'ÉVALUATION PAR RÉSUMÉ (TRÈS IMPORTANT) :
 - Ne pénalise JAMAIS l'absence de traduction littérale si l'idée est comprise !`
             : `Tu es un coach d'anglais pédagogique et bienveillant pour un étudiant francophone (objectif CPGE PC*). Tu réponds toujours en objet JSON valide.
 ${wfSpeak.promptRule}
+RÈGLE D'ORAL SPONTANÉ & AUTO-CORRECTION (TRÈS IMPORTANT) :
+- La réponse vient d'une prise de parole À L'ORAL (pas d'un devoir écrit).
+- Ignore les hésitations naturelles ("uh", "um", "well", "sorry") et la ponctuation artificielle ajoutée par la transcription sur une pause.
+- Si l'élève commence une structure, s'interrompt et SE REPREND aussitôt (faux départ / auto-correction orale, ex: "Yesterday I go... I went to...", "the... people who...", "he can... he could"), ÉVALUE UNIQUEMENT LA FORMULATION FINALE REPRISE par l'élève : ne compte JAMAIS le faux départ abandonné comme une faute de syntaxe ni de phrase coupée !
 RÈGLE DE TOLÉRANCE SÉMANTIQUE (TRÈS IMPORTANT) :
 - La phrase de référence fournie n'est QU'UN EXEMPLE parmi d'autres.
 - Si la traduction de l'élève est grammaticalement correcte, naturelle et fidèle au sens, même avec d'autres synonymes (ex: car/automobile, flat/apartment, movie/film, begin/start, although/even though), une autre structure équivalente, des contractions (I'm/I am, don't/do not) ou de l'anglais UK/US, ATTRIBUE 95-100% SANS PÉNALITÉ et NE SIGNALE PAS ces choix valides dans "errors".
@@ -7815,6 +7812,11 @@ RÈGLE D'OR D'ADAPTATION DU QUESTIONNEMENT ("detectedLevel") :
   * Si "B1" : anglais de presse clair et accessible (phrases bien construites, connecteurs simples, pas d'idiomes obscurs C2).
   * Si "B2" ou "C1" : vrai registre soutenu et idiomatique de concours CPGE.
 - ⚠️ ADAPTATION ≠ NOTE COMPLAISANTE : adapter tes questions pour qu'il te comprenne NE DOIT JAMAIS adoucir sa note ! Un élève qui parle au niveau A2 avec des fautes reçoit une vraie note stricte de prépa CPGE (ex. 4 à 9/20, scoreRound 25-55).
+
+RÈGLE D'ORAL SPONTANÉ & AUTO-CORRECTION (VRAI COLLEUR ORAL) :
+- Ce texte est une TRANSCRIPTION D'ORAL SPONTANÉ, pas un devoir écrit !
+- Ignore les hésitations ("uh", "um", "well", "sorry") et les points/coupures de ponctuation mis par la transcription lors d'une pause de réflexion.
+- Si l'étudiant fait un faux départ puis SE CORRIGE aussitôt à l'oral (ex: "I think government allow... allows people to...", "the people... well, people who vote"), ÉVALUE UNIQUEMENT SA VERSION REPRISE FINALE : ne compte JAMAIS le faux départ abandonné dans "badWords" ! (L'auto-correction à l'oral est un bon réflexe ; si les hésitations sont très nombreuses, mentionne-le simplement côté fluidité dans "examinerReaction").
 
 Consignes pour ce tour (${currentRoundNum}/${MAX_PREPA_ROUNDS}) :
 1. Diagnostique le niveau réel de cette prise de parole dans "detectedLevel" ("A2" | "B1" | "B2" | "C1").
@@ -13632,6 +13634,19 @@ ${errs}`;
     let finalizingRecordingPromise = null;
     let micStream = null;
     let activeDgLive = null;
+    let modalAutoTranscript = "";
+    let modalUserEditedText = false;
+
+    function syncModalTextareaFromClips(force = false) {
+      const ta = $("modal-textarea");
+      if (!ta) return;
+      const combined = recordedClips.map(c => String(c.dgText || "").trim()).filter(Boolean).join(" ").trim();
+      if (force || !modalUserEditedText) {
+        ta.value = combined;
+        modalAutoTranscript = combined;
+        modalUserEditedText = false;
+      }
+    }
 
     const KEYTERM_STOPWORDS = new Set([
       "about","above","after","again","against","almost","although","always","among","another","around","because","before","being","below","between","could","during","every","first","found","great","however","instead","might","never","other","people","present","question","really","right","second","should","since","small","still","their","there","these","thing","think","those","through","today","under","using","where","which","while","without","would","opinion","personal","sentences","clear","article","main","issue","raised","mines","ponts"
@@ -13724,7 +13739,7 @@ ${errs}`;
           smart_format: "true",
           punctuate: "true",
           interim_results: "true",
-          endpointing: "400"
+          endpointing: "900"
         });
         const keyterms = extractPrepaKeyterms();
         keyterms.forEach(kt => params.append("keyterm", kt));
@@ -13866,7 +13881,7 @@ ${errs}`;
             }
             try { if (ws.readyState === WebSocket.OPEN || ws.readyState === WebSocket.CONNECTING) ws.close(); } catch (_) {}
             const fullText = [...finalSegs, ...(interimText ? [interimText] : [])].join(" ").replace(/\s+/g, " ").trim();
-            const lowConfWords = finalWords.filter(w => w.confidence < 0.82 && w.word.length >= 2);
+            const lowConfWords = finalWords.filter(w => w.confidence < 0.85 && w.word.length >= 2);
             const avgConf = finalWords.length
               ? (finalWords.reduce((s, w) => s + w.confidence, 0) / finalWords.length)
               : (fullText ? 0.92 : 0);
@@ -13896,6 +13911,8 @@ ${errs}`;
         try { if (c.url) URL.revokeObjectURL(c.url); } catch (e) {}
       });
       recordedClips = [];
+      modalAutoTranscript = "";
+      modalUserEditedText = false;
       updateModalLiveAsrUI(false);
       renderModalClips();
     }
@@ -13936,6 +13953,7 @@ ${errs}`;
         del.addEventListener("click", () => {
           try { if (clip.url) URL.revokeObjectURL(clip.url); } catch (e) {}
           recordedClips = recordedClips.filter(x => x.id !== clip.id);
+          syncModalTextareaFromClips(false);
           renderModalClips();
           setMicUI(isRecording);
         });
@@ -13943,10 +13961,14 @@ ${errs}`;
         container.appendChild(row);
         if (clip.dgOk && clip.dgText) {
           const pct = Math.round((Number(clip.dgAvgConf) || 0.95) * 100);
-          const lowN = (clip.dgLowConfWords || []).length;
           const cap = document.createElement("div");
           cap.style.cssText = "font-size:11.5px;color:var(--text);background:#fff;border:1px solid var(--border);border-radius:8px;padding:5px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;";
-          cap.innerHTML = `<span style="flex:1;min-width:140px;">⚡ « ${esc(clip.dgText)} »</span><span class="badge ${lowN ? "badge-amber" : "badge-emerald"}" style="font-size:10px;">${lowN ? `🧠 2e oreille (${lowN})` : `Nova-3 ${pct}%`}</span>`;
+          const badgeHtml = clip.whisperDone
+            ? (clip.whisperText && normalizeAsrCompare(clip.whisperText) !== normalizeAsrCompare(clip.dgText)
+              ? `<span class="badge badge-amber" style="font-size:10px;">🧠 2 oreilles · fusion auto</span>`
+              : `<span class="badge badge-emerald" style="font-size:10px;">🧠 Double Oreille ✓</span>`)
+            : `<span class="badge badge-emerald" style="font-size:10px;">⚡ Nova-3 ${pct}%</span>`;
+          cap.innerHTML = `<span style="flex:1;min-width:140px;">⚡ « ${esc(clip.dgText)} »</span>${badgeHtml}`;
           container.appendChild(cap);
         }
         list.appendChild(container);
@@ -13961,8 +13983,8 @@ ${errs}`;
       st.classList.toggle("recording", active);
       if (active) {
         st.textContent = recordedClips.length
-          ? `Enregistrement prise ${recordedClips.length + 1}... Touchez pour arrêter`
-          : "Enregistrement en cours... Touchez pour arrêter";
+          ? `🔴 Parlez maintenant ! (Prise ${recordedClips.length + 1}) · Touchez ⏹️ pour arrêter`
+          : "🔴 Parlez maintenant ! · Touchez ⏹️ pour arrêter";
       } else {
         st.textContent = recordedClips.length
           ? `➕ Touchez pour enregistrer la suite (Prise ${recordedClips.length + 1})`
@@ -14012,7 +14034,7 @@ ${errs}`;
         if (blob && blob.size > 100) {
           const url = URL.createObjectURL(blob);
           const elapsedSec = Math.max(1, Math.round((Date.now() - clipRecStartedAt) / 1000));
-          recordedClips.push({
+          const clipObj = {
             id: `clip-${Date.now()}-${recordedClips.length + 1}`,
             blob: blob,
             url: url,
@@ -14023,8 +14045,49 @@ ${errs}`;
             dgAvgConf: typeof dgRes?.avgConf === "number" ? dgRes.avgConf : 0,
             dgMinConf: typeof dgRes?.minConf === "number" ? dgRes.minConf : 0,
             dgLowConfWords: dgRes?.lowConfWords || [],
-            dgMs: dgRes?.ms || 0
-          });
+            dgMs: dgRes?.ms || 0,
+            whisperDone: false,
+            whisperText: "",
+            whisperPromise: null
+          };
+          recordedClips.push(clipObj);
+
+          // Pré-remplir immédiatement la zone éditable #modal-textarea pour pouvoir modifier/effacer 1 mot en 1 tap
+          if (clipObj.dgOk && clipObj.dgText) {
+            const ta = $("modal-textarea");
+            if (ta) {
+              if (!modalUserEditedText) {
+                syncModalTextareaFromClips(true);
+              } else {
+                const cur = ta.value.trim();
+                ta.value = cur ? `${cur} ${clipObj.dgText}` : clipObj.dgText;
+              }
+            }
+          }
+
+          // Pré-lancer immédiatement l'oreille 2 (Whisper-large-v3 32 couches) en arrière-plan pendant que l'élève relit !
+          if (state.apiKey) {
+            const recLang = getActiveRecordLang();
+            const prepaHint = (state.modalMode === "prepa" && recLang === "en" && state.prepaSession)
+              ? `${state.prepaSession.topic || ""}. ${state.prepaSession.currentQuestion || ""}`.slice(0, 200)
+              : "";
+            clipObj.whisperPromise = transcribeWithGroq(blob, recLang, null, { model: "whisper-large-v3", prompt: prepaHint })
+              .then(res => {
+                clipObj.whisperDone = true;
+                clipObj.whisperText = res?.text || "";
+                // Si Nova-3 n'avait rien sorti, pré-remplir la zone éditable avec Whisper-v3 !
+                if (!clipObj.dgOk && clipObj.whisperText && !modalUserEditedText) {
+                  clipObj.dgText = clipObj.whisperText;
+                  syncModalTextareaFromClips(true);
+                }
+                renderModalClips();
+                return res;
+              })
+              .catch(() => {
+                clipObj.whisperDone = true;
+                return null;
+              });
+          }
         }
 
         updateModalLiveAsrUI(false);
@@ -14061,6 +14124,7 @@ ${errs}`;
         if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         audioChunks = [];
         $("modal-mic-alert").classList.add("hidden");
+        if ($("modal-mic-status")) $("modal-mic-status").textContent = "⏳ Ouverture du micro...";
 
         // Créer l'AudioContext de façon synchrone dans le clic utilisateur (obligatoire sur Safari iOS)
         let preCtx = null;
@@ -14137,6 +14201,7 @@ ${errs}`;
       clearRecordedClips();
       isRecording = false;
       $("modal-textarea").value = (mode === "prepa" && state.pendingPrepaDraft) ? state.pendingPrepaDraft : "";
+      modalUserEditedText = !!(mode === "prepa" && state.pendingPrepaDraft);
       $("modal-mic-alert").classList.add("hidden");
       setMicUI(false);
 
@@ -15015,11 +15080,18 @@ ${errs}`;
 
       $("btn-toggle-mic").addEventListener("click", toggleRecording);
 
+      $("modal-textarea").addEventListener("input", () => {
+        const cur = $("modal-textarea").value.trim();
+        modalUserEditedText = cur !== modalAutoTranscript;
+      });
+
       $("btn-clear-textarea").addEventListener("click", () => {
         $("modal-textarea").value = "";
+        modalUserEditedText = true;
       });
       $("btn-clear-clips").addEventListener("click", () => {
         clearRecordedClips();
+        if (!modalUserEditedText) $("modal-textarea").value = "";
         setMicUI(isRecording);
         showToast("Prises vocales effacées.");
       });
@@ -15029,24 +15101,29 @@ ${errs}`;
           await stopRecordingGraceful();
         }
         const textVal = $("modal-textarea").value.trim();
+        const userEdited = modalUserEditedText && textVal !== modalAutoTranscript;
         if (!textVal && !recordedClips.length) {
           showToast("Enregistrez votre voix ou tapez une réponse.");
           return;
         }
         const mode = state.modalMode;
-        const clipsToProcess = recordedClips.map(c => ({ ...c }));
+        const allClips = recordedClips.map(c => ({ ...c }));
+        const lastWithBlob = [...allClips].reverse().find(c => c.blob && c.blob.size > 100);
+        // Si l'élève a modifié/effacé des mots dans la zone éditable -> envoyer STRICTEMENT son texte édité (sans doublon ni écrasement) !
+        // Sinon (texte non modifié) -> envoyer les prises complètes en Double Oreille (Nova-3 + Whisper-v3 pré-lancé) avec userText = "" !
+        const finalUserText = userEdited ? textVal : (allClips.length ? "" : textVal);
+        const clipsToTranscribe = userEdited ? [] : allClips;
         closeRecordModal();
 
         state.correctionSeq += 1;
         const seq = state.correctionSeq;
 
         if (mode === "prepa") {
-          await evaluatePrepaAnswer(state.currentPrepa, textVal, clipsToProcess, seq);
+          await evaluatePrepaAnswer(state.currentPrepa, finalUserText, clipsToTranscribe, seq);
           return;
         }
 
         const item = mode === "speak" ? state.currentSpeak : state.currentListen;
-        const lastWithBlob = [...clipsToProcess].reverse().find(c => c.blob && c.blob.size > 100);
         if (mode === "speak" && lastWithBlob) {
           state.lastAudioUrl = URL.createObjectURL(lastWithBlob.blob);
           $("speak-user-audio").src = state.lastAudioUrl;
@@ -15059,7 +15136,7 @@ ${errs}`;
         card.classList.remove("hidden");
         card.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
-        await evaluateWithGroqOrLocal(mode, item, textVal, clipsToProcess, seq);
+        await evaluateWithGroqOrLocal(mode, item, finalUserText, clipsToTranscribe, seq);
       });
 
       ["speak", "listen"].forEach(m => {
