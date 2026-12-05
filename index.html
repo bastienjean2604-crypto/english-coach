@@ -2331,347 +2331,451 @@
     }
 
     /* =====================================================================
-       CAFÉ CHALEUREUX V2 — STYLE ORIGINAL + ERGONOMIE ULTRA-INSTINCTIVE
+       L'INSTRUMENT V2 — OBSIDIENNE & OR CUIVRÉ / CRAIE & BRONZE (3D SPATIAL)
        ===================================================================== */
     :root {
-      --bg: #F6EAD6;
-      --surface: #FFFDF8;
-      --surface-soft: #FAF1E2;
-      --border: #E0CCB0;
-      --text: #2D1B12;
-      --text-muted: #7C6555;
-      --primary: #A65C43;
-      --primary-hover: #8C4A34;
-      --primary-soft: #F4E4D1;
-      --violet: #6E4736;
-      --violet-soft: #EFE3D4;
-      --emerald: #2E7A56;
-      --emerald-soft: #E8F3EC;
-      --amber: #B86B1A;
-      --amber-soft: #FCF0DA;
-      --rose: #B83A45;
-      --rose-soft: #FBEAEB;
-      --espresso-dark: #332017;
-      --espresso-mid: #4B2F21;
-      --radius-lg: 22px;
-      --radius-md: 15px;
-      --radius-sm: 11px;
-      --shadow: 0 4px 18px rgba(45, 27, 18, 0.06);
-      --shadow-sm: 0 2px 8px rgba(45, 27, 18, 0.06);
+      --bg-0: #080706;
+      --bg-1: #120F0D;
+      --bg-2: #1C1613;
+      --bg: #0D0B09;
+      --surface: rgba(28, 22, 19, 0.74);
+      --surface-solid: #1B1613;
+      --surface-soft: rgba(38, 30, 25, 0.68);
+      --border: rgba(255, 228, 196, 0.11);
+      --rim-bright: rgba(229, 152, 102, 0.42);
+      --hairline: rgba(255, 232, 205, 0.08);
+      --text: #FBF5EC;
+      --text-muted: rgba(251, 245, 236, 0.54);
+      --primary: #E59866;
+      --primary-hover: #F0AA7A;
+      --primary-soft: rgba(229, 152, 102, 0.15);
+      --gold-rgb: 229, 152, 102;
+      --violet: #D4A373;
+      --violet-soft: rgba(212, 163, 115, 0.15);
+      --emerald: #52D19C;
+      --emerald-soft: rgba(82, 209, 156, 0.14);
+      --jade-rgb: 82, 209, 156;
+      --amber: #F0B265;
+      --amber-soft: rgba(240, 178, 101, 0.14);
+      --rose: #F46476;
+      --rose-soft: rgba(244, 100, 118, 0.14);
+      --crimson-rgb: 244, 100, 118;
+      --espresso-dark: #16120F;
+      --espresso-mid: #221B16;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.34), 0 1px 0 rgba(255, 255, 255, 0.07) inset;
+      --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    body.theme-chalk {
+      --bg-0: #F5F0E7;
+      --bg-1: #ECE4D6;
+      --bg-2: #E2D8C7;
+      --bg: #EFE8DC;
+      --surface: rgba(255, 252, 247, 0.80);
+      --surface-solid: #FFFDF9;
+      --surface-soft: rgba(242, 234, 220, 0.78);
+      --border: rgba(38, 26, 18, 0.11);
+      --rim-bright: rgba(182, 80, 40, 0.38);
+      --hairline: rgba(38, 26, 18, 0.08);
+      --text: #1A1410;
+      --text-muted: rgba(26, 20, 16, 0.56);
+      --primary: #B65028;
+      --primary-hover: #963E1B;
+      --primary-soft: rgba(182, 80, 40, 0.12);
+      --gold-rgb: 182, 80, 40;
+      --violet: #7C4D2B;
+      --violet-soft: rgba(124, 77, 43, 0.11);
+      --emerald: #197A52;
+      --emerald-soft: rgba(25, 122, 82, 0.12);
+      --jade-rgb: 25, 122, 82;
+      --amber: #B46218;
+      --amber-soft: rgba(180, 98, 24, 0.12);
+      --rose: #C4283D;
+      --rose-soft: rgba(196, 40, 61, 0.11);
+      --crimson-rgb: 196, 40, 61;
+      --espresso-dark: #221A15;
+      --espresso-mid: #33261E;
+      --shadow: 0 16px 40px rgba(38, 26, 18, 0.08), 0 1px 0 rgba(255, 255, 255, 0.65) inset;
+      --shadow-sm: 0 4px 16px rgba(38, 26, 18, 0.06);
     }
 
     body {
-      font-family: "Nunito", ui-rounded, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%23DEC7A6' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round' opacity='0.45'%3E%3Cpath d='M26 42c0 11 9 18 19 18s19-7 19-18H26z'/%3E%3Cpath d='M64 46h5a4 4 0 0 1 0 8h-5'/%3E%3Cpath d='M41 25v8M49 23v10'/%3E%3Cellipse cx='126' cy='46' rx='10' ry='14' transform='rotate(-25 126 46)'/%3E%3Cpath d='M121 34c4 7 4 16 10 24'/%3E%3Crect x='30' y='112' width='28' height='34' rx='4'/%3E%3Cpath d='M37 122h14M37 130h14M37 138h9'/%3E%3Cpath d='M122 118c0 10 8 16 17 16s17-6 17-16h-34z'/%3E%3Cpath d='M118 139h42'/%3E%3Cpath d='M139 104v7'/%3E%3C/g%3E%3C/svg%3E");
-      background-size: 180px 180px;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 50% 38%, var(--bg-2) 0%, var(--bg-1) 54%, var(--bg-0) 100%);
+      background-attachment: fixed;
       color: var(--text);
+      -webkit-font-smoothing: antialiased;
       font-variant-numeric: tabular-nums;
-      padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+      transition: background 0.45s ease, color 0.35s ease;
     }
 
-    /* HEADER CAFÉ COMPACT */
+    .serif-disp, .sentence-display, .ref-sentence, .flashcard-word {
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    }
+    .mono-disp, .prompt-label, .badge, .latency-pill, .cal-kpi-lbl {
+      font-family: ui-monospace, "SF Mono", "Cascadia Mono", "Consolas", monospace;
+      letter-spacing: 0.06em;
+    }
+
+    /* FIXED 3D PARTICLE SPHERE & FILM GRAIN */
+    #core-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .grain-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.034;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .app-header, .main-container, .bottom-nav {
+      position: relative;
+      z-index: 10;
+    }
+    .app-header { position: sticky; top: 0; z-index: 30; }
+    .bottom-nav { position: fixed; z-index: 35; }
+
+    /* MINIMAL FLOATING TELEMETRY HEADER */
     .app-header {
-      background: rgba(255, 250, 241, 0.96);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      border-bottom: 1.5px solid var(--border);
+      background: linear-gradient(180deg, rgba(10, 8, 7, 0.78) 0%, rgba(10, 8, 7, 0) 100%);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      border-bottom: none;
+    }
+    body.theme-chalk .app-header {
+      background: linear-gradient(180deg, rgba(245, 240, 231, 0.85) 0%, rgba(245, 240, 231, 0) 100%);
     }
     .header-top {
-      max-width: 760px;
-      padding: 8px 12px;
+      max-width: 640px;
+      padding: 10px 16px 6px;
       gap: 6px;
     }
-    .brand-logo {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
+    .brand-logo, .brand-title { display: none !important; }
+    .profile-pill, .stats-pill, .icon-btn, .hdr-level-pill {
       background: var(--surface);
-      border: 2px solid var(--text);
-      color: var(--primary);
-      box-shadow: 0 2px 0 rgba(45, 27, 18, 0.12);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
     }
     .profile-pill {
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      color: var(--text);
-      padding: 4px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
-      font-size: 12px;
-      font-weight: 800;
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       cursor: pointer;
+    }
+    .profile-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 8px var(--primary);
     }
     .hdr-level-pill {
       display: inline-flex;
       align-items: center;
-      background: #E8D7BE;
       border-radius: 999px;
       padding: 2px;
       gap: 1px;
     }
     .hdr-level-pill .lvl-btn {
       padding: 4px 8px;
-      font-size: 11px;
-      font-weight: 800;
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
       border-radius: 999px;
       color: var(--text-muted);
+      background: transparent;
     }
     .hdr-level-pill .lvl-btn.active {
-      background: var(--surface);
-      color: var(--primary);
-      box-shadow: 0 1px 4px rgba(45, 27, 18, 0.12);
-    }
-    @media (max-width: 480px) {
-      .brand-title { display: none; }
-      .hdr-level-pill .lvl-btn { padding: 4px 6px; font-size: 10.5px; }
-      .stats-pill { padding: 4px 8px; font-size: 11px; gap: 4px; }
-    }
-
-    /* HUB CONTEXT BARS (Pratiquer / Progrès / Cours) */
-    .hub-bar {
-      margin-bottom: 12px;
-      animation: fadeSlideDown 0.16s ease;
-    }
-    @keyframes fadeSlideDown {
-      from { opacity: 0; transform: translateY(-4px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .practice-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .practice-picker-trigger {
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 900;
-      padding: 7px 13px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .practice-picker-trigger:hover {
-      border-color: var(--primary);
-      background: var(--surface-soft);
-    }
-    .practice-picker-caret {
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--primary);
-    }
-    .hub-segment {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 4px;
-      background: #EDE0CC;
-      border: 1.5px solid var(--border);
-      padding: 4px;
-      border-radius: 15px;
-    }
-    .hub-pill {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 12.5px;
-      font-weight: 800;
-      padding: 8px 10px;
-      border-radius: 11px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .hub-pill.active {
-      background: var(--surface);
-      color: var(--primary);
-      font-weight: 900;
-      box-shadow: 0 2px 6px rgba(45, 27, 18, 0.08);
-    }
-    .hub-pill-count {
-      font-size: 10.5px;
-      font-weight: 900;
-      padding: 1px 6px;
-      border-radius: 999px;
-      background: var(--rose-soft);
-      color: var(--rose);
-    }
-
-    /* PLAN HERO CAFÉ + PILULE DURÉE COMPACTE */
-    .plan-config-pill {
-      border: 1.5px solid rgba(255, 253, 248, 0.34);
-      background: rgba(255, 253, 248, 0.18);
-      color: #FFFDF8;
-      font-family: inherit;
-      font-size: 11px;
-      font-weight: 800;
-      padding: 5px 9px;
-      border-radius: 999px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s;
-    }
-    .plan-config-pill:hover { background: rgba(255, 253, 248, 0.28); }
-    .plan-hero-cta {
-      width: 100%;
-      padding: 13px 16px;
-      background: #FFFDF8;
-      color: var(--primary);
-      font-size: 15px;
-      font-weight: 900;
-      border-radius: 14px;
-      box-shadow: 0 4px 14px rgba(45, 27, 18, 0.18);
-      margin-top: 12px;
-    }
-    .plan-hero-cta:hover { background: #FAF1E2; }
-
-    /* TIMELINE VERTICALE DES ÉTAPES DU PLAN */
-    .mission-card {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      background: var(--surface);
-      border-radius: 16px;
-      margin-bottom: 8px;
-      transition: border-color 0.15s, background 0.15s, transform 0.12s;
-    }
-    .mission-card.is-next {
-      background: var(--primary-soft);
-      border: 2px solid var(--primary);
-      box-shadow: 0 4px 14px rgba(166, 92, 67, 0.14);
-    }
-    .mission-card.done {
-      background: var(--emerald-soft);
-      border-color: #B4DAC4;
-      opacity: 0.92;
-    }
-    .mission-step-dot {
-      width: 26px;
-      height: 26px;
-      border-radius: 999px;
-      background: #EFE3D4;
-      color: var(--text-muted);
-      font-size: 12px;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .mission-card.is-next .mission-step-dot {
       background: var(--primary);
-      color: #FFFDF8;
+      color: #FFFFFF;
+      box-shadow: 0 2px 10px rgba(var(--gold-rgb), 0.38);
     }
-    .mission-card.done .mission-step-dot {
-      background: var(--emerald);
-      color: #FFFDF8;
+    .stats-pill {
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
     }
-    .mission-card.done .mission-title {
-      color: var(--emerald);
-      text-decoration: line-through;
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      font-size: 14px;
+    }
+    @media (max-width: 460px) {
+      .stats-sep, .stat-xp { display: none; }
+      .stats-pill { padding: 5px 8px; }
+      .hdr-level-pill .lvl-btn { padding: 4px 6px; }
     }
 
-    /* MICRO DIRECT INLINE (2 CLICS, ZERO POP-UP) */
+    /* MAIN CONTAINER */
+    .main-container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 8px 18px 24px;
+    }
+
+    /* CHOREOGRAPHED TRANSITIONS */
+    .tab-panel.active {
+      animation: screenMorphIn 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes screenMorphIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.988); filter: blur(4px); }
+      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+
+    /* GLASS CARDS & SURFACES HARMONIZED ACROSS ALL 13 VIEWS */
+    .card, .gn-sheet, .kholle-report-card {
+      background: var(--surface);
+      -webkit-backdrop-filter: blur(26px) saturate(165%);
+      backdrop-filter: blur(26px) saturate(165%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      color: var(--text);
+    }
+    .gn-card, .grammar-box, .ref-box, .hint-box, .diff-box, .error-item, .cal-kpi-box, .bank-item, .kholle-next-box, .user-audio-box, .settings-box, .profile-card {
+      background: var(--surface-soft) !important;
+      border-color: var(--border) !important;
+      color: var(--text) !important;
+    }
+    .grammar-text, .bank-gram, .cal-kpi-sub, .audio-sub, .verdict-sub {
+      color: var(--text-muted) !important;
+    }
+    .sentence-display {
+      color: var(--text);
+      font-size: clamp(23px, 5.6vw, 28px);
+      font-weight: 400;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+    }
+    .ref-sentence {
+      color: var(--text) !important;
+      font-size: 18px;
+    }
+    #essay-model-rewrite, #prepa-final-tips { color: var(--text) !important; }
+
+    /* INPUTS & BUTTONS */
+    .select-input, .text-input, .textarea-input, .essay-textarea, .groq-qa-input {
+      background: var(--surface-soft) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+      border-radius: 14px;
+    }
+    .select-input option, .select-input optgroup {
+      background: var(--surface-solid);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, rgba(var(--gold-rgb), 0.96), rgba(var(--gold-rgb), 0.76)) !important;
+      color: #FFFFFF !important;
+      border: none !important;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(var(--gold-rgb), 0.32) !important;
+    }
+    .btn-emerald {
+      background: var(--emerald) !important;
+      color: #08130E !important;
+      font-weight: 800 !important;
+      border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(var(--jade-rgb), 0.28) !important;
+    }
+    body.theme-chalk .btn-emerald { color: #FFFFFF !important; }
+    .btn-secondary, .tool-btn {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      color: var(--text) !important;
+      border-radius: 999px;
+    }
+    .tool-btn:hover, .btn-secondary:hover { border-color: var(--rim-bright) !important; }
+
+    .mode-switch-bar, .hub-segment {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+    }
+    .mode-switch-btn, .hub-pill {
+      border-radius: 999px;
+      color: var(--text-muted);
+      font-size: 11.5px;
+    }
+    .mode-switch-btn.active, .hub-pill.active {
+      background: var(--primary) !important;
+      color: #FFFFFF !important;
+      box-shadow: 0 4px 14px rgba(var(--gold-rgb), 0.34);
+    }
+
+    /* =====================================================================
+       PLAN V2 : SPHÈRE 3D PURE (FERMÉE) ↔ DÉTAIL MINIMALISTE (DÉPLOYÉ)
+       ===================================================================== */
+    .plan-orb-closed {
+      min-height: calc(100dvh - 176px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      animation: screenMorphIn 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .pure-orb-hit {
+      width: 100%;
+      flex: 1;
+      min-height: 310px;
+      background: transparent !important;
+      border: none !important;
+      outline: none !important;
+      cursor: pointer;
+      display: block;
+      padding: 0;
+    }
+    .breath-hint {
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--primary);
+      text-align: center;
+      cursor: pointer;
+      animation: softBreath 3.2s ease-in-out infinite;
+    }
+    @keyframes softBreath {
+      0%, 100% { opacity: 0.46; transform: translateY(0); }
+      50% { opacity: 0.92; transform: translateY(-2px); }
+    }
+
+    .plan-unfolded-wrap {
+      animation: screenMorphIn 0.46s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .crown-spacer {
+      height: 88px;
+      width: 100%;
+      cursor: pointer;
+    }
+    .stagger-row {
+      opacity: 0;
+      transform: translateY(12px);
+      filter: blur(5px);
+      animation: rowUnfold 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes rowUnfold {
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+
+    .minimal-step-row {
+      padding: 12px 6px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: padding-left 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease;
+    }
+    .minimal-step-row:hover {
+      padding-left: 12px;
+      border-bottom-color: var(--rim-bright);
+    }
+    .minimal-step-row.is-next {
+      padding: 14px 16px;
+      margin: 6px -4px;
+      border-radius: 18px;
+      border: 1px solid rgba(var(--gold-rgb), 0.46);
+      background: linear-gradient(90deg, rgba(var(--gold-rgb), 0.16) 0%, transparent 100%);
+    }
+
+    /* =====================================================================
+       SCÈNE VOCALE PURE EN PRATIQUER (ZÉRO ICÔNE NI TEXTE SUR LA SPHÈRE !)
+       ===================================================================== */
+    #tab-speak > .card:first-of-type,
+    #tab-listen > .card:first-of-type {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      padding: 4px 2px 8px !important;
+    }
     .direct-mic-box {
-      margin-top: 16px;
+      margin-top: 8px;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 8px;
     }
+    /* Le bouton devient une zone pure 100% transparente au-dessus de la Sphère 3D ! */
     .direct-mic-btn {
-      width: 76px;
-      height: 76px;
+      width: 100%;
+      max-width: 260px;
+      height: 185px;
       border-radius: 999px;
-      border: 3px solid var(--primary-soft);
-      background: linear-gradient(135deg, var(--primary), var(--primary-hover));
-      color: #FFFDF8;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      color: transparent !important;
       cursor: pointer;
-      box-shadow: 0 8px 22px rgba(166, 92, 67, 0.34);
-      transition: transform 0.14s, background 0.15s;
+      padding: 0;
     }
-    .direct-mic-btn:active { transform: scale(0.94); }
-    .direct-mic-btn.recording {
-      background: var(--rose);
-      border-color: var(--rose-soft);
-      animation: directMicPulse 1.2s ease-in-out infinite;
-    }
-    @keyframes directMicPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(184, 58, 69, 0.45), 0 8px 22px rgba(184, 58, 69, 0.3); }
-      50% { box-shadow: 0 0 0 14px rgba(184, 58, 69, 0), 0 8px 22px rgba(184, 58, 69, 0.3); }
-    }
+    .direct-mic-btn svg { display: none !important; }
+    .direct-wave { display: none !important; }
     .direct-mic-status {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--text);
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--primary);
       text-align: center;
+      animation: softBreath 3.2s ease-in-out infinite;
     }
-    .direct-mic-status.recording { color: var(--rose); }
+    .direct-mic-status.recording {
+      color: var(--rose);
+    }
     .direct-mic-sub {
       font-size: 11px;
-      font-weight: 700;
       color: var(--text-muted);
       text-align: center;
     }
-    .direct-wave {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      height: 22px;
-    }
-    .direct-wave span {
-      width: 4px;
-      border-radius: 99px;
-      background: var(--rose);
-      animation: directWaveAnim 0.65s ease-in-out infinite alternate;
-    }
-    .direct-wave span:nth-child(2) { animation-delay: 0.12s; }
-    .direct-wave span:nth-child(3) { animation-delay: 0.24s; }
-    .direct-wave span:nth-child(4) { animation-delay: 0.08s; }
-    .direct-wave span:nth-child(5) { animation-delay: 0.2s; }
-    @keyframes directWaveAnim {
-      from { height: 6px; opacity: 0.45; }
-      to { height: 20px; opacity: 1; }
-    }
     .direct-live-box {
       width: 100%;
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 13px;
-      padding: 9px 12px;
+      background: var(--surface);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(var(--crimson-rgb), 0.42);
+      border-radius: 16px;
+      padding: 10px 14px;
       font-size: 13px;
-      font-weight: 700;
+      font-style: italic;
       color: var(--text);
-      text-align: left;
-      line-height: 1.45;
     }
     .direct-review-tray {
       width: 100%;
-      margin-top: 8px;
+      background: var(--surface);
+      backdrop-filter: blur(22px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -2679,151 +2783,216 @@
     .direct-quick-row {
       width: 100%;
       display: flex;
-      gap: 6px;
-      margin-top: 6px;
+      gap: 8px;
+      margin-top: 4px;
     }
     .direct-quick-row .btn {
       flex: 1;
-      padding: 9px 8px;
-      font-size: 12px;
+      padding: 9px 10px;
+      font-size: 11.5px;
     }
 
-    /* GRILLE 2x3 SÉLECTEUR D'EXERCICE (BOTTOM SHEET CAFÉ) */
+    /* AUDIO STAGE & CALENDAR HERO HARMONIZED */
+    .audio-stage, .cal-hero, .guided-banner {
+      background: var(--surface) !important;
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid var(--border) !important;
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      color: var(--text) !important;
+    }
+    .play-main-btn {
+      background: var(--primary) !important;
+      color: #FFFFFF !important;
+      border-radius: 999px;
+    }
+    .result-banner {
+      background: var(--surface-soft) !important;
+      border-bottom: 1px solid var(--border) !important;
+      color: var(--text) !important;
+    }
+    .verdict-title { color: var(--text) !important; }
+
+    /* PRACTICE TOPBAR */
+    .practice-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .practice-picker-trigger {
+      background: var(--surface);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .practice-picker-caret { color: var(--primary); }
+
+    /* PICKER 2x3 & MODALS IN INSTRUMENT STYLE */
+    .modal-overlay {
+      background: rgba(5, 4, 4, 0.68);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+    }
+    .modal-sheet {
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55);
+    }
+    .modal-head {
+      background: transparent;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-title { color: var(--text); font-family: "Iowan Old Style", Georgia, serif; font-weight: 400; font-size: 20px; }
     .picker-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
     .picker-card {
-      border: 1.5px solid var(--border);
       background: var(--surface-soft);
-      border-radius: 16px;
-      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px;
       text-align: left;
+      color: var(--text);
       cursor: pointer;
-      font-family: inherit;
-      transition: border-color 0.15s, background 0.15s, transform 0.12s;
+      transition: border-color 0.2s, transform 0.15s;
     }
-    .picker-card:hover { border-color: var(--primary); background: var(--primary-soft); }
-    .picker-card:active { transform: scale(0.97); }
-    .picker-card.active {
+    .picker-card:hover, .picker-card.active {
+      border-color: var(--primary);
       background: var(--primary-soft);
-      border: 2px solid var(--primary);
     }
-    .picker-card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .picker-card-ico { font-size: 21px; line-height: 1; }
+    .picker-card-top { display: flex; justify-content: space-between; align-items: center; }
+    .picker-card-ico { font-size: 18px; }
     .picker-card-badge {
-      font-size: 10px;
-      font-weight: 900;
+      font-family: ui-monospace, monospace;
+      font-size: 9.5px;
       padding: 2px 7px;
       border-radius: 999px;
-      background: var(--surface);
+      background: var(--primary-soft);
       color: var(--primary);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(var(--gold-rgb), 0.3);
     }
-    .picker-card-name {
-      font-size: 13.5px;
-      font-weight: 900;
-      color: var(--text);
-      margin-top: 6px;
+    .picker-card-name { font-weight: 700; font-size: 13.5px; margin-top: 6px; color: var(--text); }
+    .picker-card-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
+
+    /* SETTINGS 4 TABS */
+    .settings-tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px 12px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
     }
-    .picker-card-sub {
+    .settings-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
       font-size: 11px;
       font-weight: 700;
-      color: var(--text-muted);
-      margin-top: 2px;
-      line-height: 1.3;
-    }
-
-    /* BANQUE PILULES TACTILES */
-    .bank-chips-row {
+      padding: 7px 4px;
+      border-radius: 999px;
+      cursor: pointer;
       display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      padding-bottom: 2px;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
     }
+    .settings-tab-btn.active {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
+    .settings-pane { display: flex; flex-direction: column; gap: 12px; }
+
+    /* BANK CHIPS */
+    .bank-chips-row { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
     .bank-chips-row::-webkit-scrollbar { display: none; }
     .bank-chip {
       flex: 0 0 auto;
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text-muted);
-      font-family: inherit;
-      font-size: 12px;
-      font-weight: 800;
+      font-family: ui-monospace, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
       padding: 6px 12px;
       border-radius: 999px;
       cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.15s;
     }
-    .bank-chip.active {
-      background: var(--primary);
-      border-color: var(--primary);
-      color: #FFFDF8;
-    }
+    .bank-chip.active { background: var(--primary); border-color: var(--primary); color: #FFFFFF; }
 
-    /* RESULT EXTRAS DRAWER */
-    .result-extras-details {
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 13px;
-    }
-    .result-extras-details > summary {
-      font-size: 12.5px;
-      font-weight: 800;
-      color: var(--text-muted);
-    }
-    .result-extras-body {
-      margin-top: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* BOTTOM NAV 5 PILIERS CAFÉ CHALEUREUX */
+    /* FLOATING MAGNETIC 5-TAB DOCK */
     .bottom-nav {
-      background: rgba(255, 250, 241, 0.96);
-      -webkit-backdrop-filter: blur(12px);
-      backdrop-filter: blur(12px);
-      border-top: 1.5px solid var(--border);
-      box-shadow: 0 -4px 18px rgba(45, 27, 18, 0.06);
+      left: 50%;
+      right: auto;
+      transform: translateX(-50%);
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      width: calc(100% - 32px);
+      max-width: 520px;
+      border-radius: 999px;
+      background: rgba(20, 16, 14, 0.86);
+      -webkit-backdrop-filter: blur(26px) saturate(180%);
+      backdrop-filter: blur(26px) saturate(180%);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+    }
+    body.theme-chalk .bottom-nav {
+      background: rgba(255, 252, 246, 0.90);
+      box-shadow: 0 16px 40px rgba(38, 26, 18, 0.16), 0 1px 0 rgba(255, 255, 255, 0.8) inset;
     }
     .bottom-nav-inner {
-      max-width: 760px;
-      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      max-width: none;
+      padding: 5px;
+      display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 4px;
+      gap: 0;
+      position: relative;
+    }
+    #nav-glider {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 5px;
+      width: calc((100% - 10px) / 5);
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(var(--gold-rgb), 0.96), rgba(var(--gold-rgb), 0.74));
+      box-shadow: 0 6px 20px rgba(var(--gold-rgb), 0.40), 0 1px 0 rgba(255, 255, 255, 0.32) inset;
+      transition: transform 0.40s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+      pointer-events: none;
     }
     .nav-btn {
-      padding: 6px 4px;
-      border-radius: 13px;
-      gap: 3px;
-      font-size: 11px;
-      font-weight: 800;
-      color: var(--text-muted);
       position: relative;
-      transition: color 0.15s, background 0.15s, transform 0.12s;
+      z-index: 1;
+      padding: 6px 2px;
+      border-radius: 999px;
+      background: transparent !important;
+      color: var(--text-muted);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      gap: 2px;
     }
-    .nav-btn:active { transform: scale(0.94); }
-    .nav-btn .nav-ico {
-      width: 24px;
-      height: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .nav-btn .nav-ico { width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; }
     .nav-btn .nav-ico svg {
-      width: 21px;
-      height: 21px;
+      width: 16px;
+      height: 16px;
       stroke: currentColor;
       stroke-width: 2;
       fill: none;
@@ -2831,79 +3000,108 @@
       stroke-linejoin: round;
     }
     .nav-btn.active {
-      background: var(--primary-soft);
-      color: var(--primary);
-      font-weight: 900;
+      color: #FFFFFF !important;
+      font-weight: 800;
     }
-    .nav-btn.active .nav-ico svg { stroke-width: 2.35; }
     .nav-dot-badge {
       position: absolute;
-      top: 4px;
-      right: calc(50% - 17px);
-      min-width: 16px;
-      height: 16px;
+      top: 2px;
+      right: calc(50% - 16px);
+      min-width: 15px;
+      height: 15px;
       padding: 0 4px;
       border-radius: 999px;
       background: var(--rose);
-      color: #FFFDF8;
-      font-size: 9.5px;
-      font-weight: 900;
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 0 2px #FFFAF1;
     }
 
-    /* RÉGLAGES 4 ONGLETS CAFÉ */
-    .settings-tabs-bar {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      padding: 8px 12px;
-      background: #EFE3D4;
-      border-bottom: 1.5px solid var(--border);
-      flex-shrink: 0;
+    .result-extras-details {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
     }
-    .settings-tab-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 7px 4px;
-      border-radius: 10px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      transition: all 0.15s;
-    }
-    .settings-tab-btn.active {
-      background: var(--surface);
-      color: var(--primary);
-      font-weight: 900;
-      box-shadow: 0 2px 6px rgba(45, 27, 18, 0.08);
-    }
-    .settings-pane {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* KHÔLLE SETUP DRAWER */
+    .result-extras-body { margin-top: 12px; display: flex; flex-direction: column; gap: 12px; }
     .prepa-setup-details {
       background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 14px;
       margin-bottom: 12px;
+    }
+
+    /* POLISH: HARMONIZE ALL REMAINING BOXES & ANIMATED TYPOGRAPHY */
+    .plan-config-pill {
+      background: var(--surface);
+      -webkit-backdrop-filter: blur(20px);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 7px 13px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .plan-config-pill:hover { border-color: var(--rim-bright); }
+    .crown-spacer { height: 96px; width: 100%; cursor: pointer; }
+    .direct-mic-btn.compact-hidden { display: none !important; }
+    .word-reveal {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(7px);
+      filter: blur(3px);
+      animation: wordIn 0.44s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes wordIn {
+      to { opacity: 1; transform: translateY(0); filter: blur(0); }
+    }
+    .gn-ok {
+      background: var(--emerald-soft) !important;
+      border-color: rgba(var(--jade-rgb), 0.32) !important;
+      color: var(--text) !important;
+    }
+    .gn-ko {
+      background: var(--rose-soft) !important;
+      border-color: rgba(var(--crimson-rgb), 0.32) !important;
+      color: var(--text) !important;
+    }
+    .gn-why, .transcript-box, .modal-listen-box, .err-story-box {
+      background: var(--surface-soft) !important;
+      border-color: var(--border) !important;
+      color: var(--text) !important;
+    }
+    .transcript-text { color: var(--text) !important; }
+    .diff-add {
+      background: rgba(var(--jade-rgb), 0.16) !important;
+      border: 1px solid rgba(var(--jade-rgb), 0.55) !important;
+      color: var(--emerald) !important;
+      border-radius: 999px !important;
+      padding: 1px 9px !important;
+      box-shadow: 0 0 18px rgba(var(--jade-rgb), 0.18);
+    }
+    .diff-del {
+      background: rgba(var(--crimson-rgb), 0.14) !important;
+      color: var(--rose) !important;
     }
 
   </style>
 </head>
 <body>
+  <canvas id="core-canvas" aria-hidden="true"></canvas>
+  <div class="grain-layer" aria-hidden="true"></div>
 
   <!-- ==================== HEADER ==================== -->
   <header class="app-header">
@@ -2939,6 +3137,8 @@
         </div>
         <button id="hdr-voice-btn" class="hidden" type="button"><span id="hdr-voice-icon">✨</span><span id="hdr-voice-label">Kokoro</span></button>
         <button id="hdr-sync-btn" class="hidden" type="button"><span id="hdr-sync-label">☁️ Off</span></button>
+        <button id="btn-toggle-theme" class="icon-btn" type="button" aria-label="Thème Obsidienne / Craie" title="Basculer Obsidienne &amp; Or / Craie &amp; Bronze">◐</button>
+        <button id="btn-toggle-sfx" class="icon-btn" type="button" aria-label="Son tactile" title="Son tactile ON / OFF" style="color:var(--primary);">♪</button>
         <button id="btn-open-settings" class="icon-btn" type="button" aria-label="Réglages" title="Réglages IA, Voix & Synchro">
           ⚙️
           <span id="hdr-api-dot" class="api-dot hidden"></span>
@@ -3033,83 +3233,138 @@
 
     <!-- ONGLET 0 : PLAN DU JOUR, FLASHCARDS SRS, DRILL, ESSAI B2 & CARNET -->
     <section id="tab-plan" class="tab-panel active">
-      <!-- SOUS-VUE 1 : PLAN DU JOUR & CIRCUIT GUIDÉ CAFÉ V2 -->
+      <!-- SOUS-VUE 1 : PLAN DU JOUR INSTRUMENT V2 (SPHÈRE 3D PURE ↔ COURONNE DÉPLOYÉE) -->
       <div id="subpanel-daily">
-        <div class="plan-hero">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:nowrap;">
+        <!-- ÉTAT A : SPHÈRE 3D 100 % PURE ET VIERGE AU CENTRE (ZÉRO TEXTE PAR-DESSUS) -->
+        <div id="plan-orb-closed-view" class="plan-orb-closed">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;padding-top:4px;">
             <div style="min-width:0;flex:1;">
-              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;opacity:0.86;">
+              <div class="mono-disp" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.18em;color:var(--text-muted);">
                 <span id="plan-profile-label">Bastien</span> · <span id="plan-date-label"></span>
               </div>
-              <h2 style="font-size:18px;font-weight:900;margin-top:3px;white-space:nowrap;">☕ Séance du jour</h2>
-              <p id="plan-subtitle" style="font-size:12px;opacity:0.88;margin-top:2px;">Un seul clic pour suivre ton parcours optimal.</p>
+              <h2 class="serif-disp" style="font-size:28px;font-weight:400;line-height:1.15;margin-top:4px;">Séance <span style="font-style:italic;color:var(--primary);">du jour</span></h2>
+              <p id="plan-subtitle" class="hidden">Un seul clic pour suivre ton parcours optimal.</p>
             </div>
             <button id="btn-open-plan-config" type="button" class="plan-config-pill" title="Régler la durée ou inverser Essai / Khôlle">
-              <span id="plan-config-pill-text">🎯 45 min · ✍️ Essai</span>
-              <span style="opacity:0.8;">▾</span>
+              <span id="plan-config-pill-text">45 MIN · ESSAI</span>
+              <span style="opacity:0.78;">↻</span>
             </button>
           </div>
 
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:12px;font-weight:800;opacity:0.92;">
-            <span>Progression du jour</span>
-            <span><span id="plan-missions-count">0/6</span> étapes</span>
-          </div>
-          <div class="plan-progress-track" style="margin-top:6px;">
-            <div id="plan-progress-fill" class="plan-progress-fill" style="width:0%;"></div>
-          </div>
+          <!-- ZONE CENTRALE 100 % DÉGAGÉE POUR LA PARTICULE 3D PURE -->
+          <button id="btn-plan-orb-hit" type="button" class="pure-orb-hit" aria-label="Toucher la particule pour voir ce qui est fait et ce qu'il reste à faire"></button>
 
-          <button id="btn-start-guided" type="button" class="btn plan-hero-cta">
-            🚀 Démarrer ma séance guidée (45 min)
-          </button>
-          <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
-            <button id="btn-cut-guided" type="button" class="tool-btn hidden" style="flex:1;background:rgba(16,185,129,0.28);color:#D1FAE5;border-color:rgba(110,231,183,0.45);justify-content:center;">
-              🏁 Finir le plan
-            </button>
-            <button id="btn-reset-guided" type="button" class="tool-btn hidden" style="flex:1;background:rgba(255,253,248,0.16);color:#FFFDF8;border-color:rgba(255,253,248,0.35);justify-content:center;">
-              🔄 Recommencer à 0
-            </button>
-          </div>
-          <div id="plan-unfinished-bar" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding:6px 9px;border-radius:12px;background:rgba(255,253,248,0.14);border:1px solid rgba(255,253,248,0.26);">
-            <button id="btn-plan-prev-unfinished" type="button" class="tool-btn" style="background:rgba(255,253,248,0.18);color:#FFFDF8;border-color:rgba(255,253,248,0.32);padding:4px 10px;font-size:12px;" title="Plan précédent">◀</button>
-            <div id="plan-unfinished-label" style="font-size:11.5px;font-weight:800;color:#FFFDF8;text-align:center;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
-              📋 Plan 1/1
+          <!-- BAS DE SCÈNE : INVITATION MINIMALISTE SOUS LA SPHÈRE + ACCÈS DIRECT -->
+          <div style="display:flex;flex-direction:column;gap:14px;padding-bottom:2px;">
+            <div id="btn-plan-orb-caption" class="breath-hint">
+              TOUCHER LA PARTICULE · VOIR LE DÉTAIL (<span id="plan-orb-ratio">0/6</span>)
             </div>
-            <button id="btn-plan-next-unfinished" type="button" class="tool-btn" style="background:rgba(255,253,248,0.18);color:#FFFDF8;border-color:rgba(255,253,248,0.32);padding:4px 10px;font-size:12px;" title="Plan suivant">▶</button>
+
+            <div style="display:flex;align-items:center;gap:10px;">
+              <button id="btn-plan-jump-score" type="button" class="btn btn-secondary" style="width:auto;padding:12px 16px;display:inline-flex;align-items:center;gap:8px;flex-shrink:0;" title="Voir ma note quotidienne /100">
+                <span class="mono-disp" style="font-size:9.5px;color:var(--text-muted);letter-spacing:0.12em;">NOTE</span>
+                <span id="plan-orb-score" class="serif-disp" style="font-size:19px;line-height:1;color:var(--text);">0.0</span>
+                <span id="plan-orb-delta" class="mono-disp hidden" style="font-size:10px;font-weight:700;color:var(--emerald);"></span>
+              </button>
+
+              <button id="btn-plan-quick-continue" type="button" class="btn btn-primary" style="flex:1;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <span id="plan-quick-continue-lbl" class="mono-disp" style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Continuer · Séance</span>
+                <span id="plan-quick-continue-step" class="mono-disp" style="font-size:11px;opacity:0.95;flex-shrink:0;">→</span>
+              </button>
+            </div>
           </div>
         </div>
 
-        <div id="plan-purge-card" class="card hidden" style="padding:12px 14px;margin-bottom:12px;background:var(--amber-soft);border:1.5px solid #E4BE88;"></div>
-
-        <div id="plan-missions-list"></div>
-
-        <details id="weekly-focus-card" class="card calm-details" style="padding:13px 16px;margin-bottom:12px;">
-          <summary>
-            <span>🎯 Défi de la semaine · <span id="weekly-focus-summary-label" style="color:var(--primary);font-weight:800;">S1</span></span>
-          </summary>
-          <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
-            <select id="weekly-focus-select" class="select-input" style="width:100%;font-size:12.5px;padding:7px 10px;" aria-label="Défi de la semaine">
-              <option value="S1">S1 · Temps & Passé Mines-Ponts</option>
-              <option value="S2">S2 · Modaux, Relatifs & Infinitifs</option>
-              <option value="S3">S3 · Articles, Prépositions & Faux-Amis PC*</option>
-              <option value="S4">S4 · Connecteurs, Nuance & Concision B2</option>
-            </select>
-            <div id="weekly-focus-rule" style="font-size:12.5px;color:var(--text-muted);line-height:1.5;"></div>
+        <!-- ÉTAT B : COURONNE TORIQUE EN HAUT + DÉTAIL MINIMALISTE "RESTE À FAIRE / ACCOMPLI" -->
+        <div id="plan-unfolded-view" class="plan-unfolded-wrap hidden">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:4px;">
+            <span class="mono-disp" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.20em;color:var(--primary);">
+              DÉTAIL DE LA SÉANCE · <span id="plan-missions-count">0/6</span>
+            </span>
+            <button id="btn-close-plan-unfolded" type="button" class="tool-btn mono-disp" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.10em;padding:5px 12px;">
+              Refermer ✕
+            </button>
           </div>
-        </details>
 
-        <details class="card calm-details" style="padding:13px 16px;">
-          <summary>📊 Statistiques &amp; historique des notes (/20)</summary>
-          <div style="margin-top:14px;display:flex;flex-direction:column;gap:14px;">
-            <div>
-              <div class="grammar-title">Progression par grammaire (Niveau <span id="plan-lvl-label">B1</span>)</div>
-              <div id="plan-grammar-stats" style="display:flex;flex-direction:column;gap:8px;margin-top:6px;"></div>
-            </div>
-            <div id="plan-history-card" style="border-top:1px solid var(--border);padding-top:12px;">
-              <div class="grammar-title">📈 Historique & Notes récentes</div>
-              <div id="plan-history-list" style="display:flex;flex-direction:column;gap:8px;margin-top:6px;font-size:12.5px;color:var(--text-muted);"></div>
-            </div>
+          <!-- FENÊTRE DÉGAGÉE SOUS LA COURONNE DE PARTICULES (ZÉRO TEXTE DESSUS) -->
+          <div id="btn-crown-close-hit" class="crown-spacer" title="Toucher la couronne pour refermer"></div>
+
+          <div class="plan-progress-track" style="height:2px;background:var(--hairline);margin-bottom:18px;">
+            <div id="plan-progress-fill" class="plan-progress-fill" style="width:0%;background:var(--primary);"></div>
           </div>
-        </details>
+
+          <!-- SECTION 1 : RESTE À FAIRE -->
+          <div id="plan-todo-section" style="margin-bottom:20px;">
+            <div class="stagger-row" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;animation-delay:0.03s;">
+              <span class="mono-disp" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.20em;color:var(--primary);">RESTE À FAIRE · <span id="plan-todo-count">0</span></span>
+              <span class="mono-disp" style="font-size:9.5px;color:var(--text-muted);letter-spacing:0.12em;">TOUCHER POUR LANCER</span>
+            </div>
+            <div id="plan-todo-list"></div>
+          </div>
+
+          <!-- SECTION 2 : ACCOMPLI AUJOURD'HUI -->
+          <div id="plan-done-section" style="margin-bottom:20px;">
+            <div class="stagger-row" style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;animation-delay:0.20s;">
+              <span class="mono-disp" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.20em;color:var(--emerald);">ACCOMPLI AUJOURD'HUI · <span id="plan-done-count">0</span></span>
+              <span id="plan-done-pct" class="mono-disp" style="font-size:9.5px;font-weight:700;color:var(--emerald);">0 %</span>
+            </div>
+            <div id="plan-done-list"></div>
+          </div>
+
+          <!-- COMMANDES DE SÉANCE GUIDÉE & PLANS EN PAUSE -->
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button id="btn-start-guided" type="button" class="btn btn-primary" style="flex:1;padding:11px 16px;font-size:12px;">
+              🚀 Démarrer ma séance guidée (45 min)
+            </button>
+            <button id="btn-cut-guided" type="button" class="tool-btn hidden" style="padding:10px 14px;color:var(--emerald) !important;border-color:rgba(var(--jade-rgb),0.45) !important;">
+              🏁 Finir le plan
+            </button>
+            <button id="btn-reset-guided" type="button" class="tool-btn hidden" style="padding:10px 14px;">
+              🔄 Recommencer à 0
+            </button>
+          </div>
+
+          <div id="plan-unfinished-bar" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;padding:7px 10px;border-radius:14px;background:var(--surface-soft);border:1px solid var(--border);">
+            <button id="btn-plan-prev-unfinished" type="button" class="tool-btn" style="padding:4px 10px;font-size:12px;" title="Plan précédent">◀</button>
+            <div id="plan-unfinished-label" style="font-size:11.5px;font-weight:700;color:var(--text);text-align:center;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              📋 Plan 1/1
+            </div>
+            <button id="btn-plan-next-unfinished" type="button" class="tool-btn" style="padding:4px 10px;font-size:12px;" title="Plan suivant">▶</button>
+          </div>
+
+          <div id="plan-purge-card" class="card hidden" style="padding:12px 14px;margin-bottom:12px;background:var(--amber-soft);border:1px solid rgba(var(--gold-rgb),0.4);"></div>
+
+          <div id="plan-missions-list" class="hidden"></div>
+
+          <details id="weekly-focus-card" class="card calm-details" style="padding:13px 16px;margin-bottom:12px;">
+            <summary>
+              <span>🎯 Défi de la semaine · <span id="weekly-focus-summary-label" style="color:var(--primary);font-weight:800;">S1</span></span>
+            </summary>
+            <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
+              <select id="weekly-focus-select" class="select-input" style="width:100%;font-size:12.5px;padding:7px 10px;" aria-label="Défi de la semaine">
+                <option value="S1">S1 · Temps & Passé Mines-Ponts</option>
+                <option value="S2">S2 · Modaux, Relatifs & Infinitifs</option>
+                <option value="S3">S3 · Articles, Prépositions & Faux-Amis PC*</option>
+                <option value="S4">S4 · Connecteurs, Nuance & Concision B2</option>
+              </select>
+              <div id="weekly-focus-rule" style="font-size:12.5px;color:var(--text-muted);line-height:1.5;"></div>
+            </div>
+          </details>
+
+          <details class="card calm-details" style="padding:13px 16px;">
+            <summary>📊 Statistiques &amp; historique des notes (/20)</summary>
+            <div style="margin-top:14px;display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <div class="grammar-title">Progression par grammaire (Niveau <span id="plan-lvl-label">B1</span>)</div>
+                <div id="plan-grammar-stats" style="display:flex;flex-direction:column;gap:8px;margin-top:6px;"></div>
+              </div>
+              <div id="plan-history-card" style="border-top:1px solid var(--border);padding-top:12px;">
+                <div class="grammar-title">📈 Historique & Notes récentes</div>
+                <div id="plan-history-list" style="display:flex;flex-direction:column;gap:8px;margin-top:6px;font-size:12.5px;color:var(--text-muted);"></div>
+              </div>
+            </div>
+          </details>
+        </div>
       </div>
 
       <!-- SOUS-VUE 2 : FLASHCARDS SRS VOCABULAIRE PRÉPA -->
@@ -3224,8 +3479,8 @@
             <div id="essay-article-body" style="margin-top:8px;font-size:12.5px;line-height:1.55;white-space:pre-line;color:var(--text);"></div>
           </details>
 
-          <details id="essay-mp-theme-wrap" class="hint-box hidden" style="margin-bottom:10px;background:#FAF5FF;border-color:#D8B4FE;">
-            <summary style="cursor:pointer;font-weight:800;font-size:12.5px;color:#6B21A8;">📜 Voir le Thème français complet de cette annale (pour t'entraîner)</summary>
+          <details id="essay-mp-theme-wrap" class="hint-box hidden" style="margin-bottom:10px;background:var(--violet-soft);border-color:var(--border);">
+            <summary style="cursor:pointer;font-weight:800;font-size:12.5px;color:var(--primary);">📜 Voir le Thème français complet de cette annale (pour t'entraîner)</summary>
             <div id="essay-mp-theme-body" style="margin-top:8px;font-size:12.5px;line-height:1.55;color:var(--text);"></div>
           </details>
 
@@ -3260,12 +3515,12 @@
               <div class="prompt-label" style="color:var(--rose);">🔍 Fautes corrigées</div>
               <div id="essay-errors-list"></div>
             </div>
-            <div id="essay-redire-wrap" class="hidden" style="margin-top:10px;padding:12px 14px;border-radius:12px;background:#ecfdf5;border:1.5px solid #a7f3d0;">
+            <div id="essay-redire-wrap" class="hidden" style="margin-top:10px;padding:12px 14px;border-radius:12px;background:var(--emerald-soft);border:1.5px solid rgba(var(--jade-rgb),0.4);">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-                <span style="font-size:12.5px;font-weight:900;color:#065f46;">🔁 Boucle Re-Dire (2 min · mémoire procédurale)</span>
+                <span style="font-size:12.5px;font-weight:900;color:var(--emerald);">🔁 Boucle Re-Dire (2 min · mémoire procédurale)</span>
                 <span id="essay-redire-count" class="badge badge-emerald" style="font-size:11px;">0/3</span>
               </div>
-              <div style="font-size:12px;color:#047857;margin-bottom:8px;">Écoute chaque correction puis <strong>redis-la 2× à voix haute</strong> avant de cocher.</div>
+              <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;">Écoute chaque correction puis <strong>redis-la 2× à voix haute</strong> avant de cocher.</div>
               <div id="essay-redire-list" style="display:flex;flex-direction:column;gap:6px;"></div>
             </div>
             <div class="grammar-box">
@@ -3836,13 +4091,13 @@
           </div>
           <h2 id="prepa-question-text" class="sentence-display prepa-q-blurred" style="font-size:17px;margin:6px 0 4px 0;"></h2>
           <div id="prepa-blur-hint" style="font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:10px;">🎧 Écoute la question du colleur sans lire — appuie sur 👁️ seulement si c'est trop dur.</div>
-          <div id="prepa-repair-checklist" class="hidden" style="margin:10px 0 12px 0;padding:12px 14px;border-radius:12px;background:#fffbeb;border:1.5px solid #fcd34d;"></div>
+          <div id="prepa-repair-checklist" class="hidden" style="margin:10px 0 12px 0;padding:12px 14px;border-radius:12px;background:var(--amber-soft);border:1.5px solid rgba(var(--gold-rgb),0.45);"></div>
 
           <div class="kholle-action-bar">
             <button id="btn-prepa-record" type="button" class="btn btn-primary" style="font-size:15px;box-shadow:var(--shadow-sm);">
               <span>🎙️</span> <span id="btn-prepa-record-label">Répondre au colleur (Tour 1)</span>
             </button>
-            <button id="btn-prepa-finish-early" type="button" class="btn btn-secondary btn-sm hidden" style="color:#64748b;border-color:#cbd5e1;background:#fff;margin-top:2px;">
+            <button id="btn-prepa-finish-early" type="button" class="btn btn-secondary btn-sm hidden" style="margin-top:2px;">
               🏁 Conclure la khôlle & Obtenir mon bulletin final sur 20
             </button>
           </div>
@@ -4046,6 +4301,7 @@
   <!-- ==================== NAVIGATION BASSE (5 PILIERS PRO) ==================== -->
   <nav class="bottom-nav" aria-label="Navigation principale">
     <div class="bottom-nav-inner">
+      <div id="nav-glider" aria-hidden="true"></div>
       <button type="button" class="nav-btn active" data-hub="home" data-tab="plan">
         <span class="nav-ico" aria-hidden="true">
           <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>
@@ -4175,20 +4431,20 @@
         </div>
 
         <!-- BLOC AUDIO DIRECT GOOGLE GEMINI FLASH (0 €) -->
-        <div class="settings-box" style="background:#EEF6FF;border-color:#BFDBFE;">
+        <div class="settings-box" style="background:var(--surface-soft);border-color:var(--border);">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:13px;color:#1E3A8A;">🎧 Audio Direct — Google Gemini Flash (0 €)</strong>
+            <strong style="font-size:13px;color:var(--primary);">🎧 Audio Direct — Google Gemini Flash (0 €)</strong>
             <span id="set-gemini-badge" class="badge badge-muted">Inactif</span>
           </div>
-          <p style="font-size:12px;color:#1E40AF;line-height:1.45;">
-            Crée ta clé gratuite sur <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:#1D4ED8;font-weight:800;">aistudio.google.com/apikey</a> (0 €, sans CB). Gemini écoute <strong>directement ta voix</strong> (intonation, auto-corrections, prononciation) en 1 seul appel (~1,2 s) sans passer par du texte intermédiaire ! Repli auto vers Groq si hors-quota.
+          <p style="font-size:12px;color:var(--text-muted);line-height:1.45;">
+            Crée ta clé gratuite sur <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:var(--primary);font-weight:800;">aistudio.google.com/apikey</a> (0 €, sans CB). Gemini écoute <strong>directement ta voix</strong> (intonation, auto-corrections, prononciation) en 1 seul appel (~1,2 s) sans passer par du texte intermédiaire ! Repli auto vers Groq si hors-quota.
           </p>
           <div class="input-with-btn">
             <input id="input-gemini-key" type="password" class="text-input" placeholder="AQ... ou AIza..." autocomplete="off">
             <button id="btn-toggle-gemini-vis" type="button" class="eye-btn" aria-label="Afficher la clé Gemini">👁️</button>
           </div>
           <div>
-            <label for="select-gemini-model" class="prompt-label" style="color:#1E3A8A;">Modèle Gemini Audio Direct</label>
+            <label for="select-gemini-model" class="prompt-label" style="color:var(--text);">Modèle Gemini Audio Direct</label>
             <select id="select-gemini-model" class="select-input" style="width:100%;">
               <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Recommandé · ~1,2 s · Quota max)</option>
               <option value="gemini-3.5-flash">gemini-3.5-flash (Précision max · ~3 s · Khôlle &amp; B2)</option>
@@ -4196,12 +4452,12 @@
               <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (Secours rapide)</option>
             </select>
           </div>
-          <label style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px;font-weight:700;color:#1E3A8A;cursor:pointer;">
-            <input id="chk-gemini-audio-direct" type="checkbox" checked style="width:15px;height:15px;accent-color:#1D4ED8;">
+          <label style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px;font-weight:700;color:var(--text);cursor:pointer;">
+            <input id="chk-gemini-audio-direct" type="checkbox" checked style="width:15px;height:15px;accent-color:var(--primary);">
             <span>🎧 Utiliser Gemini Audio Direct en priorité (Oral, Écoute &amp; Khôlle)</span>
           </label>
           <div class="btn-row" style="margin-top:4px;">
-            <button id="btn-save-gemini-key" type="button" class="btn btn-primary btn-sm flex-1" style="box-shadow:none;background:#1D4ED8;">Enregistrer</button>
+            <button id="btn-save-gemini-key" type="button" class="btn btn-primary btn-sm flex-1" style="box-shadow:none;">Enregistrer</button>
             <button id="btn-test-gemini-key" type="button" class="btn btn-secondary btn-sm flex-1">Tester Gemini</button>
           </div>
           <button id="btn-copy-other-gemini-key" type="button" class="btn btn-secondary btn-sm hidden" style="width:100%;margin-top:2px;">
@@ -4301,7 +4557,7 @@
               <span>🧠 Double Oreille STT : Deepgram Nova-3 Live (~0.4s) + Whisper-v3 (mots douteux)</span>
             </label>
 
-            <details id="tts-keys-details" style="margin-top:10px;background:#fff;border:1.5px solid var(--border);border-radius:12px;padding:10px 12px;">
+            <details id="tts-keys-details" style="margin-top:10px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 12px;">
               <summary style="cursor:pointer;font-size:12px;font-weight:800;color:var(--primary);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:6px;">
                 <span>⚡ Boost Vitesse &lt; 1 s (Pool Multi-Clés Deepgram / ElevenLabs)</span>
                 <span id="tts-pool-status-badge" class="badge badge-muted">0 clé</span>
@@ -4369,18 +4625,18 @@
 
         <div id="settings-pane-data" class="settings-pane hidden">
         <!-- BLOC PROGRESSION & ANTI-RÉPÉTITION -->
-        <div class="settings-box" style="background:#f0fdf4;border-color:#bbf7d0;">
+        <div class="settings-box" style="background:var(--surface-soft);border-color:var(--border);">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:13px;color:#166534;">💾 Sauvegarde & Anti-Répétition</strong>
+            <strong style="font-size:13px;color:var(--emerald);">💾 Sauvegarde & Anti-Répétition</strong>
             <span class="badge badge-emerald">Actif 🔐</span>
           </div>
-          <p style="font-size:12px;color:#15803d;margin-top:2px;">
+          <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">
             Les exercices réussis sont mémorisés pour ne jamais retomber sur les mêmes. Tirage 100% aléatoire (CSPRNG cryptographique sans biais).
           </p>
-          <div id="set-stats-summary" style="font-size:11.5px;color:#166534;font-weight:700;margin-top:6px;background:#dcfce7;padding:6px 10px;border-radius:8px;">
+          <div id="set-stats-summary" style="font-size:11.5px;color:var(--emerald);font-weight:700;margin-top:6px;background:var(--emerald-soft);padding:6px 10px;border-radius:10px;">
             Chargement...
           </div>
-          <button id="btn-reset-completed" type="button" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;border-color:#bbf7d0;color:#166534;background:#fff;">
+          <button id="btn-reset-completed" type="button" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;">
             🔄 Réinitialiser uniquement l'historique des exercices faits
           </button>
         </div>
@@ -8147,6 +8403,10 @@ RÈGLE STRICTE DE FUSION :
       const wasMissed = !!(state.reviews[item.id] && state.reviews[item.id].missed);
       const isReviewFlow = (mode === "speak" ? state.speakMode : state.listenMode) === "review";
       const passThreshold = mode === "listen" ? 51 : 80;
+      if (typeof syncInstrument3DTargets === "function") syncInstrument3DTargets();
+      if (typeof playInstrumentTone === "function") {
+        playInstrumentTone(score >= passThreshold ? [523.25, 659.25, 783.99] : [392.00, 466.16], 0.18);
+      }
       recordLevelAttempt(mode, item, score, { isReview: isReviewFlow });
       if (!isRecheck) awardXP(score);
 
@@ -9454,6 +9714,13 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       $("btn-listen-fav").classList.toggle("fav-active", !!lFav);
     }
 
+    function renderAnimatedWordsHtml(str) {
+      const parts = String(str || "").trim().split(/\s+/).filter(Boolean);
+      return parts.map((w, idx) =>
+        `<span class="word-reveal" style="animation-delay:${Math.min(0.45, idx * 0.024).toFixed(3)}s">${esc(w)}${idx < parts.length - 1 ? " " : ""}</span>`
+      ).join("");
+    }
+
     function loadSpeakItem(item) {
       if (!item) return;
       state.currentSpeak = item;
@@ -9461,7 +9728,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       $("speak-lvl-badge").textContent = item.level;
       $("speak-theme-badge").textContent = item.theme;
       $("speak-ai-badge").classList.toggle("hidden", !item.isAi);
-      $("speak-fr-text").textContent = item.fr;
+      $("speak-fr-text").innerHTML = renderAnimatedWordsHtml(item.fr);
       $("speak-hint-gram").textContent = item.grammarTitle;
       $("speak-hint-vocab").textContent = (item.vocab || []).map(v => `${v[0]} (${v[1]})`).join(" • ");
       $("speak-hint-box").classList.add("hidden");
@@ -9470,6 +9737,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       resetGroqAsk("speak");
       updateFavUI();
       updateProgressUI();
+      if (typeof syncInstrument3DTargets === "function") syncInstrument3DTargets();
     }
 
     function loadListenItem(item) {
@@ -9488,6 +9756,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       resetGroqAsk("listen");
       updateFavUI();
       updateProgressUI();
+      if (typeof syncInstrument3DTargets === "function") syncInstrument3DTargets();
     }
 
     function loadPrepaItem(item) {
@@ -12431,7 +12700,17 @@ Retourne STRICTEMENT ce JSON :
 
       const prof = PROFILES[state.profileId] || PROFILES.bastien;
       if ($("plan-profile-label")) $("plan-profile-label").textContent = prof.name;
-      if ($("plan-date-label")) $("plan-date-label").textContent = todayISO();
+      if ($("plan-date-label")) {
+        try {
+          $("plan-date-label").textContent = new Date().toLocaleDateString("fr-FR", {
+            weekday: "long",
+            day: "2-digit",
+            month: "long"
+          }).toUpperCase();
+        } catch (_) {
+          $("plan-date-label").textContent = todayISO();
+        }
+      }
       if ($("plan-lvl-label")) $("plan-lvl-label").textContent = state.level;
 
       const hasGuided = !!(state.guided && state.guided.active);
@@ -12482,9 +12761,9 @@ Retourne STRICTEMENT ce JSON :
       }
       const cfgPillTxt = $("plan-config-pill-text");
       if (cfgPillTxt) {
-        if (activeDuration === 20) cfgPillTxt.textContent = "⚡ 20 min";
-        else if (activeDuration === 60) cfgPillTxt.textContent = "🔥 1h+";
-        else cfgPillTxt.textContent = `🎯 45 min · ${curAltMode === "essay" ? "✍️ Essai" : "🎓 Khôlle"}`;
+        if (activeDuration === 20) cfgPillTxt.textContent = "20 MIN · EXPRESS";
+        else if (activeDuration === 60) cfgPillTxt.textContent = "60 MIN · COMPLET";
+        else cfgPillTxt.textContent = `45 MIN · ${curAltMode === "essay" ? "ESSAI" : "KHÔLLE"}`;
       }
 
       const wf = getActiveWeeklyFocus();
@@ -12505,16 +12784,16 @@ Retourne STRICTEMENT ce JSON :
           purgeCard.classList.remove("hidden");
           purgeCard.innerHTML = `
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
-              <span style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:0.04em;color:#C2410C;">🧹 Purge File de Révision (${totalMissedAll} en attente → objectif ≤ 3 pour ${nextLvlLbl})</span>
+              <span style="font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:var(--primary);">🧹 Purge File de Révision (${totalMissedAll} en attente → objectif ≤ 3 pour ${nextLvlLbl})</span>
               <span class="badge badge-amber">${state.level} : ${missedSpLvl} Oral · ${missedLsLvl} Écoute</span>
             </div>
-            <div style="font-size:12px;color:#7C2D12;line-height:1.45;margin-bottom:10px;">
-              Liquider cette file est le levier n°1 pour passer au-dessus de <strong>11–12/20</strong>. Le Bloc final en purge 5 par séance, ou lance un sprint express :
+            <div style="font-size:12px;color:var(--text-muted);line-height:1.45;margin-bottom:10px;">
+              Liquider cette file est le levier n°1 pour passer au-dessus de <strong style="color:var(--text);">11–12/20</strong>. Le Bloc final en purge 5 par séance, ou lance un sprint express :
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               ${missedSpAll.length ? `<button type="button" class="btn btn-primary btn-sm" data-purge-action="speak" style="width:auto;padding:7px 12px;font-size:12px;box-shadow:none;">🎙️ Purger Oral (${missedSpLvl || missedSpAll.length})</button>` : ""}
               ${missedLsAll.length ? `<button type="button" class="btn btn-secondary btn-sm" data-purge-action="listen" style="width:auto;padding:7px 12px;font-size:12px;">🎧 Purger Écoute (${missedLsLvl || missedLsAll.length})</button>` : ""}
-              ${activeCarnetCount ? `<button type="button" class="btn btn-secondary btn-sm" data-purge-action="drill-errors" style="width:auto;padding:7px 12px;font-size:12px;border-color:#FDBA74;color:#9A3412;background:#fff;">🔥 Drill Mes Fautes (${activeCarnetCount})</button>` : ""}
+              ${activeCarnetCount ? `<button type="button" class="btn btn-secondary btn-sm" data-purge-action="drill-errors" style="width:auto;padding:7px 12px;font-size:12px;">🔥 Drill Mes Fautes (${activeCarnetCount})</button>` : ""}
             </div>
           `;
         } else {
@@ -12551,6 +12830,15 @@ Retourne STRICTEMENT ce JSON :
       let completedMissions = 0;
       const firstTodoIdx = missions.findIndex(m => !(m.autoDone || (m.target > 0 && m.done >= m.target)));
       listEl.innerHTML = "";
+      const todoEl = $("plan-todo-list");
+      const doneEl = $("plan-done-list");
+      if (todoEl) todoEl.innerHTML = "";
+      if (doneEl) doneEl.innerHTML = "";
+      let todoCount = 0;
+      let doneCount = 0;
+
+      const stripEmojiTitle = (raw) => String(raw || "").replace(/^[\p{Emoji_Presentation}\p{Extended_Pictographic}\uFE0F\s]+/u, "").trim() || String(raw || "");
+
       missions.forEach((m, mIdx) => {
         const isDone = m.autoDone || (m.target > 0 && m.done >= m.target);
         const isNext = !isDone && mIdx === firstTodoIdx;
@@ -12569,6 +12857,7 @@ Retourne STRICTEMENT ce JSON :
           </button>
         `;
         const launchMission = () => {
+          if (typeof playInstrumentTone === "function") playInstrumentTone([440, 554.37], 0.14);
           if (selectedPlan && !selectedPlan.isActive) {
             activateSavedPlan(selectedPlan, false, mIdx);
             m.launch();
@@ -12585,10 +12874,100 @@ Retourne STRICTEMENT ce JSON :
         };
         card.addEventListener("click", launchMission);
         listEl.appendChild(card);
+
+        // Registres minimalistes Instrument V2 (RESTE À FAIRE / ACCOMPLI AUJOURD'HUI)
+        const numStr = String(mIdx + 1).padStart(2, "0");
+        const cleanTitle = stripEmojiTitle(m.title);
+        const metaStr = m.autoDone ? "OK" : `${Math.min(m.done, m.target)} / ${m.target}`;
+        const row = document.createElement("div");
+        if (!isDone && todoEl) {
+          const delay = (0.06 + todoCount * 0.055).toFixed(3);
+          todoCount++;
+          row.className = `stagger-row minimal-step-row${isNext ? " is-next" : ""}`;
+          row.style.animationDelay = `${delay}s`;
+          row.innerHTML = `
+            <div style="display:flex;align-items:baseline;gap:12px;min-width:0;">
+              <span class="mono-disp" style="font-size:10.5px;font-weight:700;color:${isNext ? "var(--primary)" : "var(--text-muted)"};">${numStr}</span>
+              <span class="${isNext ? "serif-disp" : ""}" style="font-size:${isNext ? "18px" : "13.5px"};font-weight:${isNext ? "400" : "500"};color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(cleanTitle)}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;flex-shrink:0;">
+              <span class="mono-disp" style="font-size:10px;color:${isNext ? "var(--primary)" : "var(--text-muted)"};">${esc(metaStr)}</span>
+              <span class="mono-disp" style="font-size:12px;color:var(--primary);">→</span>
+            </div>
+          `;
+          row.addEventListener("click", launchMission);
+          todoEl.appendChild(row);
+        } else if (isDone && doneEl) {
+          const delay = (0.24 + doneCount * 0.05).toFixed(3);
+          doneCount++;
+          row.className = "stagger-row minimal-step-row";
+          row.style.opacity = "0.76";
+          row.style.animationDelay = `${delay}s`;
+          row.innerHTML = `
+            <div style="display:flex;align-items:baseline;gap:12px;min-width:0;">
+              <span class="mono-disp" style="font-size:10.5px;font-weight:700;color:var(--emerald);">✓</span>
+              <span style="font-size:13px;text-decoration:line-through;color:var(--text-muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(cleanTitle)}</span>
+            </div>
+            <span class="mono-disp" style="font-size:10px;font-weight:700;color:var(--emerald);flex-shrink:0;">${esc(metaStr)}</span>
+          `;
+          row.addEventListener("click", launchMission);
+          doneEl.appendChild(row);
+        }
       });
 
+      if (todoEl && todoCount === 0) {
+        todoEl.innerHTML = `<div class="stagger-row serif-disp" style="padding:10px 4px;font-size:16px;font-style:italic;color:var(--emerald);">Toutes les étapes du jour sont accomplies.</div>`;
+      }
+      if (doneEl && doneCount === 0) {
+        doneEl.innerHTML = `<div class="stagger-row" style="padding:8px 4px;font-size:12px;font-style:italic;color:var(--text-muted);animation-delay:0.24s;">Aucune étape validée pour l'instant aujourd'hui.</div>`;
+      }
+
+      const pctDone = missions.length ? Math.round((completedMissions / missions.length) * 100) : 0;
       if ($("plan-missions-count")) $("plan-missions-count").textContent = `${completedMissions}/${missions.length}`;
-      if ($("plan-progress-fill")) $("plan-progress-fill").style.width = `${Math.round((completedMissions / missions.length) * 100)}%`;
+      if ($("plan-orb-ratio")) $("plan-orb-ratio").textContent = `${completedMissions}/${missions.length}`;
+      if ($("plan-todo-count")) $("plan-todo-count").textContent = String(todoCount);
+      if ($("plan-done-count")) $("plan-done-count").textContent = String(doneCount);
+      if ($("plan-done-pct")) $("plan-done-pct").textContent = `${pctDone} %`;
+      if ($("plan-progress-fill")) $("plan-progress-fill").style.width = `${pctDone}%`;
+
+      if (typeof instrumentCore !== "undefined") {
+        instrumentCore.ringProgress = missions.length ? (completedMissions / missions.length) : 0;
+      }
+
+      // Bouton principal bas sous la sphère pure + note live /100
+      if ($("plan-quick-continue-lbl") && $("plan-quick-continue-step")) {
+        if (firstTodoIdx >= 0 && missions[firstTodoIdx]) {
+          const shortNext = stripEmojiTitle(missions[firstTodoIdx].title).split("·")[0].split("(")[0].trim();
+          const stepNum = String(firstTodoIdx + 1).padStart(2, "0");
+          const totNum = String(missions.length).padStart(2, "0");
+          $("plan-quick-continue-lbl").textContent = (hasGuided || selectedPlan || anyProgressToday)
+            ? `Continuer · ${shortNext}`
+            : `Démarrer · ${shortNext}`;
+          $("plan-quick-continue-step").textContent = `${stepNum}/${totNum} →`;
+        } else {
+          $("plan-quick-continue-lbl").textContent = "Séance accomplie";
+          $("plan-quick-continue-step").textContent = `${missions.length}/${missions.length} ✓`;
+        }
+      }
+      if ($("plan-orb-score") && typeof computeDailyScore === "function") {
+        try {
+          const dScore = computeDailyScore(todayISO(), state.level);
+          $("plan-orb-score").textContent = (Number(dScore?.total) || 0).toFixed(1);
+          const deltaEl = $("plan-orb-delta");
+          if (deltaEl && typeof buildLevelTimeline === "function") {
+            const tl = buildLevelTimeline(state.level)?.list || [];
+            const prev = tl.filter(e => e.date < todayISO()).slice(-1)[0] || null;
+            if (prev && typeof prev.score === "number" && (Number(dScore?.total) || 0) > 0) {
+              const diff = (Number(dScore.total) || 0) - prev.score;
+              deltaEl.textContent = `${diff >= 0 ? "+" : ""}${diff.toFixed(1)}`;
+              deltaEl.style.color = diff >= 0 ? "var(--emerald)" : "var(--rose)";
+              deltaEl.classList.remove("hidden");
+            } else {
+              deltaEl.classList.add("hidden");
+            }
+          }
+        } catch (_) {}
+      }
 
       // Stats par famille grammaticale au niveau actif
       const gWrap = $("plan-grammar-stats");
@@ -12643,7 +13022,7 @@ Retourne STRICTEMENT ce JSON :
             parts.push(`<div><strong>📅 Activité récente :</strong><div style="display:flex;flex-direction:column;gap:4px;margin-top:4px;">${recentDays.map(dt => {
               const h = state.history[dt] || {};
               const exos = (h.speakDone || 0) + (h.listenDone || 0) + (h.drillDone || 0) + (h.srsDone || 0);
-              return `<div style="display:flex;justify-content:space-between;background:#fff;padding:5px 8px;border-radius:8px;border:1px solid var(--border);font-size:12px;">
+              return `<div style="display:flex;justify-content:space-between;background:var(--surface-soft);padding:5px 8px;border-radius:8px;border:1px solid var(--border);font-size:12px;color:var(--text);">
                 <span><strong>${esc(dt)}</strong></span>
                 <span>⚡ ${h.xpEarned || 0} XP · 🗣️ ${h.speakDone || 0} · 🎧 ${h.listenDone || 0} · 🎓 ${h.prepaDone || 0} · 🧩 ${exos}</span>
               </div>`;
@@ -15263,11 +15642,16 @@ ${errs}`;
       const live = $(`direct-live-${mode}`);
       const rev = $(`direct-review-${mode}`);
       const dTa = $(`direct-text-${mode}`);
-      if (btn) { btn.classList.remove("recording"); btn.innerHTML = DIRECT_MIC_SVG_IDLE; }
+      if (btn) {
+        btn.classList.remove("recording", "compact-hidden");
+        btn.innerHTML = DIRECT_MIC_SVG_IDLE;
+      }
       if (wave) wave.classList.add("hidden");
       if (st) {
         st.classList.remove("recording");
-        st.textContent = mode === "listen" ? "Résumer à l'oral en français" : "Touche pour parler";
+        st.textContent = mode === "listen"
+          ? "TOUCHER LA PARTICULE POUR RÉSUMER EN FRANÇAIS"
+          : "TOUCHER LA PARTICULE POUR PARLER";
       }
       if (live) { live.classList.add("hidden"); live.innerHTML = ""; }
       if (rev) rev.classList.add("hidden");
@@ -15278,6 +15662,7 @@ ${errs}`;
         modalAutoTranscript = "";
         modalUserEditedText = false;
       }
+      if (typeof syncInstrument3DTargets === "function") syncInstrument3DTargets();
     }
 
     function syncDirectMicUI(active) {
@@ -15297,24 +15682,30 @@ ${errs}`;
       if (st) {
         st.classList.toggle("recording", active);
         if (active) {
-          st.textContent = "🔴 Parle maintenant · Touche ⏹️ pour arrêter";
+          st.textContent = "● EN ÉCOUTE · TOUCHER LA PARTICULE POUR ARRÊTER";
         } else if (isFinalizingRecording) {
-          st.textContent = "⏳ Finalisation audio...";
+          st.textContent = "⏳ ANALYSE AUDIO EN COURS...";
         } else if (recordedClips.length) {
-          st.textContent = `🎧 ${recordedClips.length} prise(s) prête(s) — appuie sur Corriger`;
+          st.textContent = "🎧 PRISE PRÊTE · APPUYER SUR CORRIGER";
         } else {
-          st.textContent = dm === "listen" ? "Résumer à l'oral en français" : "Touche pour parler";
+          st.textContent = dm === "listen"
+            ? "TOUCHER LA PARTICULE POUR RÉSUMER EN FRANÇAIS"
+            : "TOUCHER LA PARTICULE POUR PARLER";
         }
       }
       if (!active && !isFinalizingRecording && recordedClips.length) {
         if (rev) rev.classList.remove("hidden");
+        if (btn) btn.classList.add("compact-hidden");
         if (dTa && !modalUserEditedText) dTa.value = $("modal-textarea")?.value || "";
         if (revLbl) {
           revLbl.textContent = isGeminiAudioDirectReady()
             ? "🎧 Audio Direct Gemini prêt · Ou touche un mot pour éditer"
             : "🎙️ Audio prêt · Touche un mot pour éditer";
         }
+      } else if (btn && $(`${dm}-result`)?.classList.contains("hidden") !== false) {
+        btn.classList.remove("compact-hidden");
       }
+      if (typeof syncInstrument3DTargets === "function") syncInstrument3DTargets();
     }
 
     function setMicUI(active) {
@@ -15526,8 +15917,8 @@ ${errs}`;
         bullets.push(`<div>🛡️ <strong>Check éclair :</strong> -s 3e pers. · Ø <em>the</em> devant généralités · <em>modal + BV</em> · <em>who</em> pour personnes.</div>`);
       }
 
-      return `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#FFFBEB;border:1px solid #FCD34D;font-size:11.5px;line-height:1.45;color:#78350F;display:flex;flex-direction:column;gap:4px;">
-        <div style="font-weight:900;color:#92400E;">⚡ Bouclier Zéro-Faute avant de parler (${esc(state.level)}) :</div>
+      return `<div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--amber-soft);border:1px solid rgba(var(--gold-rgb),0.4);font-size:11.5px;line-height:1.45;color:var(--text);display:flex;flex-direction:column;gap:4px;">
+        <div style="font-weight:900;color:var(--primary);">⚡ Bouclier Zéro-Faute avant de parler (${esc(state.level)}) :</div>
         ${bullets.join("")}
       </div>`;
     }
@@ -15648,10 +16039,10 @@ ${errs}`;
       document.querySelectorAll("[data-accent]").forEach(b => {
         b.classList.toggle("active", b.dataset.accent === state.accent);
       });
-      $("btn-set-us").style.background = state.accent === "en-US" ? "var(--primary)" : "#f1f5f9";
-      $("btn-set-us").style.color = state.accent === "en-US" ? "#fff" : "#334155";
-      $("btn-set-gb").style.background = state.accent === "en-GB" ? "var(--primary)" : "#f1f5f9";
-      $("btn-set-gb").style.color = state.accent === "en-GB" ? "#fff" : "#334155";
+      $("btn-set-us").style.background = state.accent === "en-US" ? "var(--primary)" : "var(--surface-soft)";
+      $("btn-set-us").style.color = state.accent === "en-US" ? "#fff" : "var(--text)";
+      $("btn-set-gb").style.background = state.accent === "en-GB" ? "var(--primary)" : "var(--surface-soft)";
+      $("btn-set-gb").style.color = state.accent === "en-GB" ? "#fff" : "var(--text)";
     }
 
     function switchSettingsTab(tabKey = "ai") {
@@ -15788,11 +16179,411 @@ ${errs}`;
       } catch (_) {}
     }
 
+    // =========================================================================
+    // INSTRUMENT V2 : MOTEUR 3D À PARTICULES (SPHÈRE PURE ↔ COURONNE TORIQUE)
+    // =========================================================================
+    const INSTRUMENT_FINISH_KEY = "english_coach_finish_v1";
+    const INSTRUMENT_SFX_KEY = "english_coach_sfx_v1";
+
+    const instrumentRuntime = {
+      planUnfolded: false,
+      chalk: false,
+      sfxEnabled: true,
+      audioCtx: null,
+      coreStarted: false
+    };
+
+    const instrumentParticles = [];
+    const INSTRUMENT_PARTICLE_COUNT = 600;
+    for (let i = 0; i < INSTRUMENT_PARTICLE_COUNT; i++) {
+      const phi = Math.acos(1 - 2 * (i + 0.5) / INSTRUMENT_PARTICLE_COUNT);
+      const theta = Math.PI * (1 + Math.sqrt(5)) * i;
+      const sx = Math.sin(phi) * Math.cos(theta);
+      const sy = Math.cos(phi);
+      const sz = Math.sin(phi) * Math.sin(theta);
+
+      const u = (i / INSTRUMENT_PARTICLE_COUNT) * Math.PI * 2;
+      const v = (((i * 19) % INSTRUMENT_PARTICLE_COUNT) / INSTRUMENT_PARTICLE_COUNT) * Math.PI * 2;
+      const majorR = 1.28;
+      const minorR = 0.20;
+      const tx = (majorR + minorR * Math.cos(v)) * Math.cos(u);
+      const ty = minorR * Math.sin(v) * 0.85;
+      const tz = (majorR + minorR * Math.cos(v)) * Math.sin(u);
+
+      instrumentParticles.push({ phi, theta, sx, sy, sz, tx, ty, tz });
+    }
+
+    const instrumentCore = {
+      rotY: 0,
+      rotX: 0.26,
+      targetRotX: 0.26,
+      velY: 0.0042,
+      scale: 1.0,
+      targetScale: 1.0,
+      cy: 360,
+      targetCy: 360,
+      morph: 0,
+      targetMorph: 0,
+      noiseAmp: 0.042,
+      targetNoise: 0.042,
+      alpha: 0.90,
+      targetAlpha: 0.90,
+      colorMode: "gold",
+      ringProgress: 0,
+      showProgressArc: true,
+      pulseBoost: 0,
+      pointerDown: false,
+      lastX: 0,
+      time: 0
+    };
+
+    function playInstrumentTone(freqs, dur = 0.14, type = "sine", gainPeak = 0.036) {
+      if (!instrumentRuntime.sfxEnabled || isRecording) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!instrumentRuntime.audioCtx && Ctx) instrumentRuntime.audioCtx = new Ctx();
+        const ctx = instrumentRuntime.audioCtx;
+        if (!ctx) return;
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        const now = ctx.currentTime;
+        (Array.isArray(freqs) ? freqs : [freqs]).forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(f, now + idx * 0.038);
+          g.gain.setValueAtTime(0.0001, now + idx * 0.038);
+          g.gain.exponentialRampToValueAtTime(gainPeak, now + idx * 0.038 + 0.016);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.038 + dur);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(now + idx * 0.038);
+          osc.stop(now + idx * 0.038 + dur + 0.02);
+        });
+      } catch (_) {}
+    }
+
+    function pulseInstrumentCore() {
+      instrumentCore.pulseBoost = 0.35;
+      instrumentCore.velY = 0.034;
+    }
+
+    function applyInstrumentFinishUI() {
+      document.body.classList.toggle("theme-chalk", instrumentRuntime.chalk);
+      const thBtn = $("btn-toggle-theme");
+      if (thBtn) {
+        thBtn.style.color = instrumentRuntime.chalk ? "var(--primary)" : "var(--text)";
+        thBtn.title = instrumentRuntime.chalk
+          ? "Thème actif : Craie & Bronze (toucher pour Obsidienne & Or)"
+          : "Thème actif : Obsidienne & Or (toucher pour Craie & Bronze)";
+      }
+      const sfxBtn = $("btn-toggle-sfx");
+      if (sfxBtn) {
+        sfxBtn.style.color = instrumentRuntime.sfxEnabled ? "var(--primary)" : "var(--text-muted)";
+        sfxBtn.style.opacity = instrumentRuntime.sfxEnabled ? "1" : "0.52";
+      }
+    }
+
+    function toggleInstrumentTheme() {
+      instrumentRuntime.chalk = !instrumentRuntime.chalk;
+      try { localStorage.setItem(INSTRUMENT_FINISH_KEY, instrumentRuntime.chalk ? "chalk" : "obsidian"); } catch (_) {}
+      applyInstrumentFinishUI();
+      pulseInstrumentCore();
+      playInstrumentTone(instrumentRuntime.chalk ? [587.33, 783.99] : [392.00, 523.25], 0.16);
+      showToast(instrumentRuntime.chalk ? "◐ Finition Craie & Bronze activée" : "◐ Finition Obsidienne & Or activée");
+    }
+
+    function toggleInstrumentSfx() {
+      instrumentRuntime.sfxEnabled = !instrumentRuntime.sfxEnabled;
+      try { localStorage.setItem(INSTRUMENT_SFX_KEY, instrumentRuntime.sfxEnabled ? "1" : "0"); } catch (_) {}
+      applyInstrumentFinishUI();
+      if (instrumentRuntime.sfxEnabled) playInstrumentTone([523.25, 659.25], 0.16);
+      showToast(instrumentRuntime.sfxEnabled ? "♪ Son tactile activé" : "♪ Son tactile coupé");
+    }
+
+    function togglePlanUnfolded(forceState = null) {
+      const next = typeof forceState === "boolean" ? forceState : !instrumentRuntime.planUnfolded;
+      instrumentRuntime.planUnfolded = next;
+      if ($("plan-orb-closed-view")) $("plan-orb-closed-view").classList.toggle("hidden", next);
+      if ($("plan-unfolded-view")) $("plan-unfolded-view").classList.toggle("hidden", !next);
+      pulseInstrumentCore();
+      playInstrumentTone(next ? [392.00, 523.25, 659.25] : [523.25, 392.00], 0.18);
+      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_) { window.scrollTo(0, 0); }
+      syncInstrument3DTargets();
+    }
+
+    function syncInstrument3DTargets() {
+      const { hub, target } = getActiveHubAndTarget();
+      const h = window.innerHeight || 800;
+      instrumentCore.showProgressArc = (hub === "home" && target === "daily" && !instrumentRuntime.planUnfolded);
+
+      if (hub === "home" && target === "daily") {
+        if (!instrumentRuntime.planUnfolded) {
+          instrumentCore.targetMorph = 0;
+          instrumentCore.targetScale = 1.02;
+          instrumentCore.targetRotX = 0.26;
+          instrumentCore.targetNoise = 0.042;
+          instrumentCore.colorMode = "gold";
+          instrumentCore.targetAlpha = 0.92;
+        } else {
+          instrumentCore.targetMorph = 1;
+          instrumentCore.targetScale = 0.62;
+          instrumentCore.targetRotX = 0.58;
+          instrumentCore.targetNoise = 0.025;
+          instrumentCore.colorMode = "gold";
+          instrumentCore.targetAlpha = 0.88;
+        }
+      } else if (hub === "practice" && (target === "speak" || target === "listen")) {
+        const resEl = $(`${target}-result`);
+        const revEl = $(`direct-review-${target}`);
+        const micBtn = $(`btn-direct-mic-${target}`);
+        const hasResult = !!(resEl && !resEl.classList.contains("hidden"));
+        const hasReview = !!(revEl && !revEl.classList.contains("hidden"));
+        if (micBtn) micBtn.classList.toggle("compact-hidden", hasResult || hasReview);
+
+        if (hasResult || hasReview) {
+          instrumentCore.targetMorph = 1;
+          instrumentCore.targetScale = 0.44;
+          instrumentCore.targetCy = 66;
+          instrumentCore.targetRotX = 0.65;
+          instrumentCore.targetNoise = 0.02;
+          instrumentCore.colorMode = "jade";
+          instrumentCore.targetAlpha = 0.34;
+        } else if (isRecording) {
+          instrumentCore.targetMorph = 0.18;
+          instrumentCore.targetScale = 0.94;
+          instrumentCore.targetRotX = 0.30;
+          instrumentCore.targetNoise = 0.24;
+          instrumentCore.colorMode = "listening";
+          instrumentCore.targetAlpha = 0.94;
+        } else {
+          instrumentCore.targetMorph = 0;
+          instrumentCore.targetScale = 0.78;
+          instrumentCore.targetRotX = 0.24;
+          instrumentCore.targetNoise = 0.048;
+          instrumentCore.colorMode = "gold";
+          instrumentCore.targetAlpha = 0.90;
+        }
+      } else if (hub === "feed") {
+        instrumentCore.targetMorph = 1;
+        instrumentCore.targetScale = 1.04;
+        instrumentCore.targetCy = h * 0.50;
+        instrumentCore.targetRotX = 0.48;
+        instrumentCore.targetNoise = 0.045;
+        instrumentCore.colorMode = "gold";
+        instrumentCore.targetAlpha = 0.22;
+      } else {
+        instrumentCore.targetMorph = 1;
+        instrumentCore.targetScale = 0.46;
+        instrumentCore.targetCy = 70;
+        instrumentCore.targetRotX = 0.64;
+        instrumentCore.targetNoise = 0.02;
+        instrumentCore.colorMode = hub === "progress" ? "jade" : "gold";
+        instrumentCore.targetAlpha = 0.22;
+      }
+    }
+
+    function initInstrument3DCore() {
+      if (instrumentRuntime.coreStarted) return;
+      try {
+        instrumentRuntime.chalk = localStorage.getItem(INSTRUMENT_FINISH_KEY) === "chalk";
+        const savedSfx = localStorage.getItem(INSTRUMENT_SFX_KEY);
+        if (savedSfx !== null) instrumentRuntime.sfxEnabled = savedSfx !== "0";
+      } catch (_) {}
+      applyInstrumentFinishUI();
+
+      const canvas = $("core-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      instrumentRuntime.coreStarted = true;
+
+      const resizeCanvas = () => {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const w = window.innerWidth || 390;
+        const h = window.innerHeight || 800;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      };
+      resizeCanvas();
+      window.addEventListener("resize", resizeCanvas, { passive: true });
+
+      window.addEventListener("pointerdown", e => {
+        instrumentCore.pointerDown = true;
+        instrumentCore.lastX = e.clientX;
+      }, { passive: true });
+      window.addEventListener("pointermove", e => {
+        if (!instrumentCore.pointerDown) return;
+        const dx = e.clientX - instrumentCore.lastX;
+        instrumentCore.lastX = e.clientX;
+        if (Math.abs(dx) > 0.5 && Math.abs(dx) < 80) {
+          instrumentCore.velY = dx * 0.0028;
+          instrumentCore.rotY += dx * 0.0048;
+        }
+      }, { passive: true });
+      window.addEventListener("pointerup", () => { instrumentCore.pointerDown = false; }, { passive: true });
+      window.addEventListener("pointercancel", () => { instrumentCore.pointerDown = false; }, { passive: true });
+
+      instrumentCore.cy = (window.innerHeight || 800) * 0.48;
+      instrumentCore.targetCy = instrumentCore.cy;
+      syncInstrument3DTargets();
+
+      const renderFrame = () => {
+        const w = window.innerWidth || 390;
+        const h = window.innerHeight || 800;
+        ctx.clearRect(0, 0, w, h);
+
+        const { hub, target } = getActiveHubAndTarget();
+        let liveMaxR = Math.min(w, 420) * 0.295;
+        let scrollVis = 1;
+
+        if (hub === "home" && target === "daily") {
+          if (!instrumentRuntime.planUnfolded) {
+            const hit = $("btn-plan-orb-hit");
+            if (hit) {
+              const r = hit.getBoundingClientRect();
+              if (r.height > 40) {
+                instrumentCore.targetCy = r.top + r.height * 0.50;
+                liveMaxR = Math.min(liveMaxR, r.height * 0.35);
+              }
+            }
+          } else {
+            const crown = $("btn-crown-close-hit");
+            if (crown) {
+              const r = crown.getBoundingClientRect();
+              if (r.height > 20) {
+                instrumentCore.targetCy = r.top + r.height * 0.48;
+                scrollVis = Math.max(0.06, Math.min(1, (r.bottom - 38) / 68));
+              }
+            }
+          }
+        } else if (hub === "practice" && (target === "speak" || target === "listen")) {
+          const micBtn = $(`btn-direct-mic-${target}`);
+          if (micBtn && !micBtn.classList.contains("compact-hidden")) {
+            const r = micBtn.getBoundingClientRect();
+            if (r.height > 40) {
+              instrumentCore.targetCy = r.top + r.height * 0.50;
+              liveMaxR = Math.min(liveMaxR, r.height * 0.54);
+              scrollVis = Math.max(0.08, Math.min(1, (h - 60 - r.top) / 140));
+            }
+          }
+        }
+
+        instrumentCore.time += 0.024;
+        instrumentCore.scale += (instrumentCore.targetScale - instrumentCore.scale) * 0.08;
+        instrumentCore.cy += (instrumentCore.targetCy - instrumentCore.cy) * 0.11;
+        instrumentCore.rotX += (instrumentCore.targetRotX - instrumentCore.rotX) * 0.08;
+        instrumentCore.morph += (instrumentCore.targetMorph - instrumentCore.morph) * 0.072;
+        instrumentCore.noiseAmp += (instrumentCore.targetNoise - instrumentCore.noiseAmp) * 0.095;
+        instrumentCore.alpha += (instrumentCore.targetAlpha * scrollVis - instrumentCore.alpha) * 0.10;
+        instrumentCore.pulseBoost *= 0.90;
+        instrumentCore.velY += (0.0042 - instrumentCore.velY) * 0.035;
+        instrumentCore.rotY += instrumentCore.velY + (instrumentCore.colorMode === "listening" ? 0.013 : 0);
+
+        const cx = w * 0.5;
+        const cy = instrumentCore.cy;
+        const baseR = Math.max(28, liveMaxR * (instrumentCore.scale + instrumentCore.pulseBoost * 0.18));
+
+        const chalk = instrumentRuntime.chalk;
+        const rgb = instrumentCore.colorMode === "jade"
+          ? (chalk ? "25, 122, 82" : "82, 209, 156")
+          : instrumentCore.colorMode === "listening"
+            ? (chalk ? "196, 40, 61" : "244, 100, 118")
+            : (chalk ? "182, 80, 40" : "229, 152, 102");
+
+        const glowStrength = (chalk ? 0.16 : 0.22) * Math.min(1, instrumentCore.alpha * 1.15);
+        const grad = ctx.createRadialGradient(cx, cy, baseR * 0.05, cx, cy, baseR * 2.15);
+        grad.addColorStop(0, `rgba(${rgb}, ${glowStrength.toFixed(3)})`);
+        grad.addColorStop(0.52, `rgba(${rgb}, ${(glowStrength * 0.28).toFixed(3)})`);
+        grad.addColorStop(1, `rgba(${rgb}, 0)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, baseR * 2.15, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (instrumentCore.showProgressArc && instrumentCore.morph < 0.45) {
+          const alphaRing = Math.max(0, (1 - instrumentCore.morph * 2.1) * scrollVis);
+          const ringR = baseR * 1.24;
+          ctx.save();
+          ctx.globalAlpha = alphaRing;
+          ctx.strokeStyle = chalk ? "rgba(38, 26, 18, 0.10)" : "rgba(255, 228, 196, 0.09)";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
+          ctx.stroke();
+
+          if (instrumentCore.ringProgress > 0.005) {
+            const startA = -Math.PI / 2;
+            const endA = startA + Math.PI * 2 * Math.min(1, instrumentCore.ringProgress);
+            ctx.strokeStyle = `rgba(${rgb}, 0.88)`;
+            ctx.lineWidth = 2.4;
+            ctx.lineCap = "round";
+            ctx.beginPath();
+            ctx.arc(cx, cy, ringR, startA, endA);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        const cosY = Math.cos(instrumentCore.rotY), sinY = Math.sin(instrumentCore.rotY);
+        const cosX = Math.cos(instrumentCore.rotX), sinX = Math.sin(instrumentCore.rotX);
+        const fov = 350;
+        const m = instrumentCore.morph;
+        const swirlAngle = Math.sin(m * Math.PI) * 1.15;
+        const cosSw = Math.cos(swirlAngle), sinSw = Math.sin(swirlAngle);
+        const masterAlpha = Math.max(0.04, instrumentCore.alpha);
+
+        for (let i = 0; i < INSTRUMENT_PARTICLE_COUNT; i++) {
+          const p = instrumentParticles[i];
+          const harmonic = 1 + instrumentCore.noiseAmp * (
+            Math.sin(p.phi * 5 + instrumentCore.time * 2.5) * Math.cos(p.theta * 3 - instrumentCore.time * 1.8)
+          );
+
+          let lx = (p.sx * (1 - m) + p.tx * m) * baseR * harmonic;
+          let ly = (p.sy * (1 - m) + p.ty * m) * baseR * harmonic;
+          let lz = (p.sz * (1 - m) + p.tz * m) * baseR * harmonic;
+
+          if (swirlAngle > 0.001) {
+            const nx = lx * cosSw - lz * sinSw;
+            const nz = lz * cosSw + lx * sinSw;
+            lx = nx; lz = nz;
+          }
+
+          const x1 = lx * cosY - lz * sinY;
+          const z1 = lz * cosY + lx * sinY;
+          const y2 = ly * cosX - z1 * sinX;
+          const z2 = z1 * cosX + ly * sinX;
+
+          const scaleProj = fov / (fov + z2 + baseR);
+          const sx = cx + x1 * scaleProj;
+          const sy = cy + y2 * scaleProj;
+
+          const depthAlpha = Math.max(0.10, Math.min(0.96, (z2 + baseR) / (2 * baseR)));
+          const dotR = (z2 > 0 ? 1.85 : 1.05) * scaleProj * 1.24;
+
+          ctx.fillStyle = `rgba(${rgb}, ${(depthAlpha * masterAlpha).toFixed(2)})`;
+          ctx.beginPath();
+          ctx.arc(sx, sy, dotR, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        requestAnimationFrame(renderFrame);
+      };
+      requestAnimationFrame(renderFrame);
+    }
+
     function syncHubNavUI() {
       const { hub, target } = getActiveHubAndTarget();
       if (hub === "practice") state.lastPracticeMode = target;
       if (hub === "progress") state.lastProgressTarget = target;
       if (hub === "library") state.lastLibraryTarget = target;
+
+      const hubOrder = ["home", "practice", "feed", "progress", "library"];
+      const hubIdx = Math.max(0, hubOrder.indexOf(hub));
+      const glider = $("nav-glider");
+      if (glider) {
+        glider.style.transform = `translateX(${hubIdx * 100}%)`;
+      }
 
       document.querySelectorAll(".nav-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.hub === hub);
@@ -15816,6 +16607,7 @@ ${errs}`;
       });
       updatePrepaSetupSummary();
       updateHubBadges();
+      syncInstrument3DTargets();
     }
 
     function navigateHubTarget(target) {
@@ -15918,6 +16710,7 @@ ${errs}`;
       updateGuidedUI();
       mountAllGroqQaBoxes();
 
+      initInstrument3DCore();
       loadSpeakItem(pickNextItem("speak", null));
       loadListenItem(pickNextItem("listen", null));
       loadPrepaItem(pickNextPrepa(null));
@@ -15926,6 +16719,26 @@ ${errs}`;
       renderCalendarTab();
       switchTab("plan");
       if (state.syncToken) pullCloudProgress(true);
+
+      // Contrôles Instrument V2 (Sphère 3D pure ↔ Détail déployé, Thème & Son tactile)
+      if ($("btn-toggle-theme")) $("btn-toggle-theme").addEventListener("click", toggleInstrumentTheme);
+      if ($("btn-toggle-sfx")) $("btn-toggle-sfx").addEventListener("click", toggleInstrumentSfx);
+      if ($("btn-plan-orb-hit")) $("btn-plan-orb-hit").addEventListener("click", () => togglePlanUnfolded(true));
+      if ($("btn-plan-orb-caption")) $("btn-plan-orb-caption").addEventListener("click", () => togglePlanUnfolded(true));
+      if ($("btn-close-plan-unfolded")) $("btn-close-plan-unfolded").addEventListener("click", () => togglePlanUnfolded(false));
+      if ($("btn-crown-close-hit")) $("btn-crown-close-hit").addEventListener("click", () => togglePlanUnfolded(false));
+      if ($("btn-plan-jump-score")) {
+        $("btn-plan-jump-score").addEventListener("click", () => {
+          playInstrumentTone([440, 587.33], 0.14);
+          navigateHubTarget("calendar");
+        });
+      }
+      if ($("btn-plan-quick-continue")) {
+        $("btn-plan-quick-continue").addEventListener("click", () => {
+          playInstrumentTone([440, 554.37, 659.25], 0.16);
+          startGuidedSession(false);
+        });
+      }
 
       // Ouvrir le sélecteur de profil à la toute première visite
       if (!hadSavedProfile) {
@@ -16314,8 +17127,8 @@ ${errs}`;
           const isDone = chk.dataset.done === "1";
           chk.dataset.done = isDone ? "0" : "1";
           chk.textContent = isDone ? "⬜ Redit 2×" : "✅ Ancré !";
-          chk.style.background = isDone ? "#f0fdf4" : "#10b981";
-          chk.style.color = isDone ? "#065f46" : "#fff";
+          chk.style.background = isDone ? "var(--emerald-soft)" : "var(--emerald)";
+          chk.style.color = isDone ? "var(--emerald)" : "#08130E";
           const allBtns = Array.from($("essay-redire-list").querySelectorAll("[data-redire-check]"));
           const doneCnt = allBtns.filter(b => b.dataset.done === "1").length;
           if ($("essay-redire-count")) $("essay-redire-count").textContent = `${doneCnt}/${allBtns.length}`;
@@ -16442,7 +17255,14 @@ ${errs}`;
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const hub = btn.dataset.hub;
+          const cur = getActiveHubAndTarget();
+          const navTones = { home: 392.00, practice: 440.00, feed: 493.88, progress: 523.25, library: 587.33 };
+          playInstrumentTone(navTones[hub] || 440, 0.12);
           if (hub === "home") {
+            if (cur.hub === "home" && cur.target === "daily" && instrumentRuntime.planUnfolded) {
+              togglePlanUnfolded(false);
+              return;
+            }
             navigateHubTarget("daily");
           } else if (hub === "practice") {
             navigateHubTarget(state.lastPracticeMode || "speak");
@@ -16551,6 +17371,7 @@ ${errs}`;
 
         if (micBtn) {
           micBtn.addEventListener("click", () => {
+            pulseInstrumentCore();
             if (!isRecording) {
               if (state.modalMode !== m) {
                 clearRecordedClips();
@@ -16567,6 +17388,8 @@ ${errs}`;
           typeBtn.addEventListener("click", () => {
             state.modalMode = m;
             if (revBox) revBox.classList.remove("hidden");
+            if (micBtn) micBtn.classList.add("compact-hidden");
+            syncInstrument3DTargets();
             if (dTa) {
               dTa.focus();
               if (!dTa.value && $("modal-textarea")) dTa.value = $("modal-textarea").value;
@@ -16784,6 +17607,7 @@ ${errs}`;
 
         const card = $(`${mode}-result`);
         card.classList.remove("hidden");
+        syncInstrument3DTargets();
         card.scrollIntoView({ behavior: "smooth", block: "nearest" });
 
         await evaluateWithGroqOrLocal(mode, item, finalUserText, clipsToTranscribe, seq);
