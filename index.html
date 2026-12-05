@@ -3502,6 +3502,41 @@
           <div id="api-test-status" class="hidden" style="font-size:12px;font-weight:700;margin-top:4px;"></div>
         </div>
 
+        <!-- BLOC AUDIO DIRECT GOOGLE GEMINI FLASH (0 €) -->
+        <div class="settings-box" style="background:#EEF6FF;border-color:#BFDBFE;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13px;color:#1E3A8A;">🎧 Audio Direct — Google Gemini Flash (0 €)</strong>
+            <span id="set-gemini-badge" class="badge badge-muted">Inactif</span>
+          </div>
+          <p style="font-size:12px;color:#1E40AF;line-height:1.45;">
+            Crée ta clé gratuite sur <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:#1D4ED8;font-weight:800;">aistudio.google.com/apikey</a> (0 €, sans CB). Gemini écoute <strong>directement ta voix</strong> (intonation, auto-corrections, prononciation) en 1 seul appel (~1,2 s) sans passer par du texte intermédiaire ! Repli auto vers Groq si hors-quota.
+          </p>
+          <div class="input-with-btn">
+            <input id="input-gemini-key" type="password" class="text-input" placeholder="AIza..." autocomplete="off">
+            <button id="btn-toggle-gemini-vis" type="button" class="eye-btn" aria-label="Afficher la clé Gemini">👁️</button>
+          </div>
+          <div>
+            <label for="select-gemini-model" class="prompt-label" style="color:#1E3A8A;">Modèle Gemini Audio Direct</label>
+            <select id="select-gemini-model" class="select-input" style="width:100%;">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (Recommandé · Écoute chirurgicale)</option>
+              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Ultra-rapide &lt; 1 s · Quota max)</option>
+              <option value="gemini-flash-latest">gemini-flash-latest (Dernier Flash Google auto)</option>
+            </select>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px;font-weight:700;color:#1E3A8A;cursor:pointer;">
+            <input id="chk-gemini-audio-direct" type="checkbox" checked style="width:15px;height:15px;accent-color:#1D4ED8;">
+            <span>🎧 Utiliser Gemini Audio Direct en priorité (Oral, Écoute &amp; Khôlle)</span>
+          </label>
+          <div class="btn-row" style="margin-top:4px;">
+            <button id="btn-save-gemini-key" type="button" class="btn btn-primary btn-sm flex-1" style="box-shadow:none;background:#1D4ED8;">Enregistrer</button>
+            <button id="btn-test-gemini-key" type="button" class="btn btn-secondary btn-sm flex-1">Tester Gemini</button>
+          </div>
+          <button id="btn-copy-other-gemini-key" type="button" class="btn btn-secondary btn-sm hidden" style="width:100%;margin-top:2px;">
+            📋 Importer la clé Gemini de l'autre espace
+          </button>
+          <div id="gemini-test-status" class="hidden" style="font-size:12px;font-weight:700;margin-top:4px;"></div>
+        </div>
+
         <!-- BLOC MOTEUR VOCAL STUDIO NEURAL (KOKORO-82M + AZURE EDGE HD) -->
         <div class="settings-box" style="background:var(--surface-soft);border-color:var(--border);">
           <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -3963,6 +3998,9 @@
         accent: "en-US",
         apiKey: "",
         groqModel: "llama-3.3-70b-versatile",
+        geminiApiKey: "",
+        geminiModel: "gemini-2.5-flash",
+        geminiAudioDirect: true,
         voiceEngine: "jenny",
         jennyVoiceUS: "kokoro:af_heart",
         jennyVoiceUK: "kokoro:bm_george",
@@ -4013,6 +4051,9 @@
       listenSpeed: 1,
       apiKey: "",
       groqModel: "llama-3.3-70b-versatile",
+      geminiApiKey: "",
+      geminiModel: "gemini-2.5-flash",
+      geminiAudioDirect: true,
       voiceEngine: "jenny",
       jennyVoiceUS: "kokoro:af_heart",
       jennyVoiceUK: "kokoro:bm_george",
@@ -4255,6 +4296,9 @@
       state.savedPlans = normalizeSavedPlansList(d.savedPlans);
       state.accent = (d.accent === "en-GB" || d.accent === "en-US") ? d.accent : "en-US";
       state.apiKey = typeof d.apiKey === "string" ? d.apiKey : "";
+      state.geminiApiKey = typeof d.geminiApiKey === "string" ? d.geminiApiKey : "";
+      state.geminiModel = (typeof d.geminiModel === "string" && d.geminiModel) ? d.geminiModel : "gemini-2.5-flash";
+      state.geminiAudioDirect = d.geminiAudioDirect !== false;
       state.voiceEngine = d.voiceEngine === "browser" ? "browser" : "jenny";
       const legacyUS = !d.jennyVoiceUS || (!d.voiceUpgradedV10 && d.jennyVoiceUS === "en-US-JennyNeural - en-US (Female)");
       const legacyUK = !d.jennyVoiceUK || (!d.voiceUpgradedV10 && d.jennyVoiceUK === "en-GB-SoniaNeural - en-GB (Female)");
@@ -4622,6 +4666,9 @@
         accent: state.accent,
         apiKey: state.apiKey,
         groqModel: state.groqModel,
+        geminiApiKey: state.geminiApiKey,
+        geminiModel: state.geminiModel,
+        geminiAudioDirect: state.geminiAudioDirect !== false,
         voiceEngine: state.voiceEngine,
         jennyVoiceUS: state.jennyVoiceUS,
         jennyVoiceUK: state.jennyVoiceUK,
@@ -5109,7 +5156,7 @@
       updateProfileHeaderUI();
       $("hdr-streak").textContent = state.stats.streak;
       $("hdr-xp").textContent = state.stats.xp;
-      $("hdr-api-dot").classList.toggle("hidden", !state.apiKey);
+      $("hdr-api-dot").classList.toggle("hidden", !(state.apiKey || state.geminiApiKey));
       const genLbl = $("gen-ai-lvl-label");
       if (genLbl) genLbl.textContent = state.level;
       updateProgressUI();
@@ -6827,6 +6874,205 @@ RÈGLE STRICTE DE FUSION :
       }
     }
 
+    // ==================== AUDIO DIRECT GOOGLE GEMINI FLASH (0 €) ====================
+    function isGeminiAudioDirectReady() {
+      return !!(state.geminiApiKey && state.geminiApiKey.trim() && state.geminiAudioDirect !== false);
+    }
+
+    function normalizeGeminiAudioMime(rawMime) {
+      const m = String(rawMime || "").split(";")[0].trim().toLowerCase();
+      if (m === "audio/webm") return "audio/webm";
+      if (m === "audio/mp4" || m === "audio/x-m4a" || m === "audio/m4a") return "audio/mp4";
+      if (m === "audio/ogg") return "audio/ogg";
+      if (m === "audio/wav" || m === "audio/x-wav") return "audio/wav";
+      if (m === "audio/mpeg" || m === "audio/mp3") return "audio/mp3";
+      if (m === "audio/aac") return "audio/aac";
+      return "audio/webm";
+    }
+
+    function blobToBase64(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          const res = String(reader.result || "");
+          const idx = res.indexOf(",");
+          resolve(idx >= 0 ? res.slice(idx + 1) : res);
+        };
+        reader.onerror = () => reject(new Error("Lecture audio base64 impossible"));
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function convertBlobToWavBase64(blob) {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) throw new Error("AudioContext indisponible");
+      const arrBuf = await blob.arrayBuffer();
+      const ctx = new Ctx();
+      try {
+        const decoded = await ctx.decodeAudioData(arrBuf.slice(0));
+        const targetRate = 16000;
+        const offline = new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, Math.max(1, Math.ceil(decoded.duration * targetRate)), targetRate);
+        const src = offline.createBufferSource();
+        src.buffer = decoded;
+        src.connect(offline.destination);
+        src.start(0);
+        const rendered = await offline.startRendering();
+        const ch = rendered.getChannelData(0);
+        const wavBuf = new ArrayBuffer(44 + ch.length * 2);
+        const v = new DataView(wavBuf);
+        const writeStr = (off, s) => { for (let i = 0; i < s.length; i++) v.setUint8(off + i, s.charCodeAt(i)); };
+        writeStr(0, "RIFF");
+        v.setUint32(4, 36 + ch.length * 2, true);
+        writeStr(8, "WAVE");
+        writeStr(12, "fmt ");
+        v.setUint32(16, 16, true);
+        v.setUint16(20, 1, true);
+        v.setUint16(22, 1, true);
+        v.setUint32(24, targetRate, true);
+        v.setUint32(28, targetRate * 2, true);
+        v.setUint16(32, 2, true);
+        v.setUint16(34, 16, true);
+        writeStr(36, "data");
+        v.setUint32(40, ch.length * 2, true);
+        let offset = 44;
+        for (let i = 0; i < ch.length; i++) {
+          const s = Math.max(-1, Math.min(1, ch[i]));
+          v.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+          offset += 2;
+        }
+        return await blobToBase64(new Blob([wavBuf], { type: "audio/wav" }));
+      } finally {
+        try { ctx.close(); } catch (_) {}
+      }
+    }
+
+    async function callGeminiAudioJson(systemPrompt, userPrompt, audioBlobs = [], customKey = "", customModel = "") {
+      const key = (customKey || state.geminiApiKey || "").trim();
+      if (!key) throw new Error("Clé API Gemini manquante");
+      const primaryModel = customModel || state.geminiModel || "gemini-2.5-flash";
+      const t0 = performance.now();
+
+      const validBlobs = (Array.isArray(audioBlobs) ? audioBlobs : [audioBlobs])
+        .map(b => (b && b.blob ? b.blob : b))
+        .filter(b => b && b.size > 100);
+
+      const buildAudioParts = async (forceWav = false) => {
+        const parts = [];
+        for (const b of validBlobs) {
+          if (forceWav) {
+            const wavB64 = await convertBlobToWavBase64(b);
+            parts.push({ inlineData: { mimeType: "audio/wav", data: wavB64 } });
+          } else {
+            const b64 = await blobToBase64(b);
+            parts.push({ inlineData: { mimeType: normalizeGeminiAudioMime(b.type), data: b64 } });
+          }
+        }
+        return parts;
+      };
+
+      const runModelOnce = async (modelName, audioParts, disableThinking) => {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(key)}`;
+        const genCfg = {
+          temperature: 0.2,
+          responseMimeType: "application/json",
+          maxOutputTokens: 2800
+        };
+        if (disableThinking && /2\.5-flash/i.test(modelName)) {
+          genCfg.thinkingConfig = { thinkingBudget: 0 };
+        }
+        const payload = {
+          systemInstruction: { parts: [{ text: systemPrompt }] },
+          contents: [{
+            role: "user",
+            parts: [...audioParts, { text: userPrompt }]
+          }],
+          generationConfig: genCfg
+        };
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 45000);
+        try {
+          const resp = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: controller.signal,
+            body: JSON.stringify(payload)
+          });
+          clearTimeout(timer);
+          if (!resp.ok) {
+            let detail = `Gemini HTTP ${resp.status}`;
+            try {
+              const ej = await resp.json();
+              if (ej?.error?.message) detail = `Gemini HTTP ${resp.status} — ${ej.error.message}`;
+            } catch (_) {}
+            const err = new Error(detail);
+            err.status = resp.status;
+            throw err;
+          }
+          const json = await resp.json();
+          const rawTxt = (json?.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim() || "{}";
+          const data = parseRobustJson(rawTxt);
+          return { data, ms: Math.round(performance.now() - t0), model: modelName };
+        } catch (err) {
+          clearTimeout(timer);
+          throw err;
+        }
+      };
+
+      let audioParts = await buildAudioParts(false);
+      const modelChain = Array.from(new Set([primaryModel, "gemini-2.5-flash-lite", "gemini-flash-latest"]));
+      let lastErr = null;
+
+      for (const m of modelChain) {
+        try {
+          return await runModelOnce(m, audioParts, true);
+        } catch (err) {
+          lastErr = err;
+          const msg = String(err?.message || "");
+          // Si MIME audio rejeté (ex. container iOS/Android exotique), conversion WAV 16kHz transparente !
+          if (err?.status === 400 && validBlobs.length && /mime|audio|codec|unsupported|invalid/i.test(msg)) {
+            try {
+              audioParts = await buildAudioParts(true);
+              return await runModelOnce(m, audioParts, true);
+            } catch (wavErr) {
+              lastErr = wavErr;
+            }
+          }
+          // Si thinkingConfig non supporté par ce modèle, réessayer sans thinkingConfig
+          if (err?.status === 400 && /thinking/i.test(msg)) {
+            try {
+              return await runModelOnce(m, audioParts, false);
+            } catch (tErr) {
+              lastErr = tErr;
+            }
+          }
+          // Si erreur clé invalide (401/403), inutile d'essayer les autres modèles
+          if (err?.status === 401 || err?.status === 403) break;
+        }
+      }
+      throw new Error(formatNetworkError(lastErr || new Error("Gemini indisponible")));
+    }
+
+    // Filtre anti-fautes-bidon (empêche de compter des synonymes 100 % valides comme "Everybody" vs "Everyone" en erreur)
+    function sanitizeGrammarErrors(errs) {
+      if (!Array.isArray(errs)) return [];
+      return errs.filter(e => {
+        if (!e) return false;
+        const w = String(e.wrong || "").trim();
+        const r = String(e.right || "").trim();
+        const why = String(e.why || "").trim().toLowerCase();
+        if (!w || !r) return false;
+        if (w.toLowerCase() === r.toLowerCase()) return false;
+        if (/les deux sont corrects|les deux formes sont correctes|également correct|tout aussi correct|aussi correct|both are correct|equally correct/i.test(why)) {
+          return false;
+        }
+        const escapedW = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        if (new RegExp(`\\(ou\\s+${escapedW}\\)|\\(or\\s+${escapedW}\\)`, "i").test(r)) {
+          return false;
+        }
+        return true;
+      });
+    }
+
     const GROQ_QA_SCOPES = ["speak", "listen", "drill", "essay", "prepa", "errorStory"];
     const groqQaState = {};
 
@@ -7232,29 +7478,9 @@ RÈGLE STRICTE DE FUSION :
       if (editWrap) editWrap.classList.add("hidden");
       if (editForm) editForm.classList.add("hidden");
 
-      if (state.apiKey) {
+      if (state.apiKey || isGeminiAudioDirectReady()) {
         try {
-          if (clipInputs.length) {
-            const expectedLang = mode === "speak" ? "en" : "fr";
-            asrRes = await transcribeClipsDualEar(clipInputs, expectedLang, {
-              onStatus: msg => { loadTxt.textContent = msg; }
-            });
-            if (seq !== state.correctionSeq) return;
-            totalMs += asrRes.ms || 0;
-            if (asrRes.text) {
-              finalAnswerText = finalAnswerText ? `${finalAnswerText} ${asrRes.text}` : asrRes.text;
-            }
-          }
-
-          if (!finalAnswerText) {
-            throw new Error("Aucun mot détecté dans l'audio. Parle plus près du micro ou tape ta réponse.");
-          }
-
-          loadTxt.textContent = mode === "listen"
-            ? `2/2 Évaluation de compréhension (${state.groqModel})...`
-            : `2/2 Analyse grammaticale (${state.groqModel})...`;
           const wfSpeak = getActiveWeeklyFocus();
-          const dualBlock = buildDualAsrFusionBlock(asrRes);
           const sysPrompt = mode === "listen"
             ? `Tu es un coach de compréhension orale d'anglais pour un étudiant francophone. Tu réponds toujours en objet JSON valide.
 RÈGLE FONDAMENTALE D'ÉVALUATION PAR RÉSUMÉ (TRÈS IMPORTANT) :
@@ -7270,40 +7496,129 @@ RÈGLE FONDAMENTALE D'ÉVALUATION PAR RÉSUMÉ (TRÈS IMPORTANT) :
 ${wfSpeak.promptRule}
 RÈGLE D'ORAL SPONTANÉ & AUTO-CORRECTION (TRÈS IMPORTANT) :
 - La réponse vient d'une prise de parole À L'ORAL (pas d'un devoir écrit).
-- Ignore les hésitations naturelles ("uh", "um", "well", "sorry") et la ponctuation artificielle ajoutée par la transcription sur une pause.
-- Si l'élève commence une structure, s'interrompt et SE REPREND aussitôt (faux départ / auto-correction orale, ex: "Yesterday I go... I went to...", "the... people who...", "he can... he could"), ÉVALUE UNIQUEMENT LA FORMULATION FINALE REPRISE par l'élève : ne compte JAMAIS le faux départ abandonné comme une faute de syntaxe ni de phrase coupée !
+- Ignore les hésitations naturelles ("uh", "um", "well", "sorry") et les pauses de réflexion.
+- Si l'élève commence une formulation, s'interrompt et SE REPREND aussitôt (faux départ / auto-correction orale, ex: "a good connection... good internet connection today" ou "Yesterday I go... I went"), ÉVALUE UNIQUEMENT LA FORMULATION FINALE REPRISE par l'élève : ne compte JAMAIS le faux départ abandonné ni la reprise comme un fragment de phrase ou une erreur !
 RÈGLE DE TOLÉRANCE SÉMANTIQUE (TRÈS IMPORTANT) :
 - La phrase de référence fournie n'est QU'UN EXEMPLE parmi d'autres.
-- Si la traduction de l'élève est grammaticalement correcte, naturelle et fidèle au sens, même avec d'autres synonymes (ex: car/automobile, flat/apartment, movie/film, begin/start, although/even though), une autre structure équivalente, des contractions (I'm/I am, don't/do not) ou de l'anglais UK/US, ATTRIBUE 95-100% SANS PÉNALITÉ et NE SIGNALE PAS ces choix valides dans "errors".
-- En revanche, sois très clair et précis sur les « fautes cadeaux » éliminatoires (article 'the' en trop devant généralités/temps, -s 3e pers., accord pluriel/singulier, inversion interrogative, prépositions 'near' sans 'of', calques FR).
+- INTERDICTION ABSOLUE de mettre dans "errors" un synonyme valide ou une variante naturelle (ex: Everybody/Everyone, car/automobile, flat/apartment, movie/film, begin/start, although/even though, contractions I'm/don't, UK/US). Si les deux formes sont correctes, ne la mentionne JAMAIS dans "errors" !
+- En revanche, sois très clair et précis sur les vraies « fautes cadeaux » éliminatoires (article 'the' en trop devant généralités/temps, -s 3e pers., accord pluriel/singulier, inversion interrogative, prépositions 'near' sans 'of', 'access' sans 'to', calques FR).
 BARÈME DU SCORE (0-100%) :
 - 95-100% : Traduction juste et naturelle (même différente de la référence !).
 - 85-94% : Très bonne réponse avec une faute mineure (article, préposition, petite inattention).
 - 70-84% : Sens compris mais erreur réelle de conjugaison, de temps ou de syntaxe.
 - 50-69% : Plusieurs erreurs importantes mais des éléments corrects.
 - < 50% : Contresens majeur ou phrase très incomplète.`;
-          const userPrompt = mode === "speak"
-            ? `Niveau : ${item.level}.
+
+          let data = null;
+          let ms = 0;
+          let usedGeminiDirect = false;
+          const rawAudioBlobs = clipInputs.map(c => (c && c.blob ? c.blob : c)).filter(b => b && b.size > 100);
+
+          // 1. VOIE ROYALE : AUDIO DIRECT -> GOOGLE GEMINI FLASH (écoute directe intonation + auto-corrections en 1 seul appel !)
+          if (isGeminiAudioDirectReady() && rawAudioBlobs.length > 0 && !userText) {
+            try {
+              loadTxt.textContent = mode === "listen"
+                ? `🎧 Écoute directe Gemini (${state.geminiModel || "gemini-2.5-flash"})...`
+                : `🎧 Écoute directe Gemini (${state.geminiModel || "gemini-2.5-flash"}) — intonation & correction...`;
+              const gemPrompt = mode === "speak"
+                ? `ÉCOUTE DIRECTEMENT L'AUDIO CI-JOINT de l'élève francophone qui traduit à l'oral la phrase française suivante en anglais (sans transcription intermédiaire !).
+Niveau : ${item.level}.
+Phrase française à traduire : "${item.fr}"
+Exemple de référence anglaise : "${item.en}"
+CONSIGNES AUDIO DIRECT :
+1. Écoute attentivement son intonation, ses pauses et ses reprises : s'il se corrige en parlant (ex: "a good connection... [reprise] good internet connection"), ne note QUE sa version finale reprise (ignore le faux départ).
+2. Transcris fidèlement SA VERSION FINALE REPRISE dans "heardTranscript" SANS corriger ses vraies fautes de grammaire (s'il dit "access to" ou oublie un -s, laisse-le dans "heardTranscript" et corrige-le dans "errors").
+3. Ne mets JAMAIS un synonyme valide (ex: Everybody vs Everyone) dans "errors".
+4. Si un mot est prononcé avec un fort accent français (limite compréhensible), mentionne-le brièvement dans "pronunciationNote" (en français, sinon "").
+Réponds STRICTEMENT en JSON :
+{"heardTranscript":"ce que l'élève a réellement dit (version finale reprise)","pronunciationNote":"","score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle (ou garde celle de l'élève si parfaite)","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
+                : `ÉCOUTE DIRECTEMENT L'AUDIO CI-JOINT de l'élève qui résume à l'oral en français ce qu'il a compris d'un audio anglais.
+Niveau : ${item.level}.
+Texte exact de l'audio anglais : "${item.en}"
+Résumé / sens français de référence : "${item.fr}"
+Écoute son résumé oral en ignorant les hésitations/reprises, écris ce qu'il a dit dans "heardTranscript", puis indique à combien de pourcent ("score") il a compris les GRANDES IDÉES (dès >50% avec les idées principales, c'est déjà bien). Réponds STRICTEMENT en JSON :
+{"heardTranscript":"résumé dit par l'élève","score":0,"verdict":"court en français (ex: Grandes idées bien comprises !)","keyIdeasHit":["grande idée comprise 1"],"keyIdeasMissed":["détail ou idée manquée éventuelle"],"better":"résumé clair et naturel en français","alternatives":["autre formulation courte"],"errors":[{"wrong":"contresens ou oubli majeur éventuel","right":"sens réel de l'audio","why":"explication courte en français"}],"grammar":{"title":"point clé EN de l'audio","rule":"explication courte en français"}}`;
+
+              const gemRes = await callGeminiAudioJson(sysPrompt, gemPrompt, rawAudioBlobs);
+              if (seq !== state.correctionSeq) return;
+              data = gemRes.data;
+              ms = gemRes.ms;
+              usedGeminiDirect = true;
+              finalAnswerText = String(data?.heardTranscript || "").trim() || clipInputs.map(c => c.dgText || "").join(" ").trim() || "(Audio écouté directement par Gemini)";
+              asrRes = { engineLabel: `🎧 Gemini Audio Direct (${gemRes.model.replace(/^gemini-/, "")})`, hasDisagreement: false };
+            } catch (gemErr) {
+              console.warn("Gemini Audio Direct échec, repli Groq:", gemErr);
+              if (!state.apiKey) throw gemErr;
+              showToast("⚠️ Gemini indisponible → bascule auto Groq");
+            }
+          }
+
+          // 2. VOIE GROQ (si texte édité/tapé, pas de clé Gemini, ou repli auto depuis Gemini)
+          if (!usedGeminiDirect) {
+            if (!state.apiKey && isGeminiAudioDirectReady()) {
+              // Texte tapé au clavier avec clé Gemini seule
+              if (!finalAnswerText) throw new Error("Écris ou enregistre ta réponse.");
+              loadTxt.textContent = `Analyse Gemini (${state.geminiModel || "gemini-2.5-flash"})...`;
+              const textOnlyPrompt = mode === "speak"
+                ? `Niveau : ${item.level}.\nPhrase française à traduire : "${item.fr}"\nExemple de référence anglaise : "${item.en}"\nRéponse de l'élève (anglais) : "${finalAnswerText}"\nÉvalue la justesse réelle (grammaire, temps, sens) sans mettre aucun synonyme valide dans "errors". Réponds STRICTEMENT en JSON :\n{"score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
+                : `Niveau : ${item.level}.\nTexte exact de l'audio anglais : "${item.en}"\nRésumé / sens français de référence : "${item.fr}"\nRésumé de l'élève en français : "${finalAnswerText}"\nRéponds STRICTEMENT en JSON :\n{"score":0,"verdict":"court en français","keyIdeasHit":["..."],"keyIdeasMissed":["..."],"better":"résumé clair en français","alternatives":["..."],"errors":[{"wrong":"...","right":"...","why":"..."}],"grammar":{"title":"...","rule":"..."}}`;
+              const gemTxtRes = await callGeminiAudioJson(sysPrompt, textOnlyPrompt, []);
+              if (seq !== state.correctionSeq) return;
+              data = gemTxtRes.data;
+              ms = gemTxtRes.ms;
+              asrRes = { engineLabel: `✨ Gemini (${gemTxtRes.model.replace(/^gemini-/, "")})`, hasDisagreement: false };
+            } else {
+              if (clipInputs.length) {
+                const expectedLang = mode === "speak" ? "en" : "fr";
+                asrRes = await transcribeClipsDualEar(clipInputs, expectedLang, {
+                  onStatus: msg => { loadTxt.textContent = msg; }
+                });
+                if (seq !== state.correctionSeq) return;
+                totalMs += asrRes.ms || 0;
+                if (asrRes.text) {
+                  finalAnswerText = finalAnswerText ? `${finalAnswerText} ${asrRes.text}` : asrRes.text;
+                }
+              }
+
+              if (!finalAnswerText) {
+                throw new Error("Aucun mot détecté dans l'audio. Parle plus près du micro ou tape ta réponse.");
+              }
+
+              loadTxt.textContent = mode === "listen"
+                ? `2/2 Évaluation de compréhension (${state.groqModel})...`
+                : `2/2 Analyse grammaticale (${state.groqModel})...`;
+              const dualBlock = buildDualAsrFusionBlock(asrRes);
+              const userPrompt = mode === "speak"
+                ? `Niveau : ${item.level}.
 Phrase française à traduire : "${item.fr}"
 Exemple de référence anglaise : "${item.en}"
 Réponse de l'élève (anglais) : "${finalAnswerText}"${dualBlock}
-Évalue la justesse réelle (grammaire, temps, sens) sans exiger le mot-à-mot avec l'exemple. Réponds STRICTEMENT en JSON :
-{"resolvedTranscript":"texte final retenu (garde celui de l'élève sauf fusion Double Oreille)","score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle (ou garde celle de l'élève si parfaite)","alternatives":["alt EN 1"],"errors":[{"wrong":"erreur réelle","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
-            : `Niveau : ${item.level}.
+Évalue la justesse réelle (grammaire, temps, sens) sans exiger le mot-à-mot avec l'exemple et SANS jamais mettre un synonyme valide dans "errors". Réponds STRICTEMENT en JSON :
+{"resolvedTranscript":"texte final retenu (garde celui de l'élève sauf fusion Double Oreille)","score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle (ou garde celle de l'élève si parfaite)","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
+                : `Niveau : ${item.level}.
 Texte exact de l'audio anglais : "${item.en}"
 Résumé / sens français de référence : "${item.fr}"
 Résumé de l'élève en français : "${finalAnswerText}"${dualBlock}
 Indique à combien de pourcent ("score") l'élève a compris l'audio en te basant sur les GRANDES IDÉES (dès >50% avec les idées principales, c'est déjà bien ; ne compare PAS mot à mot). Réponds STRICTEMENT en JSON :
 {"resolvedTranscript":"résumé final retenu","score":0,"verdict":"court en français (ex: Grandes idées bien comprises !)","keyIdeasHit":["grande idée comprise 1"],"keyIdeasMissed":["détail ou idée manquée éventuelle"],"better":"résumé clair et naturel en français","alternatives":["autre formulation courte"],"errors":[{"wrong":"contresens ou oubli majeur éventuel","right":"sens réel de l'audio","why":"explication courte en français"}],"grammar":{"title":"point clé EN de l'audio","rule":"explication courte en français"}}`;
 
-          const { data, ms } = await callGroqChat(sysPrompt, userPrompt);
-          if (seq !== state.correctionSeq) return;
+              const groqRes = await callGroqChat(sysPrompt, userPrompt);
+              if (seq !== state.correctionSeq) return;
+              data = groqRes.data;
+              ms = groqRes.ms;
+
+              if (asrRes && asrRes.hasDisagreement && typeof data.resolvedTranscript === "string" && data.resolvedTranscript.trim().length >= 3) {
+                finalAnswerText = data.resolvedTranscript.trim();
+              }
+            }
+          }
+
           totalMs += ms;
           loadEl.classList.add("hidden");
 
-          if (asrRes && asrRes.hasDisagreement && typeof data.resolvedTranscript === "string" && data.resolvedTranscript.trim().length >= 3) {
-            finalAnswerText = data.resolvedTranscript.trim();
-          }
+          const cleanErrors = sanitizeGrammarErrors(data.errors);
+          data.errors = cleanErrors;
+          const pronNote = String(data.pronunciationNote || "").trim();
 
           const score = typeof data.score === "number" ? Math.max(0, Math.min(100, Math.round(data.score))) : 80;
           const th = (mode === "listen" && score >= 51 && score < 85)
@@ -7312,7 +7627,7 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
 
           $(`${mode}-banner`).className = `result-banner ${th.banner}`;
           $(`${mode}-verdict`).textContent = data.verdict || th.verdict;
-          $(`${mode}-substatus`).textContent = `Entendu : "${finalAnswerText}"`;
+          $(`${mode}-substatus`).textContent = `Entendu : "${finalAnswerText}"${pronNote ? ` · 🗣️ ${pronNote}` : ""}`;
           $(`${mode}-latency`).textContent = `⚡ ${totalMs} ms`;
           $(`${mode}-score`).textContent = `${score}%`;
           $(`${mode}-score`).className = `score-circle ${th.bg}`;
@@ -7322,7 +7637,8 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
             const engBadge = $(`${mode}-asr-engine-badge`);
             if (engBadge) {
               engBadge.textContent = (asrRes && asrRes.engineLabel) ? asrRes.engineLabel : "⌨️ Texte / Édité";
-              engBadge.className = (asrRes && asrRes.engineLabel && asrRes.engineLabel.includes("Nova-3")) ? "badge badge-emerald" : "badge badge-muted";
+              const isPrem = !!(asrRes && asrRes.engineLabel && (asrRes.engineLabel.includes("Gemini") || asrRes.engineLabel.includes("Nova-3") || asrRes.engineLabel.includes("Double")));
+              engBadge.className = isPrem ? "badge badge-emerald" : "badge badge-muted";
             }
             const editInp = $(`${mode}-heard-edit-input`);
             if (editInp) editInp.value = finalAnswerText;
@@ -7710,9 +8026,9 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
       const loadTxt = $("prepa-ai-loading-text");
       loadEl.classList.remove("hidden");
 
-      if (!state.apiKey) {
+      if (!state.apiKey && !isGeminiAudioDirectReady()) {
         loadEl.classList.add("hidden");
-        showToast("Ajoutez votre clé Groq dans ⚙️ Réglages pour discuter avec le colleur.");
+        showToast("Ajoutez votre clé Gemini ou Groq dans ⚙️ Réglages pour discuter avec le colleur.");
         openSettingsModal();
         return;
       }
@@ -7727,13 +8043,14 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
       let asrRes = null;
       const clipInputs = (Array.isArray(audioBlob) ? audioBlob : [audioBlob])
         .filter(c => c && ((c.blob && c.blob.size > 100) || (c.size > 100) || (c.dgOk && c.dgText)));
+      const rawAudioBlobs = clipInputs.map(c => (c && c.blob ? c.blob : c)).filter(b => b && b.size > 100);
+      if (rawAudioBlobs.length) {
+        audioPlaybackUrl = URL.createObjectURL(rawAudioBlobs[rawAudioBlobs.length - 1]);
+      }
 
       try {
-        if (clipInputs.length) {
-          const lastClipWithBlob = [...clipInputs].reverse().find(c => (c.blob && c.blob.size > 100) || c.size > 100);
-          if (lastClipWithBlob) {
-            audioPlaybackUrl = URL.createObjectURL(lastClipWithBlob.blob || lastClipWithBlob);
-          }
+        const useGeminiDirectPrepa = isGeminiAudioDirectReady() && rawAudioBlobs.length > 0 && !userText;
+        if (!useGeminiDirectPrepa && clipInputs.length) {
           const prepaPromptHint = state.prepaLang === "en"
             ? `${session.topic || ""}. ${session.currentQuestion || ""}`.slice(0, 200)
             : "";
@@ -7747,12 +8064,14 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
           }
         }
 
-        if (!finalAnswerText || !finalAnswerText.trim()) {
-          throw new Error("Aucun propos détecté. Rapprochez-vous du micro ou écrivez votre réponse.");
-        }
-        const wordTokens = finalAnswerText.trim().split(/\s+/).filter(Boolean);
-        if (!userText && wordTokens.length < 3) {
-          throw new Error(`Audio trop court ou bruit capté (« ${finalAnswerText.trim()} »). Réessayez en faisant au moins une phrase complète.`);
+        if (!useGeminiDirectPrepa) {
+          if (!finalAnswerText || !finalAnswerText.trim()) {
+            throw new Error("Aucun propos détecté. Rapprochez-vous du micro ou écrivez votre réponse.");
+          }
+          const wordTokens = finalAnswerText.trim().split(/\s+/).filter(Boolean);
+          if (!userText && wordTokens.length < 3) {
+            throw new Error(`Audio trop court ou bruit capté (« ${finalAnswerText.trim()} »). Réessayez en faisant au moins une phrase complète.`);
+          }
         }
 
         loadTxt.textContent = `2/2 Le colleur analyse vos idées et prépare sa relance (${state.groqModel})...`;
@@ -7836,8 +8155,66 @@ Consignes pour ce tour (${currentRoundNum}/${MAX_PREPA_ROUNDS}) :
 
 Réponds STRICTEMENT en JSON valide.`;
 
-        const dualBlockPrepa = buildDualAsrFusionBlock(asrRes);
-        const userPrompt = `Thème général : ${session.topic}.
+        let data = null;
+        let usedGeminiPrepa = false;
+
+        if (useGeminiDirectPrepa) {
+          try {
+            loadTxt.textContent = `🎧 Le colleur Gemini (${state.geminiModel || "gemini-2.5-flash"}) écoute directement ta voix...`;
+            const gemPrepaPrompt = `ÉCOUTE DIRECTEMENT L'AUDIO CI-JOINT de l'étudiant en khôlle CPGE (sans transcription intermédiaire !).
+Thème général : ${session.topic}.
+Niveau actif de travail dans l'app : ${state.level} | Dernier niveau oral repéré : ${hintLevel} | Défi de la semaine : ${wf.short}.${articleCtx}
+${historyText ? `Historique des échanges précédents :\n${historyText}\n\n` : ""}
+[Tour ${currentRoundNum}/${MAX_PREPA_ROUNDS}${isRepairRound ? " — RÉPARATION ORALE (Second Take)" : ""}]
+Question posée par le colleur : "${currentQ}"
+${prevHookGoal && !isRepairRound ? `Perche cachée attendue par le colleur sur cette question : "${prevHookGoal}"\n` : ""}${isRepairRound ? `Fautes ciblées à réparer : ${repairTargetsText || "fluidité B1+/B2"}\n` : ""}
+CONSIGNES AUDIO DIRECT :
+- Écoute son intonation et ses auto-corrections orales : s'il fait un faux départ puis se corrige aussitôt à voix haute, évalue UNIQUEMENT sa version reprise finale (ne mets JAMAIS le faux départ ni un synonyme valide dans "badWords").
+- Restitue dans "heardTranscript" ce que l'étudiant a réellement dit (version reprise finale) SANS corriger ses vraies fautes de grammaire.
+
+Retourne l'objet JSON :
+{
+  "heardTranscript": "ce que l'étudiant a réellement dit à l'oral (version finale reprise)",
+  "detectedLevel": "A2",
+  "scoreRound": 48,
+  "verdictRound": "court commentaire réaliste de niveau prépa",
+  "betterAnswer": "Natural concise B1+/B2 English rewrite of the student's own ideas (2-4 sentences) ready for shadowing.",
+  "repairedCheck": ${isRepairRound ? '"Bilan précis en français des fautes corrigées vs restantes"' : '""'},
+  "goodPoints": ["point fort 1", "expression 2"],
+  "badWords": [{"wrong":"...","right":"...","why":"..."}],
+  "examinerReaction": "Réaction naturelle du colleur sur la réponse...",
+  "hookFeedback": ${prevHookGoal && !isRepairRound ? '"Explication directe : ce que le colleur voulait te faire dire et si tu as bien saisi la perche"' : '""'},
+  "missedAngles": ["Angle / exemple non abordé 1 qui aurait enrichi la réponse", "Angle / nuance non abordé 2"],
+  "followUpQuestion": ${currentRoundNum >= 3 ? '""' : '"Question de relance naturelle adaptée au detectedLevel (sans vocabulaire C2 si A2/B1)"'},
+  "nextHookGoal": ${currentRoundNum >= 3 ? '""' : '"Ce que le colleur cherche secrètement à amener comme idée/exemple avec cette relance"'},
+  "suggestedVocab": [{"en":"terme EN","fr":"sens FR"}]
+}`;
+            const gemRes = await callGeminiAudioJson(sysPrompt, gemPrepaPrompt, rawAudioBlobs);
+            if (seq !== state.correctionSeq) return;
+            data = gemRes.data;
+            usedGeminiPrepa = true;
+            finalAnswerText = String(data?.heardTranscript || "").trim() || clipInputs.map(c => c.dgText || "").join(" ").trim() || "(Audio écouté directement par Gemini)";
+          } catch (gemErr) {
+            console.warn("Gemini Khôlle Audio Direct échec, repli Groq:", gemErr);
+            if (!state.apiKey) throw gemErr;
+            showToast("⚠️ Gemini indisponible → bascule auto Groq");
+            const prepaPromptHint = state.prepaLang === "en"
+              ? `${session.topic || ""}. ${session.currentQuestion || ""}`.slice(0, 200)
+              : "";
+            asrRes = await transcribeClipsDualEar(clipInputs, state.prepaLang, {
+              prompt: prepaPromptHint,
+              onStatus: msg => { loadTxt.textContent = msg; }
+            });
+            if (seq !== state.correctionSeq) return;
+            finalAnswerText = asrRes.text || "";
+            if (!finalAnswerText) throw new Error("Aucun propos détecté.");
+            loadTxt.textContent = `2/2 Le colleur analyse vos idées et prépare sa relance (${state.groqModel})...`;
+          }
+        }
+
+        if (!usedGeminiPrepa) {
+          const dualBlockPrepa = buildDualAsrFusionBlock(asrRes);
+          const userPrompt = `Thème général : ${session.topic}.
 Niveau actif de travail dans l'app : ${state.level} | Dernier niveau oral repéré : ${hintLevel} | Défi de la semaine : ${wf.short}.${articleCtx}
 ${historyText ? `Historique des échanges précédents :\n${historyText}\n\n` : ""}
 [Tour ${currentRoundNum}/${MAX_PREPA_ROUNDS}${isRepairRound ? " — RÉPARATION ORALE (Second Take)" : ""}]
@@ -7862,14 +8239,19 @@ Retourne l'objet JSON :
   "suggestedVocab": [{"en":"terme EN","fr":"sens FR"}]
 }`;
 
-        const { data } = await callGroqChat(sysPrompt, userPrompt);
-        if (seq !== state.correctionSeq) return;
+          const resObj = state.apiKey
+            ? await callGroqChat(sysPrompt, userPrompt)
+            : await callGeminiAudioJson(sysPrompt, userPrompt, []);
+          if (seq !== state.correctionSeq) return;
+          data = resObj.data;
+          if (asrRes && asrRes.hasDisagreement && typeof data.resolvedTranscript === "string" && data.resolvedTranscript.trim().length >= 3) {
+            finalAnswerText = data.resolvedTranscript.trim();
+          }
+        }
+
         state.pendingPrepaDraft = "";
         loadEl.classList.add("hidden");
-
-        if (asrRes && asrRes.hasDisagreement && typeof data.resolvedTranscript === "string" && data.resolvedTranscript.trim().length >= 3) {
-          finalAnswerText = data.resolvedTranscript.trim();
-        }
+        data.badWords = sanitizeGrammarErrors(data.badWords);
 
         const scoreRound = typeof data.scoreRound === "number" ? Math.max(0, Math.min(100, Math.round(data.scoreRound))) : 55;
         const detLvlRaw = String(data.detectedLevel || "").trim().toUpperCase();
@@ -8063,7 +8445,9 @@ Réponds STRICTEMENT en JSON :
   "topTips": ["conseil 1", "conseil 2", "conseil 3"]
 }`;
 
-        const { data } = await callGroqChat(sysPrompt, userPrompt);
+        const { data } = state.apiKey
+          ? await callGroqChat(sysPrompt, userPrompt)
+          : await callGeminiAudioJson(sysPrompt, userPrompt, []);
         loadEl.classList.add("hidden");
 
         session.status = "finished";
@@ -14065,8 +14449,8 @@ ${errs}`;
             }
           }
 
-          // Pré-lancer immédiatement l'oreille 2 (Whisper-large-v3 32 couches) en arrière-plan pendant que l'élève relit !
-          if (state.apiKey) {
+          // Pré-lancer immédiatement l'oreille 2 (Whisper-large-v3 32 couches) en arrière-plan uniquement si Gemini Audio Direct n'est pas actif
+          if (state.apiKey && !isGeminiAudioDirectReady()) {
             const recLang = getActiveRecordLang();
             const prepaHint = (state.modalMode === "prepa" && recLang === "en" && state.prepaSession)
               ? `${state.prepaSession.topic || ""}. ${state.prepaSession.currentQuestion || ""}`.slice(0, 200)
@@ -14329,6 +14713,24 @@ ${errs}`;
         copyBtn.classList.toggle("hidden", !hasOtherKey);
         if (hasOtherKey) {
           copyBtn.textContent = `📋 Importer la clé Groq de ${PROFILES[otherApi.pid].name}`;
+        }
+      }
+      if ($("input-gemini-key")) $("input-gemini-key").value = state.geminiApiKey || "";
+      if ($("select-gemini-model")) $("select-gemini-model").value = state.geminiModel || "gemini-2.5-flash";
+      if ($("chk-gemini-audio-direct")) $("chk-gemini-audio-direct").checked = state.geminiAudioDirect !== false;
+      if ($("gemini-test-status")) $("gemini-test-status").classList.add("hidden");
+      const gb = $("set-gemini-badge");
+      if (gb) {
+        gb.textContent = isGeminiAudioDirectReady() ? "Audio Direct 🎧" : (state.geminiApiKey ? "Clé prête" : "Inactif");
+        gb.className = isGeminiAudioDirectReady() ? "badge badge-emerald" : "badge badge-muted";
+      }
+      const otherGem = findOtherProfileWithField("geminiApiKey");
+      const copyGemBtn = $("btn-copy-other-gemini-key");
+      if (copyGemBtn) {
+        const hasOtherGem = !!otherGem;
+        copyGemBtn.classList.toggle("hidden", !hasOtherGem);
+        if (hasOtherGem) {
+          copyGemBtn.textContent = `📋 Importer la clé Gemini de ${PROFILES[otherGem.pid].name}`;
         }
       }
       // Synchroniser le sélecteur Studio Neural avec la voix sélectionnée
@@ -15358,6 +15760,85 @@ ${errs}`;
           showToast(`🔑 Clé Groq importée depuis ${PROFILES[otherApi.pid].name} !`);
         }
       });
+
+      // Gestionnaires Audio Direct Google Gemini Flash
+      if ($("btn-toggle-gemini-vis")) {
+        $("btn-toggle-gemini-vis").addEventListener("click", () => {
+          const inp = $("input-gemini-key");
+          if (inp) inp.type = inp.type === "password" ? "text" : "password";
+        });
+      }
+      const refreshGeminiBadge = () => {
+        const gb = $("set-gemini-badge");
+        if (!gb) return;
+        gb.textContent = isGeminiAudioDirectReady() ? "Audio Direct 🎧" : (state.geminiApiKey ? "Clé prête" : "Inactif");
+        gb.className = isGeminiAudioDirectReady() ? "badge badge-emerald" : "badge badge-muted";
+      };
+      if ($("chk-gemini-audio-direct")) {
+        $("chk-gemini-audio-direct").addEventListener("change", (e) => {
+          state.geminiAudioDirect = !!e.target.checked;
+          saveState();
+          refreshGeminiBadge();
+          showToast(state.geminiAudioDirect
+            ? "🎧 Audio Direct Gemini activé en priorité !"
+            : "🎙️ Mode transcription Groq / Double Oreille activé");
+        });
+      }
+      if ($("btn-save-gemini-key")) {
+        $("btn-save-gemini-key").addEventListener("click", () => {
+          state.geminiApiKey = ($("input-gemini-key")?.value || "").trim();
+          state.geminiModel = $("select-gemini-model")?.value || "gemini-2.5-flash";
+          state.geminiAudioDirect = $("chk-gemini-audio-direct") ? !!$("chk-gemini-audio-direct").checked : true;
+          saveState();
+          updateHeader();
+          refreshGeminiBadge();
+          showToast(state.geminiApiKey ? "🎧 Clé Gemini Audio Direct enregistrée !" : "Clé Gemini supprimée");
+        });
+      }
+      if ($("btn-test-gemini-key")) {
+        $("btn-test-gemini-key").addEventListener("click", async () => {
+          const key = ($("input-gemini-key")?.value || "").trim();
+          const model = $("select-gemini-model")?.value || "gemini-2.5-flash";
+          const st = $("gemini-test-status");
+          st.classList.remove("hidden");
+          if (!key) { st.style.color = "var(--rose)"; st.textContent = "Entrez une clé Google AI Studio (AIza...)."; return; }
+          state.geminiApiKey = key;
+          state.geminiModel = model;
+          st.style.color = "#1D4ED8";
+          st.textContent = "⏳ Test Gemini Audio Direct en cours...";
+          try {
+            const res = await callGeminiAudioJson(
+              "Réponds uniquement en JSON valide.",
+              'Retourne exactement {"ok":true}',
+              [],
+              key,
+              model
+            );
+            saveState();
+            updateHeader();
+            refreshGeminiBadge();
+            st.style.color = "var(--emerald)";
+            st.textContent = `✅ Clé Gemini valide (${res.model}) ! Réponse en ${res.ms} ms — Audio Direct prêt 🎧`;
+          } catch (e) {
+            st.style.color = "var(--rose)";
+            st.textContent = `❌ ${e.message}`;
+          }
+        });
+      }
+      if ($("btn-copy-other-gemini-key")) {
+        $("btn-copy-other-gemini-key").addEventListener("click", () => {
+          const otherGem = findOtherProfileWithField("geminiApiKey");
+          if (otherGem) {
+            state.geminiApiKey = otherGem.val;
+            if ($("input-gemini-key")) $("input-gemini-key").value = state.geminiApiKey;
+            saveState();
+            updateHeader();
+            refreshGeminiBadge();
+            $("btn-copy-other-gemini-key").classList.add("hidden");
+            showToast(`🎧 Clé Gemini importée depuis ${PROFILES[otherGem.pid].name} !`);
+          }
+        });
+      }
 
       // Synchro Cloud GitHub Privé & Export Coach
       $("hdr-sync-btn").addEventListener("click", openSettingsModal);
