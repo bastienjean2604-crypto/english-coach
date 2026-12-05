@@ -2930,12 +2930,12 @@
           </div>
 
           <div>
-            <div class="prompt-label">Comparaison mot à mot</div>
+            <div id="speak-diff-label" class="prompt-label">Correction de ta phrase</div>
             <div id="speak-diff" class="diff-box"></div>
             <div class="diff-legend">
               <span>🟢 Correct</span>
-              <span>🔴 Différence / en trop</span>
-              <span>🟡 Mot attendu</span>
+              <span>🔴 Faute / en trop</span>
+              <span>🟡 Correction</span>
             </div>
           </div>
 
@@ -7515,12 +7515,12 @@ RÈGLE DE TOLÉRANCE SÉMANTIQUE (TRÈS IMPORTANT) :
 - La phrase de référence fournie n'est QU'UN EXEMPLE parmi d'autres.
 - INTERDICTION ABSOLUE de mettre dans "errors" un synonyme valide ou une variante naturelle (ex: Everybody/Everyone, car/automobile, flat/apartment, movie/film, begin/start, although/even though, contractions I'm/don't, UK/US). Si les deux formes sont correctes, ne la mentionne JAMAIS dans "errors" !
 - En revanche, sois très clair et précis sur les vraies « fautes cadeaux » éliminatoires (article 'the' en trop devant généralités/temps, -s 3e pers., accord pluriel/singulier, inversion interrogative, prépositions 'near' sans 'of', 'access' sans 'to', calques FR).
-BARÈME DU SCORE (0-100%) :
-- 95-100% : Traduction juste et naturelle (même différente de la référence !).
-- 85-94% : Très bonne réponse avec une faute mineure (article, préposition, petite inattention).
-- 70-84% : Sens compris mais erreur réelle de conjugaison, de temps ou de syntaxe.
-- 50-69% : Plusieurs erreurs importantes mais des éléments corrects.
-- < 50% : Contresens majeur ou phrase très incomplète.`;
+BARÈME DU SCORE (0-100%, EXIGENCE CPGE) :
+- 92-100% : Traduction juste et naturelle, 0 vraie faute grammaticale (même différente de la référence !).
+- 80-91% : Aucune faute de conjugaison/accord/temps/syntaxe, au plus une toute petite maladresse de style.
+- 70-79% : Sens compris mais 1 vraie faute de grammaire/conjugaison/accord/temps/préposition/article (ex: oubli du -s 3e pers., mauvais temps, 'access to', 'the' en trop).
+- 55-69% : 2 erreurs réelles ou faute importante de syntaxe.
+- < 55% : Contresens majeur ou phrase très incomplète.`;
 
           let data = null;
           let ms = 0;
@@ -7543,8 +7543,9 @@ CONSIGNES AUDIO DIRECT :
 2. Transcris fidèlement SA VERSION FINALE REPRISE dans "heardTranscript" SANS corriger ses vraies fautes de grammaire (s'il dit "access to" ou oublie un -s, laisse-le dans "heardTranscript" et corrige-le dans "errors").
 3. Ne mets JAMAIS un synonyme valide (ex: Everybody vs Everyone) dans "errors".
 4. Si un mot est prononcé avec un fort accent français (limite compréhensible), mentionne-le brièvement dans "pronunciationNote" (en français, sinon "").
+5. Dans "correctedUser", réécris LA PHRASE EXACTE DE L'ÉLÈVE en corrigeant UNIQUEMENT ses vraies fautes (garde ses mots et synonymes valides pour que la comparaison visuelle ne surligne que ses vraies fautes !). Mets la tournure la plus idiomatique dans "better".
 Réponds STRICTEMENT en JSON :
-{"heardTranscript":"ce que l'élève a réellement dit (version finale reprise)","pronunciationNote":"","score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle (ou garde celle de l'élève si parfaite)","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
+{"heardTranscript":"ce que l'élève a réellement dit (version finale reprise)","correctedUser":"phrase de l'élève avec uniquement ses vraies fautes corrigées","pronunciationNote":"","score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle (ou garde celle de l'élève si parfaite)","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
                 : `ÉCOUTE DIRECTEMENT L'AUDIO CI-JOINT de l'élève qui résume à l'oral en français ce qu'il a compris d'un audio anglais.
 Niveau : ${item.level}.
 Texte exact de l'audio anglais : "${item.en}"
@@ -7573,7 +7574,7 @@ Résumé / sens français de référence : "${item.fr}"
               if (!finalAnswerText) throw new Error("Écris ou enregistre ta réponse.");
               loadTxt.textContent = `Analyse Gemini (${state.geminiModel || "gemini-3.5-flash-lite"})...`;
               const textOnlyPrompt = mode === "speak"
-                ? `Niveau : ${item.level}.\nPhrase française à traduire : "${item.fr}"\nExemple de référence anglaise : "${item.en}"\nRéponse de l'élève (anglais) : "${finalAnswerText}"\nÉvalue la justesse réelle (grammaire, temps, sens) sans mettre aucun synonyme valide dans "errors". Réponds STRICTEMENT en JSON :\n{"score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
+                ? `Niveau : ${item.level}.\nPhrase française à traduire : "${item.fr}"\nExemple de référence anglaise : "${item.en}"\nRéponse de l'élève (anglais) : "${finalAnswerText}"\nÉvalue la justesse réelle (grammaire, temps, sens) sans mettre aucun synonyme valide dans "errors". Dans "correctedUser", garde la phrase exacte de l'élève en ne corrigeant QUE ses vraies fautes. Réponds STRICTEMENT en JSON :\n{"correctedUser":"phrase de l'élève avec uniquement ses vraies fautes corrigées","score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
                 : `Niveau : ${item.level}.\nTexte exact de l'audio anglais : "${item.en}"\nRésumé / sens français de référence : "${item.fr}"\nRésumé de l'élève en français : "${finalAnswerText}"\nRéponds STRICTEMENT en JSON :\n{"score":0,"verdict":"court en français","keyIdeasHit":["..."],"keyIdeasMissed":["..."],"better":"résumé clair en français","alternatives":["..."],"errors":[{"wrong":"...","right":"...","why":"..."}],"grammar":{"title":"...","rule":"..."}}`;
               const gemTxtRes = await callGeminiAudioJson(sysPrompt, textOnlyPrompt, []);
               if (seq !== state.correctionSeq) return;
@@ -7606,8 +7607,8 @@ Résumé / sens français de référence : "${item.fr}"
 Phrase française à traduire : "${item.fr}"
 Exemple de référence anglaise : "${item.en}"
 Réponse de l'élève (anglais) : "${finalAnswerText}"${dualBlock}
-Évalue la justesse réelle (grammaire, temps, sens) sans exiger le mot-à-mot avec l'exemple et SANS jamais mettre un synonyme valide dans "errors". Réponds STRICTEMENT en JSON :
-{"resolvedTranscript":"texte final retenu (garde celui de l'élève sauf fusion Double Oreille)","score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle (ou garde celle de l'élève si parfaite)","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
+Évalue la justesse réelle (grammaire, temps, sens) sans exiger le mot-à-mot avec l'exemple et SANS jamais mettre un synonyme valide dans "errors". Dans "correctedUser", garde la phrase exacte de l'élève en ne corrigeant QUE ses vraies fautes. Réponds STRICTEMENT en JSON :
+{"resolvedTranscript":"texte final retenu (garde celui de l'élève sauf fusion Double Oreille)","correctedUser":"phrase de l'élève avec uniquement ses vraies fautes corrigées","score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle (ou garde celle de l'élève si parfaite)","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
                 : `Niveau : ${item.level}.
 Texte exact de l'audio anglais : "${item.en}"
 Résumé / sens français de référence : "${item.fr}"
@@ -7633,7 +7634,12 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
           data.errors = cleanErrors;
           const pronNote = String(data.pronunciationNote || "").trim();
 
-          const score = typeof data.score === "number" ? Math.max(0, Math.min(100, Math.round(data.score))) : 80;
+          let score = typeof data.score === "number" ? Math.max(0, Math.min(100, Math.round(data.score))) : 80;
+          // Garde-fou barème CPGE : une vraie faute grammaticale/conjugaison ne passe jamais à >= 80% en vert
+          if (mode === "speak" && cleanErrors.length > 0) {
+            const maxByErrors = cleanErrors.length === 1 ? 78 : (cleanErrors.length === 2 ? 68 : 58);
+            if (score > maxByErrors) score = maxByErrors;
+          }
           const th = (mode === "listen" && score >= 51 && score < 85)
             ? { banner: score >= 70 ? "banner-good" : "banner-mid", bg: score >= 70 ? "bg-good" : "bg-mid", verdict: score >= 70 ? "Grandes idées bien comprises ! 👏" : "Essentiel compris (>50%) 👍" }
             : scoreTheme(score);
@@ -7660,15 +7666,41 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
           if (mode === "listen") {
             $(`${mode}-diff`).innerHTML = renderListenSummaryDiff(finalAnswerText, data.keyIdeasHit, data.keyIdeasMissed);
           } else {
-            const diff = diffWords(finalAnswerText, item.en, "en");
+            // Comparer à SA phrase corrigée (et non à l'exemple fixe du dictionnaire), pour ne surligner en rouge QUE ses vraies fautes !
+            let diffTarget = String(data.correctedUser || "").trim();
+            if (!diffTarget) {
+              if (cleanErrors.length === 0 && score >= 90) {
+                diffTarget = finalAnswerText;
+              } else if (cleanErrors.length > 0 && finalAnswerText) {
+                let patched = finalAnswerText;
+                cleanErrors.forEach(err => {
+                  const w = String(err.wrong || "").trim();
+                  const r = String(err.right || "").trim();
+                  if (w && r && w.toLowerCase() !== r.toLowerCase()) {
+                    const escRx = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+                    patched = patched.replace(new RegExp(`\\b${escRx}\\b`, "i"), r);
+                  }
+                });
+                diffTarget = (patched !== finalAnswerText) ? patched : (data.better || item.en);
+              } else {
+                diffTarget = data.better || item.en;
+              }
+            }
+            const diff = diffWords(finalAnswerText, diffTarget, "en");
             $(`${mode}-diff`).innerHTML = renderDiffHtml(diff.tokens);
           }
 
-          if (data.better) $(mode === "speak" ? "speak-ref-en" : "listen-ref-fr").textContent = data.better;
+          const refSentence = data.better || (mode === "speak" ? item.en : item.fr);
+          if (refSentence) $(mode === "speak" ? "speak-ref-en" : "listen-ref-fr").textContent = refSentence;
 
+          const normCmp = s => String(s || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+          const altsList = Array.isArray(data.alternatives) ? data.alternatives.filter(Boolean).map(String) : [];
+          if (mode === "speak" && item.en && normCmp(item.en) !== normCmp(refSentence) && !altsList.some(a => normCmp(a) === normCmp(item.en))) {
+            altsList.push(item.en);
+          }
           const altsWrap = $(`${mode}-alts-wrap`);
-          if (Array.isArray(data.alternatives) && data.alternatives.length) {
-            $(`${mode}-alts-list`).innerHTML = data.alternatives.map(a => `<li>${esc(a)}</li>`).join("");
+          if (altsList.length) {
+            $(`${mode}-alts-list`).innerHTML = altsList.map(a => `<li>${esc(a)}</li>`).join("");
             altsWrap.classList.remove("hidden");
           } else {
             altsWrap.classList.add("hidden");
@@ -7726,6 +7758,11 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
           setGroqQaSnapshot(mode, qaSnap);
 
           applyEvaluationOutcome(mode, item, score, false, isRecheck);
+          markReview(item.id, {
+            lastScore: score,
+            lastHeard: String(finalAnswerText || "").slice(0, 220),
+            lastEngine: (asrRes && asrRes.engineLabel) ? asrRes.engineLabel : "⌨️ Texte / Édité"
+          });
           return;
         } catch (e) {
           console.warn("Erreur Groq, repli local :", e);
