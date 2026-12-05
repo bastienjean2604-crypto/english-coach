@@ -3512,15 +3512,16 @@
             Crée ta clé gratuite sur <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" style="color:#1D4ED8;font-weight:800;">aistudio.google.com/apikey</a> (0 €, sans CB). Gemini écoute <strong>directement ta voix</strong> (intonation, auto-corrections, prononciation) en 1 seul appel (~1,2 s) sans passer par du texte intermédiaire ! Repli auto vers Groq si hors-quota.
           </p>
           <div class="input-with-btn">
-            <input id="input-gemini-key" type="password" class="text-input" placeholder="AIza..." autocomplete="off">
+            <input id="input-gemini-key" type="password" class="text-input" placeholder="AQ... ou AIza..." autocomplete="off">
             <button id="btn-toggle-gemini-vis" type="button" class="eye-btn" aria-label="Afficher la clé Gemini">👁️</button>
           </div>
           <div>
             <label for="select-gemini-model" class="prompt-label" style="color:#1E3A8A;">Modèle Gemini Audio Direct</label>
             <select id="select-gemini-model" class="select-input" style="width:100%;">
-              <option value="gemini-2.5-flash">gemini-2.5-flash (Recommandé · Écoute chirurgicale)</option>
-              <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Ultra-rapide &lt; 1 s · Quota max)</option>
-              <option value="gemini-flash-latest">gemini-flash-latest (Dernier Flash Google auto)</option>
+              <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite (Recommandé · ~1,2 s · Quota max)</option>
+              <option value="gemini-3.5-flash">gemini-3.5-flash (Précision max · ~3 s · Khôlle &amp; B2)</option>
+              <option value="gemini-flash-lite-latest">gemini-flash-lite-latest (Dernier Flash-Lite Google auto)</option>
+              <option value="gemini-3.1-flash-lite">gemini-3.1-flash-lite (Secours rapide)</option>
             </select>
           </div>
           <label style="display:flex;align-items:center;gap:8px;margin-top:4px;font-size:12px;font-weight:700;color:#1E3A8A;cursor:pointer;">
@@ -3999,8 +4000,9 @@
         apiKey: "",
         groqModel: "llama-3.3-70b-versatile",
         geminiApiKey: "",
-        geminiModel: "gemini-2.5-flash",
+        geminiModel: "gemini-3.5-flash-lite",
         geminiAudioDirect: true,
+        geminiKeyUpdatedAt: "",
         voiceEngine: "jenny",
         jennyVoiceUS: "kokoro:af_heart",
         jennyVoiceUK: "kokoro:bm_george",
@@ -4052,8 +4054,9 @@
       apiKey: "",
       groqModel: "llama-3.3-70b-versatile",
       geminiApiKey: "",
-      geminiModel: "gemini-2.5-flash",
+      geminiModel: "gemini-3.5-flash-lite",
       geminiAudioDirect: true,
+      geminiKeyUpdatedAt: "",
       voiceEngine: "jenny",
       jennyVoiceUS: "kokoro:af_heart",
       jennyVoiceUK: "kokoro:bm_george",
@@ -4297,8 +4300,10 @@
       state.accent = (d.accent === "en-GB" || d.accent === "en-US") ? d.accent : "en-US";
       state.apiKey = typeof d.apiKey === "string" ? d.apiKey : "";
       state.geminiApiKey = typeof d.geminiApiKey === "string" ? d.geminiApiKey : "";
-      state.geminiModel = (typeof d.geminiModel === "string" && d.geminiModel) ? d.geminiModel : "gemini-2.5-flash";
+      const rawGemModel = (typeof d.geminiModel === "string" && d.geminiModel) ? d.geminiModel : "gemini-3.5-flash-lite";
+      state.geminiModel = /^gemini-2\.5-flash/i.test(rawGemModel) ? "gemini-3.5-flash-lite" : rawGemModel;
       state.geminiAudioDirect = d.geminiAudioDirect !== false;
+      state.geminiKeyUpdatedAt = typeof d.geminiKeyUpdatedAt === "string" ? d.geminiKeyUpdatedAt : "";
       state.voiceEngine = d.voiceEngine === "browser" ? "browser" : "jenny";
       const legacyUS = !d.jennyVoiceUS || (!d.voiceUpgradedV10 && d.jennyVoiceUS === "en-US-JennyNeural - en-US (Female)");
       const legacyUK = !d.jennyVoiceUK || (!d.voiceUpgradedV10 && d.jennyVoiceUK === "en-GB-SoniaNeural - en-GB (Female)");
@@ -4669,6 +4674,7 @@
         geminiApiKey: state.geminiApiKey,
         geminiModel: state.geminiModel,
         geminiAudioDirect: state.geminiAudioDirect !== false,
+        geminiKeyUpdatedAt: state.geminiKeyUpdatedAt || "",
         voiceEngine: state.voiceEngine,
         jennyVoiceUS: state.jennyVoiceUS,
         jennyVoiceUK: state.jennyVoiceUK,
@@ -6949,7 +6955,8 @@ RÈGLE STRICTE DE FUSION :
     async function callGeminiAudioJson(systemPrompt, userPrompt, audioBlobs = [], customKey = "", customModel = "") {
       const key = (customKey || state.geminiApiKey || "").trim();
       if (!key) throw new Error("Clé API Gemini manquante");
-      const primaryModel = customModel || state.geminiModel || "gemini-2.5-flash";
+      const rawModel = customModel || state.geminiModel || "gemini-3.5-flash-lite";
+      const primaryModel = /^gemini-2\.5-flash/i.test(rawModel) ? "gemini-3.5-flash-lite" : rawModel;
       const t0 = performance.now();
 
       const validBlobs = (Array.isArray(audioBlobs) ? audioBlobs : [audioBlobs])
@@ -6977,8 +6984,8 @@ RÈGLE STRICTE DE FUSION :
           responseMimeType: "application/json",
           maxOutputTokens: 2800
         };
-        if (disableThinking && /2\.5-flash/i.test(modelName)) {
-          genCfg.thinkingConfig = { thinkingBudget: 0 };
+        if (disableThinking && /^gemini-3(\.\d+)?-flash($|-preview)/i.test(modelName)) {
+          genCfg.thinkingConfig = { thinkingLevel: "MINIMAL" };
         }
         const payload = {
           systemInstruction: { parts: [{ text: systemPrompt }] },
@@ -7019,7 +7026,13 @@ RÈGLE STRICTE DE FUSION :
       };
 
       let audioParts = await buildAudioParts(false);
-      const modelChain = Array.from(new Set([primaryModel, "gemini-2.5-flash-lite", "gemini-flash-latest"]));
+      const modelChain = Array.from(new Set([
+        primaryModel,
+        "gemini-3.5-flash-lite",
+        "gemini-flash-lite-latest",
+        "gemini-3.1-flash-lite",
+        "gemini-3.5-flash"
+      ]));
       let lastErr = null;
 
       for (const m of modelChain) {
@@ -7518,8 +7531,8 @@ BARÈME DU SCORE (0-100%) :
           if (isGeminiAudioDirectReady() && rawAudioBlobs.length > 0 && !userText) {
             try {
               loadTxt.textContent = mode === "listen"
-                ? `🎧 Écoute directe Gemini (${state.geminiModel || "gemini-2.5-flash"})...`
-                : `🎧 Écoute directe Gemini (${state.geminiModel || "gemini-2.5-flash"}) — intonation & correction...`;
+                ? `🎧 Écoute directe Gemini (${state.geminiModel || "gemini-3.5-flash-lite"})...`
+                : `🎧 Écoute directe Gemini (${state.geminiModel || "gemini-3.5-flash-lite"}) — intonation & correction...`;
               const gemPrompt = mode === "speak"
                 ? `ÉCOUTE DIRECTEMENT L'AUDIO CI-JOINT de l'élève francophone qui traduit à l'oral la phrase française suivante en anglais (sans transcription intermédiaire !).
 Niveau : ${item.level}.
@@ -7558,7 +7571,7 @@ Résumé / sens français de référence : "${item.fr}"
             if (!state.apiKey && isGeminiAudioDirectReady()) {
               // Texte tapé au clavier avec clé Gemini seule
               if (!finalAnswerText) throw new Error("Écris ou enregistre ta réponse.");
-              loadTxt.textContent = `Analyse Gemini (${state.geminiModel || "gemini-2.5-flash"})...`;
+              loadTxt.textContent = `Analyse Gemini (${state.geminiModel || "gemini-3.5-flash-lite"})...`;
               const textOnlyPrompt = mode === "speak"
                 ? `Niveau : ${item.level}.\nPhrase française à traduire : "${item.fr}"\nExemple de référence anglaise : "${item.en}"\nRéponse de l'élève (anglais) : "${finalAnswerText}"\nÉvalue la justesse réelle (grammaire, temps, sens) sans mettre aucun synonyme valide dans "errors". Réponds STRICTEMENT en JSON :\n{"score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
                 : `Niveau : ${item.level}.\nTexte exact de l'audio anglais : "${item.en}"\nRésumé / sens français de référence : "${item.fr}"\nRésumé de l'élève en français : "${finalAnswerText}"\nRéponds STRICTEMENT en JSON :\n{"score":0,"verdict":"court en français","keyIdeasHit":["..."],"keyIdeasMissed":["..."],"better":"résumé clair en français","alternatives":["..."],"errors":[{"wrong":"...","right":"...","why":"..."}],"grammar":{"title":"...","rule":"..."}}`;
@@ -8160,7 +8173,7 @@ Réponds STRICTEMENT en JSON valide.`;
 
         if (useGeminiDirectPrepa) {
           try {
-            loadTxt.textContent = `🎧 Le colleur Gemini (${state.geminiModel || "gemini-2.5-flash"}) écoute directement ta voix...`;
+            loadTxt.textContent = `🎧 Le colleur Gemini (${state.geminiModel || "gemini-3.5-flash-lite"}) écoute directement ta voix...`;
             const gemPrepaPrompt = `ÉCOUTE DIRECTEMENT L'AUDIO CI-JOINT de l'étudiant en khôlle CPGE (sans transcription intermédiaire !).
 Thème général : ${session.topic}.
 Niveau actif de travail dans l'app : ${state.level} | Dernier niveau oral repéré : ${hintLevel} | Défi de la semaine : ${wf.short}.${articleCtx}
@@ -13121,6 +13134,10 @@ Retourne STRICTEMENT ce JSON :
         srs: state.srs,
         ttsDeepgramKeys: state.ttsDeepgramKeys || [],
         ttsElevenKeys: state.ttsElevenKeys || [],
+        geminiApiKey: state.geminiApiKey || "",
+        geminiModel: state.geminiModel || "gemini-3.5-flash-lite",
+        geminiAudioDirect: state.geminiAudioDirect !== false,
+        geminiKeyUpdatedAt: state.geminiKeyUpdatedAt || "",
         jennyVoiceUS: state.jennyVoiceUS,
         jennyVoiceUK: state.jennyVoiceUK,
         voiceMix: !!state.voiceMix,
@@ -13588,6 +13605,30 @@ Retourne STRICTEMENT ce JSON :
         changed = true;
       }
 
+      // Sync privée de la clé Gemini Audio Direct (uniquement via le dépôt privé english-coach-progress)
+      const rGemKey = typeof remote.geminiApiKey === "string" ? remote.geminiApiKey.trim() : "";
+      const rGemTs = String(remote.geminiKeyUpdatedAt || "");
+      const lGemTs = String(state.geminiKeyUpdatedAt || "");
+      const remoteGemNewer = !!(rGemTs && (!lGemTs || rGemTs > lGemTs));
+      if ((rGemKey && !state.geminiApiKey) || (remoteGemNewer && rGemKey !== state.geminiApiKey)) {
+        state.geminiApiKey = rGemKey;
+        if (rGemTs) state.geminiKeyUpdatedAt = rGemTs;
+        changed = true;
+      }
+      if (typeof remote.geminiModel === "string" && remote.geminiModel) {
+        const cleanRemoteModel = /^gemini-2\.5-flash/i.test(remote.geminiModel) ? "gemini-3.5-flash-lite" : remote.geminiModel;
+        if (remoteGemNewer || !state.geminiModel || /^gemini-2\.5-flash/i.test(state.geminiModel)) {
+          if (state.geminiModel !== cleanRemoteModel) {
+            state.geminiModel = cleanRemoteModel;
+            changed = true;
+          }
+        }
+      }
+      if (typeof remote.geminiAudioDirect === "boolean" && remoteGemNewer && state.geminiAudioDirect !== remote.geminiAudioDirect) {
+        state.geminiAudioDirect = remote.geminiAudioDirect;
+        changed = true;
+      }
+
       return changed;
     }
 
@@ -13685,6 +13726,13 @@ Retourne STRICTEMENT ce JSON :
         saveState(true);
         if ($("input-deepgram-keys")) $("input-deepgram-keys").value = (state.ttsDeepgramKeys || []).join("\n");
         if ($("input-eleven-keys")) $("input-eleven-keys").value = (state.ttsElevenKeys || []).join("\n");
+        if ($("input-gemini-key")) $("input-gemini-key").value = state.geminiApiKey || "";
+        if ($("select-gemini-model")) $("select-gemini-model").value = state.geminiModel || "gemini-3.5-flash-lite";
+        if ($("chk-gemini-audio-direct")) $("chk-gemini-audio-direct").checked = state.geminiAudioDirect !== false;
+        if ($("set-gemini-badge")) {
+          $("set-gemini-badge").textContent = isGeminiAudioDirectReady() ? "Audio Direct 🎧" : (state.geminiApiKey ? "Clé prête" : "Inactif");
+          $("set-gemini-badge").className = isGeminiAudioDirectReady() ? "badge badge-emerald" : "badge badge-muted";
+        }
         if ($("chk-voice-mix")) $("chk-voice-mix").checked = !!state.voiceMix;
         if (typeof updateVoiceUIState === "function") updateVoiceUIState();
         updateHeader();
@@ -14716,7 +14764,7 @@ ${errs}`;
         }
       }
       if ($("input-gemini-key")) $("input-gemini-key").value = state.geminiApiKey || "";
-      if ($("select-gemini-model")) $("select-gemini-model").value = state.geminiModel || "gemini-2.5-flash";
+      if ($("select-gemini-model")) $("select-gemini-model").value = state.geminiModel || "gemini-3.5-flash-lite";
       if ($("chk-gemini-audio-direct")) $("chk-gemini-audio-direct").checked = state.geminiAudioDirect !== false;
       if ($("gemini-test-status")) $("gemini-test-status").classList.add("hidden");
       const gb = $("set-gemini-badge");
@@ -15774,9 +15822,18 @@ ${errs}`;
         gb.textContent = isGeminiAudioDirectReady() ? "Audio Direct 🎧" : (state.geminiApiKey ? "Clé prête" : "Inactif");
         gb.className = isGeminiAudioDirectReady() ? "badge badge-emerald" : "badge badge-muted";
       };
+      if ($("select-gemini-model")) {
+        $("select-gemini-model").addEventListener("change", (e) => {
+          state.geminiModel = e.target.value || "gemini-3.5-flash-lite";
+          state.geminiKeyUpdatedAt = new Date().toISOString();
+          saveState();
+          showToast(`🎧 Modèle Gemini : ${state.geminiModel}`);
+        });
+      }
       if ($("chk-gemini-audio-direct")) {
         $("chk-gemini-audio-direct").addEventListener("change", (e) => {
           state.geminiAudioDirect = !!e.target.checked;
+          state.geminiKeyUpdatedAt = new Date().toISOString();
           saveState();
           refreshGeminiBadge();
           showToast(state.geminiAudioDirect
@@ -15787,8 +15844,9 @@ ${errs}`;
       if ($("btn-save-gemini-key")) {
         $("btn-save-gemini-key").addEventListener("click", () => {
           state.geminiApiKey = ($("input-gemini-key")?.value || "").trim();
-          state.geminiModel = $("select-gemini-model")?.value || "gemini-2.5-flash";
+          state.geminiModel = $("select-gemini-model")?.value || "gemini-3.5-flash-lite";
           state.geminiAudioDirect = $("chk-gemini-audio-direct") ? !!$("chk-gemini-audio-direct").checked : true;
+          state.geminiKeyUpdatedAt = new Date().toISOString();
           saveState();
           updateHeader();
           refreshGeminiBadge();
@@ -15798,12 +15856,13 @@ ${errs}`;
       if ($("btn-test-gemini-key")) {
         $("btn-test-gemini-key").addEventListener("click", async () => {
           const key = ($("input-gemini-key")?.value || "").trim();
-          const model = $("select-gemini-model")?.value || "gemini-2.5-flash";
+          const model = $("select-gemini-model")?.value || "gemini-3.5-flash-lite";
           const st = $("gemini-test-status");
           st.classList.remove("hidden");
-          if (!key) { st.style.color = "var(--rose)"; st.textContent = "Entrez une clé Google AI Studio (AIza...)."; return; }
+          if (!key) { st.style.color = "var(--rose)"; st.textContent = "Entrez une clé Google AI Studio (AQ... ou AIza...)."; return; }
           state.geminiApiKey = key;
           state.geminiModel = model;
+          state.geminiKeyUpdatedAt = new Date().toISOString();
           st.style.color = "#1D4ED8";
           st.textContent = "⏳ Test Gemini Audio Direct en cours...";
           try {
