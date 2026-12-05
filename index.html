@@ -6,7 +6,8 @@
   <title>English Coach — Oral, Écoute & Prépa</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <style>
     :root {
       --bg: #F6EAD6;
@@ -2328,6 +2329,620 @@
       border-color: var(--primary);
       box-shadow: 0 0 0 3px rgba(166, 92, 67, 0.16);
     }
+
+    /* =====================================================================
+       DESIGN SYSTEM PRO — ENGLISH COACH STUDIO (Épuré, Intuitif, Mobile-First)
+       ===================================================================== */
+    :root {
+      --bg: #F6F5F1;
+      --surface: #FFFFFF;
+      --surface-soft: #F4F2EC;
+      --border: #E6E2D8;
+      --text: #18181B;
+      --text-muted: #64748B;
+      --primary: #C25338;
+      --primary-hover: #A6422A;
+      --primary-soft: #FDF2EE;
+      --violet: #4F46E5;
+      --violet-soft: #EEF2FF;
+      --emerald: #15803D;
+      --emerald-soft: #ECFDF5;
+      --amber: #B45309;
+      --amber-soft: #FFFBEB;
+      --rose: #BE123C;
+      --rose-soft: #FFF1F2;
+      --ink: #18202C;
+      --ink-soft: #263042;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.045);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(circle at 10% 0%, rgba(194, 83, 56, 0.045), transparent 36%),
+                        radial-gradient(circle at 90% 10%, rgba(79, 70, 229, 0.04), transparent 34%);
+      background-size: auto;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
+      padding-bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* HEADER PRO */
+    .app-header {
+      background: rgba(255, 255, 255, 0.88);
+      -webkit-backdrop-filter: saturate(180%) blur(18px);
+      backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-top {
+      max-width: 780px;
+      padding: 9px 14px;
+      gap: 8px;
+    }
+    .brand-logo {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--ink) 0%, #2D3748 100%);
+      border: none;
+      color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(24, 32, 44, 0.18);
+    }
+    .brand-title {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+    }
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .profile-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .profile-pill:hover { background: #EAE7DF; }
+
+    .hdr-level-pill {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 1px;
+    }
+    .hdr-level-pill .lvl-btn {
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 999px;
+      color: var(--text-muted);
+    }
+    .hdr-level-pill .lvl-btn.active {
+      background: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 1px 4px rgba(24, 32, 44, 0.18);
+    }
+    @media (max-width: 460px) {
+      .hdr-level-pill .lvl-btn { padding: 4px 6px; font-size: 10.5px; }
+      .stats-pill { padding: 4px 8px; font-size: 11px; gap: 4px; }
+      .brand-title { display: none; }
+    }
+
+    .stats-pill {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* FILTERS BAR COMPACTE */
+    .filters-bar {
+      background: rgba(246, 245, 241, 0.92);
+      border-top: 1px solid var(--border);
+    }
+    .filters-inner {
+      max-width: 780px;
+      padding: 7px 14px;
+    }
+    .level-group {
+      background: #E8E5DD;
+      padding: 3px;
+      border-radius: 10px;
+      border: none;
+    }
+    .lvl-btn.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+    }
+
+    /* MAIN CONTAINER & CARDS */
+    .main-container {
+      max-width: 780px;
+      padding: 14px 14px 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .card-header {
+      margin-bottom: 12px;
+    }
+
+    /* CONTEXTUAL HUB BARS (Pratiquer / Progrès / Cours) */
+    .hub-bar {
+      margin-bottom: 14px;
+      animation: fadeSlideDown 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    @keyframes fadeSlideDown {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .hub-rail {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      padding: 4px;
+      background: #EAE7DF;
+      border-radius: 15px;
+    }
+    .hub-rail::-webkit-scrollbar { display: none; }
+    .hub-pill {
+      flex: 0 0 auto;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 8px 13px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .hub-pill:hover { color: var(--text); }
+    .hub-pill.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    .hub-pill-count {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--rose-soft);
+      color: var(--rose);
+    }
+    .hub-pill.active .hub-pill-count {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .hub-segment {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 4px;
+      background: #EAE7DF;
+      padding: 4px;
+      border-radius: 14px;
+    }
+    .hub-segment .hub-pill {
+      justify-content: center;
+      padding: 9px 10px;
+    }
+
+    /* PLAN HERO MODERNE */
+    .plan-hero {
+      background: linear-gradient(145deg, #18202C 0%, #2B2222 100%);
+      color: #FFFFFF;
+      border-radius: 22px;
+      padding: 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 12px 32px rgba(24, 32, 44, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .plan-hero .duration-pills {
+      background: rgba(255, 255, 255, 0.08);
+      padding: 4px;
+      border-radius: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      gap: 4px;
+    }
+    .plan-hero .duration-pill {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.72);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+    .plan-hero .duration-pill.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      font-weight: 800;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+    #btn-start-guided {
+      background: var(--primary) !important;
+      color: #FFFFFF !important;
+      border: none !important;
+      border-radius: 14px !important;
+      font-weight: 800 !important;
+      font-size: 15px !important;
+      padding: 14px 18px !important;
+      box-shadow: 0 6px 20px rgba(194, 83, 56, 0.38) !important;
+      transition: transform 0.14s, background 0.15s !important;
+    }
+    #btn-start-guided:hover { background: var(--primary-hover) !important; }
+    #btn-start-guided:active { transform: scale(0.985); }
+    .plan-progress-track {
+      height: 7px;
+      background: rgba(255, 255, 255, 0.14);
+      margin-top: 14px;
+    }
+    .plan-progress-fill {
+      background: linear-gradient(90deg, #34D399, #10B981);
+    }
+
+    /* MISSION CARDS PROPRES */
+    .mission-card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 9px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.14s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .mission-card:hover {
+      border-color: #D2CDC2;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    .mission-card.done {
+      background: #F4FBF7;
+      border-color: #BBF7D0;
+    }
+    .mission-bar {
+      background: #ECE9E2;
+      height: 5px;
+    }
+
+    /* GUIDED BANNER COMPACT */
+    .guided-banner {
+      background: linear-gradient(135deg, #18202C, #27303F);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 13px 15px;
+      margin-bottom: 14px;
+      box-shadow: 0 10px 26px rgba(24, 32, 44, 0.18);
+    }
+
+    /* BOUTONS MODERNES */
+    .btn {
+      font-family: inherit;
+      font-weight: 700;
+      border-radius: 13px;
+      letter-spacing: -0.01em;
+      transition: transform 0.12s, background 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .btn:active { transform: scale(0.985); }
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(194, 83, 56, 0.24);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-secondary:hover { background: var(--surface-soft); }
+    .btn-emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(21, 128, 61, 0.22);
+    }
+
+    .mode-switch-bar {
+      background: #EAE7DF;
+      border: none;
+      border-radius: 13px;
+      padding: 4px;
+      margin-bottom: 12px;
+    }
+    .mode-switch-btn {
+      font-family: inherit;
+      font-weight: 700;
+      border-radius: 9px;
+      padding: 8px 10px;
+      transition: all 0.15s;
+    }
+    .mode-switch-btn.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .sentence-display {
+      font-size: clamp(19px, 4.8vw, 23px);
+      font-weight: 800;
+      line-height: 1.38;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .tool-btn {
+      font-family: inherit;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-weight: 700;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .tool-btn:hover { background: var(--surface-soft); }
+
+    .select-input, .text-input, .textarea-input, .essay-textarea {
+      font-family: inherit;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    .select-input:focus, .text-input:focus, .textarea-input:focus, .essay-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(194, 83, 56, 0.14);
+      outline: none;
+    }
+
+    /* RESULT EXTRAS DRAWER */
+    .result-extras-details {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+    }
+    .result-extras-details > summary {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .result-extras-body {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* CALENDAR HERO MODERNE */
+    .cal-hero {
+      background: linear-gradient(145deg, #18202C 0%, #243042 100%);
+      border-radius: 22px;
+      box-shadow: 0 12px 32px rgba(24, 32, 44, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .cal-kpi-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* BOTTOM NAV 5 PILIERS (iOS / Android Native Feel) */
+    .bottom-nav {
+      background: rgba(255, 255, 255, 0.92);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      backdrop-filter: saturate(180%) blur(20px);
+      border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.05);
+    }
+    .bottom-nav-inner {
+      max-width: 780px;
+      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 4px;
+    }
+    .nav-btn {
+      padding: 6px 4px;
+      border-radius: 13px;
+      gap: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      position: relative;
+      transition: color 0.16s, background 0.16s, transform 0.12s;
+    }
+    .nav-btn:active { transform: scale(0.94); }
+    .nav-btn .nav-ico {
+      width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .nav-btn .nav-ico svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .nav-btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .nav-btn.active .nav-ico svg { stroke-width: 2.35; }
+    .nav-dot-badge {
+      position: absolute;
+      top: 4px;
+      right: calc(50% - 17px);
+      min-width: 16px;
+      height: 16px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: var(--rose);
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 2px #FFFFFF;
+    }
+
+    /* MODALES & ONGLETS RÉGLAGES */
+    .modal-overlay {
+      background: rgba(15, 23, 42, 0.48);
+      -webkit-backdrop-filter: blur(4px);
+      backdrop-filter: blur(4px);
+    }
+    .modal-sheet {
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+    }
+    .modal-head {
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--border);
+      padding: 15px 18px;
+    }
+    .settings-tabs-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px 14px;
+      background: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .settings-tab-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 8px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.15s;
+    }
+    .settings-tab-btn.active {
+      background: #FFFFFF;
+      color: var(--ink);
+      font-weight: 800;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .settings-pane {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .settings-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 14px;
+    }
+
+    /* FLASHCARD & AUDIO STAGE ÉPURÉS */
+    .flashcard-box {
+      border: 1.5px solid var(--border);
+      background: linear-gradient(180deg, #FFFFFF 0%, #FAF9F6 100%);
+      box-shadow: var(--shadow-sm);
+    }
+    .audio-stage {
+      background: linear-gradient(145deg, #18202C 0%, #263142 100%);
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* QUICK-START STRIP SUR PLAN */
+    .quick-practice-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 600px) {
+      .quick-practice-strip { grid-template-columns: repeat(6, 1fr); }
+    }
+    .quick-chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      padding: 10px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.12s, border-color 0.15s, background 0.15s;
+    }
+    .quick-chip:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .quick-chip:active { transform: scale(0.96); }
+    .quick-chip-ico { font-size: 18px; line-height: 1; }
+
+    /* MICRO PULSE MODERNE */
+    .mic-btn {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      box-shadow: 0 8px 24px rgba(194, 83, 56, 0.28);
+    }
   </style>
 </head>
 <body>
@@ -2337,23 +2952,26 @@
     <div class="header-top">
       <div class="brand">
         <div class="brand-logo" aria-hidden="true">
-          <svg width="21" height="21" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M11 4V7.5M15.5 3.5V7.5" stroke="#2D1B12" stroke-width="2.1" stroke-linecap="round"/>
-            <path d="M5.5 11H20.5V15.2C20.5 19.4 17.2 22.5 13 22.5C8.8 22.5 5.5 19.4 5.5 15.2V11Z" fill="#A65C43" stroke="#2D1B12" stroke-width="2.1" stroke-linejoin="round"/>
-            <path d="M20.5 12.6H22.3C23.8 12.6 25 13.7 25 15.2C25 16.7 23.8 17.8 22.3 17.8H20.2" stroke="#2D1B12" stroke-width="2.1" stroke-linecap="round"/>
-            <path d="M5.5 25H20.5" stroke="#2D1B12" stroke-width="2.1" stroke-linecap="round"/>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+            <line x1="12" y1="19" x2="12" y2="22"/>
           </svg>
         </div>
-        <div style="min-width:0;">
+        <div style="min-width:0;display:flex;align-items:center;gap:8px;">
           <div class="brand-title">English Coach</div>
-          <div class="brand-sub">Calme · Régulier · Efficace</div>
+          <button id="btn-open-profile" type="button" class="profile-pill" title="Changer d'espace (Bastien / Mathys / Sachatte)">
+            <span id="hdr-profile-name">Bastien</span>
+            <span style="opacity:0.6;font-size:10px;">▾</span>
+          </button>
         </div>
       </div>
       <div class="header-actions">
-        <button id="btn-open-profile" type="button" class="profile-pill" title="Changer d'espace (Bastien / Mathys / Sachatte)">
-          <span id="hdr-profile-name">Bastien</span>
-          <span>▾</span>
-        </button>
+        <div class="hdr-level-pill" role="group" aria-label="Niveau actif">
+          <button type="button" class="lvl-btn active" data-level="A2">A2</button>
+          <button type="button" class="lvl-btn" data-level="B1">B1</button>
+          <button type="button" class="lvl-btn" data-level="B2">B2</button>
+        </div>
         <div class="stats-pill" title="Série · Points XP">
           <span>🔥 <span id="hdr-streak">0</span></span>
           <span class="stats-sep">·</span>
@@ -2362,22 +2980,18 @@
         </div>
         <button id="hdr-voice-btn" class="hidden" type="button"><span id="hdr-voice-icon">✨</span><span id="hdr-voice-label">Kokoro</span></button>
         <button id="hdr-sync-btn" class="hidden" type="button"><span id="hdr-sync-label">☁️ Off</span></button>
-        <button id="btn-open-settings" class="icon-btn" type="button" aria-label="Réglages" title="Réglages, Voix IA & Synchro">
+        <button id="btn-open-settings" class="icon-btn" type="button" aria-label="Réglages" title="Réglages IA, Voix & Synchro">
           ⚙️
           <span id="hdr-api-dot" class="api-dot hidden"></span>
         </button>
       </div>
     </div>
 
-    <!-- Barre de filtres épurée : Niveau + bouton Filtres optionnel -->
-    <div id="global-filters-bar" class="filters-bar">
+    <!-- Barre de filtres contextuelle (Parler & Écouter uniquement) -->
+    <div id="global-filters-bar" class="filters-bar hidden">
       <div class="filters-inner" style="justify-content:space-between;">
-        <div class="level-group" role="group" aria-label="Niveau">
-          <button type="button" class="lvl-btn active" data-level="A2">A2</button>
-          <button type="button" class="lvl-btn" data-level="B1">B1</button>
-          <button type="button" class="lvl-btn" data-level="B2">B2</button>
-        </div>
-        <button id="btn-toggle-filters" type="button" class="tool-btn" style="background:var(--surface);">🎛️ Thème & Notion</button>
+        <span style="font-size:12px;font-weight:700;color:var(--text-muted);">Filtrer les exercices</span>
+        <button id="btn-toggle-filters" type="button" class="tool-btn" style="background:var(--surface);font-size:12px;padding:5px 10px;">🎛️ Thème &amp; Notion</button>
         <div id="extra-filters-wrap" class="extra-filters-row hidden">
           <select id="theme-select" class="select-input theme-select" aria-label="Thème">
             <option value="ALL">🎲 Tous les thèmes</option>
@@ -2430,62 +3044,79 @@
       </button>
     </div>
 
+    <!-- BARRES CONTEXTUELLES DES HUBS (Pratiquer / Progrès / Cours) -->
+    <div id="practice-mode-bar" class="hub-bar hidden" role="tablist" aria-label="Modes d'entraînement">
+      <div class="hub-rail">
+        <button type="button" class="hub-pill active" data-hub-target="speak">🎙️ Parler <span id="hub-badge-speak" class="hub-pill-count hidden">0</span></button>
+        <button type="button" class="hub-pill" data-hub-target="listen">🎧 Écouter <span id="hub-badge-listen" class="hub-pill-count hidden">0</span></button>
+        <button type="button" class="hub-pill" data-hub-target="prepa">🎓 Khôlle</button>
+        <button type="button" class="hub-pill" data-hub-target="essay">✍️ Essai</button>
+        <button type="button" class="hub-pill" data-hub-target="drill">⚡ Verbes</button>
+        <button type="button" class="hub-pill" data-hub-target="srs">🃏 Cartes</button>
+      </div>
+    </div>
+
+    <div id="progress-subbar" class="hub-bar hidden" role="tablist" aria-label="Suivi de progression">
+      <div class="hub-segment">
+        <button type="button" class="hub-pill active" data-hub-target="calendar">📈 Calendrier /100</button>
+        <button type="button" class="hub-pill" data-hub-target="errors">📓 Carnet d'erreurs <span id="hub-badge-errors" class="hub-pill-count hidden">0</span></button>
+      </div>
+    </div>
+
+    <div id="library-subbar" class="hub-bar hidden" role="tablist" aria-label="Ressources et cours">
+      <div class="hub-segment">
+        <button type="button" class="hub-pill active" data-hub-target="bank">🔎 Banque &amp; Favoris</button>
+        <button type="button" class="hub-pill" data-hub-target="grammar">📝 Fiche Conjugaison</button>
+      </div>
+    </div>
+
     <!-- ONGLET 0 : PLAN DU JOUR, FLASHCARDS SRS, DRILL, ESSAI B2 & CARNET -->
     <section id="tab-plan" class="tab-panel active">
-      <div class="subtabs-row" role="tablist">
-        <button type="button" class="subtab-btn active" data-subtab="daily">📅 Plan</button>
-        <button type="button" class="subtab-btn" data-subtab="srs">🃏 Cartes</button>
-        <button type="button" class="subtab-btn" data-subtab="drill">⚡ Verbes</button>
-        <button type="button" class="subtab-btn" data-subtab="essay">✍️ Essai</button>
-        <button type="button" class="subtab-btn" data-subtab="errors">📓 Erreurs</button>
-        <button type="button" class="subtab-btn" data-subtab="grammar">📝 Fiche</button>
-      </div>
-
-      <!-- SOUS-VUE 1 : PLAN DU JOUR & CIRCUIT GUIDÉ 1H -->
+      <!-- SOUS-VUE 1 : PLAN DU JOUR & CIRCUIT GUIDÉ -->
       <div id="subpanel-daily">
         <div class="plan-hero">
-          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
-            <div>
-              <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;opacity:0.88;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:nowrap;">
+            <div style="min-width:0;flex:1;">
+              <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.65);">
                 <span id="plan-profile-label">Bastien</span> · <span id="plan-date-label"></span>
               </div>
-              <h2 style="font-size:19px;font-weight:900;margin-top:4px;">☕ Séance du jour</h2>
-              <p id="plan-subtitle" style="font-size:12px;opacity:0.9;margin-top:2px;">Appuie sur Démarrer pour suivre l'ordre optimal, sans te poser de question.</p>
+              <h2 style="font-size:21px;font-weight:800;margin-top:3px;letter-spacing:-0.02em;">Séance du jour</h2>
+              <p id="plan-subtitle" style="font-size:12.5px;color:rgba(255,255,255,0.75);margin-top:2px;">Un seul clic pour suivre ton parcours optimal.</p>
             </div>
-            <div style="text-align:right;">
-              <div id="plan-missions-count" style="font-size:22px;font-weight:900;">0/7</div>
-              <div style="font-size:11px;opacity:0.9;font-weight:700;">étapes</div>
+            <div style="flex-shrink:0;text-align:center;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.14);padding:8px 13px;border-radius:14px;">
+              <div id="plan-missions-count" style="font-size:20px;font-weight:800;line-height:1.1;">0/7</div>
+              <div style="font-size:10.5px;color:rgba(255,255,255,0.72);font-weight:700;margin-top:2px;">étapes</div>
             </div>
           </div>
 
           <div class="duration-pills" role="group" aria-label="Durée du programme">
             <button type="button" class="duration-pill" data-duration="20">⚡ 20 min</button>
-            <button type="button" class="duration-pill active" data-duration="40">🎯 45 min (Optimal)</button>
-            <button type="button" class="duration-pill" data-duration="60">🔥 1h+ (Complet)</button>
+            <button type="button" class="duration-pill active" data-duration="40">🎯 45 min</button>
+            <button type="button" class="duration-pill" data-duration="60">🔥 1h+</button>
           </div>
 
-          <div id="plan-alt-bar" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:7px 10px;border-radius:12px;background:rgba(255,253,248,0.16);border:1px solid rgba(255,253,248,0.28);">
-            <span id="plan-alt-label" style="font-size:12px;font-weight:800;color:#FFFDF8;">🔄 Alternance du jour : ✍️ Essai Mines-Ponts</span>
-            <button id="btn-plan-swap-alt" type="button" class="tool-btn" style="background:rgba(255,253,248,0.22);color:#FFFDF8;border-color:rgba(255,253,248,0.36);padding:4px 10px;font-size:11.5px;white-space:nowrap;" title="Échanger Essai et Khôlle pour aujourd'hui">⇄ Inverser</button>
+          <div id="plan-alt-bar" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;padding:7px 11px;border-radius:12px;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);">
+            <span id="plan-alt-label" style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.92);">🔄 Alternance du jour : ✍️ Essai Mines-Ponts</span>
+            <button id="btn-plan-swap-alt" type="button" class="tool-btn" style="background:rgba(255,255,255,0.14);color:#FFFFFF;border-color:rgba(255,255,255,0.22);padding:4px 10px;font-size:11.5px;white-space:nowrap;" title="Échanger Essai et Khôlle pour aujourd'hui">⇄ Inverser</button>
           </div>
 
-          <button id="btn-start-guided" type="button" class="btn" style="width:100%;padding:13px 16px;background:#FFFDF8;color:var(--primary);font-size:15px;box-shadow:0 4px 14px rgba(45,27,18,0.18);">
+          <button id="btn-start-guided" type="button" class="btn" style="width:100%;">
             🚀 Démarrer ma séance guidée (45 min Optimal)
           </button>
           <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
-            <button id="btn-cut-guided" type="button" class="tool-btn hidden" style="flex:1;background:rgba(16,185,129,0.28);color:#D1FAE5;border-color:rgba(110,231,183,0.45);justify-content:center;">
+            <button id="btn-cut-guided" type="button" class="tool-btn hidden" style="flex:1;background:rgba(16,185,129,0.24);color:#D1FAE5;border-color:rgba(110,231,183,0.4);justify-content:center;">
               🏁 Finir le plan
             </button>
-            <button id="btn-reset-guided" type="button" class="tool-btn hidden" style="flex:1;background:rgba(255,253,248,0.16);color:#FFFDF8;border-color:rgba(255,253,248,0.35);justify-content:center;">
+            <button id="btn-reset-guided" type="button" class="tool-btn hidden" style="flex:1;background:rgba(255,255,255,0.1);color:#FFFFFF;border-color:rgba(255,255,255,0.22);justify-content:center;">
               🔄 Recommencer à 0
             </button>
           </div>
-          <div id="plan-unfinished-bar" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding:6px 9px;border-radius:12px;background:rgba(255,253,248,0.14);border:1px solid rgba(255,253,248,0.26);">
-            <button id="btn-plan-prev-unfinished" type="button" class="tool-btn" style="background:rgba(255,253,248,0.18);color:#FFFDF8;border-color:rgba(255,253,248,0.32);padding:4px 10px;font-size:12px;" title="Plan précédent">◀</button>
-            <div id="plan-unfinished-label" style="font-size:11.5px;font-weight:800;color:#FFFDF8;text-align:center;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+          <div id="plan-unfinished-bar" class="hidden" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding:6px 9px;border-radius:12px;background:rgba(255,255,255,0.09);border:1px solid rgba(255,255,255,0.16);">
+            <button id="btn-plan-prev-unfinished" type="button" class="tool-btn" style="background:rgba(255,255,255,0.14);color:#FFFFFF;border-color:rgba(255,255,255,0.24);padding:4px 10px;font-size:12px;" title="Plan précédent">◀</button>
+            <div id="plan-unfinished-label" style="font-size:11.5px;font-weight:700;color:#FFFFFF;text-align:center;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
               📋 Plan 1/1
             </div>
-            <button id="btn-plan-next-unfinished" type="button" class="tool-btn" style="background:rgba(255,253,248,0.18);color:#FFFDF8;border-color:rgba(255,253,248,0.32);padding:4px 10px;font-size:12px;" title="Plan suivant">▶</button>
+            <button id="btn-plan-next-unfinished" type="button" class="tool-btn" style="background:rgba(255,255,255,0.14);color:#FFFFFF;border-color:rgba(255,255,255,0.24);padding:4px 10px;font-size:12px;" title="Plan suivant">▶</button>
           </div>
 
           <div class="plan-progress-track">
@@ -2493,25 +3124,27 @@
           </div>
         </div>
 
-        <div id="weekly-focus-card" class="card" style="padding:14px 16px;margin-bottom:14px;background:var(--surface-soft);border:1px solid var(--border);">
-          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
-            <span style="font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:0.05em;color:var(--primary);">🎯 Défi de la semaine (1 règle zéro-faute)</span>
-            <select id="weekly-focus-select" class="select-input" style="max-width:280px;font-size:12.5px;padding:6px 10px;" aria-label="Défi de la semaine">
+        <div id="plan-purge-card" class="card hidden" style="padding:14px 16px;margin-bottom:14px;background:#FFF7ED;border:1.5px solid #FDBA74;"></div>
+
+        <div id="plan-missions-list"></div>
+
+        <details id="weekly-focus-card" class="card calm-details" style="padding:13px 16px;margin-bottom:12px;">
+          <summary>
+            <span>🎯 Défi de la semaine · <span id="weekly-focus-summary-label" style="color:var(--primary);font-weight:800;">S1</span></span>
+          </summary>
+          <div style="margin-top:12px;display:flex;flex-direction:column;gap:8px;">
+            <select id="weekly-focus-select" class="select-input" style="width:100%;font-size:12.5px;padding:7px 10px;" aria-label="Défi de la semaine">
               <option value="S1">S1 · Temps & Passé Mines-Ponts</option>
               <option value="S2">S2 · Modaux, Relatifs & Infinitifs</option>
               <option value="S3">S3 · Articles, Prépositions & Faux-Amis PC*</option>
               <option value="S4">S4 · Connecteurs, Nuance & Concision B2</option>
             </select>
+            <div id="weekly-focus-rule" style="font-size:12.5px;color:var(--text-muted);line-height:1.5;"></div>
           </div>
-          <div id="weekly-focus-rule" style="font-size:12.5px;color:var(--text-muted);line-height:1.45;"></div>
-        </div>
+        </details>
 
-        <div id="plan-purge-card" class="card hidden" style="padding:14px 16px;margin-bottom:14px;background:#FFF7ED;border:1.5px solid #FDBA74;"></div>
-
-        <div id="plan-missions-list"></div>
-
-        <details class="card calm-details" style="background:var(--surface-soft);padding:16px 18px;">
-          <summary>📊 Statistiques & historique des notes (/20)</summary>
+        <details class="card calm-details" style="padding:13px 16px;">
+          <summary>📊 Statistiques &amp; historique des notes (/20)</summary>
           <div style="margin-top:14px;display:flex;flex-direction:column;gap:14px;">
             <div>
               <div class="grammar-title">Progression par grammaire (Niveau <span id="plan-lvl-label">B1</span>)</div>
@@ -2939,9 +3572,9 @@
             </div>
           </div>
 
-          <div id="speak-user-audio-wrap" class="user-audio-box hidden">
-            <span style="font-size:12px;font-weight:700;">🎧 Votre enregistrement</span>
-            <audio id="speak-user-audio" controls style="width:100%; margin-top:8px;"></audio>
+          <div id="speak-errors-wrap" class="hidden">
+            <div class="prompt-label" style="color:var(--rose);">🔍 Erreurs &amp; conseils précis</div>
+            <div id="speak-errors-list"></div>
           </div>
 
           <div class="ref-box">
@@ -2957,19 +3590,9 @@
             </div>
           </div>
 
-          <div id="speak-errors-wrap" class="hidden">
-            <div class="prompt-label" style="color:var(--rose);">🔍 Erreurs & conseils précis</div>
-            <div id="speak-errors-list"></div>
-          </div>
-
           <div class="grammar-box">
             <div id="speak-gram-title" class="grammar-title">📚 Point de grammaire</div>
             <div id="speak-gram-rule" class="grammar-text"></div>
-          </div>
-
-          <div>
-            <div class="prompt-label">🗂️ Vocabulaire clé (touchez pour écouter)</div>
-            <div id="speak-vocab-list" class="vocab-wrap"></div>
           </div>
 
           <div id="speak-override-wrap" class="hidden" style="background:var(--amber-soft);border:1px solid #fde68a;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
@@ -2977,9 +3600,22 @@
             <button id="btn-speak-override" type="button" class="btn btn-sm" style="background:var(--emerald);color:#fff;width:auto;">✅ Valider quand même</button>
           </div>
 
-          <div class="groq-qa-mount" data-groq-scope="speak"></div>
-
           <button id="btn-speak-next-after" type="button" class="btn btn-emerald">Phrase suivante ➡️</button>
+
+          <details class="calm-details result-extras-details">
+            <summary>➕ Réécouter ma voix, vocabulaire &amp; question IA</summary>
+            <div class="result-extras-body">
+              <div id="speak-user-audio-wrap" class="user-audio-box hidden">
+                <span style="font-size:12px;font-weight:700;">🎧 Votre enregistrement</span>
+                <audio id="speak-user-audio" controls style="width:100%; margin-top:8px;"></audio>
+              </div>
+              <div>
+                <div class="prompt-label">🗂️ Vocabulaire clé (touchez pour écouter)</div>
+                <div id="speak-vocab-list" class="vocab-wrap"></div>
+              </div>
+              <div class="groq-qa-mount" data-groq-scope="speak"></div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -3099,19 +3735,23 @@
             <div id="listen-gram-rule" class="grammar-text"></div>
           </div>
 
-          <div>
-            <div class="prompt-label">🗂️ Vocabulaire de l'extrait</div>
-            <div id="listen-vocab-list" class="vocab-wrap"></div>
-          </div>
-
           <div id="listen-override-wrap" class="hidden" style="background:var(--amber-soft);border:1px solid #fde68a;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
             <span style="font-size:12px;color:#92400e;font-weight:700;">💡 Grandes idées comprises malgré une formulation différente ?</span>
             <button id="btn-listen-override" type="button" class="btn btn-sm" style="background:var(--emerald);color:#fff;width:auto;">✅ Valider quand même</button>
           </div>
 
-          <div class="groq-qa-mount" data-groq-scope="listen"></div>
-
           <button id="btn-listen-next-after" type="button" class="btn btn-emerald">Audio suivant ➡️</button>
+
+          <details class="calm-details result-extras-details">
+            <summary>➕ Vocabulaire de l'extrait &amp; question IA</summary>
+            <div class="result-extras-body">
+              <div>
+                <div class="prompt-label">🗂️ Vocabulaire de l'extrait</div>
+                <div id="listen-vocab-list" class="vocab-wrap"></div>
+              </div>
+              <div class="groq-qa-mount" data-groq-scope="listen"></div>
+            </div>
+          </details>
         </div>
       </div>
     </section>
@@ -3344,7 +3984,7 @@
     <section id="tab-bank" class="tab-panel">
       <div class="card">
         <div class="bank-controls">
-          <input id="bank-search" type="search" class="text-input" placeholder="🔍 Rechercher un mot, un thème ou une règle...">
+          <input id="bank-search" type="search" class="text-input" placeholder="🔍 Rechercher un mot, thème ou règle...">
           <div class="bank-filter-row">
             <select id="bank-filter-scope" class="select-input">
               <option value="ALL">Toutes les phrases</option>
@@ -3382,36 +4022,40 @@
 
   </main>
 
-  <!-- ==================== NAVIGATION BASSE ==================== -->
+  <!-- ==================== NAVIGATION BASSE (5 PILIERS PRO) ==================== -->
   <nav class="bottom-nav" aria-label="Navigation principale">
     <div class="bottom-nav-inner">
-      <button type="button" class="nav-btn active" data-tab="plan">
-        <span class="nav-ico">📅</span>
+      <button type="button" class="nav-btn active" data-hub="home" data-tab="plan">
+        <span class="nav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>
+        </span>
         <span>Plan</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="feed">
-        <span class="nav-ico">⚡</span>
+      <button type="button" class="nav-btn" data-hub="practice" data-tab="speak">
+        <span class="nav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+        </span>
+        <span>Pratiquer</span>
+        <span id="nav-badge-practice" class="nav-dot-badge hidden">0</span>
+      </button>
+      <button type="button" class="nav-btn" data-hub="feed" data-tab="feed">
+        <span class="nav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </span>
         <span>Feed</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="speak">
-        <span class="nav-ico">🎙️</span>
-        <span>Parler</span>
+      <button type="button" class="nav-btn" data-hub="progress" data-tab="calendar">
+        <span class="nav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        </span>
+        <span>Progrès</span>
+        <span id="nav-badge-errors" class="nav-dot-badge hidden">0</span>
       </button>
-      <button type="button" class="nav-btn" data-tab="listen">
-        <span class="nav-ico">🎧</span>
-        <span>Écouter</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="prepa">
-        <span class="nav-ico">🎓</span>
-        <span>Prépa</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="calendar">
-        <span class="nav-ico">📈</span>
-        <span>Calendrier</span>
-      </button>
-      <button type="button" class="nav-btn" data-tab="bank">
-        <span class="nav-ico">📚</span>
-        <span>Banque</span>
+      <button type="button" class="nav-btn" data-hub="library" data-tab="bank">
+        <span class="nav-ico" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+        </span>
+        <span>Cours</span>
       </button>
     </div>
   </nav>
@@ -3464,14 +4108,21 @@
     </div>
   </div>
 
-  <!-- ==================== MODALE RÉGLAGES ==================== -->
+  <!-- ==================== MODALE RÉGLAGES (4 ONGLETS PRO) ==================== -->
   <div id="settings-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-head">
-        <div class="modal-title">⚙️ Réglages Groq</div>
+        <div class="modal-title">⚙️ Réglages</div>
         <button id="btn-close-settings" type="button" class="icon-btn" aria-label="Fermer">✕</button>
       </div>
+      <div class="settings-tabs-bar" role="tablist" aria-label="Catégories de réglages">
+        <button type="button" class="settings-tab-btn active" data-set-tab="ai"><span>🎧</span><span>IA &amp; Audio</span></button>
+        <button type="button" class="settings-tab-btn" data-set-tab="voice"><span>🔊</span><span>Voix</span></button>
+        <button type="button" class="settings-tab-btn" data-set-tab="sync"><span>☁️</span><span>Synchro</span></button>
+        <button type="button" class="settings-tab-btn" data-set-tab="data"><span>💾</span><span>Données</span></button>
+      </div>
       <div class="modal-body">
+        <div id="settings-pane-ai" class="settings-pane">
         <div class="settings-box">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <strong style="font-size:13px;color:var(--text);">⚡ Clé API Groq (gratuite)</strong>
@@ -3537,7 +4188,9 @@
           </button>
           <div id="gemini-test-status" class="hidden" style="font-size:12px;font-weight:700;margin-top:4px;"></div>
         </div>
+        </div>
 
+        <div id="settings-pane-voice" class="settings-pane hidden">
         <!-- BLOC MOTEUR VOCAL STUDIO NEURAL (KOKORO-82M + AZURE EDGE HD) -->
         <div class="settings-box" style="background:var(--surface-soft);border-color:var(--border);">
           <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -3662,24 +4315,9 @@
             <button id="btn-set-gb" type="button" class="btn btn-secondary btn-sm flex-1">🇬🇧 Britannique</button>
           </div>
         </div>
-
-        <!-- BLOC PROGRESSION & ANTI-RÉPÉTITION -->
-        <div class="settings-box" style="background:#f0fdf4;border-color:#bbf7d0;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong style="font-size:13px;color:#166534;">💾 Sauvegarde & Anti-Répétition</strong>
-            <span class="badge badge-emerald">Actif 🔐</span>
-          </div>
-          <p style="font-size:12px;color:#15803d;margin-top:2px;">
-            Les exercices réussis sont mémorisés pour ne jamais retomber sur les mêmes. Tirage 100% aléatoire (CSPRNG cryptographique sans biais).
-          </p>
-          <div id="set-stats-summary" style="font-size:11.5px;color:#166534;font-weight:700;margin-top:6px;background:#dcfce7;padding:6px 10px;border-radius:8px;">
-            Chargement...
-          </div>
-          <button id="btn-reset-completed" type="button" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;border-color:#bbf7d0;color:#166534;background:#fff;">
-            🔄 Réinitialiser uniquement l'historique des exercices faits
-          </button>
         </div>
 
+        <div id="settings-pane-sync" class="settings-pane hidden">
         <!-- BLOC SYNCHRO CLOUD PRIVÉE & EXPORT COACH -->
         <div class="settings-box" style="background:var(--surface-soft);border-color:var(--border);">
           <div style="display:flex;justify-content:space-between;align-items:center;">
@@ -3687,7 +4325,7 @@
             <span id="set-sync-badge" class="badge badge-muted">Hors-ligne</span>
           </div>
           <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">
-            Synchronise automatiquement la progression de <strong>Bastien</strong>, <strong>Mathys</strong> &amp; <strong>Sachatte</strong> sur votre dépôt privé GitHub (téléphone ↔ PC ↔ Coach). Aucune clé API n'est envoyée sur le cloud.
+            Synchronise automatiquement la progression de <strong>Bastien</strong>, <strong>Mathys</strong> &amp; <strong>Sachatte</strong> sur votre dépôt privé GitHub (téléphone ↔ PC ↔ Coach).
           </p>
           <div class="input-with-btn">
             <input id="input-sync-token" type="password" class="text-input" placeholder="Token GitHub de synchro (ghp_...)" autocomplete="off">
@@ -3706,6 +4344,25 @@
             <button id="btn-export-json" type="button" class="btn btn-secondary btn-sm flex-1" style="background:var(--surface);border:1.5px solid var(--border);color:var(--primary);">💾 Export JSON</button>
           </div>
         </div>
+        </div>
+
+        <div id="settings-pane-data" class="settings-pane hidden">
+        <!-- BLOC PROGRESSION & ANTI-RÉPÉTITION -->
+        <div class="settings-box" style="background:#f0fdf4;border-color:#bbf7d0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:13px;color:#166534;">💾 Sauvegarde & Anti-Répétition</strong>
+            <span class="badge badge-emerald">Actif 🔐</span>
+          </div>
+          <p style="font-size:12px;color:#15803d;margin-top:2px;">
+            Les exercices réussis sont mémorisés pour ne jamais retomber sur les mêmes. Tirage 100% aléatoire (CSPRNG cryptographique sans biais).
+          </p>
+          <div id="set-stats-summary" style="font-size:11.5px;color:#166534;font-weight:700;margin-top:6px;background:#dcfce7;padding:6px 10px;border-radius:8px;">
+            Chargement...
+          </div>
+          <button id="btn-reset-completed" type="button" class="btn btn-secondary btn-sm" style="margin-top:8px;width:100%;border-color:#bbf7d0;color:#166534;background:#fff;">
+            🔄 Réinitialiser uniquement l'historique des exercices faits
+          </button>
+        </div>
 
         <div style="border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:8px;">
           <button id="btn-reset-ask" type="button" class="btn btn-secondary btn-sm" style="width:100%;color:var(--rose);background:var(--rose-soft);">
@@ -3715,6 +4372,7 @@
             <button id="btn-reset-confirm" type="button" class="btn btn-sm flex-1" style="background:var(--rose);color:#fff;">Confirmer la remise à zéro</button>
             <button id="btn-reset-cancel" type="button" class="btn btn-secondary btn-sm flex-1">Annuler</button>
           </div>
+        </div>
         </div>
       </div>
     </div>
@@ -5167,6 +5825,7 @@
       if (genLbl) genLbl.textContent = state.level;
       updateProgressUI();
       if (typeof renderDailyPlan === "function") renderDailyPlan();
+      if (typeof updateHubBadges === "function") updateHubBadges();
     }
 
     function awardXP(score) {
@@ -7419,6 +8078,7 @@ RÈGLE STRICTE DE FUSION :
       saveState();
       updateProgressUI();
       if (typeof renderDailyPlan === "function") renderDailyPlan();
+      if (typeof updateHubBadges === "function") updateHubBadges();
     }
 
     const FR_STOPWORDS = new Set(["le","la","les","un","une","des","du","de","d","au","aux","et","ou","mais","donc","or","ni","car","que","qui","quoi","dont","ce","cet","cette","ces","mon","ma","mes","ton","ta","tes","son","sa","ses","notre","nos","votre","vos","leur","leurs","je","tu","il","elle","on","nous","vous","ils","elles","me","te","se","lui","en","y","dans","sur","sous","pour","par","avec","sans","vers","chez","entre","est","sont","etre","avoir","ont","ait","fait","faire","plus","très","tres","bien","aussi","tout","tous","toute","toutes","pas","ne","si","comme","quand","meme","même","ca","ça","cela","été","ete"]);
@@ -11709,6 +12369,7 @@ Retourne STRICTEMENT ce JSON :
       const wf = getActiveWeeklyFocus();
       if ($("weekly-focus-select")) $("weekly-focus-select").value = wf.id;
       if ($("weekly-focus-rule")) $("weekly-focus-rule").textContent = wf.rule;
+      if ($("weekly-focus-summary-label")) $("weekly-focus-summary-label").textContent = wf.label || wf.id;
 
       const purgeCard = $("plan-purge-card");
       if (purgeCard) {
@@ -13917,6 +14578,7 @@ ${errs}`;
       if (sub === "drill") renderDrillQuestion(false);
       if (sub === "essay") loadEssayPrompt(false);
       if (sub === "errors") renderErrorNotebook();
+      if (typeof syncHubNavUI === "function") syncHubNavUI();
     }
 
     // GESTION DES PROFILS (BASTIEN / MATHYS / SACHATTE)
@@ -14780,7 +15442,18 @@ ${errs}`;
       $("btn-set-gb").style.color = state.accent === "en-GB" ? "#fff" : "#334155";
     }
 
-    function openSettingsModal() {
+    function switchSettingsTab(tabKey = "ai") {
+      const valid = ["ai", "voice", "sync", "data"].includes(tabKey) ? tabKey : "ai";
+      document.querySelectorAll(".settings-tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.setTab === valid);
+      });
+      ["ai", "voice", "sync", "data"].forEach(k => {
+        const pane = $(`settings-pane-${k}`);
+        if (pane) pane.classList.toggle("hidden", k !== valid);
+      });
+    }
+
+    function openSettingsModal(initialTab = "ai") {
       if ($("input-api-key")) $("input-api-key").value = state.apiKey;
       if ($("select-groq-model")) $("select-groq-model").value = state.groqModel;
       if ($("api-test-status")) $("api-test-status").classList.add("hidden");
@@ -14843,7 +15516,92 @@ ${errs}`;
       updateVoiceUIState();
       const modal = $("settings-modal");
       if (modal) modal.classList.remove("hidden");
+      switchSettingsTab(typeof initialTab === "string" ? initialTab : "ai");
       syncBodyModalLock();
+    }
+
+    function getActiveHubAndTarget() {
+      const t = state.tab || "plan";
+      const s = state.subtab || "daily";
+      if (t === "feed") return { hub: "feed", target: "feed" };
+      if (t === "speak" || t === "listen" || t === "prepa") return { hub: "practice", target: t };
+      if (t === "calendar") return { hub: "progress", target: "calendar" };
+      if (t === "bank") return { hub: "library", target: "bank" };
+      if (t === "plan") {
+        if (s === "essay" || s === "drill" || s === "srs") return { hub: "practice", target: s };
+        if (s === "errors") return { hub: "progress", target: "errors" };
+        if (s === "grammar") return { hub: "library", target: "grammar" };
+      }
+      return { hub: "home", target: "daily" };
+    }
+
+    function updateHubBadges() {
+      try {
+        const missedSp = typeof getMissedItems === "function" ? getMissedItems("speak").length : 0;
+        const missedLs = typeof getMissedItems === "function" ? getMissedItems("listen").length : 0;
+        const activeErrs = (state.errorLog || []).filter(e => typeof isErrorArchived === "function" ? !isErrorArchived(e) : !e.archived).length;
+        const setBadge = (id, n) => {
+          const el = $(id);
+          if (!el) return;
+          el.textContent = n > 99 ? "99+" : String(n);
+          el.classList.toggle("hidden", n <= 0);
+        };
+        setBadge("hub-badge-speak", missedSp);
+        setBadge("hub-badge-listen", missedLs);
+        setBadge("hub-badge-errors", activeErrs);
+        setBadge("nav-badge-errors", activeErrs);
+        setBadge("nav-badge-practice", missedSp + missedLs > 0 ? missedSp + missedLs : 0);
+      } catch (_) {}
+    }
+
+    function syncHubNavUI() {
+      const { hub, target } = getActiveHubAndTarget();
+      if (hub === "practice") state.lastPracticeMode = target;
+      if (hub === "progress") state.lastProgressTarget = target;
+      if (hub === "library") state.lastLibraryTarget = target;
+
+      document.querySelectorAll(".nav-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.hub === hub);
+      });
+      if ($("practice-mode-bar")) $("practice-mode-bar").classList.toggle("hidden", hub !== "practice");
+      if ($("progress-subbar")) $("progress-subbar").classList.toggle("hidden", hub !== "progress");
+      if ($("library-subbar")) $("library-subbar").classList.toggle("hidden", hub !== "library");
+
+      document.querySelectorAll(".hub-pill[data-hub-target]").forEach(btn => {
+        const isAct = btn.dataset.hubTarget === target;
+        btn.classList.toggle("active", isAct);
+        if (isAct && hub === "practice" && typeof btn.scrollIntoView === "function") {
+          try { btn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); } catch (_) {}
+        }
+      });
+      updateHubBadges();
+    }
+
+    function navigateHubTarget(target) {
+      const planSubs = ["daily", "essay", "drill", "srs", "errors", "grammar"];
+      const isPlanSub = planSubs.includes(target);
+      const nextTab = isPlanSub ? "plan" : target;
+
+      if (state.guided && state.guided.active && !state.guided.paused) {
+        const blocks = buildGuidedBlocks(state.guided.duration, state.guided.progress);
+        const cur = blocks[state.guided.idx];
+        if (cur) {
+          const exp = getGuidedExpectedTab(cur.id);
+          const allowed = exp.split("|").includes(nextTab);
+          const planSubMismatch = nextTab === "plan" && target !== cur.id;
+          if (!allowed || planSubMismatch || target === "daily") {
+            pauseGuidedSession(false, false);
+          }
+        }
+      }
+
+      if (isPlanSub) {
+        state.subtab = target;
+        switchTab("plan");
+        switchPlanSubtab(target);
+      } else {
+        switchTab(nextTab);
+      }
     }
 
     function switchTab(tab) {
@@ -14854,8 +15612,7 @@ ${errs}`;
         const el = $(`tab-${t}`);
         if (el) el.classList.toggle("active", t === tab);
       });
-      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
-      $("global-filters-bar").classList.toggle("hidden", tab === "prepa" || tab === "bank" || tab === "plan" || tab === "feed" || tab === "calendar");
+      $("global-filters-bar").classList.toggle("hidden", tab !== "speak" && tab !== "listen");
       if (tab === "plan") switchPlanSubtab(state.subtab || "daily");
       if (tab === "feed") { window.scrollTo(0, 0); initFeedTab(); }
       if (tab === "calendar") renderCalendarTab();
@@ -14863,6 +15620,7 @@ ${errs}`;
       if (tab === "prepa") {
         if (!state.prepaSession) loadPrepaItem(pickNextPrepa(null));
       }
+      syncHubNavUI();
     }
 
     function setLevel(lvl) {
@@ -15440,26 +16198,31 @@ ${errs}`;
 
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.addEventListener("click", () => {
-          const nextTab = btn.dataset.tab;
-          const clickingPlanHome = (nextTab === "plan" && state.tab === "plan" && state.subtab !== "daily");
-          if (state.guided && state.guided.active && !state.guided.paused) {
-            const blocks = buildGuidedBlocks(state.guided.duration, state.guided.progress);
-            const cur = blocks[state.guided.idx];
-            if (cur) {
-              const exp = getGuidedExpectedTab(cur.id);
-              const allowed = exp.split("|").includes(nextTab);
-              const targetSub = nextTab === "plan" ? (clickingPlanHome ? "daily" : (state.subtab || "daily")) : "";
-              const planSubMismatch = nextTab === "plan" && targetSub !== cur.id;
-              if (!allowed || planSubMismatch || clickingPlanHome) {
-                pauseGuidedSession(false, false);
-              }
-            }
+          const hub = btn.dataset.hub;
+          if (hub === "home") {
+            navigateHubTarget("daily");
+          } else if (hub === "practice") {
+            navigateHubTarget(state.lastPracticeMode || "speak");
+          } else if (hub === "feed") {
+            navigateHubTarget("feed");
+          } else if (hub === "progress") {
+            navigateHubTarget(state.lastProgressTarget || "calendar");
+          } else if (hub === "library") {
+            navigateHubTarget(state.lastLibraryTarget || "bank");
+          } else if (btn.dataset.tab) {
+            navigateHubTarget(btn.dataset.tab);
           }
-          if (clickingPlanHome) {
-            state.subtab = "daily";
-          }
-          switchTab(nextTab);
         });
+      });
+
+      document.querySelectorAll(".hub-pill[data-hub-target]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          if (btn.dataset.hubTarget) navigateHubTarget(btn.dataset.hubTarget);
+        });
+      });
+
+      document.querySelectorAll(".settings-tab-btn[data-set-tab]").forEach(btn => {
+        btn.addEventListener("click", () => switchSettingsTab(btn.dataset.setTab));
       });
 
       $("btn-speak-hint").addEventListener("click", () => $("speak-hint-box").classList.toggle("hidden"));
@@ -15656,7 +16419,7 @@ ${errs}`;
         }
       });
 
-      $("btn-open-settings").addEventListener("click", openSettingsModal);
+      $("btn-open-settings").addEventListener("click", () => openSettingsModal("ai"));
       $("btn-close-settings").addEventListener("click", () => { $("settings-modal").classList.add("hidden"); syncBodyModalLock(); });
       $("settings-modal").addEventListener("click", e => { if (e.target === $("settings-modal")) { $("settings-modal").classList.add("hidden"); syncBodyModalLock(); } });
 
