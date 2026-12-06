@@ -358,6 +358,11 @@
       break-inside: avoid;
     }
     .t-card.full { grid-column: 1 / -1; }
+    .t-card:target {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 2px rgba(var(--jade-rgb), 0.28);
+      scroll-margin-top: 20px;
+    }
 
     .t-card-head {
       display: flex;
@@ -613,7 +618,7 @@
     <!-- LIGNE DU TEMPS VISUELLE -->
     <section class="timeline-box">
       <div class="sec-kicker">
-        <span class="sec-kicker-lbl mono">00 · Carte mentale sur la ligne du temps</span>
+        <span class="sec-kicker-lbl mono">00 · Ligne des temps (vue d'ensemble)</span>
         <span class="mono" style="font-size:9.5px;color:var(--text-muted);">PASSÉ ANTÉRIEUR ──▶ PASSÉ ──▶ MAINTENANT ──▶ FUTUR</span>
       </div>
       <div class="timeline-track">
@@ -681,7 +686,7 @@
     <!-- LES 4 PREMIERS TEMPS -->
     <div class="tense-grid">
       <!-- 01 PRESENT SIMPLE -->
-      <section class="t-card">
+      <section id="present_simple" class="t-card">
         <div class="t-card-head">
           <div class="t-title-block">
             <span class="t-num mono">01</span>
@@ -716,7 +721,7 @@
       </section>
 
       <!-- 02 PRESENT CONTINUOUS -->
-      <section class="t-card">
+      <section id="present_continuous" class="t-card">
         <div class="t-card-head">
           <div class="t-title-block">
             <span class="t-num mono">02</span>
@@ -751,7 +756,7 @@
       </section>
 
       <!-- 03 PAST SIMPLE -->
-      <section class="t-card">
+      <section id="past_simple" class="t-card">
         <div class="t-card-head">
           <div class="t-title-block">
             <span class="t-num mono">03</span>
@@ -786,7 +791,7 @@
       </section>
 
       <!-- 04 PRESENT PERFECT SIMPLE & CONTINUOUS -->
-      <section class="t-card">
+      <section id="present_perfect" class="t-card">
         <div class="t-card-head">
           <div class="t-title-block">
             <span class="t-num mono">04</span>
@@ -835,7 +840,7 @@
 
     <div class="tense-grid">
       <!-- 05 PAST CONTINUOUS -->
-      <section class="t-card">
+      <section id="past_continuous" class="t-card">
         <div class="t-card-head">
           <div class="t-title-block">
             <span class="t-num mono">05</span>
@@ -866,7 +871,7 @@
       </section>
 
       <!-- 06 PAST PERFECT -->
-      <section class="t-card">
+      <section id="past_perfect" class="t-card">
         <div class="t-card-head">
           <div class="t-title-block">
             <span class="t-num mono">06</span>
@@ -897,7 +902,7 @@
       </section>
 
       <!-- 07 LES 3 FUTURS -->
-      <section class="t-card">
+      <section id="future" class="t-card">
         <div class="t-card-head">
           <div class="t-title-block">
             <span class="t-num mono">07</span>
@@ -921,7 +926,7 @@
       </section>
 
       <!-- 08 LES 4 CONDITIONNELS -->
-      <section class="t-card">
+      <section id="conditionals" class="t-card">
         <div class="t-card-head">
           <div class="t-title-block">
             <span class="t-num mono">08</span>
@@ -950,7 +955,7 @@
       </section>
 
       <!-- 09 VOIX PASSIVE -->
-      <section class="t-card full">
+      <section id="passive_modals" class="t-card full">
         <div class="t-card-head">
           <div class="t-title-block">
             <span class="t-num mono">09</span>
