@@ -3933,6 +3933,93 @@
       color: var(--text-muted);
       margin: 0 4px;
     }
+    .gt-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.3;
+    }
+    .gt-forms {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .gt-fchip {
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 9.5px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      color: var(--text);
+    }
+    .gt-fchip b {
+      color: var(--primary);
+      margin-right: 3px;
+    }
+    .gt-timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .gt-tl-step {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 10px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+    }
+    .gt-tl-step.is-now {
+      border-color: rgba(var(--jade-rgb), 0.42);
+      background: var(--emerald-soft);
+    }
+    .gt-tl-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      flex-shrink: 0;
+    }
+    .gt-tl-step.is-now .gt-tl-dot {
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+    .gt-tl-main {
+      min-width: 0;
+      flex: 1;
+    }
+    .gt-tl-lbl {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .gt-tl-desc {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.32;
+    }
+    .gt-mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    .gt-mini-table th, .gt-mini-table td {
+      padding: 6px 6px;
+      text-align: left;
+      border-bottom: 1px solid var(--hairline);
+      vertical-align: top;
+    }
+    .gt-mini-table th {
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+    }
+    .gt-mini-table tr:last-child td { border-bottom: none; }
     .picker-card.active,
     .profile-card.active-bastien,
     .profile-card.active-mathys,
@@ -4742,29 +4829,88 @@
           <div class="gt-top">
             <div style="min-width:0;">
               <div class="mono-disp" style="font-size:9px;text-transform:uppercase;letter-spacing:0.18em;color:var(--text-muted);">SYNTHÈSE CONJUGAISON · MINES-PONTS PC*</div>
-              <div class="serif-disp" style="font-size:19px;line-height:1.2;color:var(--text);margin-top:2px;">Fiches <span style="font-style:italic;color:var(--primary);">Temps</span> &amp; Pièges</div>
+              <div class="serif-disp" style="font-size:19px;line-height:1.2;color:var(--text);margin-top:2px;">Fiches <span style="font-style:italic;color:var(--primary);">Temps</span> &amp; Logique</div>
             </div>
-            <a href="./fiche-conjugaison.html" target="_blank" rel="noopener" class="gt-pdf-link" title="Ouvrir la version imprimable A4">
+            <a href="./fiche-conjugaison.html" target="_blank" rel="noopener" class="gt-pdf-link" title="Ouvrir la fiche complète imprimable A4">
               PDF A4 ↗
             </a>
           </div>
 
           <div id="gt-filter-bar" class="gt-filter-bar" role="tablist" aria-label="Filtrer les fiches temps">
             <button type="button" class="gt-filter-pill active" data-gt-filter="all">Tous</button>
-            <button type="button" class="gt-filter-pill" data-gt-filter="reflex">Réflexe 5s</button>
-            <button type="button" class="gt-filter-pill" data-gt-filter="past">Passé</button>
+            <button type="button" class="gt-filter-pill" data-gt-filter="reflex">Carte &amp; 5s</button>
             <button type="button" class="gt-filter-pill" data-gt-filter="present">Présent</button>
-            <button type="button" class="gt-filter-pill" data-gt-filter="modals">Modaux</button>
+            <button type="button" class="gt-filter-pill" data-gt-filter="past">Passé</button>
+            <button type="button" class="gt-filter-pill" data-gt-filter="future">Futur &amp; If</button>
+            <button type="button" class="gt-filter-pill" data-gt-filter="modals">Passif &amp; Modaux</button>
           </div>
 
-          <!-- 00 · RÉFLEXE EXPRESS EN 5 SECONDES -->
+          <!-- 00 · CARTE MENTALE SUR LA LIGNE DU TEMPS -->
+          <details class="gt-card" data-gt-cat="reflex" open>
+            <summary>
+              <div class="gt-head-left">
+                <span class="gt-num">00</span>
+                <div class="gt-title-wrap">
+                  <div class="gt-title">Carte mentale · Ligne du temps</div>
+                  <div class="gt-sub">Comprendre chaque temps en 1 coup d'œil</div>
+                </div>
+              </div>
+              <span class="gt-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="gt-body">
+              <div class="gt-timeline">
+                <div class="gt-tl-step">
+                  <span class="gt-tl-dot"></span>
+                  <div class="gt-tl-main">
+                    <div class="gt-tl-lbl">1 · Passé du passé — Past Perfect</div>
+                    <div class="gt-tl-desc">Fait arrivé <em>avant</em> un autre moment du passé</div>
+                  </div>
+                  <span class="gt-tense-tag c-violet">had + V-en</span>
+                </div>
+                <div class="gt-tl-step">
+                  <span class="gt-tl-dot"></span>
+                  <div class="gt-tl-main">
+                    <div class="gt-tl-lbl">2 · Passé fini — Past Simple / Cont.</div>
+                    <div class="gt-tl-desc">Récit daté, action finie ou décor en cours au passé</div>
+                  </div>
+                  <span class="gt-tense-tag c-gold">V-ed · was+ing</span>
+                </div>
+                <div class="gt-tl-step">
+                  <span class="gt-tl-dot"></span>
+                  <div class="gt-tl-main">
+                    <div class="gt-tl-lbl">3 · Pont vers ici — Present Perfect</div>
+                    <div class="gt-tl-desc">Passé non daté avec bilan ou durée toujours vraie</div>
+                  </div>
+                  <span class="gt-tense-tag c-jade">have + V-en</span>
+                </div>
+                <div class="gt-tl-step is-now">
+                  <span class="gt-tl-dot"></span>
+                  <div class="gt-tl-main">
+                    <div class="gt-tl-lbl">4 · Maintenant — Present Simple / Cont.</div>
+                    <div class="gt-tl-desc">Vérité/habitude (Simple) ou action en direct (Cont.)</div>
+                  </div>
+                  <span class="gt-tense-tag c-jade">V(+s) · is+ing</span>
+                </div>
+                <div class="gt-tl-step">
+                  <span class="gt-tl-dot"></span>
+                  <div class="gt-tl-main">
+                    <div class="gt-tl-lbl">5 · À venir — Will / Going to</div>
+                    <div class="gt-tl-desc">Décision, prédiction ou intention déjà prévue</div>
+                  </div>
+                  <span class="gt-tense-tag c-sky">will · going to</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <!-- 5s · RÉFLEXE EXPRESS AVANT DE CONJUGUER -->
           <details class="gt-card" data-gt-cat="reflex" open>
             <summary>
               <div class="gt-head-left">
                 <span class="gt-num">5s</span>
                 <div class="gt-title-wrap">
-                  <div class="gt-title">Réflexe avant de conjuguer</div>
-                  <span class="gt-formula">Arbre de décision express</span>
+                  <div class="gt-title">Réflexe en 5 secondes</div>
+                  <div class="gt-sub">Quel temps choisir sans hésiter ?</div>
                 </div>
               </div>
               <span class="gt-chevron" aria-hidden="true">▾</span>
@@ -4772,103 +4918,215 @@
             <div class="gt-body">
               <div class="gt-reflex-list">
                 <div class="gt-reflex-row">
-                  <div class="gt-reflex-cue">Récit passé / date révolue<small>One Sunday, yesterday, ago, in 1983</small></div>
+                  <div class="gt-reflex-cue">Fait fini / récit / date passée<small>One Sunday, yesterday, ago, in 1983, When…?</small></div>
                   <span class="gt-tense-tag c-gold">Past Simple</span>
                 </div>
                 <div class="gt-reflex-row">
-                  <div class="gt-reflex-cue">Décor / action en cours au passé<small>were watching, was raining</small></div>
+                  <div class="gt-reflex-cue">Action en cours / décor au passé<small>were watching, was raining when…</small></div>
                   <span class="gt-tense-tag c-sky">Past Cont.</span>
                 </div>
                 <div class="gt-reflex-row">
-                  <div class="gt-reflex-cue">Antériorité dans le passé<small>had + V-en (jamais were !)</small></div>
+                  <div class="gt-reflex-cue">Encore plus ancien que le récit<small>« n'étions jamais allés » → jamais were !</small></div>
                   <span class="gt-tense-tag c-violet">Past Perfect</span>
+                </div>
+                <div class="gt-reflex-row">
+                  <div class="gt-reflex-cue">Bilan actuel non daté / durée<small>since, for, yet, ever, already, so far</small></div>
+                  <span class="gt-tense-tag c-jade">Pres. Perfect</span>
                 </div>
                 <div class="gt-reflex-row">
                   <div class="gt-reflex-cue">Vérité générale / Essai / Synthèse<small>+ -s obligatoire à he / she / it</small></div>
                   <span class="gt-tense-tag c-jade">Present Simple</span>
                 </div>
                 <div class="gt-reflex-row">
-                  <div class="gt-reflex-cue">Passé non daté + lien présent<small>since, yet, ever, so far</small></div>
-                  <span class="gt-tense-tag c-jade">Pres. Perfect</span>
-                </div>
-                <div class="gt-reflex-row">
-                  <div class="gt-reflex-cue">Après did / didn't / modal / let / make<small>Zéro -s, zéro -ed</small></div>
+                  <div class="gt-reflex-cue">Après did / didn't / modal / let / make<small>Zéro -s, zéro -ed, zéro to</small></div>
                   <span class="gt-tense-tag c-rose">Base Verbale</span>
                 </div>
               </div>
             </div>
           </details>
 
-          <!-- 01 · PAST SIMPLE VS PRESENT PERFECT -->
-          <details class="gt-card" data-gt-cat="past" open>
+          <!-- 01 · PRESENT SIMPLE -->
+          <details class="gt-card" data-gt-cat="present">
             <summary>
               <div class="gt-head-left">
                 <span class="gt-num">01</span>
                 <div class="gt-title-wrap">
-                  <div class="gt-title">Past Simple vs Present Perfect</div>
-                  <span class="gt-formula">V-ed ≠ have / has + V-en</span>
+                  <div class="gt-title">Present Simple</div>
+                  <div class="gt-sub">Vérité générale · Habitude · Essai / Synthèse</div>
                 </div>
               </div>
               <span class="gt-chevron" aria-hidden="true">▾</span>
             </summary>
             <div class="gt-body">
+              <div class="gt-forms">
+                <span class="gt-fchip"><b>+</b> S + BV (+s)</span>
+                <span class="gt-fchip"><b>−</b> don't / doesn't + BV</span>
+                <span class="gt-fchip"><b>?</b> Do / Does + S + BV</span>
+              </div>
               <div class="gt-why">
-                <strong>Règle d'or :</strong> le français met du passé composé partout. L'anglais coupe net : dès qu'il y a rupture avec le présent (récit passé ou date révolue), c'est <strong>100 % Past Simple</strong>.
-              </div>
-              <div class="gt-kw-wrap">
-                <span class="gt-kw-lbl">Past Simple</span>
-                <span class="gt-kw">One Sunday</span>
-                <span class="gt-kw">yesterday</span>
-                <span class="gt-kw">ago</span>
-                <span class="gt-kw">in 1983</span>
-                <span class="gt-kw">When…?</span>
-              </div>
-              <div class="gt-kw-wrap">
-                <span class="gt-kw-lbl">Pres. Perfect</span>
-                <span class="gt-kw">since</span>
-                <span class="gt-kw">yet</span>
-                <span class="gt-kw">ever</span>
-                <span class="gt-kw">so far</span>
+                <strong>L'instinct :</strong> le temps du <strong>stable</strong> et du <strong>vrai en général</strong>. C'est le temps par défaut des essais et synthèses Mines-Ponts.
               </div>
               <div class="gt-block is-ok">
-                <div class="gt-block-hd">✓ Quand les utiliser</div>
+                <div class="gt-block-hd">✓ Exemples &amp; accords (+ -s)</div>
                 <ul class="gt-list">
-                  <li><strong>Past Simple</strong> — récit ou moment fini : <em>One Sunday I <strong>walked up</strong> the stairs.</em></li>
-                  <li><strong>Present Perfect</strong> — bilan actuel non daté : <em>Prices <strong>have increased</strong> since 2020.</em></li>
+                  <li><em>The author <strong>argues</strong> that AI <strong>creates</strong> new risks.</em></li>
+                  <li><strong>+ -s obligatoire</strong> avec <em>he/she/it, everyone, each, the number of</em> et un <strong>gérondif sujet</strong> (<em>Reading helps</em>).</li>
                 </ul>
               </div>
               <div class="gt-block is-ko">
-                <div class="gt-block-hd">✕ À ne jamais faire</div>
+                <div class="gt-block-hd">✕ Pièges à éviter</div>
                 <ul class="gt-list">
-                  <li><span class="gt-bad">One Sunday I have get up</span><span class="gt-arrow">→</span><span class="gt-good">One Sunday I walked up</span></li>
-                  <li><span class="gt-bad">we didn't thought</span><span class="gt-arrow">→</span><span class="gt-good">we didn't think</span> (BV après <em>didn't</em>)</li>
-                  <li><span class="gt-bad">We heared any sound</span><span class="gt-arrow">→</span><span class="gt-good">We couldn't hear any / heard no</span></li>
+                  <li><span class="gt-bad">It is detect / ChatGPT detect</span><span class="gt-arrow">→</span><span class="gt-good">It detects</span></li>
+                  <li>Ne jamais retomber au présent dans un récit passé (<span class="gt-bad">my father open it</span><span class="gt-arrow">→</span><span class="gt-good">pushed it open</span>).</li>
                 </ul>
               </div>
             </div>
           </details>
 
-          <!-- 02 · PAST CONTINUOUS & PAST PERFECT -->
-          <details class="gt-card" data-gt-cat="past" open>
+          <!-- 02 · PRESENT CONTINUOUS -->
+          <details class="gt-card" data-gt-cat="present">
             <summary>
               <div class="gt-head-left">
                 <span class="gt-num">02</span>
                 <div class="gt-title-wrap">
-                  <div class="gt-title">Past Continuous &amp; Past Perfect</div>
-                  <span class="gt-formula">was/were + ing · had + V-en</span>
+                  <div class="gt-title">Present Continuous</div>
+                  <div class="gt-sub">Action en direct · Tendance actuelle · RDV fixé</div>
                 </div>
               </div>
               <span class="gt-chevron" aria-hidden="true">▾</span>
             </summary>
             <div class="gt-body">
+              <div class="gt-forms">
+                <span class="gt-fchip"><b>+</b> am / is / are + V-ing</span>
+                <span class="gt-fchip"><b>−</b> isn't / aren't + V-ing</span>
+                <span class="gt-fchip"><b>?</b> Is / Are + S + V-ing</span>
+              </div>
               <div class="gt-why">
-                <strong>Règle d'or :</strong> l'imparfait français couvre 2 temps anglais : une action en train de se faire dans le passé = <strong>Past Continuous</strong> ; un fait antérieur au récit = <strong>Past Perfect</strong>.
+                <strong>L'instinct :</strong> une <strong>caméra qui tourne maintenant</strong> : action temporaire en cours, évolution (<em>more and more</em>) ou rendez-vous déjà planifié.
+              </div>
+              <div class="gt-kw-wrap">
+                <span class="gt-kw-lbl">Indices</span>
+                <span class="gt-kw">right now</span><span class="gt-kw">currently</span><span class="gt-kw">more and more</span><span class="gt-kw">tonight</span>
+              </div>
+              <div class="gt-block is-ko">
+                <div class="gt-block-hd">✕ Pièges à éviter</div>
+                <ul class="gt-list">
+                  <li>Jamais de <strong>-ing</strong> avec les verbes d'état pur (<em>know, want, believe, seem, own</em>) : <span class="gt-bad">I am knowing</span><span class="gt-arrow">→</span><span class="gt-good">I know</span>.</li>
+                  <li>Vérité générale ≠ Continuous : <span class="gt-bad">AI is allowing</span><span class="gt-arrow">→</span><span class="gt-good">AI allows</span>.</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <!-- 03 · PAST SIMPLE -->
+          <details class="gt-card" data-gt-cat="past">
+            <summary>
+              <div class="gt-head-left">
+                <span class="gt-num">03</span>
+                <div class="gt-title-wrap">
+                  <div class="gt-title">Past Simple (Prétérit)</div>
+                  <div class="gt-sub">Action finie · Date précise · Récit passé</div>
+                </div>
+              </div>
+              <span class="gt-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="gt-body">
+              <div class="gt-forms">
+                <span class="gt-fchip"><b>+</b> V-ed / 2e col.</span>
+                <span class="gt-fchip"><b>−</b> didn't + BV</span>
+                <span class="gt-fchip"><b>?</b> Did + S + BV</span>
+              </div>
+              <div class="gt-why">
+                <strong>L'instinct :</strong> porte <strong>fermée</strong> sur le passé. Contrairement au passé composé français, dès qu'il y a un moment fini ou un récit passé, c'est <strong>100 % Past Simple</strong>.
+              </div>
+              <div class="gt-kw-wrap">
+                <span class="gt-kw-lbl">Indices</span>
+                <span class="gt-kw">One Sunday</span><span class="gt-kw">yesterday</span><span class="gt-kw">ago</span><span class="gt-kw">last week</span><span class="gt-kw">in 1983</span><span class="gt-kw">When…?</span>
               </div>
               <div class="gt-block is-ok">
-                <div class="gt-block-hd">✓ Quand les utiliser</div>
+                <div class="gt-block-hd">✓ Exemples</div>
                 <ul class="gt-list">
-                  <li><strong>Action en cours au passé :</strong> <em>Two men <strong>were watching</strong> us come in.</em></li>
-                  <li><strong>Passé du passé :</strong> <em>We <strong>had never been</strong> there.</em> / <em>We <strong>hadn't thought</strong>…</em></li>
+                  <li><em>One Sunday I <strong>walked up</strong> the grand stairs.</em></li>
+                  <li><em>We <strong>didn't think</strong> about the consequences.</em></li>
+                </ul>
+              </div>
+              <div class="gt-block is-ko">
+                <div class="gt-block-hd">✕ Pièges éliminatoires</div>
+                <ul class="gt-list">
+                  <li><span class="gt-bad">One Sunday I have get up</span><span class="gt-arrow">→</span><span class="gt-good">One Sunday I walked up</span></li>
+                  <li><span class="gt-bad">we didn't thought</span><span class="gt-arrow">→</span><span class="gt-good">we didn't think</span> (BV après <em>didn't</em>)</li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <!-- 04 · PRESENT PERFECT (SIMPLE & CONTINUOUS) -->
+          <details class="gt-card" data-gt-cat="past">
+            <summary>
+              <div class="gt-head-left">
+                <span class="gt-num">04</span>
+                <div class="gt-title-wrap">
+                  <div class="gt-title">Present Perfect (Simple &amp; Cont.)</div>
+                  <div class="gt-sub">Pont passé → présent · Bilan actuel · Durée en cours</div>
+                </div>
+              </div>
+              <span class="gt-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="gt-body">
+              <div class="gt-forms">
+                <span class="gt-fchip"><b>Simple</b> have/has + V-en</span>
+                <span class="gt-fchip"><b>Cont.</b> have/has been + V-ing</span>
+              </div>
+              <div class="gt-why">
+                <strong>L'instinct :</strong> un <strong>pont</strong> entre le passé et maintenant. La date n'importe pas : seul compte le <strong>bilan présent</strong> (Simple) ou la <strong>durée toujours en cours</strong> (Continuous).
+              </div>
+              <div class="gt-kw-wrap">
+                <span class="gt-kw-lbl">Indices</span>
+                <span class="gt-kw">since (+début)</span><span class="gt-kw">for (+durée)</span><span class="gt-kw">yet</span><span class="gt-kw">already</span><span class="gt-kw">ever</span><span class="gt-kw">so far</span>
+              </div>
+              <div class="gt-block is-ok">
+                <div class="gt-block-hd">✓ Exemples</div>
+                <ul class="gt-list">
+                  <li><strong>Bilan :</strong> <em>Prices <strong>have increased</strong> since 2020.</em></li>
+                  <li><strong>Durée en cours :</strong> <em>I <strong>have been revising</strong> for three hours.</em></li>
+                </ul>
+              </div>
+              <div class="gt-block is-ko">
+                <div class="gt-block-hd">✕ Interdit avec une date révolue</div>
+                <ul class="gt-list">
+                  <li><span class="gt-bad">I have seen him yesterday</span><span class="gt-arrow">→</span><span class="gt-good">I saw him yesterday</span></li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <!-- 05 · PAST CONTINUOUS & PAST PERFECT -->
+          <details class="gt-card" data-gt-cat="past">
+            <summary>
+              <div class="gt-head-left">
+                <span class="gt-num">05</span>
+                <div class="gt-title-wrap">
+                  <div class="gt-title">Past Continuous &amp; Past Perfect</div>
+                  <div class="gt-sub">Imparfait en cours · Plus-que-parfait · Used to</div>
+                </div>
+              </div>
+              <span class="gt-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="gt-body">
+              <div class="gt-forms">
+                <span class="gt-fchip"><b>Cont.</b> was/were + V-ing</span>
+                <span class="gt-fchip"><b>Perf.</b> had + V-en</span>
+                <span class="gt-fchip"><b>Habitude</b> used to + BV</span>
+              </div>
+              <div class="gt-why">
+                <strong>L'instinct :</strong> l'imparfait français se coupe en 2 : <strong>action en cours</strong> = Past Continuous ; <strong>habitude révolue</strong> = Past Simple ou <em>used to + BV</em>. Et un <strong>flashback avant le récit</strong> = Past Perfect (<em>had + V-en</em>).
+              </div>
+              <div class="gt-block is-ok">
+                <div class="gt-block-hd">✓ Exemples</div>
+                <ul class="gt-list">
+                  <li><strong>En cours :</strong> <em>Two men <strong>were watching</strong> us come in.</em></li>
+                  <li><strong>Passé du passé :</strong> <em>We <strong>had never been</strong> there before.</em></li>
+                  <li><strong>Nuance :</strong> <em>used to + BV</em> (avant) ≠ <em>be used to + V-ing</em> (avoir l'habitude).</li>
                 </ul>
               </div>
               <div class="gt-block is-ko">
@@ -4876,53 +5134,111 @@
                 <ul class="gt-list">
                   <li><span class="gt-bad">Two men are looking</span><span class="gt-arrow">→</span><span class="gt-good">Two men were watching</span></li>
                   <li><span class="gt-bad">We never were gone it</span><span class="gt-arrow">→</span><span class="gt-good">We had never been there</span> (jamais <em>were</em>)</li>
-                  <li>Jamais de <strong>-ing</strong> avec les verbes d'état (<em>know, want, believe, seem</em>).</li>
                 </ul>
               </div>
             </div>
           </details>
 
-          <!-- 03 · PRESENT SIMPLE VS PRESENT CONTINUOUS -->
-          <details class="gt-card" data-gt-cat="present" open>
+          <!-- 06 · LES 3 FUTURS -->
+          <details class="gt-card" data-gt-cat="future">
             <summary>
               <div class="gt-head-left">
-                <span class="gt-num">03</span>
+                <span class="gt-num">06</span>
                 <div class="gt-title-wrap">
-                  <div class="gt-title">Present Simple vs Continuous</div>
-                  <span class="gt-formula">V(+s) ≠ am/is/are + ing</span>
+                  <div class="gt-title">Les 3 Futurs</div>
+                  <div class="gt-sub">Will vs Be going to vs Present Continuous</div>
                 </div>
               </div>
               <span class="gt-chevron" aria-hidden="true">▾</span>
             </summary>
             <div class="gt-body">
-              <div class="gt-why">
-                <strong>Essais &amp; Synthèses :</strong> le <strong>Present Simple</strong> sert aux vérités générales, habitudes et analyses de documents ; le Continuous exprime une action en cours ou une tendance qui évolue.
-              </div>
               <div class="gt-block is-ok">
-                <div class="gt-block-hd">✓ Accords obligatoires (+ -s)</div>
+                <div class="gt-block-hd">✓ Choisir le bon futur en 2 secondes</div>
                 <ul class="gt-list">
-                  <li>Sujet singulier : <em>he / she / it, everyone, each, the number of + pl.</em></li>
-                  <li>Gérondif sujet : <em><strong>Reading</strong> articles <strong>helps</strong> improve fluency.</em></li>
+                  <li><strong><code>will + BV</code></strong> — décision spontanée, promesse, prédiction : <em>AI <strong>will reshape</strong> jobs.</em></li>
+                  <li><strong><code>be going to + BV</code></strong> — projet déjà décidé / preuve visible : <em>It<strong>'s going to</strong> rain.</em></li>
+                  <li><strong><code>Present Continuous</code></strong> — RDV déjà fixé dans l'agenda : <em>I<strong>'m flying</strong> Friday.</em></li>
                 </ul>
               </div>
               <div class="gt-block is-ko">
-                <div class="gt-block-hd">✕ À ne jamais faire</div>
+                <div class="gt-block-hd">✕ Règle absolue : zéro WILL après un lien de temps</div>
                 <ul class="gt-list">
-                  <li><span class="gt-bad">It is detect / ChatGPT detect</span><span class="gt-arrow">→</span><span class="gt-good">It detects</span></li>
-                  <li>Ne pas retomber au présent dans un récit passé : <span class="gt-bad">my father open it</span><span class="gt-arrow">→</span><span class="gt-good">pushed it open</span></li>
+                  <li>Après <em>if, when, as soon as, before, until</em> → <strong>Present Simple</strong> !</li>
+                  <li><span class="gt-bad">When he will arrive</span><span class="gt-arrow">→</span><span class="gt-good">When he arrives</span></li>
                 </ul>
               </div>
             </div>
           </details>
 
-          <!-- 04 · MODAUX & SYNTAXE ZÉRO-FAUTE -->
-          <details class="gt-card" data-gt-cat="modals" open>
+          <!-- 07 · LES 4 CONDITIONNELS -->
+          <details class="gt-card" data-gt-cat="future">
             <summary>
               <div class="gt-head-left">
-                <span class="gt-num">04</span>
+                <span class="gt-num">07</span>
+                <div class="gt-title-wrap">
+                  <div class="gt-title">Les 4 Conditionnels (If…)</div>
+                  <div class="gt-sub">Vérité · Probable · Hypothèse · Regret passé</div>
+                </div>
+              </div>
+              <span class="gt-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="gt-body">
+              <table class="gt-mini-table">
+                <thead>
+                  <tr><th>#</th><th>If + …</th><th>Résultat</th><th>Sens</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td class="mono-disp"><strong>0</strong></td><td class="mono-disp">Present</td><td class="mono-disp">Present</td><td>Vérité</td></tr>
+                  <tr><td class="mono-disp"><strong>1</strong></td><td class="mono-disp">Present</td><td class="mono-disp">will + BV</td><td>Probable</td></tr>
+                  <tr><td class="mono-disp"><strong>2</strong></td><td class="mono-disp">Past (<em>were</em>)</td><td class="mono-disp">would + BV</td><td>Irréel</td></tr>
+                  <tr><td class="mono-disp"><strong>3</strong></td><td class="mono-disp">had + V-en</td><td class="mono-disp">would have + V-en</td><td>Regret</td></tr>
+                </tbody>
+              </table>
+              <div class="gt-block is-ko">
+                <div class="gt-block-hd">✕ Jamais will / would après IF</div>
+                <ul class="gt-list">
+                  <li><span class="gt-bad">If I would know</span><span class="gt-arrow">→</span><span class="gt-good">If I knew</span></li>
+                </ul>
+              </div>
+            </div>
+          </details>
+
+          <!-- 08 · VOIX PASSIVE -->
+          <details class="gt-card" data-gt-cat="modals">
+            <summary>
+              <div class="gt-head-left">
+                <span class="gt-num">08</span>
+                <div class="gt-title-wrap">
+                  <div class="gt-title">Voix Passive (tous les temps)</div>
+                  <div class="gt-sub">Une seule formule : BE [au temps voulu] + V-en</div>
+                </div>
+              </div>
+              <span class="gt-chevron" aria-hidden="true">▾</span>
+            </summary>
+            <div class="gt-body">
+              <table class="gt-mini-table">
+                <thead>
+                  <tr><th>Temps</th><th>Formule passive</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Present Simple</td><td class="mono-disp">is / are + V-en</td></tr>
+                  <tr><td>Present Cont.</td><td class="mono-disp">is / are being + V-en</td></tr>
+                  <tr><td>Past Simple</td><td class="mono-disp">was / were + V-en</td></tr>
+                  <tr><td>Present Perfect</td><td class="mono-disp">has / have been + V-en</td></tr>
+                  <tr><td>Futur / Modal</td><td class="mono-disp">will / must be + V-en</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </details>
+
+          <!-- 09 · MODAUX & SYNTAXE ZÉRO-FAUTE -->
+          <details class="gt-card" data-gt-cat="modals">
+            <summary>
+              <div class="gt-head-left">
+                <span class="gt-num">09</span>
                 <div class="gt-title-wrap">
                   <div class="gt-title">Modaux &amp; Syntaxe Zéro-Faute</div>
-                  <span class="gt-formula">Top pièges Mines-Ponts</span>
+                  <div class="gt-sub">Équivalents passés/futurs · 6 pièges Mines-Ponts</div>
                 </div>
               </div>
               <span class="gt-chevron" aria-hidden="true">▾</span>
@@ -4932,19 +5248,20 @@
                 <div class="gt-block-hd">✓ Modaux &amp; équivalents</div>
                 <ul class="gt-list">
                   <li>Infinitif / futur de <em>can</em> : <span class="gt-good">to be able to</span> (<span class="gt-bad">to be can</span>)</li>
-                  <li>Obligation passée : <span class="gt-good">had to + BV</span> (<span class="gt-bad">must + passé</span>)</li>
-                  <li>Probabilité passée (« a dû rendre ») : <span class="gt-good">must have returned</span></li>
-                  <li>Souhait poli (« on voudrait ») : <span class="gt-good">we would like to</span> (pas <em>we could</em>)</li>
-                  <li>Jamais de <strong>will</strong> après <em>if, when, as soon as, before</em>.</li>
+                  <li>Obligation passée : <span class="gt-good">had to + BV</span> (<span class="gt-bad">must passé</span>)</li>
+                  <li>Probabilité passée (« a dû ») : <span class="gt-good">must have + V-en</span></li>
+                  <li>Regret (« aurait dû ») : <span class="gt-good">should have + V-en</span></li>
+                  <li>Souhait poli (« on voudrait ») : <span class="gt-good">we would like to</span></li>
                 </ul>
               </div>
               <div class="gt-block is-tip">
                 <div class="gt-block-hd">★ Syntaxe verbale zéro-faute</div>
                 <ul class="gt-list">
                   <li><strong>let / make / watch + obj + BV :</strong> <span class="gt-good">let me ask</span> (<span class="gt-bad">let me asked</span>)</li>
-                  <li><strong>Interrogative indirecte sans did :</strong> <span class="gt-good">what we wanted</span> (<span class="gt-bad">what did we want</span>)</li>
+                  <li><strong>Interrogative indirecte sans did :</strong> <span class="gt-good">what we wanted</span></li>
                   <li><strong>allow + qqn + to + BV :</strong> <span class="gt-good">allows us to avoid</span></li>
                   <li><strong>Préposition + V-ing :</strong> <em>before leaving, looking forward to going</em></li>
+                  <li><strong>Négation :</strong> <code>couldn't hear any</code> OU <code>heard no</code></li>
                   <li><strong>Relatif humain = who :</strong> <span class="gt-good">my mother who</span> (<span class="gt-bad">wich</span>)</li>
                 </ul>
               </div>
