@@ -3,487 +3,1069 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Fiche Conjugaison Mines-Ponts — Style GoodNotes</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>Fiche Conjugaison &amp; Temps — Mines-Ponts PC*</title>
   <style>
+    /* =====================================================================
+       DA INSTRUMENT V2 — FICHE ÉDITORIALE A4 (OBSIDIENNE / CRAIE & PDF)
+       ===================================================================== */
     :root {
-      --paper: #FFFDF7;
-      --grid: rgba(166, 146, 128, 0.16);
-      --margin-line: rgba(224, 122, 132, 0.45);
-      --ink: #261C15;
-      --ink-soft: #5C493D;
-      --hl-yellow: #FEF08A;
-      --hl-mint: #BBF7D0;
-      --hl-pink: #FECDD3;
-      --hl-lavender: #DDD6FE;
-      --hl-peach: #FED7AA;
-      --hl-sky: #BAE6FD;
-      --ok: #15803D;
-      --ok-bg: #F0FDF4;
-      --ok-bd: #86EFAC;
-      --ko: #B91C1C;
-      --ko-bg: #FEF2F2;
-      --ko-bd: #FCA5A5;
-      --accent: #9A4E36;
+      --bg-0: #080706;
+      --bg-1: #120F0D;
+      --bg-2: #1B1613;
+      --page: #15110F;
+      --surface: rgba(255, 245, 232, 0.045);
+      --surface-strong: rgba(255, 245, 232, 0.075);
+      --border: rgba(255, 228, 196, 0.11);
+      --hairline: rgba(255, 232, 205, 0.08);
+      --rim-bright: rgba(229, 152, 102, 0.42);
+      --text: #FBF5EC;
+      --text-muted: rgba(251, 245, 236, 0.62);
+      --primary: #E59866;
+      --gold-hot: #F5B982;
+      --primary-soft: rgba(229, 152, 102, 0.14);
+      --gold-rgb: 229, 152, 102;
+      --emerald: #52D19C;
+      --emerald-soft: rgba(82, 209, 156, 0.13);
+      --jade-rgb: 82, 209, 156;
+      --rose: #F46476;
+      --rose-soft: rgba(244, 100, 118, 0.13);
+      --crimson-rgb: 244, 100, 118;
+      --sky: #7DD3FC;
+      --sky-soft: rgba(125, 211, 252, 0.12);
+      --violet: #C4B5FD;
+      --violet-soft: rgba(196, 181, 253, 0.13);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.36);
     }
+
+    body.theme-chalk {
+      --bg-0: #ECE4D6;
+      --bg-1: #E6DCCB;
+      --bg-2: #DDD1BD;
+      --page: #FDFBF7;
+      --surface: #F7F2E9;
+      --surface-strong: #F2EAE0;
+      --border: rgba(38, 26, 18, 0.12);
+      --hairline: rgba(38, 26, 18, 0.08);
+      --rim-bright: rgba(182, 80, 40, 0.40);
+      --text: #1B1511;
+      --text-muted: rgba(27, 21, 17, 0.62);
+      --primary: #B65028;
+      --gold-hot: #8F3A18;
+      --primary-soft: rgba(182, 80, 40, 0.10);
+      --gold-rgb: 182, 80, 40;
+      --emerald: #17754E;
+      --emerald-soft: rgba(23, 117, 78, 0.09);
+      --jade-rgb: 23, 117, 78;
+      --rose: #BE253A;
+      --rose-soft: rgba(190, 37, 58, 0.09);
+      --crimson-rgb: 190, 37, 58;
+      --sky: #0369A1;
+      --sky-soft: rgba(3, 105, 161, 0.09);
+      --violet: #6D28D9;
+      --violet-soft: rgba(109, 40, 217, 0.09);
+      --shadow: 0 18px 46px rgba(38, 26, 18, 0.11);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-      color: var(--ink);
-      background: #E8DFD3;
-      padding: 20px 14px 48px;
-      line-height: 1.5;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at 50% 0%, var(--bg-2) 0%, var(--bg-1) 52%, var(--bg-0) 100%);
+      background-attachment: fixed;
+      padding: 18px 14px 56px;
+      line-height: 1.48;
+      font-size: 13px;
+      -webkit-font-smoothing: antialiased;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
+      transition: background 0.35s ease, color 0.3s ease;
     }
+
+    .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-weight: 400; }
+    .mono { font-family: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace; }
+
+    /* BARRE D'OUTILS FLOTTANTE */
     .toolbar {
-      max-width: 900px;
-      margin: 0 auto 14px;
+      max-width: 920px;
+      margin: 0 auto 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: #2D1B12;
-      color: #FFFDF8;
-      padding: 12px 16px;
-      border-radius: 14px;
-      box-shadow: 0 8px 24px rgba(45, 27, 18, 0.16);
+      background: var(--page);
+      border: 1px solid var(--border);
+      padding: 11px 16px;
+      border-radius: 999px;
+      box-shadow: var(--shadow);
     }
-    .toolbar-btn {
-      border: 0;
-      border-radius: 10px;
-      padding: 9px 14px;
-      font-weight: 800;
-      font-size: 13px;
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .toolbar-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 8px var(--primary);
+      flex-shrink: 0;
+    }
+    .toolbar-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+    .toolbar-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .t-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
-    .btn-print { background: #F59E0B; color: #2D1B12; }
-    .btn-back { background: rgba(255, 253, 248, 0.16); color: #FFFDF8; }
+    .t-btn:hover { border-color: var(--rim-bright); color: var(--primary); }
+    .t-btn.is-primary {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--gold-hot);
+    }
+    .t-btn.is-primary:hover {
+      background: var(--primary);
+      color: #FFFFFF;
+    }
 
-    .gn-page {
-      max-width: 900px;
+    /* FEUILLE A4 ÉDITORIALE */
+    .sheet {
+      max-width: 920px;
       margin: 0 auto 24px;
-      background-color: var(--paper);
-      background-image:
-        linear-gradient(to right, transparent 42px, var(--margin-line) 42px, var(--margin-line) 43.5px, transparent 43.5px),
-        linear-gradient(to right, var(--grid) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-      background-size: 100% 100%, 22px 22px, 22px 22px;
-      border-radius: 18px;
-      padding: 30px 30px 34px 62px;
-      box-shadow: 0 12px 32px rgba(45, 27, 18, 0.14);
-      border: 1px solid #DFD2C3;
+      background: var(--page);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 30px 32px 32px;
+      box-shadow: var(--shadow);
     }
-    @media (max-width: 600px) {
-      .gn-page {
-        padding: 20px 16px 24px 22px;
-        background-image:
-          linear-gradient(to right, var(--grid) 1px, transparent 1px),
-          linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-        background-size: 20px 20px, 20px 20px;
-      }
+    @media (max-width: 640px) {
+      .toolbar { border-radius: 20px; }
+      .sheet { padding: 20px 16px 24px; border-radius: 22px; }
     }
 
-    .gn-header {
-      border-bottom: 2.5px dashed #D6C3AE;
-      padding-bottom: 14px;
-      margin-bottom: 20px;
+    .sheet-head {
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
     }
-    .gn-title {
-      font-family: "Caveat", cursive;
-      font-size: 38px;
-      line-height: 1.05;
-      color: var(--ink);
-    }
-    .gn-sub {
-      font-size: 13px;
+    .eyebrow {
+      font-size: 9.5px;
       font-weight: 700;
-      color: var(--ink-soft);
+      letter-spacing: 0.20em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .sheet-title {
+      font-size: 29px;
+      line-height: 1.12;
+      color: var(--text);
+    }
+    .sheet-title em {
+      font-style: italic;
+      color: var(--primary);
+    }
+    .sheet-sub {
+      font-size: 12px;
+      color: var(--text-muted);
       margin-top: 4px;
     }
-    .gn-tag {
-      background: var(--hl-peach);
-      color: #7C2D12;
-      font-weight: 800;
-      font-size: 11.5px;
-      padding: 5px 11px;
+    .page-pill {
+      padding: 5px 12px;
       border-radius: 999px;
-      border: 1.5px solid #FDBA74;
+      border: 1px solid rgba(var(--gold-rgb), 0.34);
+      background: var(--primary-soft);
+      color: var(--gold-hot);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      white-space: nowrap;
     }
 
-    .hl { padding: 1px 6px; border-radius: 6px; font-weight: 800; }
-    .hl-y { background: var(--hl-yellow); }
-    .hl-m { background: var(--hl-mint); }
-    .hl-p { background: var(--hl-pink); }
-    .hl-l { background: var(--hl-lavender); }
-    .hl-s { background: var(--hl-sky); }
-    .hl-o { background: var(--hl-peach); }
-
-    .gn-sec {
-      background: rgba(255, 253, 247, 0.92);
-      border: 1.8px solid #E5D6C5;
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin-bottom: 18px;
+    /* LIGNE DU TEMPS VISUELLE */
+    .timeline-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
       break-inside: avoid;
     }
-    .gn-sec-head {
+    .sec-kicker {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
+      gap: 8px;
       margin-bottom: 10px;
     }
-    .gn-sec-title {
-      font-family: "Caveat", cursive;
-      font-size: 27px;
-      line-height: 1.1;
-      color: var(--ink);
+    .sec-kicker-lbl {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--primary);
     }
-    .formula-pill {
-      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+    .timeline-track {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      position: relative;
+    }
+    @media (max-width: 720px) {
+      .timeline-track { grid-template-columns: 1fr; }
+    }
+    .tl-node {
+      background: var(--page);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .tl-node.is-now {
+      border-color: rgba(var(--jade-rgb), 0.45);
+      box-shadow: 0 0 0 1px rgba(var(--jade-rgb), 0.16) inset;
+    }
+    .tl-zone {
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .tl-node.is-now .tl-zone { color: var(--emerald); }
+    .tl-name {
       font-size: 12px;
-      font-weight: 800;
-      background: #2D1B12;
-      color: #FEF3C7;
-      padding: 4px 10px;
-      border-radius: 8px;
+      font-weight: 700;
+      color: var(--text);
     }
-    .why-box {
-      font-size: 13px;
-      background: #FFFBEB;
-      border-left: 4px solid #F59E0B;
-      padding: 8px 12px;
-      border-radius: 0 10px 10px 0;
-      margin-bottom: 10px;
+    .tl-form {
+      font-size: 10px;
+      color: var(--primary);
     }
-    .two-col {
+    .tl-desc {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* ARBRE DE DÉCISION 5 SECONDES */
+    .reflex-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+      break-inside: avoid;
+    }
+    @media (max-width: 740px) { .reflex-grid { grid-template-columns: 1fr; } }
+    .reflex-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .reflex-q {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .reflex-q small {
+      display: block;
+      font-size: 10px;
+      font-weight: 400;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .tag {
+      align-self: flex-start;
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: 1px solid transparent;
+    }
+    .tag.gold { background: var(--primary-soft); border-color: rgba(var(--gold-rgb), 0.34); color: var(--gold-hot); }
+    .tag.jade { background: var(--emerald-soft); border-color: rgba(var(--jade-rgb), 0.34); color: var(--emerald); }
+    .tag.rose { background: var(--rose-soft); border-color: rgba(var(--crimson-rgb), 0.34); color: var(--rose); }
+    .tag.sky { background: var(--sky-soft); border-color: rgba(125, 211, 252, 0.32); color: var(--sky); }
+    .tag.violet { background: var(--violet-soft); border-color: rgba(196, 181, 253, 0.32); color: var(--violet); }
+
+    /* BLOCS DE TEMPS */
+    .tense-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
-    @media (max-width: 680px) { .two-col { grid-template-columns: 1fr; } }
+    @media (max-width: 740px) { .tense-grid { grid-template-columns: 1fr; } }
 
-    .box-ok {
-      background: var(--ok-bg);
-      border: 1.5px solid var(--ok-bd);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12.5px;
+    .t-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      break-inside: avoid;
     }
-    .box-ko {
-      background: var(--ko-bg);
-      border: 1.5px solid var(--ko-bd);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12.5px;
-    }
-    .box-ok h4 { color: var(--ok); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
-    .box-ko h4 { color: var(--ko); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
-    .box-ok ul, .box-ko ul { padding-left: 16px; }
-    .box-ok li, .box-ko li { margin-bottom: 4px; }
+    .t-card.full { grid-column: 1 / -1; }
 
-    .trap-strip {
-      background: #FAF5FF;
-      border: 1.5px dashed #A855F7;
-      border-radius: 12px;
-      padding: 9px 12px;
-      font-size: 12.5px;
+    .t-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--hairline);
     }
-    .bad { color: var(--ko); text-decoration: line-through; font-weight: 700; }
-    .good { color: var(--ok); font-weight: 800; }
+    .t-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid rgba(var(--gold-rgb), 0.30);
+      color: var(--primary);
+      font-size: 9.5px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .t-title-block {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .t-name {
+      font-size: 17px;
+      line-height: 1.18;
+      color: var(--text);
+    }
+    .t-meaning {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
 
-    .decision-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
-      margin-top: 8px;
+    /* FORMULES + / - / ? */
+    .forms-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
     }
-    .dec-card {
-      background: #FFFDF8;
-      border: 1.5px solid #D6C3AE;
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 12.5px;
+    .f-chip {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--page);
+      border: 1px solid var(--hairline);
+      color: var(--text);
     }
-    .dec-q { font-weight: 800; color: var(--accent); margin-bottom: 4px; }
+    .f-chip b { color: var(--primary); margin-right: 3px; }
 
-    table.gn-table {
+    /* EXPLICATION INSTINCTIVE */
+    .intuition {
+      font-size: 12px;
+      line-height: 1.46;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--page);
+      border-left: 2.5px solid var(--primary);
+      color: var(--text);
+    }
+    .intuition strong { color: var(--primary); }
+
+    /* MOTS-CLÉS */
+    .kw-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px;
+    }
+    .kw-lbl {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-right: 3px;
+    }
+    .kw {
+      font-size: 10px;
+      padding: 1.5px 7px;
+      border-radius: 999px;
+      background: var(--page);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    /* EXEMPLES & PIÈGES */
+    .ex-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 12px;
+    }
+    .ex-list li { color: var(--text); line-height: 1.42; }
+    .ex-en { font-weight: 600; color: var(--text); }
+    .ex-fr { color: var(--text-muted); font-size: 11px; }
+
+    .trap-box {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--rose-soft);
+      border: 1px solid rgba(var(--crimson-rgb), 0.28);
+      font-size: 11.5px;
+      line-height: 1.44;
+    }
+    .trap-box-hd {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 4px;
+    }
+    .ok-box {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(var(--jade-rgb), 0.28);
+      font-size: 11.5px;
+      line-height: 1.44;
+    }
+    .ok-box-hd {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+    .bad { color: var(--rose); text-decoration: line-through; font-weight: 600; }
+    .good { color: var(--emerald); font-weight: 700; }
+    .arr { color: var(--text-muted); margin: 0 4px; }
+
+    /* TABLEAUX ÉDITORIAUX */
+    .ed-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 12.5px;
-      margin-top: 8px;
+      font-size: 11.5px;
+      margin-top: 2px;
     }
-    table.gn-table th, table.gn-table td {
-      border: 1.5px solid #E2D4C3;
+    .ed-table th, .ed-table td {
       padding: 7px 9px;
       text-align: left;
       vertical-align: top;
+      border-bottom: 1px solid var(--hairline);
     }
-    table.gn-table th {
-      background: #F5ECE0;
-      font-weight: 800;
-      color: var(--ink);
+    .ed-table th {
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--primary);
+      background: var(--page);
+      border-bottom: 1px solid var(--border);
     }
+    .ed-table tr:last-child td { border-bottom: none; }
 
+    .split-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 680px) { .split-2 { grid-template-columns: 1fr; } }
+
+    /* IMPRESSION / EXPORT PDF A4 — AUTOMATIQUEMENT EN FINITION CRAIE PAPIER PROPRE */
     @media print {
-      body { background: #FFFDF7; padding: 0; }
+      :root, body, body.theme-chalk {
+        --bg-0: #FFFFFF !important;
+        --bg-1: #FFFFFF !important;
+        --bg-2: #FFFFFF !important;
+        --page: #FFFFFF !important;
+        --surface: #F8F5F0 !important;
+        --surface-strong: #F2EDE4 !important;
+        --border: rgba(38, 26, 18, 0.15) !important;
+        --hairline: rgba(38, 26, 18, 0.10) !important;
+        --text: #1B1511 !important;
+        --text-muted: #5C4E43 !important;
+        --primary: #A64722 !important;
+        --gold-hot: #8A3716 !important;
+        --primary-soft: rgba(166, 71, 34, 0.09) !important;
+        --gold-rgb: 166, 71, 34 !important;
+        --emerald: #166B47 !important;
+        --emerald-soft: rgba(22, 107, 71, 0.08) !important;
+        --jade-rgb: 22, 107, 71 !important;
+        --rose: #B42336 !important;
+        --rose-soft: rgba(180, 35, 54, 0.08) !important;
+        --crimson-rgb: 180, 35, 54 !important;
+        --sky: #0369A1 !important;
+        --sky-soft: rgba(3, 105, 161, 0.08) !important;
+        --violet: #6D28D9 !important;
+        --violet-soft: rgba(109, 40, 217, 0.08) !important;
+      }
+      @page { size: A4 portrait; margin: 10mm 11mm; }
+      body { background: #FFFFFF !important; padding: 0 !important; font-size: 11.2px; line-height: 1.4; }
       .toolbar { display: none !important; }
-      .gn-page {
+      .sheet {
         max-width: none;
         margin: 0;
+        padding: 0;
         border: 0;
         border-radius: 0;
         box-shadow: none;
-        padding: 14mm 12mm 14mm 18mm;
+        background: #FFFFFF !important;
       }
-      .page-break { page-break-before: always; }
+      .page-break { page-break-before: always; break-before: page; }
+      .sheet-title { font-size: 23px; }
+      .t-name { font-size: 14.5px; }
+      .t-card, .timeline-box, .reflex-grid, .ed-table tr { break-inside: avoid; }
     }
   </style>
 </head>
 <body>
+
+  <!-- BARRE OUTILS (MASQUÉE À L'IMPRESSION PDF) -->
   <div class="toolbar">
-    <div>
-      <strong>📓 Fiche Conjugaison Mines-Ponts (Format GoodNotes A4)</strong>
-      <div style="font-size:12px;opacity:0.85;">Sur iPad : Imprimer → zoomer sur l'aperçu (ou Partager → PDF) → Ouvrir dans GoodNotes</div>
+    <div class="toolbar-left">
+      <span class="toolbar-dot" aria-hidden="true"></span>
+      <div>
+        <div class="toolbar-title mono">Fiche Conjugaison &amp; Temps · A4</div>
+        <div class="toolbar-sub">Mode papier automatique à l'export PDF / GoodNotes (3 pages A4)</div>
+      </div>
     </div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <a class="toolbar-btn btn-back" href="./index.html">↩️ Retour à l'app</a>
-      <button class="toolbar-btn btn-print" type="button" onclick="window.print()">🖨️ Imprimer / Exporter PDF GoodNotes</button>
+    <div class="toolbar-actions">
+      <a class="t-btn" href="./index.html">← Retour app</a>
+      <button id="btn-theme-pdf" class="t-btn" type="button">◐ Mode Papier</button>
+      <button class="t-btn is-primary" type="button" onclick="window.print()">Exporter PDF / Imprimer ↗</button>
     </div>
   </div>
 
-  <!-- PAGE 1 : LES 4 TEMPS FONDAMENTAUX -->
-  <article class="gn-page">
-    <header class="gn-header">
+  <!-- ===================================================================
+       PAGE 1 · LIGNE DU TEMPS, RÉFLEXE 5s & TEMPS DU PRÉSENT / PASSÉ
+       =================================================================== -->
+  <article class="sheet">
+    <header class="sheet-head">
       <div>
-        <h1 class="gn-title">📓 Conjugaison Anglaise — Spécial Mines-Ponts</h1>
-        <p class="gn-sub">Le pourquoi du comment · Quand l'utiliser · Quand NE PAS l'utiliser · Zéro faute éliminatoire</p>
+        <div class="eyebrow mono">SYNTHÈSE COMPLÈTE · MINES-PONTS PC*</div>
+        <h1 class="sheet-title serif">Maîtriser tous les <em>Temps</em> anglais</h1>
+        <p class="sheet-sub">Logique intuitive · Formules (+ / − / ?) · Déclencheurs · Pièges français à éliminer</p>
       </div>
-      <span class="gn-tag">🎯 Objectif PC* · Thème &amp; Essai</span>
+      <span class="page-pill mono">Page 1 / 3 · Les Temps</span>
     </header>
 
-    <!-- ARBRE DE DÉCISION EXPRESS -->
-    <section class="gn-sec" style="border-color:#F59E0B;background:rgba(255,251,235,0.95);">
-      <div class="gn-sec-head">
-        <h2 class="gn-sec-title">🧭 Réflexe en 5 secondes avant de conjuguer</h2>
-        <span class="formula-pill">Règle d'or Mines-Ponts</span>
+    <!-- LIGNE DU TEMPS VISUELLE -->
+    <section class="timeline-box">
+      <div class="sec-kicker">
+        <span class="sec-kicker-lbl mono">00 · Carte mentale sur la ligne du temps</span>
+        <span class="mono" style="font-size:9.5px;color:var(--text-muted);">PASSÉ ANTÉRIEUR ──▶ PASSÉ ──▶ MAINTENANT ──▶ FUTUR</span>
       </div>
-      <div class="decision-grid">
-        <div class="dec-card">
-          <div class="dec-q">1. Récit au passé / date / « un dimanche » ?</div>
-          <div>→ <span class="hl hl-y">Past Simple (Prétérit)</span>. Jamais de Present Perfect ni de présent !</div>
+      <div class="timeline-track">
+        <div class="tl-node">
+          <span class="tl-zone mono">1 · Passé du passé</span>
+          <span class="tl-name">Past Perfect</span>
+          <span class="tl-form mono">had + V-en</span>
+          <span class="tl-desc">Fait arrivé <em>avant</em> un autre moment du passé.</span>
         </div>
-        <div class="dec-card">
-          <div class="dec-q">2. Décor / action EN COURS dans le passé ?</div>
-          <div>→ <span class="hl hl-s">Past Continuous</span> (<em>were watching</em>).</div>
+        <div class="tl-node">
+          <span class="tl-zone mono">2 · Passé coupé</span>
+          <span class="tl-name">Past Simple / Cont.</span>
+          <span class="tl-form mono">V-ed · was/were+ing</span>
+          <span class="tl-desc">Récit fini, date révolue ou décor passé.</span>
         </div>
-        <div class="dec-card">
-          <div class="dec-q">3. Antérieur au passé (« jamais allé avant ») ?</div>
-          <div>→ <span class="hl hl-l">Past Perfect</span> (<em>had + V-en</em>, jamais <em>were</em> !).</div>
+        <div class="tl-node">
+          <span class="tl-zone mono">3 · Pont vers ici</span>
+          <span class="tl-name">Present Perfect</span>
+          <span class="tl-form mono">have/has + V-en</span>
+          <span class="tl-desc">Passé non daté qui compte <em>encore aujourd'hui</em>.</span>
         </div>
-        <div class="dec-card">
-          <div class="dec-q">4. Vérité générale / synthèse / habitude ?</div>
-          <div>→ <span class="hl hl-m">Present Simple</span> (+ <strong>-s</strong> à he/she/it !).</div>
+        <div class="tl-node is-now">
+          <span class="tl-zone mono">4 · Maintenant</span>
+          <span class="tl-name">Present Simple / Cont.</span>
+          <span class="tl-form mono">V(+s) · is/are+ing</span>
+          <span class="tl-desc">Vérité/habitude ou action en cours.</span>
         </div>
-        <div class="dec-card">
-          <div class="dec-q">5. Passé NON daté avec bilan aujourd'hui ?</div>
-          <div>→ <span class="hl hl-o">Present Perfect</span> (<em>since, yet, ever, so far</em>).</div>
-        </div>
-        <div class="dec-card">
-          <div class="dec-q">6. Après did / didn't / does / modal / let ?</div>
-          <div>→ <span class="hl hl-p">BASE VERBALE PURE</span> (zéro -s, zéro -ed !).</div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 1. PAST SIMPLE VS PRESENT PERFECT -->
-    <section class="gn-sec">
-      <div class="gn-sec-head">
-        <h2 class="gn-sec-title">1. <span class="hl hl-y">Past Simple (Prétérit)</span> vs <span class="hl hl-o">Present Perfect</span></h2>
-        <span class="formula-pill">V-ed / irrég. &nbsp;≠&nbsp; have/has + V-en</span>
-      </div>
-      <div class="why-box">
-        <strong>Le pourquoi du comment :</strong> Le français utilise le <em>passé composé</em> pour TOUT (« j'ai monté l'escalier hier » ET « j'ai déjà lu ce livre »). L'anglais <strong>coupe net</strong> : dès qu'il y a rupture avec le présent (récit passé, date, moment fini), c'est <strong>100 % Past Simple</strong>. Le Present Perfect sert uniquement à faire un <strong>bilan relié au présent</strong>.
-      </div>
-      <div class="two-col">
-        <div class="box-ok">
-          <h4>✅ Utiliser le PAST SIMPLE quand :</h4>
-          <ul>
-            <li>Récit littéraire / souvenir au passé : <em>One Sunday, when I was twelve, I <strong>walked up</strong>...</em></li>
-            <li>Marqueur passé fini : <em>yesterday, last week, ago, in 1983, that day</em>.</li>
-            <li>Suite d'actions passées : <em>We looked for..., pushed it open, entered.</em></li>
-            <li>Questions avec <em>When...?</em> (toujours au passé simple).</li>
-          </ul>
-        </div>
-        <div class="box-ko">
-          <h4>❌ NE PAS utiliser le Present Perfect quand :</h4>
-          <ul>
-            <li>Un moment passé est précisé (<em>One Sunday</em>, <em>yesterday</em>, <em>last year</em>) : <span class="bad">One Sunday I have got up</span> → <span class="good">One Sunday I walked up</span>.</li>
-            <li>Dans une narration au passé : ne JAMAIS mélanger <em>have + V-en</em> avec le récit principal !</li>
-            <li><strong>❌ Piège négation/question :</strong> après <code>didn't</code>, JAMAIS de prétérit ! <span class="bad">we didn't thought</span> → <span class="good">we didn't think</span>.</li>
-          </ul>
-        </div>
-      </div>
-      <div class="trap-strip">
-        <strong>🔥 Quand OUI au Present Perfect (<code>have/has + V-en</code>) :</strong>
-        <strong>1)</strong> Expérience sans date (<em>Have you ever been to London?</em>) ·
-        <strong>2)</strong> Action qui dure depuis le passé jusqu'à maintenant (<em>since 2020, for three years</em>) ·
-        <strong>3)</strong> Résultat visible maintenant (<em>The number of users has increased</em>).
-      </div>
-    </section>
-
-    <!-- 2. PAST CONTINUOUS & PAST PERFECT -->
-    <section class="gn-sec">
-      <div class="gn-sec-head">
-        <h2 class="gn-sec-title">2. <span class="hl hl-s">Past Continuous</span> &amp; <span class="hl hl-l">Past Perfect</span> (L'imparfait &amp; le Plus-que-parfait)</h2>
-        <span class="formula-pill">was/were + V-ing &nbsp;|&nbsp; had + V-en</span>
-      </div>
-      <div class="why-box">
-        <strong>Le pourquoi du comment :</strong> En français, l'imparfait sert à 3 choses différentes ! En anglais, il faut choisir selon le <strong>sens</strong> : action en train de se dérouler = <em>was/were + V-ing</em> ; état/habitude passée = <em>Past Simple</em> (ou <em>used to</em>) ; événement <strong>encore plus ancien</strong> que le récit = <em>had + V-en</em>.
-      </div>
-      <div class="two-col">
-        <div class="box-ok">
-          <h4>✅ Quand les utiliser :</h4>
-          <ul>
-            <li><strong>Past Continuous</strong> = photo en mouvement / décor du récit : <em>Two men <strong>were watching</strong> us come in.</em> / <em>I <strong>was looking forward</strong> to it.</em></li>
-            <li><strong>Past Perfect (<code>had + V-en</code>)</strong> = « le passé du passé » (avant le moment du récit) : <em>We <strong>had never been</strong> there.</em> / <em>At home, we <strong>hadn't thought</strong> that...</em></li>
-          </ul>
-        </div>
-        <div class="box-ko">
-          <h4>❌ Erreurs éliminatoires à éviter :</h4>
-          <ul>
-            <li>Jamais de <strong>présent</strong> dans un récit passé : <span class="bad">Two men are looking</span> → <span class="good">Two men were watching</span>.</li>
-            <li>Jamais d'auxiliaire <code>were</code> pour le plus-que-parfait (calque de « étions allés ») : <span class="bad">We never were gone it</span> → <span class="good">We had never been there</span>.</li>
-            <li>Jamais de V-ing avec les verbes d'état pur (<em>know, want, believe, own</em>) : <span class="bad">I was knowing</span> → <span class="good">I knew</span>.</li>
-          </ul>
+        <div class="tl-node">
+          <span class="tl-zone mono">5 · À venir</span>
+          <span class="tl-name">Will / Going to</span>
+          <span class="tl-form mono">will · going to + BV</span>
+          <span class="tl-desc">Décision, prédiction ou projet prévu.</span>
         </div>
       </div>
     </section>
 
-    <!-- 3. PRESENT SIMPLE VS PRESENT CONTINUOUS -->
-    <section class="gn-sec">
-      <div class="gn-sec-head">
-        <h2 class="gn-sec-title">3. <span class="hl hl-m">Present Simple</span> vs <span class="hl hl-s">Present Continuous</span> (Synthèse &amp; Essai)</h2>
-        <span class="formula-pill">V (+s) / do-does &nbsp;≠&nbsp; am/is/are + V-ing</span>
+    <!-- RÉFLEXE 5 SECONDES -->
+    <section class="reflex-grid">
+      <div class="reflex-item">
+        <div class="reflex-q">Fait fini ou daté ?<small>yesterday, ago, in 1983, One Sunday, récit</small></div>
+        <span class="tag gold mono">Past Simple · V-ed</span>
       </div>
-      <div class="two-col">
-        <div class="box-ok">
-          <h4>✅ Utiliser le PRESENT SIMPLE pour :</h4>
-          <ul>
-            <li><strong>Essais &amp; Synthèses PC* :</strong> vérités générales, faits, analyses d'auteurs (<em>The author argues that AI creates...</em>).</li>
-            <li>Habitudes &amp; fréquences (<em>always, often, every day</em>).</li>
-            <li><strong>Accord sujet-verbe :</strong> <code>he/she/it</code>, <code>everyone</code>, <code>each student</code>, <code>the number of + pluriel</code>, <code>Gérondif sujet</code> → toujours <strong>+ -s</strong> !</li>
-          </ul>
-        </div>
-        <div class="box-ko">
-          <h4>❌ Quand NE PAS utiliser le Present Continuous :</h4>
-          <ul>
-            <li>Pour une vérité générale : <span class="bad">AI is allowing people to...</span> (si fait général) → <span class="good">AI allows people to...</span>.</li>
-            <li>Jamais de <code>is/are + BV</code> : <span class="bad">It is detect</span> → <span class="good">It detects</span>.</li>
-            <li>Dans un récit passé : ne jamais basculer au présent (<span class="bad">my father open it</span> → <span class="good">my father pushed it open</span>).</li>
-          </ul>
-        </div>
+      <div class="reflex-item">
+        <div class="reflex-q">Action en cours au passé ?<small>Décor ou action interrompue dans le passé</small></div>
+        <span class="tag sky mono">Past Continuous · was/were + ing</span>
+      </div>
+      <div class="reflex-item">
+        <div class="reflex-q">Encore plus ancien que le récit ?<small>« n'étions jamais allés », « n'avions pas pensé »</small></div>
+        <span class="tag violet mono">Past Perfect · had + V-en</span>
+      </div>
+      <div class="reflex-item">
+        <div class="reflex-q">Bilan actuel non daté / durée ?<small>since, for, yet, ever, already, so far</small></div>
+        <span class="tag jade mono">Present Perfect · have/has + V-en</span>
+      </div>
+      <div class="reflex-item">
+        <div class="reflex-q">Vérité, habitude, Essai / Synthèse ?<small>En cours maintenant → Present Continuous</small></div>
+        <span class="tag jade mono">Present Simple · V (+s)</span>
+      </div>
+      <div class="reflex-item">
+        <div class="reflex-q">Après did / didn't / modal / let ?<small>Jamais de -s, jamais de -ed, jamais de to</small></div>
+        <span class="tag rose mono">Base Verbale pure · BV</span>
       </div>
     </section>
+
+    <!-- LES 4 PREMIERS TEMPS -->
+    <div class="tense-grid">
+      <!-- 01 PRESENT SIMPLE -->
+      <section class="t-card">
+        <div class="t-card-head">
+          <div class="t-title-block">
+            <span class="t-num mono">01</span>
+            <div>
+              <h2 class="t-name serif">Present Simple</h2>
+              <div class="t-meaning">Vérité générale · Habitude · Analyse (Essai / Synthèse)</div>
+            </div>
+          </div>
+          <span class="tag jade mono">V (+s)</span>
+        </div>
+        <div class="forms-strip mono">
+          <span class="f-chip"><b>+</b> S + BV (+s à he/she/it)</span>
+          <span class="f-chip"><b>−</b> don't / doesn't + BV</span>
+          <span class="f-chip"><b>?</b> Do / Does + S + BV</span>
+        </div>
+        <div class="intuition">
+          <strong>L'instinct :</strong> c'est le temps du <strong>stable</strong> et du <strong>vrai en général</strong> — c'est le temps par défaut des essais et synthèses Mines-Ponts.
+        </div>
+        <div class="kw-row">
+          <span class="kw-lbl mono">Indices</span>
+          <span class="kw mono">always</span><span class="kw mono">often</span><span class="kw mono">every day</span><span class="kw mono">usually</span>
+        </div>
+        <ul class="ex-list">
+          <li><span class="ex-en">The author argues that AI transforms work.</span> <span class="ex-fr">— Analyse de texte</span></li>
+          <li><span class="ex-en">Reading every day improves fluency.</span> <span class="ex-fr">— Gérondif sujet = singulier (+s)</span></li>
+        </ul>
+        <div class="trap-box">
+          <div class="trap-box-hd mono">Pièges à éliminer</div>
+          <strong>+ -s obligatoire</strong> après <em>he/she/it, everyone, each, the number of</em>.<br>
+          <span class="bad">It is detect / AI detect</span><span class="arr">→</span><span class="good">It detects / AI detects</span>
+        </div>
+      </section>
+
+      <!-- 02 PRESENT CONTINUOUS -->
+      <section class="t-card">
+        <div class="t-card-head">
+          <div class="t-title-block">
+            <span class="t-num mono">02</span>
+            <div>
+              <h2 class="t-name serif">Present Continuous</h2>
+              <div class="t-meaning">En train de se faire · Tendance actuelle · Futur fixé</div>
+            </div>
+          </div>
+          <span class="tag sky mono">be + V-ing</span>
+        </div>
+        <div class="forms-strip mono">
+          <span class="f-chip"><b>+</b> am / is / are + V-ing</span>
+          <span class="f-chip"><b>−</b> isn't / aren't + V-ing</span>
+          <span class="f-chip"><b>?</b> Is / Are + S + V-ing</span>
+        </div>
+        <div class="intuition">
+          <strong>L'instinct :</strong> une <strong>caméra qui tourne en direct</strong> : action temporaire en cours maintenant, évolution progressive, ou rendez-vous déjà calé.
+        </div>
+        <div class="kw-row">
+          <span class="kw-lbl mono">Indices</span>
+          <span class="kw mono">right now</span><span class="kw mono">currently</span><span class="kw mono">more and more</span><span class="kw mono">tonight</span>
+        </div>
+        <ul class="ex-list">
+          <li><span class="ex-en">Temperatures are rising faster than expected.</span> <span class="ex-fr">— Évolution en cours</span></li>
+          <li><span class="ex-en">We are meeting the examiner tomorrow.</span> <span class="ex-fr">— Rendez-vous fixé</span></li>
+        </ul>
+        <div class="trap-box">
+          <div class="trap-box-hd mono">Pièges à éliminer</div>
+          Jamais de <strong>-ing</strong> avec les verbes d'état pur (<em>know, want, believe, seem, own</em>).<br>
+          <span class="bad">I am knowing / AI is allowing (fait général)</span><span class="arr">→</span><span class="good">I know / AI allows</span>
+        </div>
+      </section>
+
+      <!-- 03 PAST SIMPLE -->
+      <section class="t-card">
+        <div class="t-card-head">
+          <div class="t-title-block">
+            <span class="t-num mono">03</span>
+            <div>
+              <h2 class="t-name serif">Past Simple (Prétérit)</h2>
+              <div class="t-meaning">Action terminée · Date précise · Récit passé</div>
+            </div>
+          </div>
+          <span class="tag gold mono">V-ed / 2e col.</span>
+        </div>
+        <div class="forms-strip mono">
+          <span class="f-chip"><b>+</b> V-ed / irrég.</span>
+          <span class="f-chip"><b>−</b> didn't + BV</span>
+          <span class="f-chip"><b>?</b> Did + S + BV</span>
+        </div>
+        <div class="intuition">
+          <strong>L'instinct :</strong> porte <strong>fermée</strong> sur le passé. Même si le français met du passé composé (« j'ai monté hier »), dès qu'un moment passé est posé, c'est <strong>100 % Past Simple</strong>.
+        </div>
+        <div class="kw-row">
+          <span class="kw-lbl mono">Indices</span>
+          <span class="kw mono">yesterday</span><span class="kw mono">ago</span><span class="kw mono">last week</span><span class="kw mono">in 1983</span><span class="kw mono">One Sunday</span><span class="kw mono">When…?</span>
+        </div>
+        <ul class="ex-list">
+          <li><span class="ex-en">One Sunday I walked up the grand stairs.</span> <span class="ex-fr">— Récit littéraire</span></li>
+          <li><span class="ex-en">We didn't think about the rules.</span> <span class="ex-fr">— BV après didn't !</span></li>
+        </ul>
+        <div class="trap-box">
+          <div class="trap-box-hd mono">Pièges éliminatoires</div>
+          <span class="bad">One Sunday I have got up</span><span class="arr">→</span><span class="good">One Sunday I walked up</span><br>
+          <span class="bad">we didn't thought</span><span class="arr">→</span><span class="good">we didn't think</span> (jamais de prétérit après <em>didn't</em>)
+        </div>
+      </section>
+
+      <!-- 04 PRESENT PERFECT SIMPLE & CONTINUOUS -->
+      <section class="t-card">
+        <div class="t-card-head">
+          <div class="t-title-block">
+            <span class="t-num mono">04</span>
+            <div>
+              <h2 class="t-name serif">Present Perfect (Simple &amp; Cont.)</h2>
+              <div class="t-meaning">Bilan aujourd'hui · Expérience non datée · Durée toujours vraie</div>
+            </div>
+          </div>
+          <span class="tag jade mono">have/has + V-en</span>
+        </div>
+        <div class="forms-strip mono">
+          <span class="f-chip"><b>Simple</b> have/has + V-en</span>
+          <span class="f-chip"><b>Cont.</b> have/has been + V-ing</span>
+        </div>
+        <div class="intuition">
+          <strong>L'instinct :</strong> un <strong>pont</strong> entre le passé et maintenant. On se fiche de la date précise : ce qui compte, c'est le <strong>résultat présent</strong> (Simple) ou la <strong>durée/effort continu</strong> (Continuous).
+        </div>
+        <div class="kw-row">
+          <span class="kw-lbl mono">Indices</span>
+          <span class="kw mono">since (+début)</span><span class="kw mono">for (+durée)</span><span class="kw mono">yet</span><span class="kw mono">already</span><span class="kw mono">ever</span><span class="kw mono">so far</span>
+        </div>
+        <ul class="ex-list">
+          <li><span class="ex-en">The number of users has risen since 2020.</span> <span class="ex-fr">— Bilan chiffré actuel</span></li>
+          <li><span class="ex-en">I have been revising for three hours.</span> <span class="ex-fr">— Durée toujours en cours</span></li>
+        </ul>
+        <div class="trap-box">
+          <div class="trap-box-hd mono">Quand NE PAS l'utiliser</div>
+          Dès qu'il y a une date révolue (<em>yesterday, last year, in 2019, ago</em>) → interdit ! Utilise <strong>Past Simple</strong>.
+        </div>
+      </section>
+    </div>
   </article>
 
-  <!-- PAGE 2 : MODAUX, STRUCTURES VERBALES & ERREURS DU THÈME -->
-  <article class="gn-page page-break">
-    <header class="gn-header">
+  <!-- ===================================================================
+       PAGE 2 · PASSÉ AVANCÉ, FUTURS, CONDITIONNELS, PASSIF & MODAUX
+       =================================================================== -->
+  <article class="sheet page-break">
+    <header class="sheet-head">
       <div>
-        <h1 class="gn-title">⚡ Modaux, Pièges Verbaux &amp; Bilan du Thème</h1>
-        <p class="gn-sub">Les 5 règles qui font perdre (ou gagner) 5 points en un coup à Mines-Ponts</p>
+        <div class="eyebrow mono">PASSÉ NUANCÉ · FUTUR · CONDITIONNELS · PASSIF · MODAUX</div>
+        <h1 class="sheet-title serif">Nuances, <em>Hypothèses</em> &amp; Modaux</h1>
+        <p class="sheet-sub">Imparfait vs Plus-que-parfait · Les 3 Futurs · Les 4 Conditionnels · Voix Passive · Modaux</p>
       </div>
-      <span class="gn-tag">🔥 Spécial Thème PC*</span>
+      <span class="page-pill mono">Page 2 / 3 · Nuances</span>
     </header>
 
-    <!-- 4. MODAUX & ÉQUIVALENTS -->
-    <section class="gn-sec">
-      <div class="gn-sec-head">
-        <h2 class="gn-sec-title">4. <span class="hl hl-p">Modaux &amp; Équivalents</span> (Passé, Infinitif &amp; Probabilité)</h2>
-        <span class="formula-pill">can / must / would + BV &nbsp;|&nbsp; must have + V-en</span>
-      </div>
-      <div class="why-box">
-        <strong>Le pourquoi du comment :</strong> Les modaux anglais (<code>can, must, will, should, may</code>) sont <strong>invariables et défectifs</strong> : pas de <code>-s</code>, pas de <code>to</code>, pas d'infinitif, et <code>must</code> n'a pas de passé pour l'obligation ! Dès qu'il faut un infinitif, un futur ou un passé, on sort son <strong>équivalent</strong>.
-      </div>
-      <table class="gn-table">
-        <thead>
-          <tr>
-            <th>Idée française</th>
-            <th>❌ Erreur classique</th>
-            <th>✅ Forme Mines-Ponts</th>
-            <th>Pourquoi ?</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Être capable de</strong> (infinitif / futur)</td>
-            <td><span class="bad">to be can to tell</span></td>
-            <td><span class="good">to be able to name</span></td>
-            <td><code>can</code> n'a ni infinitif ni futur → toujours <strong>be able to</strong>.</td>
-          </tr>
-          <tr>
-            <td><strong>Il fallait / J'ai dû</strong> (obligation passée)</td>
-            <td><span class="bad">we must know / had know</span></td>
-            <td><span class="good">we had to know</span></td>
-            <td><code>must</code> n'a pas de passé d'obligation → toujours <strong>had to + BV</strong>.</td>
-          </tr>
-          <tr>
-            <td><strong>A dû faire</strong> (forte probabilité passée)</td>
-            <td><span class="bad">has probability return</span></td>
-            <td><span class="good">must have returned</span></td>
-            <td>Supposition sur un fait passé = <strong>must have + participe passé</strong>.</td>
-          </tr>
-          <tr>
-            <td><strong>On voudrait</strong> (souhait poli)</td>
-            <td><span class="bad">We could take</span></td>
-            <td><span class="good">We would like to borrow</span></td>
-            <td><code>would like to</code> = souhait poli ; <code>could</code> = capacité/permission.</td>
-          </tr>
-          <tr>
-            <td><strong>Quand / Si + futur</strong> (subordonnée)</td>
-            <td><span class="bad">When he will arrive</span></td>
-            <td><span class="good">When he arrives</span></td>
-            <td>Jamais de <code>will</code> après <em>if, when, as soon as, before, until</em> !</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+    <div class="tense-grid">
+      <!-- 05 PAST CONTINUOUS -->
+      <section class="t-card">
+        <div class="t-card-head">
+          <div class="t-title-block">
+            <span class="t-num mono">05</span>
+            <div>
+              <h2 class="t-name serif">Past Continuous</h2>
+              <div class="t-meaning">Décor du récit · Action en cours interrompue au passé</div>
+            </div>
+          </div>
+          <span class="tag sky mono">was/were + ing</span>
+        </div>
+        <div class="forms-strip mono">
+          <span class="f-chip"><b>+</b> was / were + V-ing</span>
+          <span class="f-chip"><b>−</b> wasn't / weren't + V-ing</span>
+          <span class="f-chip"><b>?</b> Was / Were + S + V-ing</span>
+        </div>
+        <div class="intuition">
+          <strong>L'instinct :</strong> l'imparfait français quand l'action est <strong>en plein mouvement</strong> à un instant passé. Souvent couplé à un Past Simple qui coupe l'action (<em>while + was/were+ing, when + V-ed</em>).
+        </div>
+        <ul class="ex-list">
+          <li><span class="ex-en">Two men were watching us come in.</span> <span class="ex-fr">— Scène en cours</span></li>
+          <li><span class="ex-en">I was reading when the phone rang.</span> <span class="ex-fr">— Action interrompue</span></li>
+        </ul>
+        <div class="trap-box">
+          <div class="trap-box-hd mono">Pièges à éliminer</div>
+          Ne jamais retomber au présent dans un récit passé : <span class="bad">Two men are looking</span><span class="arr">→</span><span class="good">Two men were watching</span>.<br>
+          Habitude passée révolue ≠ Continuous : utilise <strong>Past Simple</strong> ou <strong>used to + BV</strong> (attention : <em>be used to + V-ing</em> = avoir l'habitude de).
+        </div>
+      </section>
 
-    <!-- 5. STRUCTURES VERBALES ASSASSINES -->
-    <section class="gn-sec">
-      <div class="gn-sec-head">
-        <h2 class="gn-sec-title">5. <span class="hl hl-l">Les 6 Structures Verbales Assassines</span> au Concours</h2>
-        <span class="formula-pill">Zéro tolérance correcteur</span>
+      <!-- 06 PAST PERFECT -->
+      <section class="t-card">
+        <div class="t-card-head">
+          <div class="t-title-block">
+            <span class="t-num mono">06</span>
+            <div>
+              <h2 class="t-name serif">Past Perfect (Plus-que-parfait)</h2>
+              <div class="t-meaning">Le passé du passé · Antériorité avant le récit</div>
+            </div>
+          </div>
+          <span class="tag violet mono">had + V-en</span>
+        </div>
+        <div class="forms-strip mono">
+          <span class="f-chip"><b>+</b> had + V-en (3e col.)</span>
+          <span class="f-chip"><b>−</b> hadn't + V-en</span>
+          <span class="f-chip"><b>?</b> Had + S + V-en</span>
+        </div>
+        <div class="intuition">
+          <strong>L'instinct :</strong> un <strong>flashback dans le passé</strong>. Tu racontes une scène au Past Simple, et tu mentionnes un événement arrivé <em>encore avant</em>.
+        </div>
+        <ul class="ex-list">
+          <li><span class="ex-en">We had never been there before.</span> <span class="ex-fr">— Antérieur à la visite</span></li>
+          <li><span class="ex-en">At home, we hadn't thought about it.</span> <span class="ex-fr">— Avant d'arriver</span></li>
+        </ul>
+        <div class="trap-box">
+          <div class="trap-box-hd mono">Calque français fatal</div>
+          En anglais, le plus-que-parfait prend TOUJOURS <strong>had</strong> (jamais <em>were</em> !).<br>
+          <span class="bad">We never were gone it</span><span class="arr">→</span><span class="good">We had never been there</span>
+        </div>
+      </section>
+
+      <!-- 07 LES 3 FUTURS -->
+      <section class="t-card">
+        <div class="t-card-head">
+          <div class="t-title-block">
+            <span class="t-num mono">07</span>
+            <div>
+              <h2 class="t-name serif">Exprimer le Futur (3 choix clairs)</h2>
+              <div class="t-meaning">Décision / Prédiction vs Intention vs Agenda</div>
+            </div>
+          </div>
+          <span class="tag gold mono">will · going to</span>
+        </div>
+        <ul class="ex-list">
+          <li><strong><code>will + BV</code></strong> — décision prise à l'instant, promesse, prédiction neutre :<br><span class="ex-en">I'll help you. / AI will reshape jobs.</span></li>
+          <li><strong><code>be going to + BV</code></strong> — intention déjà décidée ou signe visible :<br><span class="ex-en">Look at those clouds, it's going to rain.</span></li>
+          <li><strong><code>Present Continuous</code></strong> — rendez-vous / plan déjà fixé dans l'agenda :<br><span class="ex-en">I'm flying to London on Friday.</span></li>
+        </ul>
+        <div class="trap-box">
+          <div class="trap-box-hd mono">Règle absolue des subordonnées de temps</div>
+          Jamais de <strong>will</strong> après <em>if, when, as soon as, before, after, until</em> → mets du <strong>Present Simple</strong> !<br>
+          <span class="bad">When he will arrive</span><span class="arr">→</span><span class="good">When he arrives</span>
+        </div>
+      </section>
+
+      <!-- 08 LES 4 CONDITIONNELS -->
+      <section class="t-card">
+        <div class="t-card-head">
+          <div class="t-title-block">
+            <span class="t-num mono">08</span>
+            <div>
+              <h2 class="t-name serif">Les 4 Conditionnels (If…)</h2>
+              <div class="t-meaning">Fait → Probable → Hypothèse présente → Regret passé</div>
+            </div>
+          </div>
+          <span class="tag violet mono">Types 0 · 1 · 2 · 3</span>
+        </div>
+        <table class="ed-table">
+          <thead>
+            <tr><th>Type</th><th>Proposition en IF</th><th>Résultat</th><th>Sens</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong class="mono">0</strong></td><td class="mono">Present Simple</td><td class="mono">Present Simple</td><td>Vérité générale</td></tr>
+            <tr><td><strong class="mono">1</strong></td><td class="mono">Present Simple</td><td class="mono">will + BV</td><td>Futur probable</td></tr>
+            <tr><td><strong class="mono">2</strong></td><td class="mono">Past Simple (<em>were</em>)</td><td class="mono">would + BV</td><td>Irréel présent</td></tr>
+            <tr><td><strong class="mono">3</strong></td><td class="mono">Past Perfect</td><td class="mono">would have + V-en</td><td>Regret passé</td></tr>
+          </tbody>
+        </table>
+        <div class="trap-box">
+          <div class="trap-box-hd mono">Règle d'or</div>
+          Jamais de <strong>will</strong> ni de <strong>would</strong> dans la partie avec <em>if</em> : <span class="bad">If I would know</span><span class="arr">→</span><span class="good">If I knew</span>.
+        </div>
+      </section>
+
+      <!-- 09 VOIX PASSIVE -->
+      <section class="t-card full">
+        <div class="t-card-head">
+          <div class="t-title-block">
+            <span class="t-num mono">09</span>
+            <div>
+              <h2 class="t-name serif">Voix Passive — 1 seule formule pour tous les temps</h2>
+              <div class="t-meaning">On conjugue uniquement BE au temps voulu, suivi du participe passé (V-en)</div>
+            </div>
+          </div>
+          <span class="tag jade mono">BE [temps] + V-en</span>
+        </div>
+        <table class="ed-table">
+          <thead>
+            <tr><th>Temps</th><th>Formule passive</th><th>Exemple Mines-Ponts</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Present Simple</strong></td><td class="mono">is / are + V-en</td><td><em>Data <strong>is collected</strong> automatically.</em></td></tr>
+            <tr><td><strong>Present Continuous</strong></td><td class="mono">is / are being + V-en</td><td><em>New laws <strong>are being debated</strong>.</em></td></tr>
+            <tr><td><strong>Past Simple</strong></td><td class="mono">was / were + V-en</td><td><em>The book <strong>was published</strong> in 1983.</em></td></tr>
+            <tr><td><strong>Present Perfect</strong></td><td class="mono">has / have been + V-en</td><td><em>Several measures <strong>have been adopted</strong>.</em></td></tr>
+            <tr><td><strong>Futur / Modal</strong></td><td class="mono">will / must / can be + V-en</td><td><em>Risks <strong>must be assessed</strong> carefully.</em></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- 10 MODAUX & ÉQUIVALENTS -->
+      <section class="t-card full">
+        <div class="t-card-head">
+          <div class="t-title-block">
+            <span class="t-num mono">10</span>
+            <div>
+              <h2 class="t-name serif">Modaux &amp; Équivalents (Passé, Infinitif &amp; Probabilité)</h2>
+              <div class="t-meaning">Les modaux (can, must, will, should, may) sont invariables : zéro -s, zéro to, suivis de BV</div>
+            </div>
+          </div>
+          <span class="tag rose mono">Modal + BV · Modal + have + V-en</span>
+        </div>
+        <table class="ed-table">
+          <thead>
+            <tr><th>Idée française</th><th>Erreur classique ❌</th><th>Forme Mines-Ponts ✅</th><th>Logique</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Pouvoir (infinitif / futur)</strong></td>
+              <td><span class="bad">to be can / will can</span></td>
+              <td><span class="good">to be able to / will be able to</span></td>
+              <td><code>can</code> n'a ni infinitif ni futur.</td>
+            </tr>
+            <tr>
+              <td><strong>Il fallait / J'ai dû (obligation)</strong></td>
+              <td><span class="bad">we must know (passé)</span></td>
+              <td><span class="good">we had to know</span></td>
+              <td>Obligation passée = toujours <strong>had to + BV</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>A dû faire (quasi-certitude passée)</strong></td>
+              <td><span class="bad">has probability return</span></td>
+              <td><span class="good">must have returned</span></td>
+              <td>Déduction sur le passé = <strong>must have + V-en</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Aurait dû faire (regret / reproche)</strong></td>
+              <td><span class="bad">should did / musted</span></td>
+              <td><span class="good">should have checked</span></td>
+              <td>Regret passé = <strong>should have + V-en</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>On voudrait (souhait poli)</strong></td>
+              <td><span class="bad">We could borrow</span></td>
+              <td><span class="good">We would like to borrow</span></td>
+              <td><code>would like to</code> = souhait ; <code>could</code> = capacité.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </div>
+  </article>
+
+  <!-- ===================================================================
+       PAGE 3 · STRUCTURES VERBALES ASSASSINES & BILAN DU THÈME
+       =================================================================== -->
+  <article class="sheet page-break">
+    <header class="sheet-head">
+      <div>
+        <div class="eyebrow mono">SYNTAXE ZÉRO-FAUTE · ANNALES MINES-PONTS PC*</div>
+        <h1 class="sheet-title serif">Pièges Verbaux &amp; <em>Bilan du Thème</em></h1>
+        <p class="sheet-sub">Les 6 structures à tolérance zéro + les 10 corrections clés du Thème « La Bibliothèque »</p>
       </div>
-      <div class="two-col">
-        <div class="box-ok">
-          <h4>✅ Structures exactes à automatiser :</h4>
-          <ul>
-            <li><strong><code>let / make / watch / hear + objet + BV</code></strong> (sans <em>to</em>, sans <em>-ed</em>) :<br><em>My father <strong>let me ask</strong></em> · <em>Two men <strong>were watching us come in</strong></em>.</li>
+      <span class="page-pill mono">Page 3 / 3 · Concours</span>
+    </header>
+
+    <!-- 11 STRUCTURES VERBALES ASSASSINES -->
+    <section class="t-card" style="margin-bottom:16px;">
+      <div class="t-card-head">
+        <div class="t-title-block">
+          <span class="t-num mono">11</span>
+          <div>
+            <h2 class="t-name serif">Les 6 Structures Verbales Assassines au Concours</h2>
+            <div class="t-meaning">Les automatismes qui font gagner (ou perdre) 4 à 5 points sur une copie</div>
+          </div>
+        </div>
+        <span class="tag gold mono">Zéro tolérance</span>
+      </div>
+      <div class="split-2">
+        <div class="ok-box">
+          <div class="ok-box-hd mono">Constructions verbales exactes</div>
+          <ul class="ex-list">
+            <li><strong><code>let / make / watch / hear + obj + BV</code></strong> (sans <em>to</em>, sans <em>-ed</em>) :<br><em>My father <strong>let me ask</strong></em> · <em>Two men <strong>were watching us come in</strong></em>.</li>
             <li><strong><code>allow + quelqu'un + to + BV</code></strong> :<br><em>AI <strong>allows us to save</strong> time</em> (jamais <em>allow to</em> seul).</li>
-            <li><strong>Interrogative indirecte = ordre AFFIRMATIF</strong> (Sujet + Verbe, SANS <code>did</code>) :<br><em>know <strong>what we wanted</strong></em> · <em>asked <strong>which books we wanted</strong></em>.</li>
+            <li><strong>Interrogative indirecte = ordre AFFIRMATIF</strong> (sans <code>did</code>) :<br><em>know <strong>what we wanted</strong></em> · <em>asked <strong>which books we wanted</strong></em>.</li>
           </ul>
         </div>
-        <div class="box-ok" style="background:#FFFBEB;border-color:#FCD34D;">
-          <h4 style="color:#B45309;">✅ Autres réflexes indispensables :</h4>
-          <ul>
-            <li><strong>Préposition + V-ing</strong> (<code>before, after, without, instead of, look forward to</code>) :<br><em>before leaving</em> · <em>without paying</em> · <em>looking forward to going</em>.</li>
+        <div class="ok-box" style="background:var(--primary-soft);border-color:rgba(var(--gold-rgb),0.28);">
+          <div class="ok-box-hd mono" style="color:var(--primary);">Prépositions, négation &amp; relatifs</div>
+          <ul class="ex-list">
+            <li><strong>Préposition + V-ing</strong> (<em>before, after, without, instead of, look forward to</em>) :<br><em>before leaving</em> · <em>without paying</em> · <em>looking forward to going</em>.</li>
             <li><strong>Pas de double négation :</strong><br><code>couldn't hear <strong>any</strong> noise</code> OU <code>heard <strong>no</strong> noise</code> (jamais <em>heard any</em>).</li>
             <li><strong>Relatif humain = <code>who</code></strong> (jamais <em>which</em>) :<br><em>It was my mother <strong>who</strong> had to return the books.</em></li>
           </ul>
@@ -491,25 +1073,31 @@
       </div>
     </section>
 
-    <!-- 6. CORRECTION COMPLET DE MON THÈME MINES-PONTS -->
-    <section class="gn-sec" style="border-color:#9A4E36;">
-      <div class="gn-sec-head">
-        <h2 class="gn-sec-title">6. <span class="hl hl-y">Mes fautes réelles du Thème « La Bibliothèque »</span> (à ne plus jamais refaire)</h2>
-        <span class="formula-pill">Annale travaillée</span>
+    <!-- 12 BILAN THÈME LA BIBLIOTHÈQUE -->
+    <section class="t-card">
+      <div class="t-card-head">
+        <div class="t-title-block">
+          <span class="t-num mono">12</span>
+          <div>
+            <h2 class="t-name serif">Bilan des 10 fautes réelles · Thème « La Bibliothèque »</h2>
+            <div class="t-meaning">Exemples concrets d'annale corrigée pour ancrer chaque règle par réflexe</div>
+          </div>
+        </div>
+        <span class="tag rose mono">À ne plus refaire</span>
       </div>
-      <table class="gn-table">
+      <table class="ed-table">
         <thead>
           <tr>
-            <th>Ce que j'ai écrit ❌</th>
-            <th>Correction exacte ✅</th>
-            <th>Règle clé à retenir</th>
+            <th>Erreur d'origine ❌</th>
+            <th>Correction Mines-Ponts ✅</th>
+            <th>Règle clé</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><span class="bad">A Sunday ... I have get up the big stars</span></td>
-            <td><span class="good">One Sunday ... I walked up the grand stairs</span></td>
-            <td>Récit passé → <strong>One Sunday</strong> + <strong>Prétérit</strong> ; <em>stairs</em> ≠ <em>stars</em>.</td>
+            <td><span class="bad">A Sunday … I have get up the big stars</span></td>
+            <td><span class="good">One Sunday … I walked up the grand stairs</span></td>
+            <td>Récit passé → <strong>One Sunday + Prétérit</strong> ; <em>stairs</em> ≠ <em>stars</em>.</td>
           </tr>
           <tr>
             <td><span class="bad">We searched the door</span></td>
@@ -529,36 +1117,57 @@
           <tr>
             <td><span class="bad">We heared any sound back on</span></td>
             <td><span class="good">We couldn't hear any noise behind</span></td>
-            <td><em>hear → heard</em> ; négation + <strong>any</strong> (ou <em>heard no</em>) ; <em>behind</em>.</td>
+            <td><em>hear → heard</em> ; négation + <strong>any</strong> (ou <em>heard no</em>).</td>
           </tr>
           <tr>
             <td><span class="bad">Two men are looking go us for a high fourniture</span></td>
             <td><span class="good">Two men were watching us come in from behind a high counter</span></td>
-            <td><strong>Past Continuous</strong> + <em>watch + obj + BV</em> + <em>counter</em> (<em>furniture</em> sans <em>o</em>).</td>
+            <td><strong>Past Continuous</strong> + <em>watch + obj + BV</em> + <em>counter</em>.</td>
           </tr>
           <tr>
             <td><span class="bad">let me asked / One among the mens</span></td>
             <td><span class="good">let me ask / One of the men</span></td>
-            <td><strong>let + obj + BV</strong> ; pluriel irrégulier <strong>men</strong> (jamais <em>mens</em>).</td>
+            <td><strong>let + obj + BV</strong> ; pluriel irrégulier <strong>men</strong>.</td>
           </tr>
           <tr>
-            <td><span class="bad">we didn't thought ... what did we want</span></td>
-            <td><span class="good">we hadn't thought ... what we wanted</span></td>
+            <td><span class="bad">we didn't thought … what did we want</span></td>
+            <td><span class="good">we hadn't thought … what we wanted</span></td>
             <td>Jamais <em>didn't + prétérit</em> ; pas de <em>did</em> en indirecte.</td>
           </tr>
           <tr>
-            <td><span class="bad">To be can to tell ... as easy as</span></td>
-            <td><span class="good">to be able to name ... as easily as</span></td>
+            <td><span class="bad">To be can to tell … as easy as</span></td>
+            <td><span class="good">to be able to name … as easily as</span></td>
             <td>Infinitif de <em>can</em> = <strong>to be able to</strong> ; adverbe <strong>easily</strong>.</td>
           </tr>
           <tr>
-            <td><span class="bad">my mother wich has probability return ... with the late</span></td>
-            <td><span class="good">my mother who must have returned ... late / overdue</span></td>
+            <td><span class="bad">my mother wich has probability return … with the late</span></td>
+            <td><span class="good">my mother who must have returned … late / overdue</span></td>
             <td>Humain = <strong>who</strong> ; <strong>must have + V-en</strong> ; <em>en retard</em> = <strong>late</strong>.</td>
           </tr>
         </tbody>
       </table>
     </section>
   </article>
+
+  <script>
+    (function () {
+      const KEY = "english_coach_finish_v1";
+      const btn = document.getElementById("btn-theme-pdf");
+      function applyTheme(isChalk) {
+        document.body.classList.toggle("theme-chalk", !!isChalk);
+        if (btn) btn.textContent = isChalk ? "◐ Mode Sombre" : "◐ Mode Papier";
+      }
+      let savedChalk = false;
+      try { savedChalk = localStorage.getItem(KEY) === "chalk"; } catch (_) {}
+      applyTheme(savedChalk);
+      if (btn) {
+        btn.addEventListener("click", () => {
+          const next = !document.body.classList.contains("theme-chalk");
+          applyTheme(next);
+          try { localStorage.setItem(KEY, next ? "chalk" : "obsidian"); } catch (_) {}
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
