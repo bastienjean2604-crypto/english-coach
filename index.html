@@ -4218,8 +4218,38 @@
     .gt-reader-top {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 6px;
+      justify-content: flex-start;
+      gap: 8px;
+    }
+    .gt-back-arrow-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1.5px solid var(--emerald);
+      color: var(--emerald);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(var(--jade-rgb), 0.20);
+      transition: transform 0.16s ease, background 0.18s ease, box-shadow 0.18s ease;
+    }
+    .gt-back-arrow-btn svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      stroke-width: 2.4;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .gt-back-arrow-btn:hover {
+      transform: translateX(-2px);
+      background: var(--emerald-soft);
+      box-shadow: 0 0 16px rgba(var(--jade-rgb), 0.30);
     }
     .gt-reader-rail {
       display: flex;
@@ -4424,18 +4454,20 @@
     }
     .gt-nav-link:hover { color: var(--primary); }
 
-    /* GROQ DISCRET FLOTTANT SUR FICHE TEMPS (NE GÊNE JAMAIS LA LECTURE) */
+    /* GROQ DISCRET FLOTTANT SUR FICHE TEMPS (SUIT L'ÉCRAN AU SCROLL) */
     .gt-groq-widget {
       position: fixed;
-      right: 14px;
-      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
-      z-index: 45;
+      right: max(14px, calc(50vw - 198px));
+      bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+      z-index: 60;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
       gap: 8px;
       max-width: calc(100vw - 28px);
       pointer-events: none;
+      will-change: transform;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .gt-groq-widget > * { pointer-events: auto; }
     .gt-groq-fab {
@@ -5379,8 +5411,8 @@
               <div class="mono-disp" style="font-size:9px;text-transform:uppercase;letter-spacing:0.18em;color:var(--text-muted);">SYNTHÈSE CONJUGAISON · MINES-PONTS PC*</div>
               <div class="serif-disp" style="font-size:19px;line-height:1.2;color:var(--text);margin-top:2px;">Ligne des <span style="font-style:italic;color:var(--primary);">Temps</span></div>
             </div>
-            <a id="gt-top-pdf-link" href="./fiche-conjugaison.html" target="_blank" rel="noopener" class="gt-pdf-link" title="Ouvrir la fiche complète imprimable A4">
-              PDF A4 ↗
+            <a id="gt-top-pdf-link" href="./fiche-conjugaison.html" target="_blank" rel="noopener" class="gt-pdf-link" title="Ouvrir le livre interactif des 100 leçons &amp; exercices">
+              PDF Exercices ↗
             </a>
           </div>
 
@@ -5526,13 +5558,11 @@
           <!-- VUE 2 : MODE LECTEUR (FICHE MÉMO VISUELLE COMPLÈTE DU TEMPS CHOISI) -->
           <div id="gt-reader-view" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
             <div class="gt-reader-top">
-              <button id="btn-gt-back-axis" type="button" class="gt-style-btn">← Ligne des temps</button>
-              <a id="gt-reader-pdf-link" href="./fiche-conjugaison.html#past_perfect" target="_blank" rel="noopener" class="gt-pdf-link">
-                Fiche PDF ↗
-              </a>
+              <button id="btn-gt-back-axis" type="button" class="gt-back-arrow-btn" aria-label="Retour à la Ligne des temps" title="Retour à la Ligne des temps">
+                <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              </button>
+              <div id="gt-reader-rail" class="gt-reader-rail" role="tablist" aria-label="Choisir un temps" style="flex:1;min-width:0;"></div>
             </div>
-
-            <div id="gt-reader-rail" class="gt-reader-rail" role="tablist" aria-label="Choisir un temps"></div>
 
             <article id="gt-memo-card" class="gt-memo-card is-paper">
               <div class="gt-memo-head">
@@ -5581,33 +5611,6 @@
               </div>
             </article>
           </div>
-        </div>
-
-        <!-- GROQ INTÉGRÉ DE FAÇON DISCRÈTE (PILULE FLOTTANTE + TIROIR CONTEXTUEL) -->
-        <div id="gt-groq-widget" class="gt-groq-widget">
-          <div id="gt-groq-drawer" class="gt-groq-drawer hidden">
-            <div class="gt-groq-head">
-              <div style="display:flex;align-items:center;gap:7px;min-width:0;">
-                <span class="gt-groq-dot" aria-hidden="true"></span>
-                <span id="gt-groq-title" class="mono-disp" style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Groq · Ligne des temps</span>
-              </div>
-              <button id="btn-gt-groq-close" type="button" class="gt-style-btn" style="padding:2px 8px;" aria-label="Fermer">✕</button>
-            </div>
-            <div id="gt-groq-chips" class="gt-groq-chips"></div>
-            <div id="gt-groq-thread" class="gt-groq-thread">
-              <div class="gt-groq-msg is-ai" style="color:var(--text-muted);">
-                Pose une question rapide sur ce temps (différence, exemple Mines-Ponts ou mini-quiz express).
-              </div>
-            </div>
-            <form id="gt-groq-form" class="gt-groq-form">
-              <input id="gt-groq-input" type="text" class="gt-groq-input" placeholder="Question sur ce temps…">
-              <button id="btn-gt-groq-send" type="submit" class="gt-groq-send">OK</button>
-            </form>
-          </div>
-          <button id="btn-gt-groq-fab" type="button" class="gt-groq-fab" title="Poser une question rapide à Groq sur ce temps">
-            <span class="gt-groq-dot" aria-hidden="true"></span>
-            <span id="gt-groq-fab-lbl">Groq · Temps</span>
-          </button>
         </div>
       </div>
     </section>
@@ -6302,6 +6305,33 @@
       </button>
     </div>
   </nav>
+
+  <!-- GROQ FLOTTANT SUR FICHE TEMPS (DIRECTEMENT SOUS BODY POUR SUIVRE L'ÉCRAN AU SCROLL) -->
+  <div id="gt-groq-widget" class="gt-groq-widget hidden">
+    <div id="gt-groq-drawer" class="gt-groq-drawer hidden">
+      <div class="gt-groq-head">
+        <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+          <span class="gt-groq-dot" aria-hidden="true"></span>
+          <span id="gt-groq-title" class="mono-disp" style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Groq · Ligne des temps</span>
+        </div>
+        <button id="btn-gt-groq-close" type="button" class="gt-style-btn" style="padding:2px 8px;" aria-label="Fermer">✕</button>
+      </div>
+      <div id="gt-groq-chips" class="gt-groq-chips"></div>
+      <div id="gt-groq-thread" class="gt-groq-thread">
+        <div class="gt-groq-msg is-ai" style="color:var(--text-muted);">
+          Pose une question rapide sur ce temps (différence, exemple Mines-Ponts ou mini-quiz express).
+        </div>
+      </div>
+      <form id="gt-groq-form" class="gt-groq-form">
+        <input id="gt-groq-input" type="text" class="gt-groq-input" placeholder="Question sur ce temps…">
+        <button id="btn-gt-groq-send" type="submit" class="gt-groq-send">OK</button>
+      </form>
+    </div>
+    <button id="btn-gt-groq-fab" type="button" class="gt-groq-fab" title="Poser une question rapide à Groq sur ce temps">
+      <span class="gt-groq-dot" aria-hidden="true"></span>
+      <span id="gt-groq-fab-lbl">Groq · Temps</span>
+    </button>
+  </div>
 
   <!-- ==================== MODALE ENREGISTREMENT ==================== -->
   <div id="record-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
@@ -18737,6 +18767,12 @@ ${errs}`;
       document.querySelectorAll(".hub-pill[data-hub-target], .picker-card[data-hub-target], .practice-pill-btn[data-hub-target]").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.hubTarget === target);
       });
+      const gtGroqW = $("gt-groq-widget");
+      if (gtGroqW) {
+        const showGroq = (hub === "library" && target === "grammar");
+        gtGroqW.classList.toggle("hidden", !showGroq);
+        if (!showGroq && $("gt-groq-drawer")) $("gt-groq-drawer").classList.add("hidden");
+      }
       updatePrepaSetupSummary();
       updateHubBadges();
       syncInstrument3DTargets();
@@ -19883,6 +19919,26 @@ ${errs}`;
               askGtGroq(chipBtn.dataset.gtGroqQ);
             }
           });
+        }
+
+        const gtGroqW = $("gt-groq-widget");
+        if (gtGroqW) {
+          gtGroqW.addEventListener("click", (e) => {
+            const chipBtn = e.target.closest("[data-gt-groq-q]");
+            if (chipBtn) askGtGroq(chipBtn.dataset.gtGroqQ);
+          });
+          // Effet de suivi fluide au défilement de l'écran (inertie douce)
+          let gtLastY = window.scrollY || 0;
+          let gtFloatTimer = null;
+          window.addEventListener("scroll", () => {
+            if (gtGroqW.classList.contains("hidden")) return;
+            const curY = window.scrollY || 0;
+            const dy = Math.max(-10, Math.min(10, (curY - gtLastY) * 0.28));
+            gtLastY = curY;
+            gtGroqW.style.transform = `translate3d(0, ${-dy.toFixed(1)}px, 0)`;
+            clearTimeout(gtFloatTimer);
+            gtFloatTimer = setTimeout(() => { gtGroqW.style.transform = "translate3d(0, 0, 0)"; }, 140);
+          }, { passive: true });
         }
 
         if ($("btn-gt-groq-fab")) {
