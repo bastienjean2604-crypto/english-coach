@@ -4057,10 +4057,25 @@
       -webkit-backdrop-filter: blur(28px) saturate(170%);
       border: 1px solid var(--border) !important;
       border-radius: 26px !important;
-      padding: 20px !important;
+      padding: 14px 16px !important;
+      gap: 6px !important;
       box-shadow: var(--shadow) !important;
       color: var(--text) !important;
     }
+    .feed-slide-top, .feed-slide-foot {
+      flex-shrink: 0;
+    }
+    .feed-slide-body {
+      flex: 1 1 auto !important;
+      min-height: 0 !important;
+      overflow-y: auto !important;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      justify-content: safe center !important;
+      gap: 8px !important;
+      padding: 2px 0 !important;
+    }
+    .feed-slide-body::-webkit-scrollbar { display: none; }
     .feed-slide.boss-card {
       background: radial-gradient(circle at 50% 15%, rgba(var(--gold-rgb), 0.22), var(--surface-strong) 72%) !important;
       border: 1.5px solid var(--primary) !important;
@@ -4068,20 +4083,66 @@
     }
     .feed-main-prompt {
       font-family: "Iowan Old Style", Palatino, Georgia, serif !important;
-      font-size: 23px !important;
+      font-size: 18px !important;
       font-weight: 400 !important;
-      line-height: 1.3 !important;
+      line-height: 1.28 !important;
       color: var(--text) !important;
+    }
+    .feed-sub-hint {
+      font-size: 12px !important;
+      line-height: 1.38 !important;
+      color: var(--text-muted) !important;
+    }
+    .feed-opts {
+      gap: 6px !important;
+    }
+    .feed-audio-card {
+      padding: 11px 13px !important;
+      border-radius: 16px !important;
+      flex-shrink: 0;
     }
     .feed-opt-btn, .feed-duel-btn {
       background: var(--surface) !important;
       border: 1px solid var(--border) !important;
-      border-radius: 16px !important;
+      border-radius: 14px !important;
       color: var(--text) !important;
+      padding: 9px 12px !important;
       font-size: 13px !important;
       font-weight: 600 !important;
+      line-height: 1.32 !important;
       box-shadow: none !important;
-      padding: 11px 14px !important;
+      flex-shrink: 0;
+    }
+    .feed-sub-hint.is-context {
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: var(--surface);
+      border-left: 2.5px solid var(--primary);
+      color: var(--text) !important;
+    }
+    #drill-question.sentence-display {
+      font-size: 19px !important;
+      line-height: 1.32 !important;
+      margin-bottom: 8px !important;
+    }
+    .drill-context-box {
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: var(--surface);
+      border-left: 2.5px solid var(--primary);
+      font-size: 12.5px;
+      line-height: 1.42;
+      color: var(--text);
+      margin-bottom: 13px;
+    }
+    .drill-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
     }
     .feed-opt-btn:hover:not(:disabled), .feed-duel-btn:hover:not(:disabled) {
       border-color: var(--rim-bright) !important;
@@ -4530,26 +4591,25 @@
       <!-- SOUS-VUE 3 : DRILL CONJUGAISON & GRAMMAIRE RAPIDE -->
       <div id="subpanel-drill" class="hidden">
         <div class="card">
-          <div class="card-header">
-            <div class="badge-row">
-              <span class="badge badge-primary">⚡ Drill Conjugaison & Grammaire</span>
-              <span id="drill-lvl-badge" class="badge badge-muted">B1</span>
+          <div class="drill-topbar">
+            <div style="display:flex;align-items:center;gap:6px;min-width:0;">
               <span id="drill-score-badge" class="badge badge-emerald">0/0 justes</span>
-              <span id="drill-pool-badge" class="badge badge-muted">0/0 vues</span>
+              <span id="drill-lvl-badge" class="hidden">B1</span>
+              <span id="drill-pool-badge" class="hidden">0/0 vues</span>
             </div>
-            <select id="drill-level-select" class="select-input" style="padding:6px 10px;font-size:12px;">
+            <select id="drill-level-select" class="select-input" style="padding:5px 10px !important;font-size:11px !important;max-width:210px;">
               <option value="CURRENT">Niveau actif (+ Mes fautes)</option>
-              <option value="ERRORS">🔥 Mes fautes actives (Carnet)</option>
+              <option value="ERRORS">Mes fautes actives (Carnet)</option>
               <option value="A2">A2</option>
               <option value="B1">B1</option>
               <option value="B2">B2 Prépa</option>
-              <option value="ALL">Tous</option>
+              <option value="ALL">Tous niveaux</option>
             </select>
           </div>
 
-          <div id="drill-topic" class="prompt-label" style="color:var(--violet);">Temps & Conjugaison</div>
-          <h3 id="drill-question" class="sentence-display" style="font-size:18px;margin-bottom:6px;"></h3>
-          <p id="drill-fr-hint" style="font-size:13px;color:var(--text-muted);margin-bottom:14px;"></p>
+          <div id="drill-topic" class="prompt-label" style="color:var(--primary);">Temps &amp; Conjugaison</div>
+          <h3 id="drill-question" class="sentence-display"></h3>
+          <p id="drill-fr-hint" class="drill-context-box"></p>
 
           <div id="drill-options" style="display:flex;flex-direction:column;gap:8px;"></div>
 
@@ -9569,11 +9629,14 @@ RÈGLE STRICTE DE FUSION :
       return Math.max(0, Math.floor((nowMs - t) / 86400000));
     }
 
-    function logPersonalErrors(mode, errs) {
+    function logPersonalErrors(mode, errs, ctx = null) {
       if (!Array.isArray(errs) || !errs.length) return;
       if (!Array.isArray(state.errorLog)) state.errorLog = [];
       const now = new Date().toISOString();
       const todayKey = todayISO();
+      const ctxFr = ctx && ctx.contextFr ? String(ctx.contextFr).trim().slice(0, 220) : "";
+      const ctxEn = ctx && ctx.contextEn ? String(ctx.contextEn).trim().slice(0, 220) : "";
+      const ctxTopic = ctx && ctx.topic ? String(ctx.topic).trim().slice(0, 90) : "";
       errs.forEach(e => {
         const wrong = String(e?.wrong || "").trim();
         const right = String(e?.right || "").trim();
@@ -9590,9 +9653,13 @@ RÈGLE STRICTE DE FUSION :
           existing.dates[todayKey] = (existing.dates[todayKey] || 0) + 1;
           delete existing.archivedAt;
           if (why) existing.why = why;
+          if (ctxFr) existing.contextFr = ctxFr;
+          if (ctxEn) existing.contextEn = ctxEn;
+          if (ctxTopic) existing.topic = ctxTopic;
         } else {
           state.errorLog.unshift({
             key, wrong, right, why, mode, level: state.level,
+            contextFr: ctxFr, contextEn: ctxEn, topic: ctxTopic,
             count: 1, lastAt: now, dates: { [todayKey]: 1 }, archived: false
           });
         }
@@ -9998,7 +10065,11 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
               </div>
             `).join("");
             errWrap.classList.remove("hidden");
-            logPersonalErrors(mode, data.errors);
+            logPersonalErrors(mode, data.errors, {
+              contextFr: item?.fr || "",
+              contextEn: (mode === "speak" ? (data.better || item?.en) : item?.en) || "",
+              topic: item?.grammarTitle || item?.theme || ""
+            });
           } else {
             errWrap.classList.add("hidden");
           }
@@ -10628,7 +10699,11 @@ Retourne l'objet JSON :
 
         awardXP(scoreRound);
         if (Array.isArray(data.badWords) && data.badWords.length) {
-          logPersonalErrors("prepa", data.badWords);
+          logPersonalErrors("prepa", data.badWords, {
+            contextFr: session?.topic || "Khôlle Prépa",
+            contextEn: currentQ || "",
+            topic: session?.topic ? `Khôlle · ${session.topic}` : "Khôlle Prépa"
+          });
         }
 
         if (currentRoundNum >= MAX_PREPA_ROUNDS) {
@@ -11161,11 +11236,75 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       return d && d.id ? String(d.id) : `d-idx-${DRILL_BANK.indexOf(d)}`;
     }
 
+    function resolveErrorContext(err) {
+      if (!err) return { contextFr: "", contextEn: "", topic: "" };
+      let contextFr = String(err.contextFr || "").trim();
+      let contextEn = String(err.contextEn || "").trim();
+      let topic = String(err.topic || "").trim();
+      if (!contextFr && !contextEn) {
+        const needle = String(err.right || "").trim().toLowerCase();
+        if (needle.length >= 6 && err.mode === "speak") {
+          const pool = [...BUILTIN_SPEAK, ...(state.aiItems || []).filter(x => x.mode === "speak")];
+          const hit = pool.find(it => String(it.en || "").toLowerCase().includes(needle));
+          if (hit) {
+            contextFr = String(hit.fr || "").trim();
+            contextEn = String(hit.en || "").trim();
+            topic = String(hit.grammarTitle || hit.theme || "").trim();
+          }
+        }
+      }
+      return { contextFr, contextEn, topic };
+    }
+
+    function maskErrorHint(why, wrong, right) {
+      const txt = String(why || "").trim();
+      if (!txt) return "";
+      let masked = txt;
+      [right, wrong].forEach(term => {
+        const t = String(term || "").trim();
+        if (t.length >= 3) {
+          const escRe = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+          masked = masked.replace(new RegExp(escRe, "gi"), "___");
+        }
+      });
+      return masked.replace(/\s{2,}/g, " ").trim().slice(0, 130);
+    }
+
+    function buildPersonalErrorPromptData(err, mLbl) {
+      const ctx = resolveErrorContext(err);
+      const streak = Number(err.personalDrillStreak) || 0;
+      const modeTag = mLbl || "Carnet";
+      if (err.mode === "speak" && ctx.contextFr) {
+        return {
+          q: `« ${ctx.contextFr} »`,
+          hint: `Traduire en anglais · choisis la bonne formulation (${streak}/2)`,
+          topic: ctx.topic || modeTag
+        };
+      }
+      if (ctx.contextEn && (err.mode === "prepa" || err.mode === "essay")) {
+        return {
+          q: "Choisis la bonne tournure en anglais :",
+          hint: `${ctx.topic || modeTag} · « ${ctx.contextEn.slice(0, 100)}${ctx.contextEn.length > 100 ? "…" : ""} » (${streak}/2)`,
+          topic: ctx.topic || modeTag
+        };
+      }
+      const clue = maskErrorHint(err.why, err.wrong, err.right);
+      return {
+        q: "Choisis la formulation correcte en anglais :",
+        hint: clue
+          ? `Contexte (${modeTag}) : ${clue} (${streak}/2)`
+          : `Erreur relevée en ${modeTag} — repère la tournure anglaise juste (${streak}/2)`,
+        topic: ctx.topic || modeTag
+      };
+    }
+
     function buildPersonalErrorDrills() {
       const nowMs = Date.now();
       const modeLbls = { speak: "Oral", prepa: "Khôlle", essay: "Essai", listen: "Écoute", drill: "Drill" };
       const raw = (state.errorLog || []).filter(e => {
         if (!e || isErrorArchived(e, nowMs)) return false;
+        // Les erreurs d'Écoute sont des résumés FR de compréhension audio : ne pas les mélanger aux drills d'anglais
+        if (e.mode === "listen") return false;
         const w = String(e.wrong || "").trim();
         const r = String(e.right || "").trim();
         if (!w || !r || w.length < 2 || r.length < 2) return false;
@@ -11185,17 +11324,17 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         const rightFirst = cryptoRandomInt(0, 1) === 0;
         const w = String(e.wrong).trim();
         const r = String(e.right).trim();
-        const cnt = Number(e.count) || 1;
         const mLbl = modeLbls[e.mode] || "Carnet";
         const streak = Number(e.personalDrillStreak) || 0;
+        const pData = buildPersonalErrorPromptData(e, mLbl);
         return {
           id: `d-err-${e.key}`,
           isPersonalError: true,
           errorKey: e.key,
           level: e.level || state.level,
-          cat: `🎯 TA FAUTE RÉELLE (×${cnt} · ${mLbl})${streak ? ` · ${streak}/2` : ""}`,
-          q: "Choisis la formulation 100 % correcte (faute issue de ton carnet) :",
-          fr: `Objectif : 2 réussites d'affilée pour passer cette faute en « Guéries » (${streak}/2)`,
+          cat: `CARNET · ${mLbl.toUpperCase()}${streak ? ` · ${streak}/2` : ""}`,
+          q: pData.q,
+          fr: pData.hint,
           opts: rightFirst ? [r, w] : [w, r],
           ans: rightFirst ? 0 : 1,
           rule: e.why ? `${e.why} → Forme juste : "${r}".` : `Forme correcte à automatiser : "${r}" (et non "${w}").`,
@@ -11281,13 +11420,15 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         resetGroqAsk("drill");
       }
 
-      $("drill-lvl-badge").textContent = currentDrill.isPersonalError ? "🔥 Carnet" : currentDrill.level;
+      $("drill-lvl-badge").textContent = currentDrill.isPersonalError ? "Carnet" : currentDrill.level;
       $("drill-score-badge").textContent = `${state.drillStats.correct}/${state.drillStats.total} justes`;
       updateDrillPoolBadge(pool);
       $("drill-topic").textContent = currentDrill.cat;
-      $("drill-topic").style.color = currentDrill.isPersonalError ? "var(--rose)" : "var(--violet)";
+      $("drill-topic").style.color = currentDrill.isPersonalError ? "var(--rose)" : "var(--primary)";
       $("drill-question").textContent = currentDrill.q;
-      $("drill-fr-hint").textContent = currentDrill.isPersonalError ? `🎯 ${currentDrill.fr}` : `🇫🇷 ${currentDrill.fr}`;
+      $("drill-fr-hint").textContent = currentDrill.isPersonalError
+        ? currentDrill.fr
+        : `🇫🇷 Complète pour dire : « ${currentDrill.fr} »`;
       $("drill-feedback").classList.add("hidden");
 
       const wrap = $("drill-options");
@@ -11572,10 +11713,10 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
     function createFeedCard(modeFilter, seqNum) {
       const targetLvl = getActiveFeedLevel();
 
-      // 1. Boss Card toutes les 9 cartes si des erreurs actives existent
+      // 1. Boss Card toutes les 9 cartes si des erreurs actives d'expression anglaise existent
       if (seqNum > 1 && seqNum % 9 === 0 && modeFilter !== "audio_vocab") {
         const activeErrs = (state.errorLog || []).filter(e =>
-          !isErrorArchived(e) && e.wrong && e.right
+          !isErrorArchived(e) && e.mode !== "listen" && e.wrong && e.right
           && String(e.wrong).length <= 85 && String(e.right).length <= 85
           && String(e.wrong).trim().toLowerCase() !== String(e.right).trim().toLowerCase()
         );
@@ -11584,6 +11725,8 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
           const fk = `boss:${errPick.key}`;
           rememberFeedKey(fk);
           const rightFirst = cryptoRandomInt(0, 1) === 0;
+          const modeLbls = { speak: "Oral", prepa: "Khôlle", essay: "Essai", drill: "Drill" };
+          const pData = buildPersonalErrorPromptData(errPick, modeLbls[errPick.mode] || "Carnet");
           return {
             uid: `fc-${seqNum}`,
             feedKey: fk,
@@ -11592,8 +11735,8 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
             isBoss: true,
             badge: "🔥 BOSS · TA FAUTE ×2 XP",
             level: targetLvl,
-            prompt: "Corrige cette faute tirée de ton carnet personnel :",
-            subHint: "Quelle version est la bonne en anglais ?",
+            prompt: pData.q,
+            subHint: pData.hint,
             opts: rightFirst ? [errPick.right, errPick.wrong] : [errPick.wrong, errPick.right],
             ans: rightFirst ? 0 : 1,
             rule: errPick.why || `Forme correcte : "${errPick.right}".`,
@@ -11636,7 +11779,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
             badge: `⚡ Piège ${d.cat || "Grammaire"}`,
             level: d.level,
             prompt: d.q,
-            subHint: `🇫🇷 ${d.fr}`,
+            subHint: `🇫🇷 Complète pour dire : « ${d.fr} »`,
             opts: [...d.opts],
             ans: d.ans,
             rule: d.rule,
@@ -11866,7 +12009,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         qEl.className = "feed-main-prompt";
         qEl.textContent = card.prompt;
         const hEl = document.createElement("p");
-        hEl.className = "feed-sub-hint";
+        hEl.className = "feed-sub-hint is-context";
         hEl.textContent = card.subHint;
 
         const optsWrap = document.createElement("div");
@@ -11895,6 +12038,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
             recordFeedOutcome(ok, card.isBoss ? 25 : 15, card.isBoss, card);
             fbBox.innerHTML = `<strong style="color:${ok ? "var(--emerald)" : "var(--rose)"};">${ok ? "✅ Bien vu !" : "❌ Piège !"}</strong> ${esc(card.rule)}`;
             fbBox.classList.remove("hidden");
+            requestAnimationFrame(() => fbBox.scrollIntoView({ behavior: "smooth", block: "nearest" }));
             if (card.speakText && state.feedStats?.autoAudio === true) {
               speakEnglish(card.speakText, 1.0);
             }
@@ -11907,7 +12051,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         qEl.className = "feed-main-prompt";
         qEl.textContent = `“ ${card.prompt} ”`;
         const hEl = document.createElement("p");
-        hEl.className = "feed-sub-hint";
+        hEl.className = "feed-sub-hint is-context";
         hEl.textContent = card.subHint;
 
         const duelGrid = document.createElement("div");
@@ -11966,7 +12110,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         });
 
         const hEl = document.createElement("p");
-        hEl.className = "feed-sub-hint";
+        hEl.className = "feed-sub-hint is-context";
         hEl.textContent = card.subHint;
 
         const optsWrap = document.createElement("div");
@@ -11989,6 +12133,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
             recordFeedOutcome(ok, 18, false, card);
             fbBox.innerHTML = `<strong style="color:${ok ? "var(--emerald)" : "var(--rose)"};">${ok ? "✅ Oreille affûtée !" : "❌ Pas tout à fait :"}</strong> ${esc(card.rule)}`;
             fbBox.classList.remove("hidden");
+            requestAnimationFrame(() => fbBox.scrollIntoView({ behavior: "smooth", block: "nearest" }));
           });
           optsWrap.appendChild(b);
         });
@@ -11999,7 +12144,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         qEl.className = "feed-main-prompt";
         qEl.textContent = card.prompt;
         const hEl = document.createElement("p");
-        hEl.className = "feed-sub-hint";
+        hEl.className = "feed-sub-hint is-context";
         hEl.textContent = card.subHint;
 
         const btnReveal = document.createElement("button");
@@ -12577,7 +12722,11 @@ Retourne STRICTEMENT ce JSON :
             `).join("");
             $("essay-errors-wrap").classList.remove("hidden");
             renderEssayRedireLoop(errs);
-            logPersonalErrors("essay", errs);
+            logPersonalErrors("essay", errs, {
+              contextFr: currentEssayPrompt?.theme || "Essai Mines-Ponts",
+              contextEn: currentEssayPrompt?.promptEn || "",
+              topic: currentEssayPrompt?.theme || "Essai B2"
+            });
           } else {
             $("essay-errors-wrap").classList.add("hidden");
             renderEssayRedireLoop([]);
