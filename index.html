@@ -4729,8 +4729,35 @@
       color: var(--emerald);
       display: block;
       font-size: 11px;
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
+    .focus-plan-args {
+      list-style: none;
+      margin: 4px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .focus-plan-args li::before {
+      content: "• ";
+      color: var(--emerald);
+      font-weight: 800;
+    }
+    .focus-plan-ex {
+      margin-top: 5px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: var(--primary-soft);
+      border-left: 2px solid var(--primary);
+      font-size: 11px;
+      line-height: 1.38;
+      color: var(--text);
+    }
+    .focus-plan-ex b { color: var(--primary); }
     .focus-plan-note {
       font-size: 10.5px;
       color: var(--text-muted);
@@ -13418,7 +13445,13 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       const k = getGuidedPlanCacheKey(scope);
       const entry = k ? guidedPlanFocusState.cache[k] : null;
       if (!entry || !Array.isArray(entry.steps)) return "";
-      return entry.steps.map(st => `- ${st.title} : ${st.detail}`).join("\n");
+      return entry.steps.map(st => {
+        const parts = [`- ${st.title}`];
+        if (st.detail) parts.push(`: ${st.detail}`);
+        if (Array.isArray(st.args) && st.args.length) parts.push(` [${st.args.join(" ; ")}]`);
+        if (st.example) parts.push(` (Ex: ${st.example})`);
+        return parts.join("");
+      }).join("\n");
     }
 
     function buildLocalFallbackFrenchPlan(scope) {
@@ -13428,21 +13461,21 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         if (isQ1) {
           return {
             steps: [
-              { title: "1. Idée centrale de l'article", detail: `Résume en 1 phrase simple l'enjeu principal autour de « ${sujetFr} » avec tes propres mots.` },
-              { title: "2. Deux points clés reformulés", detail: "Reprends 2 faits ou arguments majeurs du texte sans copier de phrases entières." },
-              { title: "3. Nuance / conclusion de l'auteur", detail: "Termine en 1 phrase courte sur la limite ou la perspective évoquée dans l'article." }
+              { title: "1. Idée centrale de l'article", args: [`Enjeu principal autour de « ${sujetFr} »`, "Reformuler avec tes propres mots (zéro copier-coller)"] },
+              { title: "2. Deux points clés du texte", args: ["Fait ou chiffre principal avancé par l'auteur", "Conséquence concrète mentionnée dans l'article"] },
+              { title: "3. Nuance / conclusion", args: ["Limite ou perspective finale évoquée dans le texte"] }
             ],
-            note: "Mode hors-ligne : concentre-toi sur des phrases courtes (12–16 mots) sans fautes de temps ni d'accords."
+            note: "Style télégraphique : construis des phrases courtes en anglais (12–16 mots) sans calque mot à mot."
           };
         }
         return {
           steps: [
-            { title: "1. Introduction (2 phrases)", detail: `Présente brièvement l'enjeu (« ${sujetFr} ») et annonce ta position claire.` },
-            { title: "2. Axe 1 — Argument principal + exemple", detail: "Donne un avantage ou constat concret illustré par un exemple précis (UK/US ou actualité)." },
-            { title: "3. Axe 2 — Nuance / limite (« However… »)", detail: "Montre l'autre face du problème (risque économique, social ou éthique)." },
-            { title: "4. Conclusion (1–2 phrases)", detail: "Tranche de façon équilibrée et propose une solution réaliste." }
+            { title: "1. Introduction (2 phrases)", args: [`Constater l'actualité de « ${sujetFr} »`, "Poser clairement ta position / problématique"] },
+            { title: "2. Axe 1 — Argument principal", args: ["Bénéfice concret ou moteur principal du phénomène", "Impact positif mesurable sur la société ou l'économie"], example: "Cas concret UK / US ou fait d'actualité précis" },
+            { title: "3. Axe 2 — Nuance / limite (However…)", args: ["Risque, coût caché ou inégalité créée", "Limite pratique à long terme"], example: "Contre-exemple récent ou critique d'experts" },
+            { title: "4. Conclusion (1–2 phrases)", args: ["Synthèse équilibrée + solution réaliste (régulation, éducation, compromis)"] }
           ],
-          note: "Ajoute ta clé Groq ou Gemini dans Réglages pour un plan détaillé sur mesure pour ce sujet exact."
+          note: "Ajoute ta clé Groq ou Gemini dans Réglages pour générer des arguments et exemples UK/US sur mesure pour ce sujet."
         };
       }
       const s = state.prepaSession;
@@ -13450,9 +13483,9 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       if (isRepair) {
         return {
           steps: [
-            { title: "Tour 4 — Réparation orale", detail: "Reprends tes mêmes idées du tour ciblé en corrigeant uniquement les fautes signalées ci-dessus." }
+            { title: "Tour 4 — Réparation orale", args: ["Reprendre les mêmes idées du tour ciblé", "Corriger uniquement les fautes signalées ci-dessus"] }
           ],
-          note: "Ici l'objectif est 100 % langue : phrases courtes S + V + C, sans réciter par cœur."
+          note: "Objectif 100 % langue : phrases courtes S + V + C, sans réciter par cœur."
         };
       }
       const turn = s ? (s.rounds.length + 1) : 1;
@@ -13460,30 +13493,40 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       if (turn === 1) {
         return {
           steps: [
-            { title: "1. Prise de position directe", detail: `Réponds clairement à la question sur « ${topic} » dès la première phrase.` },
-            { title: "2. Argument concret + exemple", detail: "Développe une raison précise appuyée par un exemple réel (société, école, UK/US)." },
-            { title: "3. Nuance rapide", detail: "Ajoute un petit bémol (« On the other hand… / However… ») pour ouvrir la discussion." }
+            { title: "1. Prise de position directe", args: [`Réponse claire sur « ${topic} » dès la 1re phrase`] },
+            { title: "2. Argument concret + exemple", args: ["Raison principale (économique, sociale ou technique)", "Conséquence concrète sur les citoyens"], example: "Exemple précis UK / US ou actualité récente" },
+            { title: "3. Nuance courte (However…)", args: ["Une limite ou un risque pour nuancer ta position"] }
           ],
-          note: "Focus Langue actif : vise 3 à 4 phrases courtes et propres en anglais."
+          note: "Focus Langue : 3–4 phrases courtes et justes plutôt qu'une longue phrase cassée."
         };
       }
       return {
         steps: [
-          { title: "1. Réaction directe à la relance", detail: "Montre que tu as compris l'objection du colleur (ex. « That's a fair point, however… »)." },
-          { title: "2. Exemple ou compromis concret", detail: "Donne un cas précis ou une solution équilibrée en 2 phrases simples sans fautes." }
+          { title: "1. Réaction directe à la relance", args: ["Reconnaître le point du colleur (« That's a fair point, however… »)", "Apporter une réponse ciblée à son objection"] },
+          { title: "2. Exemple ou compromis", args: ["Solution pratique ou garde-fou équilibré"], example: "Cas concret UK / US ou quotidien" }
         ],
-        note: "Focus Langue actif : privilégie la justesse des temps et des accords."
+        note: "Focus Langue : surveille tes temps, tes -s et tes modaux."
       };
     }
 
     function renderGuidedPlanBoxHtml(planObj) {
       if (!planObj || !Array.isArray(planObj.steps) || !planObj.steps.length) return "";
-      const listHtml = planObj.steps.map(st => `
-        <li class="focus-plan-step">
-          <strong>${esc(st.title || "Étape")}</strong>
-          <span>${esc(st.detail || "")}</span>
-        </li>
-      `).join("");
+      const listHtml = planObj.steps.map(st => {
+        const args = Array.isArray(st.args) ? st.args.filter(Boolean) : [];
+        const detailHtml = (!args.length && st.detail) ? `<span>${esc(st.detail)}</span>` : "";
+        const argsHtml = args.length
+          ? `<ul class="focus-plan-args">${args.map(a => `<li>${esc(a)}</li>`).join("")}</ul>`
+          : "";
+        const exHtml = st.example
+          ? `<div class="focus-plan-ex"><b>Ex. :</b> ${esc(st.example)}</div>`
+          : "";
+        return `
+          <li class="focus-plan-step">
+            <strong>${esc(st.title || "Étape")}</strong>
+            ${detailHtml}${argsHtml}${exHtml}
+          </li>
+        `;
+      }).join("");
       const noteHtml = planObj.note
         ? `<div class="focus-plan-note" style="margin-top:6px;">🎯 ${esc(planObj.note)}</div>`
         : "";
@@ -13511,7 +13554,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       }
 
       const seq = ++guidedPlanFocusState.reqSeq[scope];
-      bodyEl.innerHTML = `<div class="focus-plan-note">⏳ Génération du plan attendu en français…</div>`;
+      bodyEl.innerHTML = `<div class="focus-plan-note">⏳ Génération du plan + arguments en français…</div>`;
 
       try {
         let sysPrompt = "";
@@ -13519,23 +13562,23 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         if (scope === "essay") {
           const p = currentEssayPrompt;
           const isQ1 = p && p.mpMode === "MP_Q1";
-          sysPrompt = "Tu es un examinateur d'anglais Mines-Ponts. Tu donnes UNIQUEMENT un plan clair et concret EN FRANÇAIS (zéro phrase en anglais à recopier) pour que l'étudiant sache exactement quelles idées exprimer et puisse se concentrer à 100 % sur sa grammaire anglaise. Réponds STRICTEMENT en JSON valide.";
+          sysPrompt = "Tu es un examinateur d'anglais Mines-Ponts. Tu fournis un plan structuré AVEC des arguments concrets en PUCES COURTES (style télégraphique, en français UNIQUEMENT, jamais de longs paragraphes rédigés ni de phrases en anglais) + un exemple précis UK/US/actualité par axe, afin que l'élève sache exactement quoi dire sans faire de traduction mot à mot. Réponds STRICTEMENT en JSON valide.";
           userPrompt = isQ1
-            ? `Sujet Q1 Mines-Ponts (80 mots) : "${p.questionEn}" (${p.questionFr || ""})\nArticle :\n"""${String(p.articleText || "").slice(0, 1800)}"""\nDonne un plan en 3 étapes concises EN FRANÇAIS (les idées exactes de l'article à reformuler en anglais).\nJSON : {"steps":[{"title":"1. ...","detail":"..."},{"title":"2. ...","detail":"..."},{"title":"3. ...","detail":"..."}],"note":"1 conseil langue court en français"}`
-            : `Sujet d'essai Mines-Ponts (Thème : ${p.theme}) : "${p.questionEn}" (${p.questionFr || ""})\nDonne un plan précis en 4 étapes EN FRANÇAIS (Intro/thèse, Axe 1 + exemple concret, Axe 2/nuance + exemple, Conclusion) pour que l'élève n'ait plus qu'à rédiger en bon anglais.\nJSON : {"steps":[{"title":"1. Introduction","detail":"..."},{"title":"2. Axe 1 (Pour / Constat)","detail":"..."},{"title":"3. Axe 2 (Nuance / Limite)","detail":"..."},{"title":"4. Conclusion","detail":"..."}],"note":"1 conseil langue court en français"}`;
+            ? `Sujet Q1 Mines-Ponts (80 mots) : "${p.questionEn}" (${p.questionFr || ""})\nArticle :\n"""${String(p.articleText || "").slice(0, 1800)}"""\nDonne un plan en 3 étapes EN FRANÇAIS avec 2 puces télégraphiques très concrètes par étape (les vrais faits/arguments de l'article à reformuler).\nJSON : {"steps":[{"title":"1. Idée centrale","args":["puce courte 1","puce courte 2"],"example":""},{"title":"2. Points clés de l'article","args":["fait/argument 1","fait/argument 2"],"example":"chiffre ou fait précis du texte"},{"title":"3. Nuance / conclusion","args":["limite ou conclusion de l'auteur"],"example":""}],"note":"1 conseil langue court en français"}`
+            : `Sujet d'essai Mines-Ponts (Thème : ${p.theme}) : "${p.questionEn}" (${p.questionFr || ""})\nDonne un plan en 4 étapes EN FRANÇAIS (style télégraphique, pas de phrases rédigées) avec 2 arguments concrets en puces courtes + 1 exemple précis (UK/US/actualité) pour chaque axe argumentatif.\nJSON : {"steps":[{"title":"1. Introduction","args":["accroche courte","position / problématique"],"example":""},{"title":"2. Axe 1 — ...","args":["argument concret 1 (télégraphique)","argument concret 2 (télégraphique)"],"example":"exemple précis UK/US ou actualité"},{"title":"3. Axe 2 — Nuance / Limite","args":["contre-argument concret 1","risque ou limite 2"],"example":"contre-exemple précis UK/US ou actualité"},{"title":"4. Conclusion","args":["bilan équilibré + piste de solution"],"example":""}],"note":"1 conseil langue court en français"}`;
         } else {
           const s = state.prepaSession;
           const turn = (s.rounds?.length || 0) + 1;
           const artPart = (s.item?.isMinesPontsArticle && s.item?.articleText)
             ? `\nExtrait d'article :\n"""${s.item.articleText.slice(0, 1400)}"""\n`
             : "";
-          sysPrompt = "Tu es un colleur d'anglais CPGE (Mines-Ponts). Tu donnes UNIQUEMENT un mini-plan de réponse concret EN FRANÇAIS (sans phrases anglaises prêtes à réciter) pour que l'étudiant sache exactement quelles idées dire à l'oral et se concentre à 100 % sur ses fautes d'anglais. Réponds STRICTEMENT en JSON valide.";
+          sysPrompt = "Tu es un colleur d'anglais CPGE (Mines-Ponts). Tu fournis un mini-plan oral AVEC des arguments concrets en PUCES COURTES (style télégraphique, en français UNIQUEMENT, jamais de paragraphes rédigés ni d'anglais prêt à réciter) + 1 exemple précis UK/US/actualité, pour que l'élève sache exactement quoi dire et se concentre sur ses fautes d'anglais. Réponds STRICTEMENT en JSON valide.";
           userPrompt = `Khôlle · Thème : ${s.topic} · Tour ${turn}/${MAX_PREPA_ROUNDS}.${artPart}
 Question posée à l'étudiant : "${s.currentQuestion}"
 ${turn === 1
-  ? 'Donne un plan oral en 3 étapes très concrètes EN FRANÇAIS (1. Prise de position, 2. Argument + exemple précis UK/US/actualité, 3. Nuance courte).'
-  : 'Donne un plan de réponse rapide en 2 étapes très concrètes EN FRANÇAIS (1. Réaction directe à la relance, 2. Exemple ou compromis concret).'}
-JSON : {"steps":[{"title":"1. ...","detail":"..."}],"note":"1 conseil langue court en français"}`;
+  ? 'Donne un plan oral en 3 étapes EN FRANÇAIS (style télégraphique) : 1) Prise de position (1 puce), 2) Argument principal (2 puces concrètes + 1 exemple précis UK/US/actualité), 3) Nuance (1-2 puces concrètes).'
+  : 'Donne un plan de réponse rapide en 2 étapes EN FRANÇAIS (style télégraphique) : 1) Réaction directe à la relance (1-2 arguments courts), 2) Exemple concret ou compromis (1 puce + 1 exemple UK/US/actualité).'}
+JSON : {"steps":[{"title":"1. ...","args":["puce courte 1","puce courte 2"],"example":"exemple précis si pertinent sinon vide"}],"note":"1 conseil langue court en français"}`;
         }
 
         const { data } = state.apiKey
@@ -13543,7 +13586,9 @@ JSON : {"steps":[{"title":"1. ...","detail":"..."}],"note":"1 conseil langue cou
           : await callGeminiAudioJson(sysPrompt, userPrompt, []);
         if (seq !== guidedPlanFocusState.reqSeq[scope]) return;
 
-        const steps = Array.isArray(data?.steps) ? data.steps.filter(x => x && (x.title || x.detail)).slice(0, 4) : [];
+        const steps = Array.isArray(data?.steps)
+          ? data.steps.filter(x => x && (x.title || x.detail || (Array.isArray(x.args) && x.args.length))).slice(0, 4)
+          : [];
         const planObj = steps.length
           ? { steps, note: String(data?.note || "Note évaluée sur la qualité de ton anglais (Focus Langue).") }
           : buildLocalFallbackFrenchPlan(scope);
