@@ -2578,17 +2578,32 @@
       padding: 0;
     }
 
-    /* TRANSITIONS D'ÉCRANS CHORÉGRAPHIÉES */
+    /* TRANSITIONS D'ÉCRANS ULTRA-FLUIDES 120Hz (100% GPU, ZÉRO BLUR REPAINT) */
     .tab-panel.active {
       flex: 1;
       display: flex;
       flex-direction: column;
       min-height: 0;
-      animation: screenMorphIn 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .main-container {
+      will-change: transform, opacity;
+    }
+    .main-container.view-gliding-out {
+      opacity: 0;
+      transform: translate3d(0, -7px, 0) scale(0.993);
+      transition: opacity 0.11s cubic-bezier(0.4, 0, 1, 1), transform 0.11s cubic-bezier(0.4, 0, 1, 1);
+      pointer-events: none;
+    }
+    .main-container.view-gliding-in {
+      animation: stageGlideIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    @keyframes stageGlideIn {
+      from { opacity: 0; transform: translate3d(0, 11px, 0) scale(0.992); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
     @keyframes screenMorphIn {
-      from { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(5px); }
-      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      from { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.992); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
     /* ENCADRÉS (.lux-card 26px), BADGES (9.5px) & BOUTONS (10.5px) EXACTS MAQUETTE */
@@ -2841,12 +2856,11 @@
     }
     .stagger-row {
       opacity: 0;
-      transform: translateY(14px) scale(0.985);
-      filter: blur(6px);
-      animation: rowUnfold 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      transform: translate3d(0, 10px, 0);
+      animation: rowUnfold 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards;
     }
     @keyframes rowUnfold {
-      to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     .minimal-step-row {
@@ -3287,6 +3301,290 @@
     }
     .transcript-text { color: var(--text) !important; }
 
+    /* =====================================================================
+       ZÉRO FOND BLANC ILLISIBLE : ÉTATS SÉLECTIONNÉS HALO CUIVRÉ PARTOUT
+       ===================================================================== */
+    .duration-pills, .pill-toggle-group, .level-group, .lang-switch, .subtabs-row {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 999px !important;
+      padding: 3px !important;
+    }
+    .duration-pill, .pill-toggle, .cal-lvl-btn, .lang-btn, .subtab-btn {
+      background: transparent !important;
+      border: 1px solid transparent !important;
+      color: var(--text-muted) !important;
+      border-radius: 999px !important;
+      font-family: ui-monospace, "SF Mono", monospace !important;
+      font-size: 10px !important;
+      font-weight: 700 !important;
+      letter-spacing: 0.05em !important;
+      padding: 7px 10px !important;
+      box-shadow: none !important;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+    .duration-pill.active,
+    .pill-toggle.active,
+    .cal-lvl-btn.active,
+    .lang-btn.active,
+    .subtab-btn.active,
+    .mode-switch-btn.active,
+    .hub-pill.active,
+    .practice-pill-btn.active,
+    .bank-chip.active,
+    .settings-tab-btn.active {
+      background: linear-gradient(135deg, rgba(var(--gold-rgb), 0.26), rgba(var(--gold-rgb), 0.10)) !important;
+      border: 1px solid var(--primary) !important;
+      color: var(--gold-hot) !important;
+      box-shadow: 0 0 18px rgba(var(--gold-rgb), 0.24), 0 1px 0 rgba(255, 255, 255, 0.10) inset !important;
+    }
+    .picker-card.active,
+    .profile-card.active-bastien,
+    .profile-card.active-mathys,
+    .profile-card.active-sachatte {
+      background: linear-gradient(135deg, rgba(var(--gold-rgb), 0.22), rgba(var(--gold-rgb), 0.06)) !important;
+      border: 1.5px solid var(--primary) !important;
+      color: var(--text) !important;
+      box-shadow: 0 0 22px rgba(var(--gold-rgb), 0.20) !important;
+    }
+    .profile-pill.mathys, .profile-pill.sachatte {
+      background: var(--surface) !important;
+      border-color: var(--border) !important;
+      color: var(--text) !important;
+    }
+    .flashcard-box, .guided-next-card {
+      background: var(--surface-strong) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 26px !important;
+      color: var(--text) !important;
+      box-shadow: var(--shadow) !important;
+    }
+    .drill-opt-btn {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 16px !important;
+      color: var(--text) !important;
+      font-size: 13.5px !important;
+      font-weight: 500 !important;
+      padding: 12px 15px !important;
+      transition: all 0.2s ease !important;
+    }
+    .drill-opt-btn:hover:not(:disabled) {
+      border-color: var(--rim-bright) !important;
+      background: var(--primary-soft) !important;
+    }
+    .drill-opt-btn.opt-ok, .feed-opt-btn.opt-ok, .feed-duel-btn.opt-ok {
+      background: rgba(var(--jade-rgb), 0.18) !important;
+      border: 1.5px solid var(--emerald) !important;
+      color: var(--emerald) !important;
+      box-shadow: 0 0 18px rgba(var(--jade-rgb), 0.18) !important;
+    }
+    .drill-opt-btn.opt-ko, .feed-opt-btn.opt-ko, .feed-duel-btn.opt-ko {
+      background: rgba(var(--crimson-rgb), 0.18) !important;
+      border: 1.5px solid var(--rose) !important;
+      color: var(--rose) !important;
+    }
+    .chip-wrong {
+      background: var(--rose-soft) !important;
+      color: var(--rose) !important;
+      border: 1px solid rgba(var(--crimson-rgb), 0.35) !important;
+    }
+    .chip-ok {
+      background: var(--emerald-soft) !important;
+      color: var(--emerald) !important;
+      border: 1px solid rgba(var(--jade-rgb), 0.35) !important;
+    }
+
+    /* =====================================================================
+       FEED INFINI : STYLE INSTRUMENT FUMÉ + RÉGLAGES SWIPEABLES ESCAMOTABLES
+       ===================================================================== */
+    .feed-top-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .feed-hud-toggle-pill {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 999px;
+      padding: 4px 11px;
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s ease;
+    }
+    .feed-hud-toggle-pill:hover { border-color: var(--rim-bright) !important; color: var(--primary); }
+    .feed-hud-drawer {
+      overflow: hidden;
+      max-height: 150px;
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+      transition: max-height 0.32s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.24s ease, transform 0.28s cubic-bezier(0.16, 1, 0.3, 1), margin-bottom 0.28s ease;
+      margin-bottom: 8px;
+      touch-action: pan-x pan-y;
+    }
+    .feed-hud-drawer.collapsed {
+      max-height: 0 !important;
+      opacity: 0 !important;
+      margin-bottom: 0 !important;
+      transform: translate3d(0, -10px, 0);
+      pointer-events: none;
+    }
+    .feed-hud {
+      background: var(--surface) !important;
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border) !important;
+      border-radius: 20px !important;
+      padding: 8px 10px !important;
+      margin-bottom: 0 !important;
+      box-shadow: var(--shadow-sm) !important;
+    }
+    .feed-scroller {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      border-radius: 26px !important;
+      transition: height 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .feed-slide {
+      background: var(--surface-strong) !important;
+      backdrop-filter: blur(28px) saturate(170%);
+      -webkit-backdrop-filter: blur(28px) saturate(170%);
+      border: 1px solid var(--border) !important;
+      border-radius: 26px !important;
+      padding: 20px !important;
+      box-shadow: var(--shadow) !important;
+      color: var(--text) !important;
+    }
+    .feed-slide.boss-card {
+      background: radial-gradient(circle at 50% 15%, rgba(var(--gold-rgb), 0.22), var(--surface-strong) 72%) !important;
+      border: 1.5px solid var(--primary) !important;
+      box-shadow: var(--shadow), 0 0 24px rgba(var(--gold-rgb), 0.16) !important;
+    }
+    .feed-main-prompt {
+      font-family: "Iowan Old Style", Palatino, Georgia, serif !important;
+      font-size: 23px !important;
+      font-weight: 400 !important;
+      line-height: 1.3 !important;
+      color: var(--text) !important;
+    }
+    .feed-opt-btn, .feed-duel-btn {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 16px !important;
+      color: var(--text) !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      box-shadow: none !important;
+      padding: 11px 14px !important;
+    }
+    .feed-opt-btn:hover:not(:disabled), .feed-duel-btn:hover:not(:disabled) {
+      border-color: var(--rim-bright) !important;
+    }
+    .feed-audio-card, .feed-rule-box {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 18px !important;
+      color: var(--text) !important;
+      box-shadow: none !important;
+    }
+    .feed-slide-foot { border-top: 1px solid var(--hairline) !important; }
+
+    /* =====================================================================
+       PAGE PROGRÈS MINIMALISTE & CELLULES CALENDRIER FUMÉES
+       ===================================================================== */
+    .progres-lens-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin: 10px 0 12px;
+    }
+    .progres-lens-btn {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 999px;
+      padding: 8px 6px;
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .progres-lens-btn.active {
+      background: linear-gradient(135deg, rgba(var(--gold-rgb), 0.26), rgba(var(--gold-rgb), 0.10)) !important;
+      border-color: var(--primary) !important;
+      color: var(--gold-hot) !important;
+      box-shadow: 0 0 18px rgba(var(--gold-rgb), 0.22) !important;
+    }
+    .progres-detail-pane {
+      animation: stageGlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    .cal-cell {
+      min-height: 52px !important;
+      border-radius: 14px !important;
+      border: 1px solid var(--border) !important;
+      background: var(--surface) !important;
+      color: var(--text) !important;
+      padding: 5px 3px !important;
+    }
+    .cal-cell.empty {
+      background: transparent !important;
+      border-color: transparent !important;
+      min-height: 36px !important;
+    }
+    .cal-cell.gain, .cal-cell.gain-strong {
+      background: rgba(var(--jade-rgb), 0.14) !important;
+      border-color: rgba(var(--jade-rgb), 0.40) !important;
+    }
+    .cal-cell.gain .cal-cell-score, .cal-cell.gain-strong .cal-cell-score,
+    .cal-cell.gain .cal-cell-delta, .cal-cell.gain-strong .cal-cell-delta {
+      color: var(--emerald) !important;
+    }
+    .cal-cell.loss, .cal-cell.loss-strong {
+      background: rgba(var(--crimson-rgb), 0.14) !important;
+      border-color: rgba(var(--crimson-rgb), 0.40) !important;
+    }
+    .cal-cell.loss .cal-cell-score, .cal-cell.loss-strong .cal-cell-score,
+    .cal-cell.loss .cal-cell-delta, .cal-cell.loss-strong .cal-cell-delta {
+      color: var(--rose) !important;
+    }
+    .cal-cell.base, .cal-cell.partial {
+      background: rgba(var(--gold-rgb), 0.13) !important;
+      border-color: rgba(var(--gold-rgb), 0.36) !important;
+    }
+    .cal-cell.base .cal-cell-score, .cal-cell.partial .cal-cell-score,
+    .cal-cell.base .cal-cell-delta, .cal-cell.partial .cal-cell-delta {
+      color: var(--primary) !important;
+    }
+    .cal-cell.selected {
+      border: 1.5px solid var(--gold-hot) !important;
+      box-shadow: 0 0 18px rgba(var(--gold-rgb), 0.34) !important;
+      transform: translateY(-1px);
+    }
+    .cal-cell-lvl {
+      background: rgba(255, 255, 255, 0.07) !important;
+      color: var(--text-muted) !important;
+    }
+    .pillar-row {
+      background: var(--surface) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 16px !important;
+    }
+
   </style>
 </head>
 <body>
@@ -3465,16 +3763,16 @@
               TOUCHER LA PARTICULE · VOIR LE DÉTAIL (<span id="plan-orb-ratio">0/6</span>)
             </div>
 
-            <div style="display:flex;align-items:center;gap:10px;">
-              <button id="btn-plan-jump-score" type="button" class="lux-pill" style="width:auto;padding:12px 16px;border-radius:999px;display:inline-flex;align-items:center;gap:10px;flex-shrink:0;cursor:pointer;" title="Voir ma note quotidienne /100">
-                <span class="mono-disp" style="font-size:9.5px;color:var(--text-muted);letter-spacing:0.08em;">NOTE</span>
-                <span id="plan-orb-score" class="serif-disp" style="font-size:18px;line-height:1;color:var(--text);">0.0</span>
-                <span id="plan-orb-delta" class="mono-disp hidden" style="font-size:9.5px;font-weight:700;color:var(--emerald);"></span>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <button id="btn-plan-jump-score" type="button" class="lux-pill" style="width:auto;padding:12px 13px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;flex-shrink:0;cursor:pointer;" title="Voir ma note quotidienne /100">
+                <span class="mono-disp" style="font-size:9px;color:var(--text-muted);letter-spacing:0.06em;">NOTE</span>
+                <span id="plan-orb-score" class="serif-disp" style="font-size:17.5px;line-height:1;color:var(--text);">0.0</span>
+                <span id="plan-orb-delta" class="mono-disp hidden" style="font-size:9px;font-weight:700;color:var(--emerald);"></span>
               </button>
 
-              <button id="btn-plan-quick-continue" type="button" class="btn btn-primary" style="flex:1;padding:14px 20px !important;display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <span id="plan-quick-continue-lbl" class="mono-disp" style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.14em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Continuer · Séance</span>
-                <span id="plan-quick-continue-step" class="mono-disp" style="font-size:12px;font-weight:500;letter-spacing:0.04em;flex-shrink:0;">→</span>
+              <button id="btn-plan-quick-continue" type="button" class="btn btn-primary" style="flex:1;min-width:0;padding:13px 16px !important;display:flex;align-items:center;justify-content:space-between;gap:6px;">
+                <span id="plan-quick-continue-lbl" class="mono-disp" style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.10em;white-space:nowrap;">Démarrer le plan</span>
+                <span id="plan-quick-continue-step" class="mono-disp" style="font-size:11.5px;font-weight:500;letter-spacing:0.02em;flex-shrink:0;">→</span>
               </button>
             </div>
           </div>
@@ -3894,27 +4192,43 @@
       </div>
     </section>
 
-    <!-- ONGLET 1B : FEED INFINI TIKTOK-STYLE -->
+    <!-- ONGLET 1B : FEED INFINI INSTRUMENT (RÉGLAGES ESCAMOTABLES AU SWIPE) -->
     <section id="tab-feed" class="tab-panel">
-      <div class="feed-hud">
-        <div class="feed-hud-left">
+      <div id="feed-top-strip" class="feed-top-strip">
+        <div style="display:flex;align-items:center;gap:6px;">
           <span id="feed-combo-badge" class="feed-combo-pill">🔥 x1</span>
-          <span id="feed-stats-badge" class="badge badge-muted">🎯 0 vues · Record 0</span>
+          <span id="feed-stats-badge" class="badge badge-muted">0 vues</span>
         </div>
-        <div class="feed-hud-right">
-          <select id="feed-level-select" class="select-input" style="padding:5px 8px;font-size:11.5px;">
-            <option value="CURRENT">Niveau actif</option>
-            <option value="A2">📗 A2</option>
-            <option value="B1">📘 B1</option>
-            <option value="B2">🎓 B2 Prépa</option>
-          </select>
-          <select id="feed-mode-select" class="select-input" style="padding:5px 8px;font-size:11.5px;">
-            <option value="all">⚡ Mix</option>
-            <option value="grammar">🧠 Grammaire</option>
-            <option value="audio_vocab">🎧 Audio & Vocab</option>
-          </select>
-          <button id="btn-feed-auto-audio" type="button" class="tool-btn" title="Lecture auto des cartes audio">🔊 Auto</button>
-          <button id="btn-feed-sfx" type="button" class="tool-btn" title="Effets sonores de combo">🔔 Sons</button>
+        <button id="btn-feed-hud-toggle" type="button" class="feed-hud-toggle-pill" title="Afficher ou glisser pour masquer les réglages">
+          <span id="feed-hud-toggle-lbl">Réglages</span>
+          <span id="feed-hud-toggle-caret">▾</span>
+        </button>
+      </div>
+
+      <div id="feed-hud-drawer" class="feed-hud-drawer collapsed">
+        <div class="feed-hud">
+          <div class="feed-hud-right" style="width:100%;justify-content:space-between;">
+            <div style="display:flex;align-items:center;gap:6px;flex:1;min-width:0;">
+              <select id="feed-level-select" class="select-input" style="padding:6px 10px !important;font-size:11px !important;flex:1;">
+                <option value="CURRENT">Niveau actif</option>
+                <option value="A2">A2</option>
+                <option value="B1">B1</option>
+                <option value="B2">B2 Prépa</option>
+              </select>
+              <select id="feed-mode-select" class="select-input" style="padding:6px 10px !important;font-size:11px !important;flex:1;">
+                <option value="all">Mix</option>
+                <option value="grammar">Grammaire</option>
+                <option value="audio_vocab">Audio &amp; Vocab</option>
+              </select>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px;">
+              <button id="btn-feed-auto-audio" type="button" class="tool-btn" title="Lecture auto des cartes audio">🔊 Auto</button>
+              <button id="btn-feed-sfx" type="button" class="tool-btn" title="Effets sonores de combo">🔔 Sons</button>
+            </div>
+          </div>
+          <div class="mono-disp" style="width:100%;text-align:center;font-size:8.5px;letter-spacing:0.16em;color:var(--text-muted);padding-top:2px;">
+            GLISSER VERS LE HAUT OU SUR LE CÔTÉ POUR MASQUER ▴
+          </div>
         </div>
       </div>
 
@@ -4361,106 +4675,123 @@
       </div>
     </section>
 
-    <!-- ONGLET 3B : CALENDRIER DE PROGRESSION FAÇON TRADER (/100) -->
+    <!-- ONGLET 3B : PROGRÈS MINIMALISTE À DÉVOILEMENT AU CLIC (/100) -->
     <section id="tab-calendar" class="tab-panel">
-      <div class="cal-hero">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;">
-          <div>
-            <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;opacity:0.86;display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
-              <span>📅 Note du jour · Niveau <span id="cal-active-lvl">A2</span> (cible <span id="cal-next-lvl">B1</span>)</span>
-              <span id="cal-hero-date-pill" class="badge" style="background:rgba(255,253,248,0.18);color:#FFF8EE;font-size:10.5px;">📅 Aujourd'hui</span>
+      <!-- CARTE PRINCIPALE SCULPTURALE : NOTE DU JOUR + COURBE D'ÉVOLUTION -->
+      <div class="cal-hero" style="margin-bottom:0;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+          <div style="min-width:0;">
+            <div class="mono-disp" style="font-size:9.5px;text-transform:uppercase;letter-spacing:0.14em;color:var(--text-muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px;">
+              <span id="cal-hero-date-pill">Aujourd'hui</span>
+              <span>· <span id="cal-active-lvl">A2</span> → <span id="cal-next-lvl">B1</span></span>
             </div>
-            <div style="display:flex;align-items:baseline;gap:8px;margin-top:6px;">
+            <div style="display:flex;align-items:baseline;gap:8px;margin-top:6px;flex-wrap:wrap;">
               <span id="cal-hero-score" class="cal-hero-score">0.00</span>
-              <span style="font-size:16px;font-weight:800;opacity:0.85;">/ 100</span>
-              <span id="cal-hero-delta" class="cal-delta-pill flat">0 exo aujourd'hui</span>
+              <span class="mono-disp" style="font-size:11px;color:var(--text-muted);">/ 100</span>
+              <span id="cal-hero-delta" class="cal-delta-pill flat">0.00</span>
             </div>
-            <p id="cal-hero-status" style="font-size:12px;opacity:0.9;margin-top:6px;">
-              Chaque journée repart à 0.00 / 100 sans influence des jours précédents (100 = prêt pour le niveau suivant).
-            </p>
           </div>
-          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;">
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;">
-              <button id="btn-cal-today" type="button" class="tool-btn hidden" style="background:rgba(255,253,248,0.18);color:#FFFDF8;border-color:rgba(255,253,248,0.35);font-size:11px;padding:4px 9px;">↩️ Aujourd'hui</button>
-              <div class="level-group" role="group" aria-label="Niveau analysé" style="background:rgba(255,253,248,0.14);border-color:rgba(255,253,248,0.28);">
-                <button type="button" class="cal-lvl-btn active" data-cal-level="A2">A2</button>
-                <button type="button" class="cal-lvl-btn" data-cal-level="B1">B1</button>
-                <button type="button" class="cal-lvl-btn" data-cal-level="B2">B2</button>
-              </div>
+
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;">
+            <div class="level-group" role="group" aria-label="Niveau analysé">
+              <button type="button" class="cal-lvl-btn active" data-cal-level="A2">A2</button>
+              <button type="button" class="cal-lvl-btn" data-cal-level="B1">B1</button>
+              <button type="button" class="cal-lvl-btn" data-cal-level="B2">B2</button>
             </div>
-            <span id="cal-readiness-pill" class="badge" style="background:rgba(255,253,248,0.18);color:#FFF8EE;">🎯 Niveau global A2→B1 : 0.00/100</span>
-            <span id="cal-last-time-pill" class="badge" style="background:rgba(255,253,248,0.16);color:#FFF8EE;">⏱️ Dernier plan : --</span>
+            <button id="btn-cal-today" type="button" class="tool-btn hidden">↩ Aujourd'hui</button>
           </div>
         </div>
-        <div class="plan-progress-track" style="margin-top:12px;">
-          <div id="cal-hero-bar" class="plan-progress-fill" style="width:0%;"></div>
+
+        <div class="plan-progress-track" style="height:2px;background:var(--hairline);margin-top:12px;">
+          <div id="cal-hero-bar" class="plan-progress-fill" style="width:0%;background:var(--primary);"></div>
         </div>
+
+        <!-- COURBE INTERACTIVE INTÉGRÉE (CLIQUER UN POINT OUVRE LE JOUR) -->
+        <div style="margin-top:14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+            <span class="mono-disp" style="font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-muted);">COURBE (<span id="cal-curve-lvl">A2</span>) · TOUCHER UN POINT</span>
+          </div>
+          <div id="cal-equity-wrap" style="width:100%;overflow-x:auto;"></div>
+        </div>
+
+        <p id="cal-hero-status" class="hidden"></p>
       </div>
 
-      <div class="cal-kpi-strip">
-        <div class="cal-kpi-box">
-          <div class="cal-kpi-lbl">Moyenne du mois</div>
-          <div id="cal-kpi-net" class="cal-kpi-val">0.00 / 100</div>
-          <div id="cal-kpi-net-sub" class="cal-kpi-sub">Notes individuelles /100</div>
-        </div>
-        <div class="cal-kpi-box">
-          <div class="cal-kpi-lbl">Plans validés</div>
-          <div id="cal-kpi-days" class="cal-kpi-val">0 jour</div>
-          <div id="cal-kpi-hl" class="cal-kpi-sub">🟢 0 · 🔴 0</div>
-        </div>
-        <div class="cal-kpi-box">
-          <div class="cal-kpi-lbl">Temps total (mois)</div>
-          <div id="cal-kpi-time" class="cal-kpi-val">0h 00m</div>
-          <div id="cal-kpi-avgtime" class="cal-kpi-sub">Moy. -- / plan</div>
-        </div>
-        <div class="cal-kpi-box">
-          <div class="cal-kpi-lbl">Meilleure note</div>
-          <div id="cal-kpi-best" class="cal-kpi-val">0.00 / 100</div>
-          <div id="cal-kpi-promote" class="cal-kpi-sub">100.00 = prêt niveau +</div>
-        </div>
+      <!-- 3 BOUTONS MINIMALISTES : CLIQUER L'UN OUVRE SON DÉTAIL, CLIQUER UN AUTRE BASCULE -->
+      <div class="progres-lens-bar" role="tablist" aria-label="Explorer les détails">
+        <button type="button" class="progres-lens-btn" data-progres-lens="calendar">Calendrier</button>
+        <button type="button" class="progres-lens-btn" data-progres-lens="pillars">5 Piliers /100</button>
+        <button type="button" class="progres-lens-btn" data-progres-lens="stats">Bilan &amp; Cible</button>
       </div>
 
-      <div id="cal-promotion-card" class="card" style="padding:14px 16px;margin-bottom:14px;border:1.5px solid var(--border);background:var(--surface-soft);"></div>
+      <!-- VOLET 1 : CALENDRIER MENSUEL (APPARAÎT AU CLIC SUR "CALENDRIER") -->
+      <div id="progres-pane-calendar" class="progres-detail-pane hidden">
+        <div class="card">
+          <div class="card-header" style="margin-bottom:10px;">
+            <button id="btn-cal-prev" type="button" class="tool-btn">◀ Préc.</button>
+            <h3 id="cal-month-title" class="serif-disp" style="font-size:18px;margin:0;text-transform:capitalize;">Décembre 2026</h3>
+            <button id="btn-cal-next" type="button" class="tool-btn">Suiv. ▶</button>
+          </div>
 
-      <div class="card">
-        <div class="card-header" style="margin-bottom:10px;">
-          <button id="btn-cal-prev" type="button" class="tool-btn">◀ Mois préc.</button>
-          <h3 id="cal-month-title" style="font-size:16px;font-weight:900;margin:0;text-transform:capitalize;">Novembre 2026</h3>
-          <button id="btn-cal-next" type="button" class="tool-btn">Mois suiv. ▶</button>
-        </div>
-
-        <div class="cal-weekdays">
-          <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
-        </div>
-        <div id="cal-grid" class="cal-grid"></div>
-        <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:11px;font-weight:700;color:var(--text-muted);">
-          <span>🟢 Amélioration</span>
-          <span>🔴 Régression</span>
-          <span>🟡 Base J1 / Stable</span>
-          <span>⏱️ Durée du plan</span>
-        </div>
-      </div>
-
-      <div id="cal-day-detail" class="card hidden"></div>
-
-      <div class="card">
-        <div class="card-header" style="margin-bottom:8px;">
-          <div>
-            <h3 style="font-size:15px;font-weight:900;margin:0;">📈 Courbe des notes du jour (<span id="cal-curve-lvl">A2</span>)</h3>
-            <p style="font-size:11.5px;color:var(--text-muted);margin:2px 0 0;">Chaque point correspond à la note individuelle /100 attribuée sur les performances de la journée seule.</p>
+          <div class="cal-weekdays">
+            <span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span>
+          </div>
+          <div id="cal-grid" class="cal-grid"></div>
+          <div class="mono-disp" style="text-align:center;margin-top:10px;font-size:9px;letter-spacing:0.10em;color:var(--text-muted);">
+            TOUCHER UNE CASE POUR VOIR LE DÉTAIL DU JOUR
           </div>
         </div>
-        <div id="cal-equity-wrap" style="width:100%;overflow-x:auto;"></div>
       </div>
 
-      <div class="card">
-        <div class="card-header" style="margin-bottom:8px;">
-          <div>
-            <h3 style="font-size:15px;font-weight:900;margin:0;">🧮 Décomposition exacte de ta note du jour (<span id="cal-live-total">0.00</span> / 100)</h3>
-            <p id="cal-pillars-sub" style="font-size:11.5px;color:var(--text-muted);margin:2px 0 0;">Calcul 100 % isolé sur la journée sélectionnée et le niveau actif (repart à 0.00 chaque matin).</p>
+      <!-- DÉTAIL DU JOUR SÉLECTIONNÉ (APPARAÎT QUAND ON CLIQUE UN JOUR SUR LA COURBE OU LE CALENDRIER) -->
+      <div id="progres-day-drawer" class="progres-detail-pane hidden">
+        <div id="cal-day-detail" class="card hidden"></div>
+      </div>
+
+      <!-- VOLET 2 : DÉCOMPOSITION DES 5 PILIERS /100 (APPARAÎT AU CLIC SUR "5 PILIERS /100") -->
+      <div id="progres-pane-pillars" class="progres-detail-pane hidden">
+        <div class="card">
+          <div class="card-header" style="margin-bottom:8px;">
+            <div>
+              <h3 class="serif-disp" style="font-size:18px;margin:0;">Décomposition (<span id="cal-live-total">0.00</span> / 100)</h3>
+              <p id="cal-pillars-sub" style="font-size:11.5px;color:var(--text-muted);margin:2px 0 0;">Calcul isolé sur la journée sélectionnée.</p>
+            </div>
+          </div>
+          <div id="cal-pillars-list"></div>
+        </div>
+      </div>
+
+      <!-- VOLET 3 : BILAN MENSUEL & PASSAGE NIVEAU + (APPARAÎT AU CLIC SUR "BILAN & CIBLE") -->
+      <div id="progres-pane-stats" class="progres-detail-pane hidden">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+          <span id="cal-readiness-pill" class="badge badge-primary">Niveau global : 0.00/100</span>
+          <span id="cal-last-time-pill" class="badge badge-muted">Dernier plan : --</span>
+        </div>
+
+        <div class="cal-kpi-strip" style="margin-bottom:12px;">
+          <div class="cal-kpi-box">
+            <div class="cal-kpi-lbl">Moyenne mois</div>
+            <div id="cal-kpi-net" class="cal-kpi-val">0.00 / 100</div>
+            <div id="cal-kpi-net-sub" class="cal-kpi-sub">Notes /100</div>
+          </div>
+          <div class="cal-kpi-box">
+            <div class="cal-kpi-lbl">Plans validés</div>
+            <div id="cal-kpi-days" class="cal-kpi-val">0 jour</div>
+            <div id="cal-kpi-hl" class="cal-kpi-sub">🟢 0 · 🔴 0</div>
+          </div>
+          <div class="cal-kpi-box">
+            <div class="cal-kpi-lbl">Temps (mois)</div>
+            <div id="cal-kpi-time" class="cal-kpi-val">0h 00m</div>
+            <div id="cal-kpi-avgtime" class="cal-kpi-sub">Moy. --</div>
+          </div>
+          <div class="cal-kpi-box">
+            <div class="cal-kpi-lbl">Record</div>
+            <div id="cal-kpi-best" class="cal-kpi-val">0.00 / 100</div>
+            <div id="cal-kpi-promote" class="cal-kpi-sub">100 = niveau +</div>
           </div>
         </div>
-        <div id="cal-pillars-list"></div>
+
+        <div id="cal-promotion-card" class="card"></div>
       </div>
     </section>
 
@@ -4540,7 +4871,7 @@
       </button>
       <button type="button" class="nav-btn" data-hub="progress" data-tab="calendar">
         <span class="nav-ico" aria-hidden="true">
-          <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          <svg viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
         </span>
         <span>Progrès</span>
         <span id="nav-badge-errors" class="nav-dot-badge hidden">0</span>
@@ -5008,10 +5339,10 @@
       <div class="modal-body">
         <div>
           <div class="prompt-label">Durée du programme</div>
-          <div class="duration-pills" role="group" aria-label="Durée du programme" style="margin:6px 0 0;background:var(--surface-soft);border:1.5px solid var(--border);padding:4px;border-radius:14px;">
-            <button type="button" class="duration-pill" data-duration="20" style="color:var(--text);">⚡ 20 min</button>
-            <button type="button" class="duration-pill active" data-duration="40" style="color:var(--text);">🎯 45 min</button>
-            <button type="button" class="duration-pill" data-duration="60" style="color:var(--text);">🔥 1h+</button>
+          <div class="duration-pills" role="group" aria-label="Durée du programme" style="margin:6px 0 0;">
+            <button type="button" class="duration-pill" data-duration="20">⚡ 20 min</button>
+            <button type="button" class="duration-pill active" data-duration="40">🎯 45 min</button>
+            <button type="button" class="duration-pill" data-duration="60">🔥 1h+</button>
           </div>
         </div>
         <div id="plan-alt-bar" style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:14px;background:var(--surface-soft);border:1.5px solid var(--border);">
@@ -9172,17 +9503,17 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
 
         let hookFeedbackHtml = "";
         if (r.hookFeedback) {
-          hookFeedbackHtml = `<div style="font-size:12px;color:#5b21b6;background:#f5f3ff;border:1px solid #ddd6fe;border-radius:10px;padding:8px 10px;">
+          hookFeedbackHtml = `<div style="font-size:12px;color:var(--primary);background:var(--primary-soft);border:1px solid var(--border);border-radius:12px;padding:8px 10px;">
             <strong>🎯 Perche du colleur décodée (ce qu'il voulait te faire dire) :</strong>
-            <div style="margin-top:3px;color:#4c1d95;line-height:1.45;">${esc(r.hookFeedback)}</div>
+            <div style="margin-top:3px;color:var(--text);line-height:1.45;">${esc(r.hookFeedback)}</div>
           </div>`;
         }
 
         let missedAnglesHtml = "";
         if (Array.isArray(r.missedAngles) && r.missedAngles.length) {
-          missedAnglesHtml = `<div style="font-size:12px;color:#0369a1;background:#f0f9ff;border:1px solid #bae6fd;border-radius:10px;padding:8px 10px;">
+          missedAnglesHtml = `<div style="font-size:12px;color:var(--primary);background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:8px 10px;">
             <strong>🧭 Pistes complémentaires que tu aurais pu aborder :</strong>
-            <ul style="margin:4px 0 0 18px;display:flex;flex-direction:column;gap:3px;color:#0c4a6e;">
+            <ul style="margin:4px 0 0 18px;display:flex;flex-direction:column;gap:3px;color:var(--text-muted);">
               ${r.missedAngles.map(a => `<li>${esc(a)}</li>`).join("")}
             </ul>
           </div>`;
@@ -9190,7 +9521,7 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
 
         let vocabHtml = "";
         if (Array.isArray(r.suggestedVocab) && r.suggestedVocab.length) {
-          vocabHtml = `<div style="font-size:12px;color:#64748b;font-weight:600;">
+          vocabHtml = `<div style="font-size:12px;color:var(--text-muted);font-weight:600;">
             🗂️ Vocabulaire utile conseillé :
             <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:4px;">
               ${r.suggestedVocab.map(v => `<span class="vocab-chip" style="font-size:11px;"><strong>${esc(v.en || v.term || "")}</strong> : ${esc(v.fr || v.meaning || "")}</span>`).join("")}
@@ -9200,17 +9531,17 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
 
         let repairedHtml = "";
         if (r.isRepairRound && r.repairedCheck) {
-          repairedHtml = `<div style="font-size:12.5px;color:#065f46;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;padding:8px 10px;">
-            <strong>🔁 Bilan Réparation (Second Take) :</strong> ${esc(r.repairedCheck)}
+          repairedHtml = `<div style="font-size:12.5px;color:var(--emerald);background:var(--emerald-soft);border:1px solid rgba(var(--jade-rgb),0.4);border-radius:12px;padding:8px 10px;">
+            <strong>🔁 Bilan Réparation (Second Take) :</strong> <span style="color:var(--text);">${esc(r.repairedCheck)}</span>
           </div>`;
         }
 
         let betterHtml = "";
         if (r.betterAnswer) {
-          betterHtml = `<div style="font-size:12.5px;color:#1e293b;background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:9px 11px;">
+          betterHtml = `<div style="font-size:12.5px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px;">
-              <strong style="color:#1d4ed8;">✨ Ta réponse en anglais B1+/B2 propre (Shadowing) :</strong>
-              <button type="button" class="tool-btn" data-speak="${esc(r.betterAnswer)}" style="font-size:11.5px;padding:3px 9px;background:#fff;color:#1d4ed8;border-color:#93c5fd;" title="Écouter et répéter à voix haute (Shadowing)">🔊 Écouter (Shadowing)</button>
+              <strong style="color:var(--primary);">✨ Ta réponse en anglais B1+/B2 propre (Shadowing) :</strong>
+              <button type="button" class="tool-btn" data-speak="${esc(r.betterAnswer)}" title="Écouter et répéter à voix haute (Shadowing)">🔊 Shadowing</button>
             </div>
             <div style="line-height:1.5;">${esc(r.betterAnswer)}</div>
           </div>`;
@@ -9274,22 +9605,22 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
             const targetErrs = Array.isArray(session.repairTarget.badWords) ? session.repairTarget.badWords : [];
             const errItemsHtml = targetErrs.length
               ? targetErrs.map(b => `
-                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 8px;background:#fff;border:1px solid #fde68a;border-radius:8px;font-size:12.5px;">
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 10px;background:var(--surface);border:1px solid var(--border);border-radius:10px;font-size:12.5px;">
                     <div><span class="chip-wrong">${esc(b.wrong)}</span> → <span class="chip-ok">${esc(b.right)}</span></div>
-                    <button type="button" class="tool-btn" data-speak="${esc(b.right)}" style="font-size:11px;padding:2px 7px;" title="Écouter la correction">🔊</button>
+                    <button type="button" class="tool-btn" data-speak="${esc(b.right)}" title="Écouter la correction">🔊</button>
                   </div>`).join("")
-              : `<div style="font-size:12.5px;color:#92400e;">Objectif : rends ta réponse plus fluide, précise et idiomatique B1+/B2 à l'oral !</div>`;
+              : `<div style="font-size:12.5px;color:var(--primary);">Objectif : rends ta réponse plus fluide, précise et idiomatique B1+/B2 à l'oral !</div>`;
             const modelHintHtml = session.repairTarget.betterAnswer
               ? `<details style="margin-top:8px;font-size:12px;">
-                   <summary style="cursor:pointer;font-weight:700;color:#92400e;">💡 Écouter/voir le modèle B1+/B2 avant de recommencer (Shadowing)</summary>
-                   <div style="margin-top:6px;padding:8px 10px;background:#fff;border-radius:8px;border:1px solid #fde68a;line-height:1.5;color:#1e293b;">
+                   <summary style="cursor:pointer;font-weight:700;color:var(--primary);">💡 Écouter/voir le modèle B1+/B2 avant de recommencer (Shadowing)</summary>
+                   <div style="margin-top:6px;padding:8px 10px;background:var(--surface);border-radius:10px;border:1px solid var(--border);line-height:1.5;color:var(--text);">
                      ${esc(session.repairTarget.betterAnswer)}
-                     <div style="margin-top:6px;"><button type="button" class="tool-btn" data-speak="${esc(session.repairTarget.betterAnswer)}" style="font-size:11.5px;padding:3px 9px;">🔊 Écouter (Shadowing)</button></div>
+                     <div style="margin-top:6px;"><button type="button" class="tool-btn" data-speak="${esc(session.repairTarget.betterAnswer)}">🔊 Shadowing</button></div>
                    </div>
                  </details>`
               : "";
             repairBox.innerHTML = `
-              <div style="font-size:12.5px;font-weight:800;color:#92400e;margin-bottom:6px;">
+              <div style="font-size:12px;font-weight:700;color:var(--primary);margin-bottom:6px;">
                 🎯 Corrige à voix haute ces fautes du Tour ${session.repairTarget.roundNum} (sans réciter par cœur) :
               </div>
               <div style="display:flex;flex-direction:column;gap:5px;">${errItemsHtml}</div>
@@ -9769,12 +10100,12 @@ Réponds STRICTEMENT en JSON :
             partsWrap.innerHTML = parts.map(p => {
               const args = Array.isArray(p.arguments) ? p.arguments : [];
               const kp = p.keyPhrase ? String(p.keyPhrase).trim() : "";
-              return `<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;">
+              return `<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:10px 12px;">
                 <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;">${esc(p.partTitle || "Axe complémentaire")}</div>
-                <ul style="padding-left:18px;margin:0;font-size:13px;color:#334155;line-height:1.5;display:flex;flex-direction:column;gap:3px;">
+                <ul style="padding-left:18px;margin:0;font-size:12.5px;color:var(--text-muted);line-height:1.5;display:flex;flex-direction:column;gap:3px;">
                   ${args.map(a => `<li>${esc(a)}</li>`).join("")}
                 </ul>
-                ${kp ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed #cbd5e1;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:#0369a1;">
+                ${kp ? `<div style="margin-top:6px;padding-top:6px;border-top:1px dashed var(--border);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--primary);">
                   <span>🇬🇧 <em>${esc(kp)}</em></span>
                   <button type="button" class="tool-btn" data-speak="${esc(kp)}" title="Écouter la formulation">🔊</button>
                 </div>` : ""}
@@ -11145,6 +11476,10 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         scroller.addEventListener("scroll", () => {
           const h = Math.max(1, scroller.clientHeight);
           const idx = Math.round(scroller.scrollTop / h);
+          if (idx >= 1 && typeof toggleFeedHudDrawer === "function") {
+            const dr = $("feed-hud-drawer");
+            if (dr && !dr.classList.contains("collapsed")) toggleFeedHudDrawer(false);
+          }
           onFeedSlideActive(idx);
           if (scroller.scrollTop + h * 3 >= scroller.scrollHeight - 60) {
             appendFeedSlides(6);
@@ -11184,8 +11519,8 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       const scRect = scroller.getBoundingClientRect();
       const navRect = nav.getBoundingClientRect();
       const avail = Math.floor(navRect.top - scRect.top - 10);
-      if (avail >= 320 && navRect.top > 0) {
-        scroller.style.height = `${Math.min(660, avail)}px`;
+      if (avail >= 300 && navRect.top > 0) {
+        scroller.style.height = `${Math.min(780, avail)}px`;
       }
     }
 
@@ -11463,13 +11798,13 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       }
       if (countEl) countEl.textContent = `0/${topErrs.length}`;
       list.innerHTML = topErrs.map((e, idx) => `
-        <div class="redire-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 10px;border-radius:10px;background:#fff;border:1px solid #a7f3d0;">
+        <div class="redire-row" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 10px;border-radius:10px;background:var(--surface);border:1px solid var(--border);">
           <div style="flex:1;min-width:160px;font-size:12.5px;line-height:1.4;">
             <span class="chip-wrong">${esc(e.wrong || "")}</span> → <span class="chip-ok">${esc(e.right)}</span>
           </div>
           <div style="display:flex;align-items:center;gap:6px;">
-            <button type="button" class="tool-btn" data-speak="${esc(e.right)}" style="font-size:11.5px;padding:3px 8px;" title="Écouter la correction">🔊</button>
-            <button type="button" class="tool-btn" data-redire-check="${idx}" data-done="0" style="font-size:11.5px;padding:4px 9px;background:#f0fdf4;color:#065f46;border-color:#6ee7b7;">⬜ Redit 2×</button>
+            <button type="button" class="tool-btn" data-speak="${esc(e.right)}" title="Écouter la correction">🔊</button>
+            <button type="button" class="tool-btn" data-redire-check="${idx}" data-done="0" style="background:var(--emerald-soft) !important;color:var(--emerald) !important;border-color:rgba(var(--jade-rgb),0.4) !important;">⬜ Redit 2×</button>
           </div>
         </div>
       `).join("");
@@ -13155,16 +13490,12 @@ Retourne STRICTEMENT ce JSON :
       // Bouton principal bas sous la sphère pure + note live /100
       if ($("plan-quick-continue-lbl") && $("plan-quick-continue-step")) {
         if (firstTodoIdx >= 0 && missions[firstTodoIdx]) {
-          const shortNext = stripEmojiTitle(missions[firstTodoIdx].title).split("·")[0].split("(")[0].trim();
-          const stepNum = String(firstTodoIdx + 1).padStart(2, "0");
-          const totNum = String(missions.length).padStart(2, "0");
-          $("plan-quick-continue-lbl").textContent = (hasGuided || selectedPlan || anyProgressToday)
-            ? `Continuer · ${shortNext}`
-            : `Démarrer · ${shortNext}`;
-          $("plan-quick-continue-step").textContent = `${stepNum}/${totNum} →`;
+          const inProg = !!(hasGuided || selectedPlan || anyProgressToday);
+          $("plan-quick-continue-lbl").textContent = inProg ? "Reprendre le plan" : "Démarrer le plan";
+          $("plan-quick-continue-step").textContent = inProg ? `${completedMissions}/${missions.length} →` : "→";
         } else {
-          $("plan-quick-continue-lbl").textContent = "Séance accomplie";
-          $("plan-quick-continue-step").textContent = `${missions.length}/${missions.length} ✓`;
+          $("plan-quick-continue-lbl").textContent = "Plan terminé";
+          $("plan-quick-continue-step").textContent = "✓";
         }
       }
       if ($("plan-orb-score") && typeof computeDailyScore === "function") {
@@ -14219,21 +14550,21 @@ Retourne STRICTEMENT ce JSON :
         const promoteBtnHtml = (pr.ready && pr.canSwitchTo && state.level === lvl)
           ? `<button type="button" class="btn btn-primary btn-sm" data-promote-level="${pr.canSwitchTo}" style="width:auto;padding:7px 12px;font-size:12px;box-shadow:none;">🚀 Passer en ${pr.canSwitchTo}</button>`
           : "";
-        promoCard.style.borderColor = pr.ready ? "#10b981" : (pr.metCount >= 2 ? "#f59e0b" : "var(--border)");
-        promoCard.style.background = pr.ready ? "#f0fdf4" : "var(--surface-soft)";
+        promoCard.style.borderColor = pr.ready ? "var(--emerald)" : (pr.metCount >= 2 ? "var(--primary)" : "var(--border)");
+        promoCard.style.background = "";
         promoCard.innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
-            <span style="font-size:13px;font-weight:900;color:${pr.ready ? "#065f46" : "var(--text)"};">${headline}</span>
+            <span style="font-size:13px;font-weight:700;color:${pr.ready ? "var(--emerald)" : "var(--text)"};">${headline}</span>
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span class="badge" style="${badgeStyle}border:1px solid;font-size:11px;">Barème Mines-Ponts 30·25·20·13·12</span>
+              <span class="badge badge-primary">Barème 30·25·20·13·12</span>
               ${promoteBtnHtml}
             </div>
           </div>
-          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:6px;">
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:6px;">
             ${pr.checks.map(c => `
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 9px;border-radius:10px;background:var(--surface);border:1px solid ${c.ok ? "#a7f3d0" : "var(--border)"};font-size:11.5px;">
-                <span style="font-weight:700;color:${c.ok ? "#065f46" : "var(--text)"};">${c.ok ? "✅" : "⬜"} ${esc(c.label)}</span>
-                <span style="font-weight:800;color:${c.ok ? "#059669" : "var(--text-muted)"};white-space:nowrap;">${esc(c.status)}</span>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:12px;background:var(--surface);border:1px solid ${c.ok ? "rgba(var(--jade-rgb),0.45)" : "var(--border)"};font-size:11.5px;">
+                <span style="font-weight:600;color:${c.ok ? "var(--emerald)" : "var(--text)"};">${c.ok ? "✓" : "·"} ${esc(c.label)}</span>
+                <span class="mono-disp" style="font-size:10px;font-weight:700;color:${c.ok ? "var(--emerald)" : "var(--text-muted)"};white-space:nowrap;">${esc(c.status)}</span>
               </div>
             `).join("")}
           </div>
@@ -15836,7 +16167,7 @@ ${errs}`;
         if (clip.dgOk && clip.dgText) {
           const pct = Math.round((Number(clip.dgAvgConf) || 0.95) * 100);
           const cap = document.createElement("div");
-          cap.style.cssText = "font-size:11.5px;color:var(--text);background:#fff;border:1px solid var(--border);border-radius:8px;padding:5px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;";
+          cap.style.cssText = "font-size:11.5px;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:5px 8px;display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;";
           const badgeHtml = clip.whisperDone
             ? (clip.whisperText && normalizeAsrCompare(clip.whisperText) !== normalizeAsrCompare(clip.dgText)
               ? `<span class="badge badge-amber" style="font-size:10px;">🧠 2 oreilles · fusion auto</span>`
@@ -16202,8 +16533,8 @@ ${errs}`;
           ? `Reprends le Tour ${state.prepaSession.repairTarget.roundNum} en corrigeant les fautes listées ci-dessous !`
           : "Écoutez la question et répondez à l'oral (👁️ pour déflouter si besoin)";
         const modalRepairHtml = isRepairModal && (state.prepaSession.repairTarget.badWords || []).length
-          ? `<div style="margin-top:6px;padding:8px 10px;border-radius:10px;background:#fffbeb;border:1px solid #fcd34d;font-size:12px;display:flex;flex-direction:column;gap:4px;">
-               <div style="font-weight:800;color:#92400e;">🎯 Fautes à corriger à voix haute :</div>
+          ? `<div style="margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--amber-soft);border:1px solid var(--border);font-size:12px;display:flex;flex-direction:column;gap:4px;">
+               <div style="font-weight:800;color:var(--primary);">🎯 Fautes à corriger à voix haute :</div>
                ${state.prepaSession.repairTarget.badWords.map(b => `<div><span class="chip-wrong">${esc(b.wrong)}</span> → <span class="chip-ok">${esc(b.right)}</span></div>`).join("")}
              </div>`
           : "";
@@ -16518,15 +16849,82 @@ ${errs}`;
       showToast(instrumentRuntime.sfxEnabled ? "♪ Son tactile activé" : "♪ Son tactile coupé");
     }
 
+    let stageSwapSeq = 0;
+
+    function animateStageSwap(applyFn, previewHub = null) {
+      const mainEl = document.querySelector(".main-container");
+      if (previewHub) {
+        const hubOrder = ["home", "practice", "feed", "progress", "library"];
+        const hIdx = hubOrder.indexOf(previewHub);
+        if (hIdx >= 0 && $("nav-glider")) {
+          $("nav-glider").style.transform = `translateX(${hIdx * 100}%)`;
+        }
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.hub === previewHub));
+      }
+      instrumentCore.pulseBoost = Math.max(instrumentCore.pulseBoost, 0.22);
+      instrumentCore.velY = Math.max(instrumentCore.velY, 0.018);
+
+      if (!mainEl) {
+        applyFn();
+        return;
+      }
+      const seq = ++stageSwapSeq;
+      mainEl.classList.remove("view-gliding-in");
+      mainEl.classList.add("view-gliding-out");
+      setTimeout(() => {
+        if (seq !== stageSwapSeq) return;
+        applyFn();
+        window.scrollTo(0, 0);
+        mainEl.classList.remove("view-gliding-out");
+        void mainEl.offsetWidth;
+        mainEl.classList.add("view-gliding-in");
+        setTimeout(() => {
+          if (seq === stageSwapSeq) mainEl.classList.remove("view-gliding-in");
+        }, 350);
+      }, 95);
+    }
+
+    function toggleFeedHudDrawer(forceOpen = null) {
+      const dr = $("feed-hud-drawer");
+      if (!dr) return;
+      const isCollapsed = dr.classList.contains("collapsed");
+      const willOpen = typeof forceOpen === "boolean" ? forceOpen : isCollapsed;
+      dr.classList.toggle("collapsed", !willOpen);
+      if ($("feed-hud-toggle-lbl")) $("feed-hud-toggle-lbl").textContent = willOpen ? "Masquer" : "Réglages";
+      if ($("feed-hud-toggle-caret")) $("feed-hud-toggle-caret").textContent = willOpen ? "▴" : "▾";
+      requestAnimationFrame(fitFeedHeight);
+      setTimeout(fitFeedHeight, 330);
+    }
+
+    let activeProgresLens = null;
+    function switchProgresLens(lensKey = null) {
+      const next = (lensKey && activeProgresLens === lensKey) ? null : lensKey;
+      activeProgresLens = next;
+      document.querySelectorAll(".progres-lens-btn[data-progres-lens]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.progresLens === next);
+      });
+      ["calendar", "pillars", "stats"].forEach(k => {
+        const pane = $(`progres-pane-${k}`);
+        if (pane) pane.classList.toggle("hidden", k !== next);
+      });
+      if (next !== "calendar" && $("progres-day-drawer")) {
+        $("progres-day-drawer").classList.add("hidden");
+      }
+      playInstrumentTone(next ? 480 : 392, 0.09);
+    }
+
     function togglePlanUnfolded(forceState = null) {
       const next = typeof forceState === "boolean" ? forceState : !instrumentRuntime.planUnfolded;
-      instrumentRuntime.planUnfolded = next;
-      if ($("plan-orb-closed-view")) $("plan-orb-closed-view").classList.toggle("hidden", next);
-      if ($("plan-unfolded-view")) $("plan-unfolded-view").classList.toggle("hidden", !next);
+      if (next === instrumentRuntime.planUnfolded) return;
       pulseInstrumentCore();
       playInstrumentTone(next ? [392.00, 523.25, 659.25] : [523.25, 392.00], 0.18);
-      try { window.scrollTo({ top: 0, behavior: "smooth" }); } catch (_) { window.scrollTo(0, 0); }
+      instrumentRuntime.planUnfolded = next;
       syncInstrument3DTargets();
+      animateStageSwap(() => {
+        if ($("plan-orb-closed-view")) $("plan-orb-closed-view").classList.toggle("hidden", next);
+        if ($("plan-unfolded-view")) $("plan-unfolded-view").classList.toggle("hidden", !next);
+        syncInstrument3DTargets();
+      }, "home");
     }
 
     function syncInstrument3DTargets() {
@@ -16837,31 +17235,50 @@ ${errs}`;
       syncInstrument3DTargets();
     }
 
+    function targetToHubName(target) {
+      if (target === "feed") return "feed";
+      if (["speak", "listen", "prepa", "essay", "drill", "srs"].includes(target)) return "practice";
+      if (["calendar", "errors"].includes(target)) return "progress";
+      if (["bank", "grammar"].includes(target)) return "library";
+      return "home";
+    }
+
     function navigateHubTarget(target) {
+      const cur = getActiveHubAndTarget();
+      if (cur.target === target && !(target === "daily" && instrumentRuntime.planUnfolded)) return;
+
       const planSubs = ["daily", "essay", "drill", "srs", "errors", "grammar"];
       const isPlanSub = planSubs.includes(target);
       const nextTab = isPlanSub ? "plan" : target;
 
       if (state.guided && state.guided.active && !state.guided.paused) {
         const blocks = buildGuidedBlocks(state.guided.duration, state.guided.progress);
-        const cur = blocks[state.guided.idx];
-        if (cur) {
-          const exp = getGuidedExpectedTab(cur.id);
+        const curBlk = blocks[state.guided.idx];
+        if (curBlk) {
+          const exp = getGuidedExpectedTab(curBlk.id);
           const allowed = exp.split("|").includes(nextTab);
-          const planSubMismatch = nextTab === "plan" && target !== cur.id;
+          const planSubMismatch = nextTab === "plan" && target !== curBlk.id;
           if (!allowed || planSubMismatch || target === "daily") {
             pauseGuidedSession(false, false);
           }
         }
       }
 
-      if (isPlanSub) {
-        state.subtab = target;
-        switchTab("plan");
-        switchPlanSubtab(target);
-      } else {
-        switchTab(nextTab);
-      }
+      if (target === "daily") instrumentRuntime.planUnfolded = false;
+
+      animateStageSwap(() => {
+        if (target === "daily") {
+          if ($("plan-orb-closed-view")) $("plan-orb-closed-view").classList.remove("hidden");
+          if ($("plan-unfolded-view")) $("plan-unfolded-view").classList.add("hidden");
+        }
+        if (isPlanSub) {
+          state.subtab = target;
+          switchTab("plan");
+          switchPlanSubtab(target);
+        } else {
+          switchTab(nextTab);
+        }
+      }, targetToHubName(target));
     }
 
     function switchTab(tab) {
@@ -17226,13 +17643,50 @@ ${errs}`;
         if (!cell) return;
         calendarRuntime.selectedDate = cell.dataset.calDate;
         renderCalendarTab();
+        if ($("progres-day-drawer")) {
+          $("progres-day-drawer").classList.remove("hidden");
+          const dBox = $("cal-day-detail");
+          if (dBox && !dBox.classList.contains("hidden")) {
+            dBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        }
       });
       if ($("cal-equity-wrap")) {
         $("cal-equity-wrap").addEventListener("click", e => {
           const dot = e.target.closest("[data-cal-date]");
           if (!dot) return;
           renderCalendarTab(dot.dataset.calDate);
+          if ($("progres-day-drawer")) {
+            $("progres-day-drawer").classList.remove("hidden");
+          }
         });
+      }
+      document.querySelectorAll(".progres-lens-btn[data-progres-lens]").forEach(btn => {
+        btn.addEventListener("click", () => switchProgresLens(btn.dataset.progresLens));
+      });
+      if ($("btn-feed-hud-toggle")) {
+        $("btn-feed-hud-toggle").addEventListener("click", () => toggleFeedHudDrawer());
+      }
+      // Gestes de swipe tactiles sur les réglages du Feed (glisser haut/côté = masquer, glisser bas sur barre = ouvrir)
+      const feedDrawer = $("feed-hud-drawer");
+      const feedStrip = $("feed-top-strip");
+      if (feedDrawer) {
+        let fx0 = 0, fy0 = 0;
+        feedDrawer.addEventListener("pointerdown", e => { fx0 = e.clientX; fy0 = e.clientY; }, { passive: true });
+        feedDrawer.addEventListener("pointerup", e => {
+          if (e.target && /^(SELECT|OPTION)$/.test(e.target.tagName)) return;
+          const dx = e.clientX - fx0, dy = e.clientY - fy0;
+          if (dy < -16 || Math.abs(dx) > 36) toggleFeedHudDrawer(false);
+        }, { passive: true });
+      }
+      if (feedStrip) {
+        let sx0 = 0, sy0 = 0;
+        feedStrip.addEventListener("pointerdown", e => { sx0 = e.clientX; sy0 = e.clientY; }, { passive: true });
+        feedStrip.addEventListener("pointerup", e => {
+          const dy = e.clientY - sy0, dx = e.clientX - sx0;
+          if (dy > 18 && Math.abs(dy) > Math.abs(dx)) toggleFeedHudDrawer(true);
+          else if (dy < -18) toggleFeedHudDrawer(false);
+        }, { passive: true });
       }
       if ($("cal-day-detail")) {
         $("cal-day-detail").addEventListener("click", e => {
