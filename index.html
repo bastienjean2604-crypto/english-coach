@@ -4020,6 +4020,554 @@
       border-bottom: 1px solid var(--border);
     }
     .gt-mini-table tr:last-child td { border-bottom: none; }
+
+    /* LIGNE DES TEMPS INTERACTIVE & MODE LECTEUR MÉMO (CARNET + INSTRUMENT) */
+    .gt-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .gt-mode-seg {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .gt-mode-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gt-mode-btn.active {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      box-shadow: 0 0 12px rgba(var(--jade-rgb), 0.20);
+    }
+    .gt-style-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .gt-style-btn:hover { border-color: var(--rim-bright); color: var(--primary); }
+
+    .gt-axis {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-left: 16px;
+    }
+    .gt-axis::before {
+      content: "";
+      position: absolute;
+      left: 5px;
+      top: 12px;
+      bottom: 12px;
+      width: 1.5px;
+      background: linear-gradient(180deg, rgba(167,139,250,0.45), rgba(var(--gold-rgb),0.45), rgba(var(--jade-rgb),0.65), rgba(var(--crimson-rgb),0.45));
+      border-radius: 99px;
+    }
+    .gt-zone {
+      position: relative;
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 12px 13px;
+      box-shadow: var(--shadow-sm);
+    }
+    .gt-zone.is-now {
+      border-color: rgba(var(--jade-rgb), 0.44);
+    }
+    .gt-zone::before {
+      content: "";
+      position: absolute;
+      left: -15px;
+      top: 16px;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 8px rgba(var(--gold-rgb), 0.65);
+    }
+    .gt-zone.z-violet::before { background: #A78BFA; box-shadow: 0 0 8px rgba(167, 139, 250, 0.7); }
+    .gt-zone.z-jade::before { background: var(--emerald); box-shadow: 0 0 8px rgba(var(--jade-rgb), 0.75); }
+    .gt-zone.z-rose::before { background: var(--rose); box-shadow: 0 0 8px rgba(var(--crimson-rgb), 0.7); }
+    .gt-zone-hd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .gt-zone-kicker {
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--primary);
+    }
+    .gt-zone.z-violet .gt-zone-kicker { color: #C4B5FD; }
+    .gt-zone.z-jade .gt-zone-kicker { color: var(--emerald); }
+    .gt-zone.z-rose .gt-zone-kicker { color: var(--rose); }
+    body.theme-chalk .gt-zone.z-violet .gt-zone-kicker { color: #6D28D9; }
+    .gt-zone-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 9px;
+      line-height: 1.35;
+    }
+    .gt-node-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+      gap: 7px;
+    }
+    .gt-node-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      text-align: left;
+      width: 100%;
+      padding: 10px 11px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: transform 0.16s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .gt-node-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--emerald);
+      box-shadow: 0 0 14px rgba(var(--jade-rgb), 0.18);
+    }
+    .gt-node-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .gt-node-form {
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 10px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .gt-reflex-quick {
+      background: var(--surface-strong);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 13px 14px;
+    }
+    .gt-reflex-btn {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      color: var(--text);
+      font-size: 11.5px;
+      transition: border-color 0.18s ease, transform 0.14s ease;
+    }
+    .gt-reflex-btn:hover {
+      border-color: var(--emerald);
+      transform: translateX(2px);
+    }
+
+    /* MODE LECTEUR · FICHE MÉMO VISUELLE */
+    .gt-reader-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .gt-reader-rail {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .gt-reader-rail::-webkit-scrollbar { display: none; }
+    .gt-rail-pill {
+      appearance: none;
+      -webkit-appearance: none;
+      flex: 0 0 auto;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+    .gt-rail-pill.active {
+      background: transparent;
+      border-color: var(--emerald);
+      color: var(--emerald);
+      box-shadow: 0 0 10px rgba(var(--jade-rgb), 0.22);
+    }
+    .gt-memo-card {
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: var(--surface-strong);
+      color: var(--text);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      animation: gtFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gt-memo-card.is-paper {
+      background-color: #FAF6EC !important;
+      background-image: radial-gradient(rgba(120, 98, 76, 0.22) 1px, transparent 1px) !important;
+      background-size: 16px 16px !important;
+      border-color: #DED3C1 !important;
+      color: #1F1915 !important;
+    }
+    .gt-memo-head {
+      padding-bottom: 11px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .gt-memo-card.is-paper .gt-memo-head { border-bottom-color: rgba(31, 25, 21, 0.14); }
+    .gt-memo-zone {
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .gt-memo-card.is-paper .gt-memo-zone { color: #6B5C4E; }
+    .gt-memo-title {
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: 21px;
+      line-height: 1.18;
+      color: inherit;
+    }
+    .gt-memo-formula {
+      align-self: flex-start;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      background: var(--primary-soft);
+      border: 1px solid rgba(var(--gold-rgb), 0.34);
+      color: var(--gold-hot);
+    }
+    .gt-memo-card.is-paper .gt-memo-formula {
+      background: #D6ECFA;
+      border-color: #9CCCEB;
+      color: #124E78;
+    }
+    .gt-sec-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      border: 1px solid transparent;
+    }
+    .gt-sec-badge.b-when { background: var(--rose-soft); border-color: rgba(var(--crimson-rgb), 0.32); color: var(--rose); }
+    .gt-sec-badge.b-cues { background: var(--emerald-soft); border-color: rgba(var(--jade-rgb), 0.32); color: var(--emerald); }
+    .gt-sec-badge.b-build { background: rgba(96, 165, 250, 0.14); border-color: rgba(96, 165, 250, 0.32); color: #7DD3FC; }
+    body.theme-chalk .gt-sec-badge.b-build { color: #0369A1; background: rgba(3, 105, 161, 0.10); }
+    .gt-memo-card.is-paper .gt-sec-badge.b-when { background: #FBD7DF; border-color: #F3B3C2; color: #881C37; }
+    .gt-memo-card.is-paper .gt-sec-badge.b-cues { background: #D3F2DC; border-color: #9EDEB2; color: #165B33; }
+    .gt-memo-card.is-paper .gt-sec-badge.b-build { background: #D6ECFA; border-color: #A2D3F0; color: #124E78; }
+
+    .gt-memo-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12.5px;
+      line-height: 1.48;
+    }
+    .gt-memo-ex {
+      display: block;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .gt-memo-card.is-paper .gt-memo-ex { color: #5C4F44; }
+    .gt-memo-box {
+      padding: 9px 11px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      font-size: 12px;
+      line-height: 1.46;
+    }
+    .gt-memo-card.is-paper .gt-memo-box {
+      background: rgba(255, 253, 248, 0.90);
+      border-color: #E3D7C5;
+      color: #1F1915;
+    }
+    .gt-build-tree {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-left: 10px;
+      border-left: 2px solid rgba(96, 165, 250, 0.45);
+    }
+    .gt-memo-card.is-paper .gt-build-tree { border-left-color: #7BBCE6; }
+    .gt-build-lbl {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .gt-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+    .gt-dot.d-aff { background: #F43F5E; }
+    .gt-dot.d-neg { background: #38BDF8; }
+    .gt-dot.d-int { background: #10B981; }
+    .gt-memo-warn {
+      padding: 11px 12px;
+      border-radius: 15px;
+      background: var(--primary-soft);
+      border: 1.5px solid rgba(var(--gold-rgb), 0.45);
+      font-size: 12px;
+      line-height: 1.48;
+    }
+    .gt-memo-card.is-paper .gt-memo-warn {
+      background: #FEF8E1;
+      border-color: #E5B94C;
+      color: #3D2B07;
+    }
+    .gt-memo-card.is-paper .gt-bad { color: #B91C1C; }
+    .gt-memo-card.is-paper .gt-good { color: #15803D; }
+    .gt-memo-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--hairline);
+    }
+    .gt-memo-card.is-paper .gt-memo-foot { border-top-color: rgba(31, 25, 21, 0.14); }
+    .gt-nav-link {
+      appearance: none;
+      -webkit-appearance: none;
+      background: transparent;
+      border: none;
+      color: inherit;
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 4px 2px;
+    }
+    .gt-nav-link:hover { color: var(--primary); }
+
+    /* GROQ DISCRET FLOTTANT SUR FICHE TEMPS (NE GÊNE JAMAIS LA LECTURE) */
+    .gt-groq-widget {
+      position: fixed;
+      right: 14px;
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      z-index: 45;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: calc(100vw - 28px);
+      pointer-events: none;
+    }
+    .gt-groq-widget > * { pointer-events: auto; }
+    .gt-groq-fab {
+      appearance: none;
+      -webkit-appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.16s ease;
+    }
+    .gt-groq-fab:hover { border-color: var(--emerald); transform: translateY(-1px); }
+    .gt-groq-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+    }
+    .gt-groq-drawer {
+      width: 336px;
+      max-width: calc(100vw - 28px);
+      border-radius: 20px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: gtFadeIn 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gt-groq-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .gt-groq-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 8px 11px 4px;
+    }
+    .gt-groq-chip {
+      appearance: none;
+      -webkit-appearance: none;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 10.5px;
+      cursor: pointer;
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+    .gt-groq-chip:hover { border-color: var(--emerald); color: var(--emerald); }
+    .gt-groq-thread {
+      padding: 8px 11px;
+      max-height: 185px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 11.5px;
+      line-height: 1.45;
+    }
+    .gt-groq-msg {
+      padding: 7px 10px;
+      border-radius: 12px;
+      white-space: pre-wrap;
+    }
+    .gt-groq-msg.is-user {
+      background: var(--primary-soft);
+      border: 1px solid rgba(var(--gold-rgb), 0.28);
+      color: var(--text);
+      align-self: flex-end;
+      max-width: 88%;
+      font-weight: 600;
+    }
+    .gt-groq-msg.is-ai {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      color: var(--text);
+      align-self: flex-start;
+      width: 100%;
+    }
+    .gt-groq-form {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-top: 1px solid var(--hairline);
+    }
+    .gt-groq-input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 12px;
+      outline: none;
+    }
+    .gt-groq-input:focus { border-color: var(--emerald); }
+    .gt-groq-send {
+      appearance: none;
+      -webkit-appearance: none;
+      flex-shrink: 0;
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1.5px solid var(--emerald);
+      color: var(--emerald);
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .gt-groq-send:hover { background: var(--emerald); color: #081A12; }
     .picker-card.active,
     .profile-card.active-bastien,
     .profile-card.active-mathys,
@@ -4823,450 +5371,243 @@
         </div>
       </div>
 
-      <!-- SOUS-VUE 6 : FICHE TEMPS ORGANISÉE MINES-PONTS (DA INSTRUMENT V2) -->
-      <div id="subpanel-grammar" class="hidden">
+      <!-- SOUS-VUE 6 : LIGNE DES TEMPS INTERACTIVE & MODE LECTEUR MÉMO (DA INSTRUMENT V2) -->
+      <div id="subpanel-grammar" class="hidden" style="padding-bottom:58px;">
         <div class="gt-wrap">
           <div class="gt-top">
             <div style="min-width:0;">
               <div class="mono-disp" style="font-size:9px;text-transform:uppercase;letter-spacing:0.18em;color:var(--text-muted);">SYNTHÈSE CONJUGAISON · MINES-PONTS PC*</div>
-              <div class="serif-disp" style="font-size:19px;line-height:1.2;color:var(--text);margin-top:2px;">Fiches <span style="font-style:italic;color:var(--primary);">Temps</span> &amp; Logique</div>
+              <div class="serif-disp" style="font-size:19px;line-height:1.2;color:var(--text);margin-top:2px;">Ligne des <span style="font-style:italic;color:var(--primary);">Temps</span></div>
             </div>
-            <a href="./fiche-conjugaison.html" target="_blank" rel="noopener" class="gt-pdf-link" title="Ouvrir la fiche complète imprimable A4">
+            <a id="gt-top-pdf-link" href="./fiche-conjugaison.html" target="_blank" rel="noopener" class="gt-pdf-link" title="Ouvrir la fiche complète imprimable A4">
               PDF A4 ↗
             </a>
           </div>
 
-          <div id="gt-filter-bar" class="gt-filter-bar" role="tablist" aria-label="Filtrer les fiches temps">
-            <button type="button" class="gt-filter-pill active" data-gt-filter="all">Tous</button>
-            <button type="button" class="gt-filter-pill" data-gt-filter="reflex">Carte &amp; 5s</button>
-            <button type="button" class="gt-filter-pill" data-gt-filter="present">Présent</button>
-            <button type="button" class="gt-filter-pill" data-gt-filter="past">Passé</button>
-            <button type="button" class="gt-filter-pill" data-gt-filter="future">Futur &amp; If</button>
-            <button type="button" class="gt-filter-pill" data-gt-filter="modals">Passif &amp; Modaux</button>
+          <div class="gt-mode-bar">
+            <div class="gt-mode-seg" role="tablist" aria-label="Mode d'affichage des temps">
+              <button id="btn-gt-mode-axis" type="button" class="gt-mode-btn active">Ligne des temps</button>
+              <button id="btn-gt-mode-reader" type="button" class="gt-mode-btn">Mode lecteur</button>
+            </div>
+            <button id="btn-gt-toggle-paper" type="button" class="gt-style-btn" title="Basculer entre le style Carnet Mémo et Instrument">
+              Style : Carnet
+            </button>
           </div>
 
-          <!-- 00 · CARTE MENTALE SUR LA LIGNE DU TEMPS -->
-          <details class="gt-card" data-gt-cat="reflex" open>
-            <summary>
-              <div class="gt-head-left">
-                <span class="gt-num">00</span>
-                <div class="gt-title-wrap">
-                  <div class="gt-title">Carte mentale · Ligne du temps</div>
-                  <div class="gt-sub">Comprendre chaque temps en 1 coup d'œil</div>
+          <!-- VUE 1 : LIGNE DES TEMPS INTERACTIVE (1 TAP = OUVRE LA FICHE MÉMO DU TEMPS) -->
+          <div id="gt-axis-view" style="display:flex;flex-direction:column;gap:12px;">
+            <div style="font-size:11.5px;color:var(--text-muted);line-height:1.4;">
+              Touche un temps sur la ligne pour ouvrir sa fiche mémo complète en mode lecteur.
+            </div>
+
+            <div class="gt-axis">
+              <!-- ZONE 1 : PASSÉ DU PASSÉ -->
+              <div class="gt-zone z-violet">
+                <div class="gt-zone-hd">
+                  <span class="gt-zone-kicker">1 · Avant le passé</span>
+                  <span class="mono-disp" style="font-size:9px;color:var(--text-muted);">FLASHBACK</span>
+                </div>
+                <div class="gt-zone-sub">Fait arrivé <em>avant</em> un autre moment du passé.</div>
+                <div class="gt-node-grid">
+                  <button type="button" class="gt-node-btn" data-open-tense="past_perfect">
+                    <span class="gt-node-name"><span>Past Perfect</span><span style="color:var(--text-muted);font-size:11px;">→</span></span>
+                    <span class="gt-node-form">had + V-en</span>
+                  </button>
                 </div>
               </div>
-              <span class="gt-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <div class="gt-body">
-              <div class="gt-timeline">
-                <div class="gt-tl-step">
-                  <span class="gt-tl-dot"></span>
-                  <div class="gt-tl-main">
-                    <div class="gt-tl-lbl">1 · Passé du passé — Past Perfect</div>
-                    <div class="gt-tl-desc">Fait arrivé <em>avant</em> un autre moment du passé</div>
-                  </div>
-                  <span class="gt-tense-tag c-violet">had + V-en</span>
+
+              <!-- ZONE 2 : PASSÉ FINI -->
+              <div class="gt-zone">
+                <div class="gt-zone-hd">
+                  <span class="gt-zone-kicker">2 · Passé fini</span>
+                  <span class="mono-disp" style="font-size:9px;color:var(--text-muted);">RÉCIT &amp; DÉCOR</span>
                 </div>
-                <div class="gt-tl-step">
-                  <span class="gt-tl-dot"></span>
-                  <div class="gt-tl-main">
-                    <div class="gt-tl-lbl">2 · Passé fini — Past Simple / Cont.</div>
-                    <div class="gt-tl-desc">Récit daté, action finie ou décor en cours au passé</div>
-                  </div>
-                  <span class="gt-tense-tag c-gold">V-ed · was+ing</span>
+                <div class="gt-zone-sub">Coupure nette avec aujourd'hui (date révolue ou action en cours au passé).</div>
+                <div class="gt-node-grid">
+                  <button type="button" class="gt-node-btn" data-open-tense="past_simple">
+                    <span class="gt-node-name"><span>Past Simple</span><span style="color:var(--text-muted);font-size:11px;">→</span></span>
+                    <span class="gt-node-form">V-ed / didn't + BV</span>
+                  </button>
+                  <button type="button" class="gt-node-btn" data-open-tense="past_continuous">
+                    <span class="gt-node-name"><span>Past Continuous</span><span style="color:var(--text-muted);font-size:11px;">→</span></span>
+                    <span class="gt-node-form">was/were + V-ing</span>
+                  </button>
                 </div>
-                <div class="gt-tl-step">
-                  <span class="gt-tl-dot"></span>
-                  <div class="gt-tl-main">
-                    <div class="gt-tl-lbl">3 · Pont vers ici — Present Perfect</div>
-                    <div class="gt-tl-desc">Passé non daté avec bilan ou durée toujours vraie</div>
-                  </div>
-                  <span class="gt-tense-tag c-jade">have + V-en</span>
+              </div>
+
+              <!-- ZONE 3 : PONT PASSÉ -> PRÉSENT -->
+              <div class="gt-zone z-jade">
+                <div class="gt-zone-hd">
+                  <span class="gt-zone-kicker">3 · Pont vers ici</span>
+                  <span class="mono-disp" style="font-size:9px;color:var(--text-muted);">BILAN ACTUEL</span>
                 </div>
-                <div class="gt-tl-step is-now">
-                  <span class="gt-tl-dot"></span>
-                  <div class="gt-tl-main">
-                    <div class="gt-tl-lbl">4 · Maintenant — Present Simple / Cont.</div>
-                    <div class="gt-tl-desc">Vérité/habitude (Simple) ou action en direct (Cont.)</div>
-                  </div>
-                  <span class="gt-tense-tag c-jade">V(+s) · is+ing</span>
+                <div class="gt-zone-sub">Passé non daté avec résultat ou durée toujours vraie aujourd'hui.</div>
+                <div class="gt-node-grid">
+                  <button type="button" class="gt-node-btn" data-open-tense="present_perfect">
+                    <span class="gt-node-name"><span>Present Perfect</span><span style="color:var(--text-muted);font-size:11px;">→</span></span>
+                    <span class="gt-node-form">have/has + V-en (· been + ing)</span>
+                  </button>
                 </div>
-                <div class="gt-tl-step">
-                  <span class="gt-tl-dot"></span>
-                  <div class="gt-tl-main">
-                    <div class="gt-tl-lbl">5 · À venir — Will / Going to</div>
-                    <div class="gt-tl-desc">Décision, prédiction ou intention déjà prévue</div>
-                  </div>
-                  <span class="gt-tense-tag c-sky">will · going to</span>
+              </div>
+
+              <!-- ZONE 4 : MAINTENANT -->
+              <div class="gt-zone z-jade is-now">
+                <div class="gt-zone-hd">
+                  <span class="gt-zone-kicker">4 · Maintenant</span>
+                  <span class="mono-disp" style="font-size:9px;color:var(--emerald);">PRÉSENT</span>
+                </div>
+                <div class="gt-zone-sub">Vérités générales / essais (Simple) ou action en direct (Continuous).</div>
+                <div class="gt-node-grid">
+                  <button type="button" class="gt-node-btn" data-open-tense="present_simple">
+                    <span class="gt-node-name"><span>Present Simple</span><span style="color:var(--text-muted);font-size:11px;">→</span></span>
+                    <span class="gt-node-form">BV (+s) · do/does</span>
+                  </button>
+                  <button type="button" class="gt-node-btn" data-open-tense="present_continuous">
+                    <span class="gt-node-name"><span>Present Cont.</span><span style="color:var(--text-muted);font-size:11px;">→</span></span>
+                    <span class="gt-node-form">am/is/are + V-ing</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- ZONE 5 : FUTUR, HYPOTHÈSES & OUTILS -->
+              <div class="gt-zone z-rose">
+                <div class="gt-zone-hd">
+                  <span class="gt-zone-kicker">5 · Futur, If &amp; Outils</span>
+                  <span class="mono-disp" style="font-size:9px;color:var(--text-muted);">CONCOURS PC*</span>
+                </div>
+                <div class="gt-zone-sub">Projets futurs, conditionnels 0–3, voix passive, modaux et syntaxe.</div>
+                <div class="gt-node-grid">
+                  <button type="button" class="gt-node-btn" data-open-tense="future">
+                    <span class="gt-node-name"><span>Les 3 Futurs</span><span style="color:var(--text-muted);font-size:11px;">→</span></span>
+                    <span class="gt-node-form">will · going to · ing</span>
+                  </button>
+                  <button type="button" class="gt-node-btn" data-open-tense="conditionals">
+                    <span class="gt-node-name"><span>Conditionnels</span><span style="color:var(--text-muted);font-size:11px;">→</span></span>
+                    <span class="gt-node-form">If Types 0 · 1 · 2 · 3</span>
+                  </button>
+                  <button type="button" class="gt-node-btn" data-open-tense="passive_modals">
+                    <span class="gt-node-name"><span>Passif &amp; Modaux</span><span style="color:var(--text-muted);font-size:11px;">→</span></span>
+                    <span class="gt-node-form">BE+V-en · must have</span>
+                  </button>
                 </div>
               </div>
             </div>
-          </details>
 
-          <!-- 5s · RÉFLEXE EXPRESS AVANT DE CONJUGUER -->
-          <details class="gt-card" data-gt-cat="reflex" open>
-            <summary>
-              <div class="gt-head-left">
-                <span class="gt-num">5s</span>
-                <div class="gt-title-wrap">
-                  <div class="gt-title">Réflexe en 5 secondes</div>
-                  <div class="gt-sub">Quel temps choisir sans hésiter ?</div>
-                </div>
+            <!-- RÉFLEXE 5 SECONDES CLIQUABLE -->
+            <div class="gt-reflex-quick">
+              <div class="mono-disp" style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.16em;color:var(--primary);margin-bottom:8px;">
+                Réflexe 5 secondes · Touche une situation
               </div>
-              <span class="gt-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <div class="gt-body">
-              <div class="gt-reflex-list">
-                <div class="gt-reflex-row">
-                  <div class="gt-reflex-cue">Fait fini / récit / date passée<small>One Sunday, yesterday, ago, in 1983, When…?</small></div>
-                  <span class="gt-tense-tag c-gold">Past Simple</span>
-                </div>
-                <div class="gt-reflex-row">
-                  <div class="gt-reflex-cue">Action en cours / décor au passé<small>were watching, was raining when…</small></div>
-                  <span class="gt-tense-tag c-sky">Past Cont.</span>
-                </div>
-                <div class="gt-reflex-row">
-                  <div class="gt-reflex-cue">Encore plus ancien que le récit<small>« n'étions jamais allés » → jamais were !</small></div>
+              <div style="display:flex;flex-direction:column;gap:6px;">
+                <button type="button" class="gt-reflex-btn" data-open-tense="past_perfect">
+                  <span>« Nous n'y étions jamais allés avant »</span>
                   <span class="gt-tense-tag c-violet">Past Perfect</span>
-                </div>
-                <div class="gt-reflex-row">
-                  <div class="gt-reflex-cue">Bilan actuel non daté / durée<small>since, for, yet, ever, already, so far</small></div>
+                </button>
+                <button type="button" class="gt-reflex-btn" data-open-tense="past_simple">
+                  <span>Récit passé, date, <em>One Sunday / ago</em></span>
+                  <span class="gt-tense-tag c-gold">Past Simple</span>
+                </button>
+                <button type="button" class="gt-reflex-btn" data-open-tense="present_perfect">
+                  <span>Passé non daté + <em>since / yet / so far</em></span>
                   <span class="gt-tense-tag c-jade">Pres. Perfect</span>
-                </div>
-                <div class="gt-reflex-row">
-                  <div class="gt-reflex-cue">Vérité générale / Essai / Synthèse<small>+ -s obligatoire à he / she / it</small></div>
+                </button>
+                <button type="button" class="gt-reflex-btn" data-open-tense="present_simple">
+                  <span>Vérité générale, habitude, Essai PC*</span>
                   <span class="gt-tense-tag c-jade">Present Simple</span>
-                </div>
-                <div class="gt-reflex-row">
-                  <div class="gt-reflex-cue">Après did / didn't / modal / let / make<small>Zéro -s, zéro -ed, zéro to</small></div>
+                </button>
+                <button type="button" class="gt-reflex-btn" data-open-tense="passive_modals">
+                  <span>Après <em>did / modal / let / make / watch</em></span>
                   <span class="gt-tense-tag c-rose">Base Verbale</span>
-                </div>
+                </button>
               </div>
             </div>
-          </details>
+          </div>
 
-          <!-- 01 · PRESENT SIMPLE -->
-          <details class="gt-card" data-gt-cat="present">
-            <summary>
-              <div class="gt-head-left">
-                <span class="gt-num">01</span>
-                <div class="gt-title-wrap">
-                  <div class="gt-title">Present Simple</div>
-                  <div class="gt-sub">Vérité générale · Habitude · Essai / Synthèse</div>
-                </div>
-              </div>
-              <span class="gt-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <div class="gt-body">
-              <div class="gt-forms">
-                <span class="gt-fchip"><b>+</b> S + BV (+s)</span>
-                <span class="gt-fchip"><b>−</b> don't / doesn't + BV</span>
-                <span class="gt-fchip"><b>?</b> Do / Does + S + BV</span>
-              </div>
-              <div class="gt-why">
-                <strong>L'instinct :</strong> le temps du <strong>stable</strong> et du <strong>vrai en général</strong>. C'est le temps par défaut des essais et synthèses Mines-Ponts.
-              </div>
-              <div class="gt-block is-ok">
-                <div class="gt-block-hd">✓ Exemples &amp; accords (+ -s)</div>
-                <ul class="gt-list">
-                  <li><em>The author <strong>argues</strong> that AI <strong>creates</strong> new risks.</em></li>
-                  <li><strong>+ -s obligatoire</strong> avec <em>he/she/it, everyone, each, the number of</em> et un <strong>gérondif sujet</strong> (<em>Reading helps</em>).</li>
-                </ul>
-              </div>
-              <div class="gt-block is-ko">
-                <div class="gt-block-hd">✕ Pièges à éviter</div>
-                <ul class="gt-list">
-                  <li><span class="gt-bad">It is detect / ChatGPT detect</span><span class="gt-arrow">→</span><span class="gt-good">It detects</span></li>
-                  <li>Ne jamais retomber au présent dans un récit passé (<span class="gt-bad">my father open it</span><span class="gt-arrow">→</span><span class="gt-good">pushed it open</span>).</li>
-                </ul>
-              </div>
+          <!-- VUE 2 : MODE LECTEUR (FICHE MÉMO VISUELLE COMPLÈTE DU TEMPS CHOISI) -->
+          <div id="gt-reader-view" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="gt-reader-top">
+              <button id="btn-gt-back-axis" type="button" class="gt-style-btn">← Ligne des temps</button>
+              <a id="gt-reader-pdf-link" href="./fiche-conjugaison.html#past_perfect" target="_blank" rel="noopener" class="gt-pdf-link">
+                Fiche PDF ↗
+              </a>
             </div>
-          </details>
 
-          <!-- 02 · PRESENT CONTINUOUS -->
-          <details class="gt-card" data-gt-cat="present">
-            <summary>
-              <div class="gt-head-left">
-                <span class="gt-num">02</span>
-                <div class="gt-title-wrap">
-                  <div class="gt-title">Present Continuous</div>
-                  <div class="gt-sub">Action en direct · Tendance actuelle · RDV fixé</div>
-                </div>
-              </div>
-              <span class="gt-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <div class="gt-body">
-              <div class="gt-forms">
-                <span class="gt-fchip"><b>+</b> am / is / are + V-ing</span>
-                <span class="gt-fchip"><b>−</b> isn't / aren't + V-ing</span>
-                <span class="gt-fchip"><b>?</b> Is / Are + S + V-ing</span>
-              </div>
-              <div class="gt-why">
-                <strong>L'instinct :</strong> une <strong>caméra qui tourne maintenant</strong> : action temporaire en cours, évolution (<em>more and more</em>) ou rendez-vous déjà planifié.
-              </div>
-              <div class="gt-kw-wrap">
-                <span class="gt-kw-lbl">Indices</span>
-                <span class="gt-kw">right now</span><span class="gt-kw">currently</span><span class="gt-kw">more and more</span><span class="gt-kw">tonight</span>
-              </div>
-              <div class="gt-block is-ko">
-                <div class="gt-block-hd">✕ Pièges à éviter</div>
-                <ul class="gt-list">
-                  <li>Jamais de <strong>-ing</strong> avec les verbes d'état pur (<em>know, want, believe, seem, own</em>) : <span class="gt-bad">I am knowing</span><span class="gt-arrow">→</span><span class="gt-good">I know</span>.</li>
-                  <li>Vérité générale ≠ Continuous : <span class="gt-bad">AI is allowing</span><span class="gt-arrow">→</span><span class="gt-good">AI allows</span>.</li>
-                </ul>
-              </div>
-            </div>
-          </details>
+            <div id="gt-reader-rail" class="gt-reader-rail" role="tablist" aria-label="Choisir un temps"></div>
 
-          <!-- 03 · PAST SIMPLE -->
-          <details class="gt-card" data-gt-cat="past">
-            <summary>
-              <div class="gt-head-left">
-                <span class="gt-num">03</span>
-                <div class="gt-title-wrap">
-                  <div class="gt-title">Past Simple (Prétérit)</div>
-                  <div class="gt-sub">Action finie · Date précise · Récit passé</div>
-                </div>
+            <article id="gt-memo-card" class="gt-memo-card is-paper">
+              <div class="gt-memo-head">
+                <div id="gt-memo-zone" class="gt-memo-zone">ZONE 1 · PASSÉ DU PASSÉ</div>
+                <h3 id="gt-memo-title" class="gt-memo-title">MÉMO : LE PAST PERFECT</h3>
+                <span id="gt-memo-formula" class="gt-memo-formula">had + V-en</span>
               </div>
-              <span class="gt-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <div class="gt-body">
-              <div class="gt-forms">
-                <span class="gt-fchip"><b>+</b> V-ed / 2e col.</span>
-                <span class="gt-fchip"><b>−</b> didn't + BV</span>
-                <span class="gt-fchip"><b>?</b> Did + S + BV</span>
-              </div>
-              <div class="gt-why">
-                <strong>L'instinct :</strong> porte <strong>fermée</strong> sur le passé. Contrairement au passé composé français, dès qu'il y a un moment fini ou un récit passé, c'est <strong>100 % Past Simple</strong>.
-              </div>
-              <div class="gt-kw-wrap">
-                <span class="gt-kw-lbl">Indices</span>
-                <span class="gt-kw">One Sunday</span><span class="gt-kw">yesterday</span><span class="gt-kw">ago</span><span class="gt-kw">last week</span><span class="gt-kw">in 1983</span><span class="gt-kw">When…?</span>
-              </div>
-              <div class="gt-block is-ok">
-                <div class="gt-block-hd">✓ Exemples</div>
-                <ul class="gt-list">
-                  <li><em>One Sunday I <strong>walked up</strong> the grand stairs.</em></li>
-                  <li><em>We <strong>didn't think</strong> about the consequences.</em></li>
-                </ul>
-              </div>
-              <div class="gt-block is-ko">
-                <div class="gt-block-hd">✕ Pièges éliminatoires</div>
-                <ul class="gt-list">
-                  <li><span class="gt-bad">One Sunday I have get up</span><span class="gt-arrow">→</span><span class="gt-good">One Sunday I walked up</span></li>
-                  <li><span class="gt-bad">we didn't thought</span><span class="gt-arrow">→</span><span class="gt-good">we didn't think</span> (BV après <em>didn't</em>)</li>
-                </ul>
-              </div>
-            </div>
-          </details>
 
-          <!-- 04 · PRESENT PERFECT (SIMPLE & CONTINUOUS) -->
-          <details class="gt-card" data-gt-cat="past">
-            <summary>
-              <div class="gt-head-left">
-                <span class="gt-num">04</span>
-                <div class="gt-title-wrap">
-                  <div class="gt-title">Present Perfect (Simple &amp; Cont.)</div>
-                  <div class="gt-sub">Pont passé → présent · Bilan actuel · Durée en cours</div>
-                </div>
+              <div>
+                <span class="gt-sec-badge b-when">Quand l'utiliser ?</span>
+                <ul id="gt-memo-when" class="gt-memo-list"></ul>
               </div>
-              <span class="gt-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <div class="gt-body">
-              <div class="gt-forms">
-                <span class="gt-fchip"><b>Simple</b> have/has + V-en</span>
-                <span class="gt-fchip"><b>Cont.</b> have/has been + V-ing</span>
-              </div>
-              <div class="gt-why">
-                <strong>L'instinct :</strong> un <strong>pont</strong> entre le passé et maintenant. La date n'importe pas : seul compte le <strong>bilan présent</strong> (Simple) ou la <strong>durée toujours en cours</strong> (Continuous).
-              </div>
-              <div class="gt-kw-wrap">
-                <span class="gt-kw-lbl">Indices</span>
-                <span class="gt-kw">since (+début)</span><span class="gt-kw">for (+durée)</span><span class="gt-kw">yet</span><span class="gt-kw">already</span><span class="gt-kw">ever</span><span class="gt-kw">so far</span>
-              </div>
-              <div class="gt-block is-ok">
-                <div class="gt-block-hd">✓ Exemples</div>
-                <ul class="gt-list">
-                  <li><strong>Bilan :</strong> <em>Prices <strong>have increased</strong> since 2020.</em></li>
-                  <li><strong>Durée en cours :</strong> <em>I <strong>have been revising</strong> for three hours.</em></li>
-                </ul>
-              </div>
-              <div class="gt-block is-ko">
-                <div class="gt-block-hd">✕ Interdit avec une date révolue</div>
-                <ul class="gt-list">
-                  <li><span class="gt-bad">I have seen him yesterday</span><span class="gt-arrow">→</span><span class="gt-good">I saw him yesterday</span></li>
-                </ul>
-              </div>
-            </div>
-          </details>
 
-          <!-- 05 · PAST CONTINUOUS & PAST PERFECT -->
-          <details class="gt-card" data-gt-cat="past">
-            <summary>
-              <div class="gt-head-left">
-                <span class="gt-num">05</span>
-                <div class="gt-title-wrap">
-                  <div class="gt-title">Past Continuous &amp; Past Perfect</div>
-                  <div class="gt-sub">Imparfait en cours · Plus-que-parfait · Used to</div>
-                </div>
+              <div>
+                <span class="gt-sec-badge b-cues">Comment le repérer ? (Mots-clés)</span>
+                <div id="gt-memo-cues" style="display:flex;flex-direction:column;gap:6px;"></div>
               </div>
-              <span class="gt-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <div class="gt-body">
-              <div class="gt-forms">
-                <span class="gt-fchip"><b>Cont.</b> was/were + V-ing</span>
-                <span class="gt-fchip"><b>Perf.</b> had + V-en</span>
-                <span class="gt-fchip"><b>Habitude</b> used to + BV</span>
-              </div>
-              <div class="gt-why">
-                <strong>L'instinct :</strong> l'imparfait français se coupe en 2 : <strong>action en cours</strong> = Past Continuous ; <strong>habitude révolue</strong> = Past Simple ou <em>used to + BV</em>. Et un <strong>flashback avant le récit</strong> = Past Perfect (<em>had + V-en</em>).
-              </div>
-              <div class="gt-block is-ok">
-                <div class="gt-block-hd">✓ Exemples</div>
-                <ul class="gt-list">
-                  <li><strong>En cours :</strong> <em>Two men <strong>were watching</strong> us come in.</em></li>
-                  <li><strong>Passé du passé :</strong> <em>We <strong>had never been</strong> there before.</em></li>
-                  <li><strong>Nuance :</strong> <em>used to + BV</em> (avant) ≠ <em>be used to + V-ing</em> (avoir l'habitude).</li>
-                </ul>
-              </div>
-              <div class="gt-block is-ko">
-                <div class="gt-block-hd">✕ Pièges fatals</div>
-                <ul class="gt-list">
-                  <li><span class="gt-bad">Two men are looking</span><span class="gt-arrow">→</span><span class="gt-good">Two men were watching</span></li>
-                  <li><span class="gt-bad">We never were gone it</span><span class="gt-arrow">→</span><span class="gt-good">We had never been there</span> (jamais <em>were</em>)</li>
-                </ul>
-              </div>
-            </div>
-          </details>
 
-          <!-- 06 · LES 3 FUTURS -->
-          <details class="gt-card" data-gt-cat="future">
-            <summary>
-              <div class="gt-head-left">
-                <span class="gt-num">06</span>
-                <div class="gt-title-wrap">
-                  <div class="gt-title">Les 3 Futurs</div>
-                  <div class="gt-sub">Will vs Be going to vs Present Continuous</div>
+              <div>
+                <span class="gt-sec-badge b-build">La construction (Les règles)</span>
+                <div class="gt-build-tree">
+                  <div class="gt-memo-box">
+                    <div class="gt-build-lbl"><span class="gt-dot d-aff"></span><span>Affirmatif</span></div>
+                    <div id="gt-memo-aff"></div>
+                  </div>
+                  <div class="gt-memo-box">
+                    <div class="gt-build-lbl"><span class="gt-dot d-neg"></span><span>Négatif</span></div>
+                    <div id="gt-memo-neg"></div>
+                  </div>
+                  <div class="gt-memo-box">
+                    <div class="gt-build-lbl"><span class="gt-dot d-int"></span><span>Interrogatif</span></div>
+                    <div id="gt-memo-int"></div>
+                  </div>
                 </div>
               </div>
-              <span class="gt-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <div class="gt-body">
-              <div class="gt-block is-ok">
-                <div class="gt-block-hd">✓ Choisir le bon futur en 2 secondes</div>
-                <ul class="gt-list">
-                  <li><strong><code>will + BV</code></strong> — décision spontanée, promesse, prédiction : <em>AI <strong>will reshape</strong> jobs.</em></li>
-                  <li><strong><code>be going to + BV</code></strong> — projet déjà décidé / preuve visible : <em>It<strong>'s going to</strong> rain.</em></li>
-                  <li><strong><code>Present Continuous</code></strong> — RDV déjà fixé dans l'agenda : <em>I<strong>'m flying</strong> Friday.</em></li>
-                </ul>
-              </div>
-              <div class="gt-block is-ko">
-                <div class="gt-block-hd">✕ Règle absolue : zéro WILL après un lien de temps</div>
-                <ul class="gt-list">
-                  <li>Après <em>if, when, as soon as, before, until</em> → <strong>Present Simple</strong> !</li>
-                  <li><span class="gt-bad">When he will arrive</span><span class="gt-arrow">→</span><span class="gt-good">When he arrives</span></li>
-                </ul>
-              </div>
-            </div>
-          </details>
 
-          <!-- 07 · LES 4 CONDITIONNELS -->
-          <details class="gt-card" data-gt-cat="future">
-            <summary>
-              <div class="gt-head-left">
-                <span class="gt-num">07</span>
-                <div class="gt-title-wrap">
-                  <div class="gt-title">Les 4 Conditionnels (If…)</div>
-                  <div class="gt-sub">Vérité · Probable · Hypothèse · Regret passé</div>
-                </div>
+              <div class="gt-memo-warn">
+                <div id="gt-memo-warn-title" class="mono-disp" style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.10em;margin-bottom:4px;"></div>
+                <div id="gt-memo-warn-body"></div>
               </div>
-              <span class="gt-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <div class="gt-body">
-              <table class="gt-mini-table">
-                <thead>
-                  <tr><th>#</th><th>If + …</th><th>Résultat</th><th>Sens</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td class="mono-disp"><strong>0</strong></td><td class="mono-disp">Present</td><td class="mono-disp">Present</td><td>Vérité</td></tr>
-                  <tr><td class="mono-disp"><strong>1</strong></td><td class="mono-disp">Present</td><td class="mono-disp">will + BV</td><td>Probable</td></tr>
-                  <tr><td class="mono-disp"><strong>2</strong></td><td class="mono-disp">Past (<em>were</em>)</td><td class="mono-disp">would + BV</td><td>Irréel</td></tr>
-                  <tr><td class="mono-disp"><strong>3</strong></td><td class="mono-disp">had + V-en</td><td class="mono-disp">would have + V-en</td><td>Regret</td></tr>
-                </tbody>
-              </table>
-              <div class="gt-block is-ko">
-                <div class="gt-block-hd">✕ Jamais will / would après IF</div>
-                <ul class="gt-list">
-                  <li><span class="gt-bad">If I would know</span><span class="gt-arrow">→</span><span class="gt-good">If I knew</span></li>
-                </ul>
-              </div>
-            </div>
-          </details>
 
-          <!-- 08 · VOIX PASSIVE -->
-          <details class="gt-card" data-gt-cat="modals">
-            <summary>
-              <div class="gt-head-left">
-                <span class="gt-num">08</span>
-                <div class="gt-title-wrap">
-                  <div class="gt-title">Voix Passive (tous les temps)</div>
-                  <div class="gt-sub">Une seule formule : BE [au temps voulu] + V-en</div>
-                </div>
+              <div class="gt-memo-foot">
+                <button id="btn-gt-prev" type="button" class="gt-nav-link">← Précédent</button>
+                <span class="mono-disp" style="font-size:9px;opacity:0.65;">LECTEUR MÉMO</span>
+                <button id="btn-gt-next" type="button" class="gt-nav-link">Suivant →</button>
               </div>
-              <span class="gt-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <div class="gt-body">
-              <table class="gt-mini-table">
-                <thead>
-                  <tr><th>Temps</th><th>Formule passive</th></tr>
-                </thead>
-                <tbody>
-                  <tr><td>Present Simple</td><td class="mono-disp">is / are + V-en</td></tr>
-                  <tr><td>Present Cont.</td><td class="mono-disp">is / are being + V-en</td></tr>
-                  <tr><td>Past Simple</td><td class="mono-disp">was / were + V-en</td></tr>
-                  <tr><td>Present Perfect</td><td class="mono-disp">has / have been + V-en</td></tr>
-                  <tr><td>Futur / Modal</td><td class="mono-disp">will / must be + V-en</td></tr>
-                </tbody>
-              </table>
-            </div>
-          </details>
+            </article>
+          </div>
+        </div>
 
-          <!-- 09 · MODAUX & SYNTAXE ZÉRO-FAUTE -->
-          <details class="gt-card" data-gt-cat="modals">
-            <summary>
-              <div class="gt-head-left">
-                <span class="gt-num">09</span>
-                <div class="gt-title-wrap">
-                  <div class="gt-title">Modaux &amp; Syntaxe Zéro-Faute</div>
-                  <div class="gt-sub">Équivalents passés/futurs · 6 pièges Mines-Ponts</div>
-                </div>
+        <!-- GROQ INTÉGRÉ DE FAÇON DISCRÈTE (PILULE FLOTTANTE + TIROIR CONTEXTUEL) -->
+        <div id="gt-groq-widget" class="gt-groq-widget">
+          <div id="gt-groq-drawer" class="gt-groq-drawer hidden">
+            <div class="gt-groq-head">
+              <div style="display:flex;align-items:center;gap:7px;min-width:0;">
+                <span class="gt-groq-dot" aria-hidden="true"></span>
+                <span id="gt-groq-title" class="mono-disp" style="font-size:9.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Groq · Ligne des temps</span>
               </div>
-              <span class="gt-chevron" aria-hidden="true">▾</span>
-            </summary>
-            <div class="gt-body">
-              <div class="gt-block is-ok">
-                <div class="gt-block-hd">✓ Modaux &amp; équivalents</div>
-                <ul class="gt-list">
-                  <li>Infinitif / futur de <em>can</em> : <span class="gt-good">to be able to</span> (<span class="gt-bad">to be can</span>)</li>
-                  <li>Obligation passée : <span class="gt-good">had to + BV</span> (<span class="gt-bad">must passé</span>)</li>
-                  <li>Probabilité passée (« a dû ») : <span class="gt-good">must have + V-en</span></li>
-                  <li>Regret (« aurait dû ») : <span class="gt-good">should have + V-en</span></li>
-                  <li>Souhait poli (« on voudrait ») : <span class="gt-good">we would like to</span></li>
-                </ul>
-              </div>
-              <div class="gt-block is-tip">
-                <div class="gt-block-hd">★ Syntaxe verbale zéro-faute</div>
-                <ul class="gt-list">
-                  <li><strong>let / make / watch + obj + BV :</strong> <span class="gt-good">let me ask</span> (<span class="gt-bad">let me asked</span>)</li>
-                  <li><strong>Interrogative indirecte sans did :</strong> <span class="gt-good">what we wanted</span></li>
-                  <li><strong>allow + qqn + to + BV :</strong> <span class="gt-good">allows us to avoid</span></li>
-                  <li><strong>Préposition + V-ing :</strong> <em>before leaving, looking forward to going</em></li>
-                  <li><strong>Négation :</strong> <code>couldn't hear any</code> OU <code>heard no</code></li>
-                  <li><strong>Relatif humain = who :</strong> <span class="gt-good">my mother who</span> (<span class="gt-bad">wich</span>)</li>
-                </ul>
+              <button id="btn-gt-groq-close" type="button" class="gt-style-btn" style="padding:2px 8px;" aria-label="Fermer">✕</button>
+            </div>
+            <div id="gt-groq-chips" class="gt-groq-chips"></div>
+            <div id="gt-groq-thread" class="gt-groq-thread">
+              <div class="gt-groq-msg is-ai" style="color:var(--text-muted);">
+                Pose une question rapide sur ce temps (différence, exemple Mines-Ponts ou mini-quiz express).
               </div>
             </div>
-          </details>
+            <form id="gt-groq-form" class="gt-groq-form">
+              <input id="gt-groq-input" type="text" class="gt-groq-input" placeholder="Question sur ce temps…">
+              <button id="btn-gt-groq-send" type="submit" class="gt-groq-send">OK</button>
+            </form>
+          </div>
+          <button id="btn-gt-groq-fab" type="button" class="gt-groq-fab" title="Poser une question rapide à Groq sur ce temps">
+            <span class="gt-groq-dot" aria-hidden="true"></span>
+            <span id="gt-groq-fab-lbl">Groq · Temps</span>
+          </button>
         </div>
       </div>
     </section>
@@ -19085,23 +19426,491 @@ ${errs}`;
         applyEvaluationOutcome("listen", evalInfo.item, 100, false);
       });
 
-      // Filtre interactif des Fiches Temps (Cours > Fiche Temps)
-      const gtFilterBar = $("gt-filter-bar");
-      if (gtFilterBar) {
-        gtFilterBar.addEventListener("click", (e) => {
-          const pill = e.target.closest(".gt-filter-pill[data-gt-filter]");
-          if (!pill) return;
-          const cat = pill.dataset.gtFilter || "all";
-          gtFilterBar.querySelectorAll(".gt-filter-pill").forEach(b => b.classList.toggle("active", b === pill));
-          const cards = document.querySelectorAll("#subpanel-grammar .gt-card[data-gt-cat]");
-          cards.forEach(card => {
-            const match = cat === "all" || card.dataset.gtCat === cat;
-            card.classList.toggle("hidden", !match);
-            if (match) card.open = true;
+      // Ligne des Temps Interactive, Mode Lecteur Mémo & Groq discret (Cours > Fiche Temps)
+      (function initGrammarReaderModule() {
+        const GT_TENSES = {
+          past_perfect: {
+            id: "past_perfect",
+            short: "Past Perfect",
+            zone: "ZONE 1 · PASSÉ DU PASSÉ (ANTÉRIORITÉ)",
+            title: "MÉMO : LE PAST PERFECT",
+            formula: "had + Participe Passé (V-en)",
+            when: [
+              "<strong>Flashback dans un récit passé :</strong> action arrivée <em>avant</em> une autre action déjà au passé.<span class='gt-memo-ex'>Ex : We <b>had never been</b> there before that Sunday.</span>",
+              "<strong>Cause antérieure dans le passé :</strong> ce qu'on avait fait (ou pas pensé à faire) avant.<span class='gt-memo-ex'>Ex : At home, we <b>hadn't thought</b> that we had to know the titles.</span>",
+              "<strong>Conditionnel Type 3 (regret passé) :</strong> après <em>If</em> pour imaginer un passé différent.<span class='gt-memo-ex'>Ex : If I <b>had studied</b> earlier, I would have passed.</span>"
+            ],
+            cues: [
+              "<strong>Mots-clés :</strong> <code>before</code>, <code>already</code>, <code>never … before</code>, <code>by the time</code>, <code>until</code>, <code>after</code>.",
+              "<strong>Chronologie mentale :</strong> Action 1 (la plus ancienne) = <b>Past Perfect</b> → Action 2 (plus récente) = <b>Past Simple</b>."
+            ],
+            aff: "<strong>Sujet + HAD + V-en (3e col.)</strong><span class='gt-memo-ex'>Invariable à toutes les personnes : I had finished · She had left · We had gone.</span>",
+            neg: "<strong>Sujet + HADN'T (had not) + V-en</strong><span class='gt-memo-ex'>Ex : We hadn't thought about it. / He hadn't seen the sign.</span>",
+            inter: "<strong>HAD + Sujet + V-en ?</strong><span class='gt-memo-ex'>Ex : Had you ever visited that library before?</span>",
+            warnTitle: "CALQUE FRANÇAIS FATAL : JAMAIS « WERE » !",
+            warnBody: "« Nous n'<strong>étions</strong> jamais allés » → <span class='gt-bad'>We never were gone</span><span class='gt-arrow'>→</span><span class='gt-good'>We had never been there</span>. L'auxiliaire du Past Perfect est <strong>TOUJOURS had</strong>.",
+            chips: ["Différence avec Past Simple ?", "2 exemples Mines-Ponts", "Mini-quiz Past Perfect"],
+            fallback: {
+              "Différence avec Past Simple ?": "Past Simple = l'action principale du récit passé (I arrived at 8pm). Past Perfect = ce qui s'était déjà produit AVANT (The train had already left).",
+              "2 exemples Mines-Ponts": "1) By the time the law took effect, firms had already adapted.\n2) We hadn't realised how strict the rules were until we walked in.",
+              "Mini-quiz Past Perfect": "Complète : « When I arrived, they ____ (already / leave). » → had already left."
+            }
+          },
+          past_simple: {
+            id: "past_simple",
+            short: "Past Simple",
+            zone: "ZONE 2 · PASSÉ FINI & RÉCIT",
+            title: "MÉMO : LE PAST SIMPLE (PRÉTÉRIT)",
+            formula: "V-ed (ou 2e col.) · didn't + BV",
+            when: [
+              "<strong>Action terminée et datée :</strong> rupture nette avec le présent.<span class='gt-memo-ex'>Ex : The law <b>passed</b> in 2018.</span>",
+              "<strong>Récit littéraire / suite d'actions passées :</strong> temps n°1 des thèmes.<span class='gt-memo-ex'>Ex : One Sunday I <b>walked up</b> the stairs and <b>pushed</b> the door open.</span>",
+              "<strong>Questions avec <em>When…?</em> :</strong> toujours au Past Simple, jamais Present Perfect."
+            ],
+            cues: [
+              "<strong>Marqueurs de passé coupé :</strong> <code>yesterday</code>, <code>ago</code>, <code>last week</code>, <code>in 1983</code>, <code>One Sunday</code>, <code>that day</code>.",
+              "<strong>Attention au français :</strong> notre passé composé (« j'ai vu hier ») devient du <b>Past Simple</b> dès qu'un moment passé est posé."
+            ],
+            aff: "<strong>Sujet + Verbe-ED</strong> (ou 2e col. irréguliers)<span class='gt-memo-ex'>Ex : I worked · She went · We heard (jamais heared !).</span>",
+            neg: "<strong>Sujet + DIDN'T + Base Verbale PURE</strong><span class='gt-memo-ex'>Plus de -ed ! Ex : We didn't think (jamais didn't thought).</span>",
+            inter: "<strong>DID + Sujet + Base Verbale PURE ?</strong><span class='gt-memo-ex'>Ex : Did you see him? (mais en indirecte : what we wanted).</span>",
+            warnTitle: "LE CAS DE « BE » + DOUBLE PASSÉ INTERDIT",
+            warnBody: "<strong>BE</strong> ne prend pas <em>didn't</em> : <b>was / were</b> (wasn't / weren't). Après <code>did / didn't</code> → BV pure : <span class='gt-bad'>didn't thought</span><span class='gt-arrow'>→</span><span class='gt-good'>didn't think</span>.",
+            chips: ["Past Simple vs Present Perfect ?", "Irréguliers pièges", "Mini-quiz Prétérit"],
+            fallback: {
+              "Past Simple vs Present Perfect ?": "Moment passé fini (yesterday, ago, One Sunday) → Past Simple. Bilan actuel non daté → Present Perfect.",
+              "Irréguliers pièges": "hear → heard, think → thought, teach → taught, catch → caught, lead → led, read → read.",
+              "Mini-quiz Prétérit": "Corrige : « One Sunday I have walked there and I didn't saw anyone. » → « One Sunday I walked there and I didn't see anyone. »"
+            }
+          },
+          past_continuous: {
+            id: "past_continuous",
+            short: "Past Continuous",
+            zone: "ZONE 2 · DÉCOR & ACTION EN COURS AU PASSÉ",
+            title: "MÉMO : LE PAST CONTINUOUS",
+            formula: "was / were + V-ing",
+            when: [
+              "<strong>Action en plein mouvement dans le passé :</strong> décor vivant du récit.<span class='gt-memo-ex'>Ex : Two men <b>were watching</b> us come in.</span>",
+              "<strong>Action longue interrompue par un Past Simple :</strong><span class='gt-memo-ex'>Ex : I <b>was reading</b> when the phone <b>rang</b>.</span>"
+            ],
+            cues: [
+              "<strong>Mots-clés :</strong> <code>while</code> (pendant que), <code>as</code>, <code>at that moment</code>, <code>when + Past Simple</code>.",
+              "<strong>Imparfait français :</strong> action en cours = <b>Past Continuous</b> ; habitude révolue = <b>Past Simple</b> ou <b>used to + BV</b>."
+            ],
+            aff: "<strong>I/He/She/It WAS + V-ing · You/We/They WERE + V-ing</strong><span class='gt-memo-ex'>Ex : It was raining. / They were waiting outside.</span>",
+            neg: "<strong>Sujet + WASN'T / WEREN'T + V-ing</strong><span class='gt-memo-ex'>Ex : He wasn't listening to the instructions.</span>",
+            inter: "<strong>WAS / WERE + Sujet + V-ing ?</strong><span class='gt-memo-ex'>Ex : Were they watching us?</span>",
+            warnTitle: "VERBES D'ÉTAT & USED TO",
+            warnBody: "Jamais de <strong>-ing</strong> avec <em>know, want, believe, seem</em> (<span class='gt-bad'>I was knowing</span><span class='gt-arrow'>→</span><span class='gt-good'>I knew</span>). Et distingue <b>used to + BV</b> (avant) de <b>be used to + V-ing</b> (avoir l'habitude).",
+            chips: ["When vs While ?", "Used to vs Be used to", "Mini-quiz Imparfait"],
+            fallback: {
+              "When vs While ?": "While introduit l'action longue en cours (While I was studying...), When introduit souvent l'événement bref qui interrompt.",
+              "Used to vs Be used to": "I used to live there = j'y vivais avant (fini). I am used to working late = j'ai l'habitude de travailler tard.",
+              "Mini-quiz Imparfait": "Traduis : « Deux hommes nous regardaient entrer. » → « Two men were watching us come in. »"
+            }
+          },
+          present_perfect: {
+            id: "present_perfect",
+            short: "Present Perfect",
+            zone: "ZONE 3 · PONT PASSÉ → PRÉSENT",
+            title: "MÉMO : LE PRESENT PERFECT",
+            formula: "have / has + V-en (· been + V-ing)",
+            when: [
+              "<strong>Bilan présent sans date :</strong> le résultat compte aujourd'hui.<span class='gt-memo-ex'>Ex : AI adoption <b>has surged</b> in recent years.</span>",
+              "<strong>Expérience de vie (ever / never) :</strong> sans préciser quand.<span class='gt-memo-ex'>Ex : <b>Have</b> you <b>ever</b> read this essay?</span>",
+              "<strong>Durée commencée avant et toujours vraie (+ Continuous pour insister sur l'effort) :</strong><span class='gt-memo-ex'>Ex : I <b>have been revising</b> for three hours.</span>"
+            ],
+            cues: [
+              "<strong>Déclencheurs :</strong> <code>since</code> (+ début), <code>for</code> (+ durée), <code>yet</code>, <code>already</code>, <code>ever</code>, <code>so far</code>, <code>recently</code>.",
+              "<strong>Test 2s :</strong> date passée close (yesterday, in 2020, ago) ? → interdit, prends le <b>Past Simple</b>."
+            ],
+            aff: "<strong>Simple :</strong> S + HAVE / HAS + V-en<br><strong>Continuous :</strong> S + HAVE / HAS BEEN + V-ing<span class='gt-memo-ex'>Ex : She has finished. / She has been working since 8am.</span>",
+            neg: "<strong>Sujet + HAVEN'T / HASN'T + V-en</strong><span class='gt-memo-ex'>Ex : They haven't replied yet.</span>",
+            inter: "<strong>HAVE / HAS + Sujet + V-en ?</strong><span class='gt-memo-ex'>Ex : How long have you lived here?</span>",
+            warnTitle: "SINCE vs FOR & DATE RÉVOLUE INTERDITE",
+            warnBody: "<b>Since</b> = point de départ (<em>since 2020</em>). <b>For</b> = durée (<em>for 3 years</em>). Jamais avec une date finie : <span class='gt-bad'>I have seen him yesterday</span><span class='gt-arrow'>→</span><span class='gt-good'>I saw him yesterday</span>.",
+            chips: ["Simple vs Continuous ?", "Since ou For ?", "Mini-quiz Present Perfect"],
+            fallback: {
+              "Simple vs Continuous ?": "Simple = résultat acquis / bilan (I have written 3 essays). Continuous = durée / activité en cours (I have been writing for 2 hours).",
+              "Since ou For ?": "Since + point de départ (since 2022, since Monday). For + durée mesurée (for two weeks).",
+              "Mini-quiz Present Perfect": "Complète : « Prices ____ (rise) sharply since 2021. » → have risen."
+            }
+          },
+          present_simple: {
+            id: "present_simple",
+            short: "Present Simple",
+            zone: "ZONE 4 · MAINTENANT (STABLE & GÉNÉRAL)",
+            title: "MÉMO : LE PRÉSENT SIMPLE",
+            formula: "Sujet + BV (+s) · do / does",
+            when: [
+              "<strong>Habitudes et routines :</strong><span class='gt-memo-ex'>Ex : I <b>get up</b> at 7am every day.</span>",
+              "<strong>Vérités générales / Essais &amp; Synthèses Mines-Ponts :</strong><span class='gt-memo-ex'>Ex : The sun <b>rises</b> in the east. / The author <b>argues</b> that…</span>",
+              "<strong>Goûts, sentiments, opinions :</strong><span class='gt-memo-ex'>Ex : I <b>love</b> reading. / She <b>believes</b> you.</span>"
+            ],
+            cues: [
+              "<strong>Adverbes de fréquence</strong> (AVANT le verbe, mais APRÈS <em>BE</em>) : <code>always</code>, <code>usually</code>, <code>often</code>, <code>sometimes</code>, <code>never</code>.",
+              "<strong>Expressions temporelles :</strong> <code>every day</code>, <code>every week</code>, <code>on Mondays</code>, <code>in the morning</code>."
+            ],
+            aff: "<strong>Sujet + Base Verbale</strong> · <b>He / She / It → +S !</b><span class='gt-memo-ex'>• Fin en -o, -sh, -ch, -x, -ss → <b>+ES</b> (go → goes, watch → watches)<br>• Consonne + Y → <b>-IES</b> (study → studies)</span>",
+            neg: "<strong>Sujet + DON'T / DOESN'T + Base Verbale</strong> (plus de -s !)<span class='gt-memo-ex'>Ex : I don't like tea. / He doesn't work here.</span>",
+            inter: "<strong>DO / DOES + Sujet + Base Verbale ?</strong><span class='gt-memo-ex'>Ex : Do you speak English? / Does she live here?</span>",
+            warnTitle: "LE CAS DE « BE » (ÊTRE) & SUJETS SINGULIERS",
+            warnBody: "<strong>BE</strong> fait sa loi, pas de don't/doesn't : <b>AM / IS / ARE</b> (<em>I am tired · You aren't here · Are you OK?</em>). Et +s obligatoire après <em>everyone, each, the number of, gérondif sujet</em>.",
+            chips: ["Règle -es / -ies ?", "Place de always / never ?", "Mini-quiz Présent Simple"],
+            fallback: {
+              "Règle -es / -ies ?": "-es après -o, -sh, -ch, -x, -ss (goes, watches). -ies si consonne + y (study → studies, mais play → plays).",
+              "Place de always / never ?": "Avant le verbe normal (I always eat breakfast), mais APRÈS BE (She is always on time).",
+              "Mini-quiz Présent Simple": "Corrige : « He don't knows and ChatGPT detect errors. » → « He doesn't know and ChatGPT detects errors. »"
+            }
+          },
+          present_continuous: {
+            id: "present_continuous",
+            short: "Present Cont.",
+            zone: "ZONE 4 · MAINTENANT (EN DIRECT)",
+            title: "MÉMO : LE PRESENT CONTINUOUS",
+            formula: "am / is / are + V-ing",
+            when: [
+              "<strong>Action en cours maintenant :</strong> caméra en direct.<span class='gt-memo-ex'>Ex : I <b>am revising</b> my tenses right now.</span>",
+              "<strong>Tendance ou évolution progressive :</strong> idéal en essai.<span class='gt-memo-ex'>Ex : Cities <b>are becoming</b> more crowded.</span>",
+              "<strong>Futur proche déjà planifié (agenda) :</strong><span class='gt-memo-ex'>Ex : We <b>are meeting</b> tomorrow at 10.</span>"
+            ],
+            cues: [
+              "<strong>Mots-clés :</strong> <code>right now</code>, <code>at the moment</code>, <code>currently</code>, <code>more and more</code>, <code>tonight</code>."
+            ],
+            aff: "<strong>I am / He-She-It is / You-We-They are + V-ing</strong><span class='gt-memo-ex'>Ex : She is preparing her oral exam.</span>",
+            neg: "<strong>Sujet + am not / isn't / aren't + V-ing</strong><span class='gt-memo-ex'>Ex : They aren't listening.</span>",
+            inter: "<strong>Am / Is / Are + Sujet + V-ing ?</strong><span class='gt-memo-ex'>Ex : Is the climate changing faster?</span>",
+            warnTitle: "VERBES D'ÉTAT INTERDITS EN -ING",
+            warnBody: "Pas de -ing avec <em>know, want, believe, own, seem</em> ni pour une vérité générale : <span class='gt-bad'>I am knowing</span><span class='gt-arrow'>→</span><span class='gt-good'>I know</span>.",
+            chips: ["Simple vs Continuous ?", "Verbes d'état clés", "Mini-quiz Continuous"],
+            fallback: {
+              "Simple vs Continuous ?": "Present Simple = habitude / fait durable. Present Continuous = action temporaire en train de se dérouler maintenant.",
+              "Verbes d'état clés": "know, understand, believe, want, need, prefer, own, belong, seem, mean.",
+              "Mini-quiz Continuous": "Complète : « Currently, temperatures ____ (rise) faster. » → are rising."
+            }
+          },
+          future: {
+            id: "future",
+            short: "Les 3 Futurs",
+            zone: "ZONE 5 · EXPRIMER LE FUTUR",
+            title: "MÉMO : LES 3 FUTURS EN ANGLAIS",
+            formula: "will · be going to · be + V-ing",
+            when: [
+              "<strong>WILL + BV :</strong> décision prise à l'instant, promesse, prédiction neutre.<span class='gt-memo-ex'>Ex : AI <b>will reshape</b> many professions.</span>",
+              "<strong>BE GOING TO + BV :</strong> projet déjà décidé ou indice visible.<span class='gt-memo-ex'>Ex : Look at those clouds, it<b>'s going to</b> rain.</span>",
+              "<strong>PRESENT CONTINUOUS :</strong> rendez-vous / voyage fixé dans l'agenda.<span class='gt-memo-ex'>Ex : I<b>'m flying</b> to London on Friday.</span>"
+            ],
+            cues: [
+              "<strong>Subordonnées de temps :</strong> après <code>if</code>, <code>when</code>, <code>as soon as</code>, <code>before</code>, <code>until</code> → JAMAIS de <b>will</b>, utilise le <b>Present Simple</b> !"
+            ],
+            aff: "<strong>Sujet + WILL + BV</strong> (ou am/is/are going to + BV)<span class='gt-memo-ex'>Invariable : jamais de -s à will ni au verbe.</span>",
+            neg: "<strong>Sujet + WON'T (will not) + BV</strong><span class='gt-memo-ex'>Ex : It won't solve every problem.</span>",
+            inter: "<strong>WILL + Sujet + BV ?</strong><span class='gt-memo-ex'>Ex : Will automation replace engineers?</span>",
+            warnTitle: "ZÉRO « WILL » APRÈS WHEN / IF / BEFORE",
+            warnBody: "<span class='gt-bad'>When he will arrive, I will call</span><span class='gt-arrow'>→</span><span class='gt-good'>When he arrives, I will call</span>.",
+            chips: ["Will vs Going to ?", "Pourquoi pas will après when ?", "Mini-quiz Futur"],
+            fallback: {
+              "Will vs Going to ?": "Décision spontanée / prédiction générale = will. Intention déjà décidée ou signe visible = going to.",
+              "Pourquoi pas will après when ?": "Les conjonctions de temps (when, as soon as, before, until) portent déjà le sens futur : le verbe reste au Present Simple.",
+              "Mini-quiz Futur": "Corrige : « As soon as she will finish, we will leave. » → « As soon as she finishes, we will leave. »"
+            }
+          },
+          conditionals: {
+            id: "conditionals",
+            short: "Conditionnels",
+            zone: "ZONE 5 · LES 4 CONDITIONNELS (IF…)",
+            title: "MÉMO : LES 4 CONDITIONNELS",
+            formula: "Types 0 · 1 · 2 · 3",
+            when: [
+              "<strong>Type 0 (Vérité) :</strong> <code>If + Present → Present</code>.<span class='gt-memo-ex'>Ex : If you heat ice, it <b>melts</b>.</span>",
+              "<strong>Type 1 (Futur probable) :</strong> <code>If + Present → will + BV</code>.<span class='gt-memo-ex'>Ex : If we <b>invest</b> now, we <b>will succeed</b>.</span>",
+              "<strong>Type 2 (Irréel présent) :</strong> <code>If + Past (were) → would + BV</code>.<span class='gt-memo-ex'>Ex : If I <b>were</b> you, I <b>would</b> revise daily.</span>",
+              "<strong>Type 3 (Regret passé) :</strong> <code>If + had + V-en → would have + V-en</code>.<span class='gt-memo-ex'>Ex : If we <b>had known</b>, we <b>would have acted</b>.</span>"
+            ],
+            cues: [
+              "<strong>Astuce concours :</strong> regarde le degré de réalité : 100% vrai (0) → possible demain (1) → imaginaire maintenant (2) → trop tard / passé (3)."
+            ],
+            aff: "<strong>Clause IF + Résultat</strong> (ordre inversible sans virgule)<span class='gt-memo-ex'>Ex : I would apply if I had more time.</span>",
+            neg: "<strong>Unless = If … not</strong> (suivi d'un verbe affirmatif !)<span class='gt-memo-ex'>Ex : Unless we act now, the crisis will worsen.</span>",
+            inter: "<strong>What would you do if … ? / Would they have … ?</strong><span class='gt-memo-ex'>Ex : What would happen if the policy failed?</span>",
+            warnTitle: "ZÉRO « WILL » NI « WOULD » DANS LA CLAUSE EN IF",
+            warnBody: "<span class='gt-bad'>If I would know</span><span class='gt-arrow'>→</span><span class='gt-good'>If I knew</span> · <span class='gt-bad'>If he will come</span><span class='gt-arrow'>→</span><span class='gt-good'>If he comes</span>.",
+            chips: ["Type 2 vs Type 3 ?", "Comment utiliser Unless ?", "Mini-quiz Conditionnels"],
+            fallback: {
+              "Type 2 vs Type 3 ?": "Type 2 = imaginaire maintenant (If I knew, I would tell you). Type 3 = passé révolu / regret (If I had known, I would have told you).",
+              "Comment utiliser Unless ?": "Unless signifie « à moins que / si ... ne ... pas » : on met un verbe affirmatif derrière (Unless you revise = If you don't revise).",
+              "Mini-quiz Conditionnels": "Complète : « If they ____ (act) earlier, the crisis would have been avoided. » → had acted."
+            }
+          },
+          passive_modals: {
+            id: "passive_modals",
+            short: "Passif & Modaux",
+            zone: "ZONE 5 · VOIX PASSIVE, MODAUX & SYNTAXE PC*",
+            title: "MÉMO : PASSIF, MODAUX & PIÈGES",
+            formula: "BE [temps] + V-en · Modal + BV",
+            when: [
+              "<strong>Voix Passive :</strong> 1 seule formule — conjugue <code>BE</code> au temps voulu + <code>V-en</code>.<span class='gt-memo-ex'>is done · is being done · was done · has been done · must be done</span>",
+              "<strong>Équivalents des modaux :</strong> <code>can</code> → <b>be able to</b> (futur/inf.) · obligation passée → <b>had to + BV</b>.",
+              "<strong>Modaux au passé :</strong> <b>must have + V-en</b> (quasi-certitude passée) · <b>should have + V-en</b> (regret)."
+            ],
+            cues: [
+              "<strong>6 structures assassines :</strong> <code>let/make/watch + obj + BV</code> · <code>allow + qqn + to + BV</code> · <code>préposition + V-ing</code> · interrogative indirecte sans <code>did</code> · pas de double négation · humain = <code>who</code>."
+            ],
+            aff: "<strong>Modal + BV pure</strong> (zéro -s, zéro to)<span class='gt-memo-ex'>Ex : Risks must be assessed · She must have returned the books.</span>",
+            neg: "<strong>can't / mustn't / shouldn't / wouldn't + BV</strong><span class='gt-memo-ex'>Ex : We couldn't hear any noise (ou We heard no noise).</span>",
+            inter: "<strong>Modal + Sujet + BV ?</strong><span class='gt-memo-ex'>Ex : Would you like to borrow this book? (souhait poli ≠ could)</span>",
+            warnTitle: "TOP PIÈGES MINES-PONTS",
+            warnBody: "<span class='gt-bad'>to be can</span><span class='gt-arrow'>→</span><span class='gt-good'>to be able to</span> · <span class='gt-bad'>let me asked</span><span class='gt-arrow'>→</span><span class='gt-good'>let me ask</span> · <span class='gt-bad'>what did we want</span> (indirect)<span class='gt-arrow'>→</span><span class='gt-good'>what we wanted</span>.",
+            chips: ["Must have vs Had to ?", "Formules du Passif", "Mini-quiz Modaux"],
+            fallback: {
+              "Must have vs Had to ?": "Had to = obligation passée (I had to leave early). Must have + V-en = déduction forte sur le passé (She must have forgotten).",
+              "Formules du Passif": "Présent : is done · Continu : is being done · Passé : was done · Present Perfect : has been done · Modal/Futur : must/will be done.",
+              "Mini-quiz Modaux": "Corrige : « My father let me asked and I want to be can to answer. » → « My father let me ask and I want to be able to answer. »"
+            }
+          }
+        };
+        const GT_ORDER = Object.keys(GT_TENSES);
+        const GT_PAPER_KEY = "english_coach_gt_paper_v1";
+        let gtMode = "axis";
+        let gtCurrentId = "past_perfect";
+        let gtPaperStyle = true;
+        let gtGroqBusy = false;
+        let gtGroqHistory = [];
+        try {
+          const savedP = localStorage.getItem(GT_PAPER_KEY);
+          if (savedP === "instrument") gtPaperStyle = false;
+        } catch (_) {}
+
+        function applyGtPaperUI() {
+          const card = $("gt-memo-card");
+          if (card) card.classList.toggle("is-paper", gtPaperStyle);
+          if ($("btn-gt-toggle-paper")) {
+            $("btn-gt-toggle-paper").textContent = gtPaperStyle ? "Style : Carnet" : "Style : Instrument";
+          }
+        }
+
+        function syncGtGroqContext() {
+          const t = GT_TENSES[gtCurrentId] || GT_TENSES.past_perfect;
+          if ($("gt-groq-title")) {
+            $("gt-groq-title").textContent = gtMode === "reader" ? `Groq · ${t.short}` : "Groq · Ligne des temps";
+          }
+          if ($("gt-groq-fab-lbl")) {
+            $("gt-groq-fab-lbl").textContent = gtMode === "reader" ? `Groq · ${t.short}` : "Groq · Temps";
+          }
+          const chipsEl = $("gt-groq-chips");
+          if (chipsEl) {
+            const list = gtMode === "reader"
+              ? t.chips
+              : ["Past Simple vs Present Perfect ?", "Comment choisir un temps vite ?", "Mini-quiz Past Perfect"];
+            chipsEl.innerHTML = list.map(q =>
+              `<button type="button" class="gt-groq-chip" data-gt-groq-q="${esc(q)}">${esc(q)}</button>`
+            ).join("");
+          }
+        }
+
+        function setGtMode(mode) {
+          gtMode = mode === "reader" ? "reader" : "axis";
+          if ($("gt-axis-view")) $("gt-axis-view").classList.toggle("hidden", gtMode !== "axis");
+          if ($("gt-reader-view")) $("gt-reader-view").classList.toggle("hidden", gtMode !== "reader");
+          if ($("btn-gt-mode-axis")) $("btn-gt-mode-axis").classList.toggle("active", gtMode === "axis");
+          if ($("btn-gt-mode-reader")) $("btn-gt-mode-reader").classList.toggle("active", gtMode === "reader");
+          syncGtGroqContext();
+        }
+
+        function renderGtTense(id) {
+          const t = GT_TENSES[id] || GT_TENSES.past_perfect;
+          gtCurrentId = t.id;
+          if ($("gt-memo-zone")) $("gt-memo-zone").textContent = t.zone;
+          if ($("gt-memo-title")) $("gt-memo-title").textContent = t.title;
+          if ($("gt-memo-formula")) $("gt-memo-formula").textContent = t.formula;
+          if ($("gt-memo-when")) $("gt-memo-when").innerHTML = t.when.map(x => `<li>– ${x}</li>`).join("");
+          if ($("gt-memo-cues")) $("gt-memo-cues").innerHTML = t.cues.map(x => `<div class="gt-memo-box">${x}</div>`).join("");
+          if ($("gt-memo-aff")) $("gt-memo-aff").innerHTML = t.aff;
+          if ($("gt-memo-neg")) $("gt-memo-neg").innerHTML = t.neg;
+          if ($("gt-memo-int")) $("gt-memo-int").innerHTML = t.inter;
+          if ($("gt-memo-warn-title")) $("gt-memo-warn-title").textContent = t.warnTitle;
+          if ($("gt-memo-warn-body")) $("gt-memo-warn-body").innerHTML = t.warnBody;
+          if ($("gt-reader-pdf-link")) $("gt-reader-pdf-link").href = `./fiche-conjugaison.html#${t.id}`;
+
+          const rail = $("gt-reader-rail");
+          if (rail) {
+            rail.innerHTML = GT_ORDER.map(k => {
+              const item = GT_TENSES[k];
+              return `<button type="button" class="gt-rail-pill${k === gtCurrentId ? " active" : ""}" data-gt-rail="${k}">${esc(item.short)}</button>`;
+            }).join("");
+            const actBtn = rail.querySelector(".gt-rail-pill.active");
+            if (actBtn) actBtn.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+          }
+
+          const idx = GT_ORDER.indexOf(gtCurrentId);
+          const prevT = GT_TENSES[GT_ORDER[(idx - 1 + GT_ORDER.length) % GT_ORDER.length]];
+          const nextT = GT_TENSES[GT_ORDER[(idx + 1) % GT_ORDER.length]];
+          if ($("btn-gt-prev")) $("btn-gt-prev").textContent = `← ${prevT.short}`;
+          if ($("btn-gt-next")) $("btn-gt-next").textContent = `${nextT.short} →`;
+
+          syncGtGroqContext();
+        }
+
+        function appendGtGroqBubble(role, text) {
+          const thread = $("gt-groq-thread");
+          if (!thread) return null;
+          const div = document.createElement("div");
+          div.className = `gt-groq-msg ${role === "user" ? "is-user" : "is-ai"}`;
+          div.textContent = text;
+          thread.appendChild(div);
+          thread.scrollTop = thread.scrollHeight;
+          return div;
+        }
+
+        async function askGtGroq(rawQ) {
+          const question = String(rawQ || "").trim();
+          if (!question || gtGroqBusy) return;
+          const t = GT_TENSES[gtCurrentId] || GT_TENSES.past_perfect;
+          appendGtGroqBubble("user", question);
+
+          const apiKey = (state.apiKey || "").trim();
+          if (!apiKey) {
+            const fb = (t.fallback && t.fallback[question])
+              || (GT_TENSES.past_simple.fallback && GT_TENSES.past_simple.fallback[question])
+              || (GT_TENSES.past_perfect.fallback && GT_TENSES.past_perfect.fallback[question]);
+            appendGtGroqBubble("ai", fb || "Ajoute ta clé API Groq dans Réglages pour poser des questions libres sur cette fiche.");
+            return;
+          }
+
+          gtGroqBusy = true;
+          const thinkingEl = appendGtGroqBubble("ai", "⏳ Groq réfléchit…");
+          const sysPrompt =
+            "Tu es un professeur d'anglais prépa (Mines-Ponts PC*) ultra clair, synthétique et bienveillant.\n" +
+            "Réponds en français simple, 3 à 5 phrases courtes max (ou 2–3 puces + 1 exemple anglais traduit). Jamais de long pavé.";
+          const ctxMsg = `Fiche ouverte : ${t.title} (${t.formula}). Niveau élève : ${state.level}.`;
+          const messages = [
+            { role: "system", content: sysPrompt },
+            { role: "user", content: ctxMsg },
+            ...gtGroqHistory.slice(-6),
+            { role: "user", content: question }
+          ];
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 35000);
+          try {
+            const res = await fetch("https://api.groq.com/openai/v1/chat/completions", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", "Authorization": `Bearer ${apiKey}` },
+              body: JSON.stringify({
+                model: state.groqModel || "llama-3.3-70b-versatile",
+                temperature: 0.25,
+                max_tokens: 380,
+                messages
+              }),
+              signal: controller.signal
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data?.error?.message || `Erreur Groq (${res.status})`);
+            const reply = (data?.choices?.[0]?.message?.content || "").trim() || "Réponse vide.";
+            if (thinkingEl) thinkingEl.textContent = reply;
+            gtGroqHistory.push({ role: "user", content: question }, { role: "assistant", content: reply });
+          } catch (err) {
+            const fb = t.fallback && t.fallback[question];
+            if (thinkingEl) thinkingEl.textContent = fb || `Impossible de joindre Groq : ${formatNetworkError(err)}`;
+          } finally {
+            clearTimeout(timer);
+            gtGroqBusy = false;
+            const thread = $("gt-groq-thread");
+            if (thread) thread.scrollTop = thread.scrollHeight;
+          }
+        }
+
+        if ($("btn-gt-mode-axis")) {
+          $("btn-gt-mode-axis").addEventListener("click", () => {
+            setGtMode("axis");
+            if (typeof playInstrumentTone === "function") playInstrumentTone(440, 0.08);
           });
-          if (typeof playInstrumentTone === "function") playInstrumentTone(480, 0.08);
-        });
-      }
+        }
+        if ($("btn-gt-mode-reader")) {
+          $("btn-gt-mode-reader").addEventListener("click", () => {
+            renderGtTense(gtCurrentId);
+            setGtMode("reader");
+            if (typeof playInstrumentTone === "function") playInstrumentTone(523.25, 0.09);
+          });
+        }
+        if ($("btn-gt-back-axis")) {
+          $("btn-gt-back-axis").addEventListener("click", () => {
+            setGtMode("axis");
+            if (typeof playInstrumentTone === "function") playInstrumentTone(440, 0.08);
+          });
+        }
+        if ($("btn-gt-toggle-paper")) {
+          $("btn-gt-toggle-paper").addEventListener("click", () => {
+            gtPaperStyle = !gtPaperStyle;
+            try { localStorage.setItem(GT_PAPER_KEY, gtPaperStyle ? "paper" : "instrument"); } catch (_) {}
+            applyGtPaperUI();
+            if (typeof playInstrumentTone === "function") playInstrumentTone(540, 0.08);
+          });
+        }
+        if ($("btn-gt-prev")) {
+          $("btn-gt-prev").addEventListener("click", () => {
+            const idx = GT_ORDER.indexOf(gtCurrentId);
+            renderGtTense(GT_ORDER[(idx - 1 + GT_ORDER.length) % GT_ORDER.length]);
+            if (typeof playInstrumentTone === "function") playInstrumentTone(460, 0.07);
+          });
+        }
+        if ($("btn-gt-next")) {
+          $("btn-gt-next").addEventListener("click", () => {
+            const idx = GT_ORDER.indexOf(gtCurrentId);
+            renderGtTense(GT_ORDER[(idx + 1) % GT_ORDER.length]);
+            if (typeof playInstrumentTone === "function") playInstrumentTone(520, 0.07);
+          });
+        }
+
+        const subGrammar = $("subpanel-grammar");
+        if (subGrammar) {
+          subGrammar.addEventListener("click", (e) => {
+            const openBtn = e.target.closest("[data-open-tense]");
+            if (openBtn) {
+              renderGtTense(openBtn.dataset.openTense);
+              setGtMode("reader");
+              window.scrollTo({ top: 0, behavior: "smooth" });
+              if (typeof playInstrumentTone === "function") playInstrumentTone(523.25, 0.09);
+              return;
+            }
+            const railBtn = e.target.closest("[data-gt-rail]");
+            if (railBtn) {
+              renderGtTense(railBtn.dataset.gtRail);
+              if (typeof playInstrumentTone === "function") playInstrumentTone(493.88, 0.07);
+              return;
+            }
+            const chipBtn = e.target.closest("[data-gt-groq-q]");
+            if (chipBtn) {
+              askGtGroq(chipBtn.dataset.gtGroqQ);
+            }
+          });
+        }
+
+        if ($("btn-gt-groq-fab")) {
+          $("btn-gt-groq-fab").addEventListener("click", () => {
+            if ($("gt-groq-drawer")) $("gt-groq-drawer").classList.toggle("hidden");
+          });
+        }
+        if ($("btn-gt-groq-close")) {
+          $("btn-gt-groq-close").addEventListener("click", () => {
+            if ($("gt-groq-drawer")) $("gt-groq-drawer").classList.add("hidden");
+          });
+        }
+        if ($("gt-groq-form")) {
+          $("gt-groq-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const inp = $("gt-groq-input");
+            if (!inp) return;
+            const q = inp.value.trim();
+            if (!q) return;
+            inp.value = "";
+            askGtGroq(q);
+          });
+        }
+
+        renderGtTense("past_perfect");
+        applyGtPaperUI();
+        setGtMode("axis");
+      })();
 
       // Filtre grammaire & bouton dépliable filtres
       const toggleFiltersBtn = $("btn-toggle-filters");
