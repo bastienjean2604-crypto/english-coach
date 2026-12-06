@@ -2985,6 +2985,41 @@
       padding: 0;
     }
     .direct-mic-btn.compact-hidden { display: none !important; }
+    .direct-mic-btn.listen-continue-hit {
+      min-height: 122px !important;
+      height: 122px !important;
+      flex: 0 0 122px !important;
+    }
+    .audio-stage {
+      transition: padding 0.28s cubic-bezier(0.16, 1, 0.3, 1), border-radius 0.28s ease;
+    }
+    .audio-stage.is-compact-bar {
+      padding: 9px 12px !important;
+      border-radius: 18px !important;
+      margin-bottom: 4px !important;
+    }
+    .audio-stage.is-compact-bar .audio-status,
+    .audio-stage.is-compact-bar .audio-sub {
+      display: none !important;
+    }
+    .audio-stage.is-compact-bar .audio-controls {
+      margin-top: 0 !important;
+      gap: 6px !important;
+      justify-content: space-between;
+    }
+    .audio-stage.is-compact-bar .play-main-btn {
+      padding: 5px 12px !important;
+      font-size: 9.5px !important;
+    }
+    .audio-stage.is-compact-bar .pill-toggle {
+      padding: 4px 8px !important;
+      font-size: 9px !important;
+    }
+    .audio-stage.is-compact-bar .listen-player-bar {
+      margin-top: 7px !important;
+      padding: 5px 8px !important;
+      border-radius: 12px !important;
+    }
     .direct-mic-btn svg, .direct-wave, .direct-mic-sub { display: none !important; }
     .direct-mic-status {
       font-family: ui-monospace, "SF Mono", monospace;
@@ -17748,10 +17783,12 @@ ${errs}`;
       const live = $(`direct-live-${mode}`);
       const rev = $(`direct-review-${mode}`);
       const dTa = $(`direct-text-${mode}`);
+      const audioStage = mode === "listen" ? document.querySelector("#tab-listen .audio-stage") : null;
       if (btn) {
-        btn.classList.remove("recording", "compact-hidden");
+        btn.classList.remove("recording", "compact-hidden", "listen-continue-hit");
         btn.innerHTML = DIRECT_MIC_SVG_IDLE;
       }
+      if (audioStage) audioStage.classList.remove("is-compact-bar");
       if (wave) wave.classList.add("hidden");
       if (st) {
         st.classList.remove("recording");
@@ -17788,11 +17825,15 @@ ${errs}`;
       if (st) {
         st.classList.toggle("recording", active);
         if (active) {
-          st.textContent = "● EN ÉCOUTE · TOUCHER LA PARTICULE POUR ARRÊTER";
+          st.textContent = recordedClips.length
+            ? `● EN ÉCOUTE (PRISE ${recordedClips.length + 1}) · TOUCHER POUR ARRÊTER`
+            : "● EN ÉCOUTE · TOUCHER LA PARTICULE POUR ARRÊTER";
         } else if (isFinalizingRecording) {
           st.textContent = "⏳ ANALYSE AUDIO EN COURS...";
         } else if (recordedClips.length) {
-          st.textContent = "🎧 PRISE PRÊTE · APPUYER SUR CORRIGER";
+          st.textContent = dm === "listen"
+            ? `TOUCHER LA PARTICULE POUR CONTINUER (PRISE ${recordedClips.length + 1})`
+            : "🎧 PRISE PRÊTE · APPUYER SUR CORRIGER";
         } else {
           st.textContent = dm === "listen"
             ? "TOUCHER LA PARTICULE POUR RÉSUMER EN FRANÇAIS"
@@ -17801,15 +17842,26 @@ ${errs}`;
       }
       if (!active && !isFinalizingRecording && recordedClips.length) {
         if (rev) rev.classList.remove("hidden");
-        if (btn) btn.classList.add("compact-hidden");
+        if (btn) {
+          if (dm === "listen") {
+            btn.classList.remove("compact-hidden");
+            btn.classList.add("listen-continue-hit");
+          } else {
+            btn.classList.add("compact-hidden");
+          }
+        }
         if (dTa && !modalUserEditedText) dTa.value = $("modal-textarea")?.value || "";
         if (revLbl) {
-          revLbl.textContent = isGeminiAudioDirectReady()
-            ? "🎧 Audio Direct Gemini prêt · Ou touche un mot pour éditer"
-            : "🎙️ Audio prêt · Touche un mot pour éditer";
+          const nClips = recordedClips.length;
+          revLbl.textContent = dm === "listen"
+            ? (nClips > 1 ? `🎧 ${nClips} prises prêtes · Continue ou corrige` : "🎧 Prise 1 prête · Touche la particule pour continuer")
+            : (isGeminiAudioDirectReady()
+              ? "🎧 Audio Direct Gemini prêt · Ou touche un mot pour éditer"
+              : "🎙️ Audio prêt · Touche un mot pour éditer");
         }
       } else if (btn && $(`${dm}-result`)?.classList.contains("hidden") !== false) {
         btn.classList.remove("compact-hidden");
+        if (dm === "listen") btn.classList.toggle("listen-continue-hit", !!(rev && !rev.classList.contains("hidden")));
       }
       if (typeof syncInstrument3DTargets === "function") syncInstrument3DTargets();
     }
@@ -18493,11 +18545,18 @@ ${errs}`;
         const resEl = $(`${target}-result`);
         const revEl = $(`direct-review-${target}`);
         const micBtn = $(`btn-direct-mic-${target}`);
+        const audioStage = target === "listen" ? document.querySelector("#tab-listen .audio-stage") : null;
         const hasResult = !!(resEl && !resEl.classList.contains("hidden"));
         const hasReview = !!(revEl && !revEl.classList.contains("hidden"));
-        if (micBtn) micBtn.classList.toggle("compact-hidden", hasResult || hasReview);
+        const listenContinue = (target === "listen" && hasReview && !hasResult);
 
-        if (hasResult || hasReview) {
+        if (audioStage) audioStage.classList.toggle("is-compact-bar", listenContinue);
+        if (micBtn) {
+          micBtn.classList.toggle("compact-hidden", hasResult || (hasReview && !listenContinue));
+          micBtn.classList.toggle("listen-continue-hit", listenContinue);
+        }
+
+        if (hasResult || (hasReview && !listenContinue)) {
           instrumentCore.targetMorph = 1;
           instrumentCore.targetScale = 0.44;
           instrumentCore.targetCy = 66;
@@ -18507,14 +18566,14 @@ ${errs}`;
           instrumentCore.targetAlpha = 0.36;
         } else if (isRecording) {
           instrumentCore.targetMorph = 0.18;
-          instrumentCore.targetScale = 0.96;
+          instrumentCore.targetScale = listenContinue ? 0.68 : 0.96;
           instrumentCore.targetRotX = 0.30;
           instrumentCore.targetNoise = 0.24;
           instrumentCore.colorMode = "listening";
           instrumentCore.targetAlpha = 0.92;
         } else {
           instrumentCore.targetMorph = 0;
-          instrumentCore.targetScale = 0.78;
+          instrumentCore.targetScale = listenContinue ? 0.60 : 0.78;
           instrumentCore.targetRotX = 0.24;
           instrumentCore.targetNoise = 0.048;
           instrumentCore.colorMode = "gold";
