@@ -4635,6 +4635,107 @@
       cursor: pointer;
     }
     .gt-groq-send:hover { background: var(--emerald); color: #081A12; }
+
+    /* MODE PLAN GUIDÉ FR · FOCUS LANGUE (KHÔLLE & ESSAI) */
+    .focus-plan-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .focus-plan-bar.is-on {
+      border-color: var(--emerald);
+      box-shadow: 0 0 14px rgba(var(--jade-rgb), 0.16);
+    }
+    .focus-plan-toggle {
+      appearance: none;
+      -webkit-appearance: none;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1.5px solid var(--border);
+      color: var(--text-muted);
+      font-family: ui-monospace, "SF Mono", monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .focus-plan-toggle.active {
+      border-color: var(--emerald);
+      color: var(--emerald);
+      box-shadow: 0 0 12px rgba(var(--jade-rgb), 0.22);
+    }
+    .focus-plan-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      opacity: 0.55;
+    }
+    .focus-plan-toggle.active .focus-plan-dot {
+      background: var(--emerald);
+      opacity: 1;
+      box-shadow: 0 0 7px var(--emerald);
+    }
+    .focus-plan-card {
+      padding: 12px 13px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid rgba(var(--jade-rgb), 0.34);
+      border-left: 3px solid var(--emerald);
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      animation: gtFadeIn 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .focus-plan-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .focus-plan-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 12px;
+      line-height: 1.46;
+      color: var(--text);
+    }
+    .focus-plan-step {
+      padding: 7px 10px;
+      border-radius: 11px;
+      background: var(--surface-strong);
+      border: 1px solid var(--hairline);
+    }
+    .focus-plan-step strong {
+      color: var(--emerald);
+      display: block;
+      font-size: 11px;
+      margin-bottom: 2px;
+    }
+    .focus-plan-note {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.38;
+    }
     .picker-card.active,
     .profile-card.active-bastien,
     .profile-card.active-mathys,
@@ -5364,6 +5465,26 @@
             <div id="essay-mp-theme-body" style="margin-top:8px;font-size:12.5px;line-height:1.55;color:var(--text);"></div>
           </details>
 
+          <!-- MODE PLAN GUIDÉ FR · FOCUS LANGUE (ESSAI) -->
+          <div id="essay-focus-plan-bar" class="focus-plan-bar">
+            <div style="min-width:0;flex:1;">
+              <div class="mono-disp" style="font-size:9.5px;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:var(--text);">Plan guidé FR · Focus Langue</div>
+              <div style="font-size:11px;color:var(--text-muted);line-height:1.3;margin-top:2px;">Affiche le plan attendu en français · Note basée sur tes fautes d'anglais</div>
+            </div>
+            <button id="btn-essay-guided-plan" type="button" class="focus-plan-toggle" aria-pressed="false">
+              <span class="focus-plan-dot" aria-hidden="true"></span>
+              <span id="lbl-essay-guided-plan">Désactivé</span>
+            </button>
+          </div>
+
+          <div id="essay-guided-plan-box" class="focus-plan-card hidden">
+            <div class="focus-plan-card-head">
+              <span class="mono-disp" style="font-size:9.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--emerald);">Plan attendu par l'examinateur (FR)</span>
+              <button id="btn-essay-regen-plan" type="button" class="gt-style-btn" title="Générer un autre angle de plan en français">↻ Autre plan</button>
+            </div>
+            <div id="essay-guided-plan-body" class="focus-plan-note">Préparation du plan en français…</div>
+          </div>
+
           <div class="hint-box" style="margin-bottom:12px;">
             <p id="essay-plan-tip"><strong>Plan express conseillé :</strong> 1) Phrase d'accroche + thèse · 2) Argument 1 + exemple · 3) Nuance ("However...") · 4) Conclusion.</p>
             <p style="margin-top:4px;"><strong>Connecteurs &amp; lexique à placer :</strong> <span id="essay-target-vocab"></span></p>
@@ -6081,6 +6202,26 @@
           <h2 id="prepa-question-text" class="sentence-display prepa-q-blurred" style="font-size:17px;margin:6px 0 4px 0;"></h2>
           <div id="prepa-blur-hint" style="font-size:11.5px;font-weight:700;color:var(--text-muted);margin-bottom:10px;">🎧 Écoute la question du colleur sans lire — appuie sur 👁️ seulement si c'est trop dur.</div>
           <div id="prepa-repair-checklist" class="hidden" style="margin:10px 0 12px 0;padding:12px 14px;border-radius:12px;background:var(--amber-soft);border:1.5px solid rgba(var(--gold-rgb),0.45);"></div>
+
+          <!-- MODE PLAN GUIDÉ FR · FOCUS LANGUE (KHÔLLE) -->
+          <div id="prepa-focus-plan-bar" class="focus-plan-bar" style="margin-top:8px;">
+            <div style="min-width:0;flex:1;">
+              <div class="mono-disp" style="font-size:9.5px;font-weight:700;letter-spacing:0.10em;text-transform:uppercase;color:var(--text);">Plan guidé FR · Focus Langue</div>
+              <div style="font-size:11px;color:var(--text-muted);line-height:1.3;margin-top:2px;">Affiche le plan attendu par le colleur en français · Note sur tes fautes de langue</div>
+            </div>
+            <button id="btn-prepa-guided-plan" type="button" class="focus-plan-toggle" aria-pressed="false">
+              <span class="focus-plan-dot" aria-hidden="true"></span>
+              <span id="lbl-prepa-guided-plan">Désactivé</span>
+            </button>
+          </div>
+
+          <div id="prepa-guided-plan-box" class="focus-plan-card hidden">
+            <div class="focus-plan-card-head">
+              <span class="mono-disp" style="font-size:9.5px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--emerald);">Plan attendu par le colleur (FR)</span>
+              <button id="btn-prepa-regen-plan" type="button" class="gt-style-btn" title="Générer d'autres pistes en français">↻ Autre plan</button>
+            </div>
+            <div id="prepa-guided-plan-body" class="focus-plan-note">Préparation du plan en français…</div>
+          </div>
 
           <div class="kholle-action-bar">
             <button id="btn-prepa-record" type="button" class="btn btn-primary" style="font-size:15px;box-shadow:var(--shadow-sm);">
@@ -11145,6 +11286,7 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
 
         // Préchargement de la voix Jenny Neural pour latence 0 ms
         preloadAudio(session.currentQuestion, state.accent);
+        if (typeof syncPrepaGuidedPlanUI === "function") syncPrepaGuidedPlanUI(false);
       }
     }
 
@@ -11245,12 +11387,28 @@ Commentaire colleur : "${r.examinerReaction || ""}"`;
         const articleCtx = (session.item && session.item.isMinesPontsArticle && session.item.articleText)
           ? `\nArticle officiel Mines-Ponts ${session.item.year} ("${session.item.articleTitle || ""}") :\n"""${session.item.articleText.slice(0, 2000)}"""\n`
           : "";
+        const focusLangPrepa = typeof isGuidedPlanFocusActive === "function" && isGuidedPlanFocusActive("prepa");
+        const prepaPlanSummary = (focusLangPrepa && typeof getCachedGuidedPlanText === "function")
+          ? getCachedGuidedPlanText("prepa")
+          : "";
+        const focusPrepaDirective = focusLangPrepa
+          ? `\nMODE PLAN GUIDÉ FR (FOCUS LANGUE PURE) ACTIVÉ PAR L'ÉTUDIANT :
+- L'étudiant s'appuie sur le plan en français fourni par le colleur pour se concentrer uniquement sur la qualité de son anglais (fautes de grammaire, temps, syntaxe, vocabulaire, fluidité orale).
+${prepaPlanSummary ? `- Plan en français fourni pour ce tour :\n${prepaPlanSummary}\n` : ""}- NE PÉNALISE PAS l'originalité des idées ni le fond (le plan était fourni).
+- Pour "scoreRound" (sur 100), REMPLACE le barème 50/50 par 100 % LANGUE ET FAUTES :
+  * 0–1 faute légère et anglais naturel → 82–95
+  * 2 fautes légères → 68–80
+  * 3–4 fautes nettes (temps, accords, prépositions, calques) → 50–65
+  * 5–7 fautes → 35–48
+  * >= 8 fautes ou syntaxe cassée → 20–34
+- Centre tes remarques sur les progrès linguistiques et les fautes à corriger.\n`
+          : "";
 
         const sysPrompt = `Tu es un VRAI colleur d'anglais angliciste (professeur de CPGE : Polytechnique, Mines-Ponts, Centrale) : exigeant, fin psychologue, parfois un peu provocateur ("avocat du diable"), mais pédagogue.
 Tu animes une khôlle 3+1 Repair (3 tours de discussion + 1 tour de réparation orale) où tu adaptes la difficulté linguistique de TES QUESTIONS au niveau réel détecté chez l'étudiant, TOUT EN GARDANT UN BARÈME DE NOTE CPGE STRICT !
 ${langPrompt}
 ${wf.promptRule}
-${repairDirective}
+${repairDirective}${focusPrepaDirective}
 RÈGLE D'OR D'ADAPTATION DU QUESTIONNEMENT ("detectedLevel") :
 - Commence par évaluer le niveau CECRL RÉELLEMENT parlé dans cette réponse ("detectedLevel" parmi "A2", "B1", "B2", "C1") en regardant la syntaxe, les temps et le lexique employés (sans te fier aveuglément à son niveau déclaré ${hintLevel}).
 - Adapte STRICTEMENT "followUpQuestion" (et "nextHookGoal") à ce "detectedLevel" détecté :
@@ -11535,19 +11693,30 @@ Score du tour : ${r.scoreRound}/100 | Fautes relevées (${errs.length}) : ${errs
         }).join("\n");
 
         const mainSubject = session.rounds[0]?.question || session.item?.questionEn || session.topic;
-        const sysPrompt = "Tu es un colleur angliciste exigeant de CPGE scientifique (PC* / MP* : Mines-Ponts, Centrale). Tu notes sur un VRAI barème de prépa (50 % Langue, 50 % Idées/Réactivité) sans complaisance, tout en restant bienveillant et constructif dans les conseils. Tu réponds toujours en JSON valide.";
+        const focusLangPrepaFinal = typeof isGuidedPlanFocusActive === "function" && isGuidedPlanFocusActive("prepa");
+        const sysPrompt = focusLangPrepaFinal
+          ? "Tu es un colleur angliciste exigeant de CPGE scientifique (Mines-Ponts, Centrale). L'étudiant a travaillé en MODE PLAN GUIDÉ FR (FOCUS LANGUE PURE) : ne pénalise PAS ses idées, base 100 % de la note sur 20 uniquement sur la qualité de sa langue anglaise et le nombre/gravité de ses fautes. Tu réponds toujours en JSON valide."
+          : "Tu es un colleur angliciste exigeant de CPGE scientifique (PC* / MP* : Mines-Ponts, Centrale). Tu notes sur un VRAI barème de prépa (50 % Langue, 50 % Idées/Réactivité) sans complaisance, tout en restant bienveillant et constructif dans les conseils. Tu réponds toujours en JSON valide.";
+        const gradingScaleBlock = focusLangPrepaFinal
+          ? `BARÈME FOCUS LANGUE PURE (100 % LANGUE & FAUTES — NE PAS PÉNALISER LES IDÉES, LE PLAN ÉTAIT FOURNI) :
+- 4 à 8,5/20 : >= 12 fautes de langue au total ou fautes lourdes répétées (temps, accords, calques FR, phrases cassées).
+- 9 à 11,5/20 : 7 à 11 fautes nettes sur les tours (sens clair mais manque de rigueur grammaticale).
+- 12 à 14,5/20 : 4 à 6 fautes mineures, anglais déjà structuré et compréhensible.
+- 15 à 17,5/20 : <= 3 légères maladresses sur toute la khôlle, anglais propre et fluide.
+- 18 à 19,5/20 : quasi zéro faute, anglais naturel et précis.`
+          : `BARÈME RÉALISTE STRICT DE KHÔLLE CPGE (50 % Langue / 50 % Argumentation) — RESPECTE CES PALIERS :
+- 4 à 8,5/20 : idées compréhensibles ou intéressantes, MAIS >= 12 fautes de langue au total (ou fautes lourdes répétées de grammaire A2/B1, calques FR, phrases cassées). Un vrai colleur ne met pas la moyenne si la grammaire reste très fragile.
+- 9 à 11,5/20 : bons arguments et réactivité correcte, mais encore 7 à 11 fautes nettes sur les 4 tours (manque de rigueur syntaxique / lexicale).
+- 12 à 13,5/20 : prestation sérieuse de concours, arguments construits avec exemples concrets (UK/US), langue globalement propre (max 4 à 6 fautes mineures).
+- 14 à 16,5/20 : très bon niveau admissible, anglais fluide, idiomatique et nuancé (<= 3 légères maladresses sur toute la khôlle).
+- 17 à 19/20 : niveau exceptionnel, bilingue et brillant.`;
         const userPrompt = `Voici la totalité de la khôlle d'anglais :
 Thème : ${session.topic}
 Sujet principal de départ : "${mainSubject}"
 Bilan quantitatif sur les ${session.rounds.length} tours : Moyenne brute des tours = ${avgRoundPct}% | Total fautes de langue relevées = ${totalErrsAll}.
 ${fullTranscript}
 
-BARÈME RÉALISTE STRICT DE KHÔLLE CPGE (50 % Langue / 50 % Argumentation) — RESPECTE CES PALIERS :
-- 4 à 8,5/20 : idées compréhensibles ou intéressantes, MAIS >= 12 fautes de langue au total (ou fautes lourdes répétées de grammaire A2/B1, calques FR, phrases cassées). Un vrai colleur ne met pas la moyenne si la grammaire reste très fragile.
-- 9 à 11,5/20 : bons arguments et réactivité correcte, mais encore 7 à 11 fautes nettes sur les 4 tours (manque de rigueur syntaxique / lexicale).
-- 12 à 13,5/20 : prestation sérieuse de concours, arguments construits avec exemples concrets (UK/US), langue globalement propre (max 4 à 6 fautes mineures).
-- 14 à 16,5/20 : très bon niveau admissible, anglais fluide, idiomatique et nuancé (<= 3 légères maladresses sur toute la khôlle).
-- 17 à 19/20 : niveau exceptionnel, bilingue et brillant.
+${gradingScaleBlock}
 
 Rédige le bilan de concours :
 1. Note finale sur 20 ("grade20", entier ou demi-point entre 4 et 19, cohérente avec le nombre réel de fautes ci-dessus !).
@@ -11587,7 +11756,7 @@ Réponds STRICTEMENT en JSON :
         const grade = typeof data.grade20 === "number" ? Math.max(4, Math.min(19.5, data.grade20)) : 10;
         $("prepa-final-grade").textContent = `${grade}/20`;
         $("prepa-final-grade").className = `score-circle ${grade >= 14 ? "bg-good" : grade >= 10 ? "bg-mid" : "bg-low"}`;
-        $("prepa-final-verdict").textContent = data.verdict || "Khôlle terminée avec succès.";
+        $("prepa-final-verdict").textContent = (focusLangPrepaFinal ? "🎯 Mode Plan guidé (Focus Langue) · " : "") + (data.verdict || "Khôlle terminée avec succès.");
         $("prepa-final-lang").textContent = data.languageReport || "Bon niveau d'expression générale.";
         $("prepa-final-arg").textContent = data.argumentReport || "Réflexion structurée et réactive aux questions.";
 
@@ -13203,6 +13372,225 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       }).join("");
     }
 
+    // =========================================================================
+    // MODE PLAN GUIDÉ FR · FOCUS LANGUE (KHÔLLE & ESSAI)
+    // =========================================================================
+    const GUIDED_PLAN_FOCUS_KEY = "english_coach_plan_focus_lang_v1";
+    const guidedPlanFocusState = {
+      essay: false,
+      prepa: false,
+      cache: {},
+      reqSeq: { essay: 0, prepa: 0 }
+    };
+    try {
+      const rawGp = JSON.parse(localStorage.getItem(GUIDED_PLAN_FOCUS_KEY) || "{}");
+      if (rawGp && typeof rawGp === "object") {
+        guidedPlanFocusState.essay = !!rawGp.essay;
+        guidedPlanFocusState.prepa = !!rawGp.prepa;
+      }
+    } catch (_) {}
+
+    function saveGuidedPlanFocusState() {
+      try {
+        localStorage.setItem(GUIDED_PLAN_FOCUS_KEY, JSON.stringify({
+          essay: !!guidedPlanFocusState.essay,
+          prepa: !!guidedPlanFocusState.prepa
+        }));
+      } catch (_) {}
+    }
+
+    function isGuidedPlanFocusActive(scope) {
+      return !!(guidedPlanFocusState && guidedPlanFocusState[scope]);
+    }
+
+    function getGuidedPlanCacheKey(scope) {
+      if (scope === "essay") {
+        const p = currentEssayPrompt;
+        return p ? `essay::${p.id || p.questionEn || ""}` : "";
+      }
+      const s = state.prepaSession;
+      if (!s) return "";
+      const roundIdx = s.rounds ? s.rounds.length + 1 : 1;
+      return `prepa::${s.item?.id || s.topic || ""}::r${roundIdx}::${s.currentQuestion || ""}`;
+    }
+
+    function getCachedGuidedPlanText(scope) {
+      const k = getGuidedPlanCacheKey(scope);
+      const entry = k ? guidedPlanFocusState.cache[k] : null;
+      if (!entry || !Array.isArray(entry.steps)) return "";
+      return entry.steps.map(st => `- ${st.title} : ${st.detail}`).join("\n");
+    }
+
+    function buildLocalFallbackFrenchPlan(scope) {
+      if (scope === "essay") {
+        const isQ1 = currentEssayPrompt && currentEssayPrompt.mpMode === "MP_Q1";
+        const sujetFr = currentEssayPrompt?.questionFr || currentEssayPrompt?.theme || "ce sujet";
+        if (isQ1) {
+          return {
+            steps: [
+              { title: "1. Idée centrale de l'article", detail: `Résume en 1 phrase simple l'enjeu principal autour de « ${sujetFr} » avec tes propres mots.` },
+              { title: "2. Deux points clés reformulés", detail: "Reprends 2 faits ou arguments majeurs du texte sans copier de phrases entières." },
+              { title: "3. Nuance / conclusion de l'auteur", detail: "Termine en 1 phrase courte sur la limite ou la perspective évoquée dans l'article." }
+            ],
+            note: "Mode hors-ligne : concentre-toi sur des phrases courtes (12–16 mots) sans fautes de temps ni d'accords."
+          };
+        }
+        return {
+          steps: [
+            { title: "1. Introduction (2 phrases)", detail: `Présente brièvement l'enjeu (« ${sujetFr} ») et annonce ta position claire.` },
+            { title: "2. Axe 1 — Argument principal + exemple", detail: "Donne un avantage ou constat concret illustré par un exemple précis (UK/US ou actualité)." },
+            { title: "3. Axe 2 — Nuance / limite (« However… »)", detail: "Montre l'autre face du problème (risque économique, social ou éthique)." },
+            { title: "4. Conclusion (1–2 phrases)", detail: "Tranche de façon équilibrée et propose une solution réaliste." }
+          ],
+          note: "Ajoute ta clé Groq ou Gemini dans Réglages pour un plan détaillé sur mesure pour ce sujet exact."
+        };
+      }
+      const s = state.prepaSession;
+      const isRepair = !!(s && s.rounds && s.rounds.length >= MAX_PREPA_ROUNDS - 1 && s.repairTarget);
+      if (isRepair) {
+        return {
+          steps: [
+            { title: "Tour 4 — Réparation orale", detail: "Reprends tes mêmes idées du tour ciblé en corrigeant uniquement les fautes signalées ci-dessus." }
+          ],
+          note: "Ici l'objectif est 100 % langue : phrases courtes S + V + C, sans réciter par cœur."
+        };
+      }
+      const turn = s ? (s.rounds.length + 1) : 1;
+      const topic = s?.topic || "le sujet";
+      if (turn === 1) {
+        return {
+          steps: [
+            { title: "1. Prise de position directe", detail: `Réponds clairement à la question sur « ${topic} » dès la première phrase.` },
+            { title: "2. Argument concret + exemple", detail: "Développe une raison précise appuyée par un exemple réel (société, école, UK/US)." },
+            { title: "3. Nuance rapide", detail: "Ajoute un petit bémol (« On the other hand… / However… ») pour ouvrir la discussion." }
+          ],
+          note: "Focus Langue actif : vise 3 à 4 phrases courtes et propres en anglais."
+        };
+      }
+      return {
+        steps: [
+          { title: "1. Réaction directe à la relance", detail: "Montre que tu as compris l'objection du colleur (ex. « That's a fair point, however… »)." },
+          { title: "2. Exemple ou compromis concret", detail: "Donne un cas précis ou une solution équilibrée en 2 phrases simples sans fautes." }
+        ],
+        note: "Focus Langue actif : privilégie la justesse des temps et des accords."
+      };
+    }
+
+    function renderGuidedPlanBoxHtml(planObj) {
+      if (!planObj || !Array.isArray(planObj.steps) || !planObj.steps.length) return "";
+      const listHtml = planObj.steps.map(st => `
+        <li class="focus-plan-step">
+          <strong>${esc(st.title || "Étape")}</strong>
+          <span>${esc(st.detail || "")}</span>
+        </li>
+      `).join("");
+      const noteHtml = planObj.note
+        ? `<div class="focus-plan-note" style="margin-top:6px;">🎯 ${esc(planObj.note)}</div>`
+        : "";
+      return `<ul class="focus-plan-steps">${listHtml}</ul>${noteHtml}`;
+    }
+
+    async function fetchFrenchGuidedPlan(scope, forceRegen = false) {
+      const bodyEl = $(`${scope}-guided-plan-body`);
+      const boxEl = $(`${scope}-guided-plan-box`);
+      if (!bodyEl || !boxEl) return;
+
+      const cacheKey = getGuidedPlanCacheKey(scope);
+      if (!cacheKey) return;
+      if (!forceRegen && guidedPlanFocusState.cache[cacheKey]) {
+        bodyEl.innerHTML = renderGuidedPlanBoxHtml(guidedPlanFocusState.cache[cacheKey]);
+        return;
+      }
+
+      const isPrepaRepair = scope === "prepa" && state.prepaSession && state.prepaSession.rounds.length >= MAX_PREPA_ROUNDS - 1 && state.prepaSession.repairTarget;
+      if (isPrepaRepair || (!state.apiKey && !isGeminiAudioDirectReady())) {
+        const fb = buildLocalFallbackFrenchPlan(scope);
+        guidedPlanFocusState.cache[cacheKey] = fb;
+        bodyEl.innerHTML = renderGuidedPlanBoxHtml(fb);
+        return;
+      }
+
+      const seq = ++guidedPlanFocusState.reqSeq[scope];
+      bodyEl.innerHTML = `<div class="focus-plan-note">⏳ Génération du plan attendu en français…</div>`;
+
+      try {
+        let sysPrompt = "";
+        let userPrompt = "";
+        if (scope === "essay") {
+          const p = currentEssayPrompt;
+          const isQ1 = p && p.mpMode === "MP_Q1";
+          sysPrompt = "Tu es un examinateur d'anglais Mines-Ponts. Tu donnes UNIQUEMENT un plan clair et concret EN FRANÇAIS (zéro phrase en anglais à recopier) pour que l'étudiant sache exactement quelles idées exprimer et puisse se concentrer à 100 % sur sa grammaire anglaise. Réponds STRICTEMENT en JSON valide.";
+          userPrompt = isQ1
+            ? `Sujet Q1 Mines-Ponts (80 mots) : "${p.questionEn}" (${p.questionFr || ""})\nArticle :\n"""${String(p.articleText || "").slice(0, 1800)}"""\nDonne un plan en 3 étapes concises EN FRANÇAIS (les idées exactes de l'article à reformuler en anglais).\nJSON : {"steps":[{"title":"1. ...","detail":"..."},{"title":"2. ...","detail":"..."},{"title":"3. ...","detail":"..."}],"note":"1 conseil langue court en français"}`
+            : `Sujet d'essai Mines-Ponts (Thème : ${p.theme}) : "${p.questionEn}" (${p.questionFr || ""})\nDonne un plan précis en 4 étapes EN FRANÇAIS (Intro/thèse, Axe 1 + exemple concret, Axe 2/nuance + exemple, Conclusion) pour que l'élève n'ait plus qu'à rédiger en bon anglais.\nJSON : {"steps":[{"title":"1. Introduction","detail":"..."},{"title":"2. Axe 1 (Pour / Constat)","detail":"..."},{"title":"3. Axe 2 (Nuance / Limite)","detail":"..."},{"title":"4. Conclusion","detail":"..."}],"note":"1 conseil langue court en français"}`;
+        } else {
+          const s = state.prepaSession;
+          const turn = (s.rounds?.length || 0) + 1;
+          const artPart = (s.item?.isMinesPontsArticle && s.item?.articleText)
+            ? `\nExtrait d'article :\n"""${s.item.articleText.slice(0, 1400)}"""\n`
+            : "";
+          sysPrompt = "Tu es un colleur d'anglais CPGE (Mines-Ponts). Tu donnes UNIQUEMENT un mini-plan de réponse concret EN FRANÇAIS (sans phrases anglaises prêtes à réciter) pour que l'étudiant sache exactement quelles idées dire à l'oral et se concentre à 100 % sur ses fautes d'anglais. Réponds STRICTEMENT en JSON valide.";
+          userPrompt = `Khôlle · Thème : ${s.topic} · Tour ${turn}/${MAX_PREPA_ROUNDS}.${artPart}
+Question posée à l'étudiant : "${s.currentQuestion}"
+${turn === 1
+  ? 'Donne un plan oral en 3 étapes très concrètes EN FRANÇAIS (1. Prise de position, 2. Argument + exemple précis UK/US/actualité, 3. Nuance courte).'
+  : 'Donne un plan de réponse rapide en 2 étapes très concrètes EN FRANÇAIS (1. Réaction directe à la relance, 2. Exemple ou compromis concret).'}
+JSON : {"steps":[{"title":"1. ...","detail":"..."}],"note":"1 conseil langue court en français"}`;
+        }
+
+        const { data } = state.apiKey
+          ? await callGroqChat(sysPrompt, userPrompt)
+          : await callGeminiAudioJson(sysPrompt, userPrompt, []);
+        if (seq !== guidedPlanFocusState.reqSeq[scope]) return;
+
+        const steps = Array.isArray(data?.steps) ? data.steps.filter(x => x && (x.title || x.detail)).slice(0, 4) : [];
+        const planObj = steps.length
+          ? { steps, note: String(data?.note || "Note évaluée sur la qualité de ton anglais (Focus Langue).") }
+          : buildLocalFallbackFrenchPlan(scope);
+        guidedPlanFocusState.cache[cacheKey] = planObj;
+        bodyEl.innerHTML = renderGuidedPlanBoxHtml(planObj);
+      } catch (_) {
+        if (seq !== guidedPlanFocusState.reqSeq[scope]) return;
+        const fb = buildLocalFallbackFrenchPlan(scope);
+        guidedPlanFocusState.cache[cacheKey] = fb;
+        bodyEl.innerHTML = renderGuidedPlanBoxHtml(fb);
+      }
+    }
+
+    function syncEssayGuidedPlanUI(forceRegen = false) {
+      const on = isGuidedPlanFocusActive("essay");
+      const bar = $("essay-focus-plan-bar");
+      const btn = $("btn-essay-guided-plan");
+      const lbl = $("lbl-essay-guided-plan");
+      const box = $("essay-guided-plan-box");
+      if (bar) bar.classList.toggle("is-on", on);
+      if (btn) {
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-pressed", String(on));
+      }
+      if (lbl) lbl.textContent = on ? "Activé" : "Désactivé";
+      if (box) box.classList.toggle("hidden", !on);
+      if (on && currentEssayPrompt) fetchFrenchGuidedPlan("essay", forceRegen);
+    }
+
+    function syncPrepaGuidedPlanUI(forceRegen = false) {
+      const on = isGuidedPlanFocusActive("prepa");
+      const bar = $("prepa-focus-plan-bar");
+      const btn = $("btn-prepa-guided-plan");
+      const lbl = $("lbl-prepa-guided-plan");
+      const box = $("prepa-guided-plan-box");
+      if (bar) bar.classList.toggle("is-on", on);
+      if (btn) {
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-pressed", String(on));
+      }
+      if (lbl) lbl.textContent = on ? "Activé" : "Désactivé";
+      if (box) box.classList.toggle("hidden", !on);
+      if (on && state.prepaSession && state.prepaSession.status !== "finished") {
+        fetchFrenchGuidedPlan("prepa", forceRegen);
+      }
+    }
+
     // ESSAI B2 / ÉCRIT STRUCTURÉ PRÉPA
     const ESSAY_CONNECTORS = [
       ["however", "cependant"], ["nevertheless", "néanmoins"], ["whereas", "tandis que"],
@@ -13352,6 +13740,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         if ($("essay-redire-wrap")) $("essay-redire-wrap").classList.add("hidden");
         resetGroqAsk("essay");
       }
+      if (typeof syncEssayGuidedPlanUI === "function") syncEssayGuidedPlanUI(false);
       updateEssayWordCount();
     }
 
@@ -13403,18 +13792,34 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         try {
           const r = getEssayWordRange();
           const wf = getActiveWeeklyFocus();
+          const focusLangEssay = typeof isGuidedPlanFocusActive === "function" && isGuidedPlanFocusActive("essay");
+          const essayPlanSummary = (focusLangEssay && typeof getCachedGuidedPlanText === "function")
+            ? getCachedGuidedPlanText("essay")
+            : "";
+          const focusEssayRule = focusLangEssay
+            ? `\nMODE PLAN GUIDÉ FR (FOCUS LANGUE PURE) ACTIVÉ PAR L'ÉTUDIANT :
+- L'étudiant s'entraîne avec le plan en français fourni par l'examinateur pour se concentrer uniquement sur la qualité de son anglais (grammaire, temps, accords, syntaxe, lexique, fluidité).
+- NE PÉNALISE PAS l'originalité ni la profondeur des idées (les idées du plan étaient fournies). Vérifie simplement qu'il traite le sujet.
+- BASE 100 % DE "grade20" UNIQUEMENT SUR LA LANGUE ET LES FAUTES D'ANGLAIS :
+  * 0–1 faute bénigne + anglais fluide → 16 à 19/20
+  * 2–3 fautes légères → 13 à 15/20
+  * 4–6 fautes nettes → 10 à 12/20
+  * 7+ fautes ou erreurs lourdes de grammaire/temps → 5 à 9/20
+- Mentionne brièvement « Focus Langue » dans le verdict et centre "feedback" sur la précision linguistique.\n`
+            : "";
           const sysPrompt = (isQ1
             ? "Tu es un correcteur exigeant et bienveillant du concours Mines-Ponts (PC*/MP) en anglais. Tu corriges une Question 1 de compréhension/reformulation d'article (80 mots ±10%). Réponds STRICTEMENT en JSON valide."
             : "Tu es un correcteur exigeant et bienveillant de concours CPGE (Mines-Ponts / Centrale / ENS) en anglais. Tu corriges un essai argumenté (objectif " + r.label + " mots). Réponds STRICTEMENT en JSON valide.")
-            + "\n" + wf.promptRule;
+            + "\n" + wf.promptRule + focusEssayRule;
           const artCtx = (isQ1 && currentEssayPrompt.articleText)
             ? `\nArticle officiel de référence :\n"""${currentEssayPrompt.articleText.slice(0, 2600)}"""\nVérifie que l'élève répond avec ses propres mots sans copier l'article et sans contresens.\n`
             : "";
-          const userPrompt = `Sujet : "${currentEssayPrompt.questionEn}" (Thème : ${currentEssayPrompt.theme} | Défi de la semaine : ${wf.short})${artCtx}
+          const planCtx = essayPlanSummary ? `\nPlan en français fourni à l'étudiant :\n${essayPlanSummary}\n` : "";
+          const userPrompt = `Sujet : "${currentEssayPrompt.questionEn}" (Thème : ${currentEssayPrompt.theme} | Défi de la semaine : ${wf.short})${artCtx}${planCtx}
 Texte de l'étudiant (${wc} mots, cible ${r.label} mots) :
 "${text}"
 
-Évalue la langue (grammaire, conjugaison, syntaxe B2/C1, richesse lexicale) et la structure argumentative.
+${focusLangEssay ? "Évalue EXCLUSIVEMENT la qualité de la langue anglaise (fautes de grammaire, temps, accords, syntaxe, vocabulaire, fluidité)." : "Évalue la langue (grammaire, conjugaison, syntaxe B2/C1, richesse lexicale) et la structure argumentative."}
 Retourne STRICTEMENT ce JSON :
 {
   "grade20": 15,
@@ -13431,7 +13836,7 @@ Retourne STRICTEMENT ce JSON :
           const th = scoreTheme(pct);
           $("essay-banner").className = `result-banner ${th.banner}`;
           $("essay-verdict").textContent = data.verdict || th.verdict;
-          $("essay-substatus").textContent = `${wc} mots analysés par ${state.groqModel}`;
+          $("essay-substatus").textContent = `${wc} mots analysés${focusLangEssay ? " · 🎯 Plan guidé (Focus Langue)" : ""} · ${state.groqModel}`;
           $("essay-grade").textContent = `${grade}/20`;
           $("essay-grade").className = `score-circle ${grade >= 14 ? "bg-good" : grade >= 10 ? "bg-mid" : "bg-low"}`;
 
@@ -20026,6 +20431,38 @@ ${errs}`;
         applyGtPaperUI();
         setGtMode("axis");
       })();
+
+      // Boutons Mode Plan guidé FR · Focus Langue (Essai & Khôlle)
+      if ($("btn-essay-guided-plan")) {
+        $("btn-essay-guided-plan").addEventListener("click", () => {
+          guidedPlanFocusState.essay = !guidedPlanFocusState.essay;
+          saveGuidedPlanFocusState();
+          syncEssayGuidedPlanUI(false);
+          if (typeof playInstrumentTone === "function") playInstrumentTone(guidedPlanFocusState.essay ? 523.25 : 415.3, 0.09);
+          showToast(guidedPlanFocusState.essay
+            ? "🎯 Mode Plan guidé FR activé — Essai noté sur tes fautes de langue !"
+            : "🏛️ Retour au mode Concours réel (fond + langue)");
+        });
+      }
+      if ($("btn-essay-regen-plan")) {
+        $("btn-essay-regen-plan").addEventListener("click", () => syncEssayGuidedPlanUI(true));
+      }
+      if ($("btn-prepa-guided-plan")) {
+        $("btn-prepa-guided-plan").addEventListener("click", () => {
+          guidedPlanFocusState.prepa = !guidedPlanFocusState.prepa;
+          saveGuidedPlanFocusState();
+          syncPrepaGuidedPlanUI(false);
+          if (typeof playInstrumentTone === "function") playInstrumentTone(guidedPlanFocusState.prepa ? 523.25 : 415.3, 0.09);
+          showToast(guidedPlanFocusState.prepa
+            ? "🎯 Mode Plan guidé FR activé — Khôlle notée sur tes fautes de langue !"
+            : "🏛️ Retour au mode Khôlle réelle (idées + langue)");
+        });
+      }
+      if ($("btn-prepa-regen-plan")) {
+        $("btn-prepa-regen-plan").addEventListener("click", () => syncPrepaGuidedPlanUI(true));
+      }
+      syncEssayGuidedPlanUI(false);
+      syncPrepaGuidedPlanUI(false);
 
       // Filtre grammaire & bouton dépliable filtres
       const toggleFiltersBtn = $("btn-toggle-filters");
