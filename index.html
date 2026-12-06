@@ -2946,7 +2946,8 @@
       display: none !important;
     }
     #tab-speak > .card:first-of-type,
-    #tab-listen > .card:first-of-type {
+    #tab-listen > .card:first-of-type,
+    #tab-prepa > .card:first-of-type {
       flex: 1;
       display: flex;
       flex-direction: column;
@@ -2957,6 +2958,12 @@
       -webkit-backdrop-filter: none !important;
       padding: 4px 0 0 !important;
       margin-bottom: 0 !important;
+    }
+    #prepa-mic-stage {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 4px 0 6px !important;
     }
     #tab-speak > .card:first-of-type > .card-header,
     #tab-listen > .card:first-of-type > .card-header {
@@ -6249,13 +6256,47 @@
             </div>
             <div id="prepa-guided-plan-body" class="focus-plan-note">Préparation du plan en français…</div>
           </div>
+        </div>
+
+        <!-- MICRO DIRECT PARTICULE 3D (IDENTIQUE À PARLER, SUR FOND TRANSPARENT) + VOCAUX PERSISTANTS -->
+        <div id="prepa-mic-stage">
+          <div id="direct-mic-prepa" class="direct-mic-box" style="margin-top:4px;">
+            <button id="btn-direct-mic-prepa" type="button" class="direct-mic-btn" aria-label="Répondre à l'oral au colleur" title="Touche la particule pour parler">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+            </button>
+            <div id="direct-wave-prepa" class="direct-wave hidden"><span></span><span></span><span></span><span></span><span></span></div>
+            <div id="direct-status-prepa" class="direct-mic-status">TOUCHER LA PARTICULE POUR RÉPONDRE</div>
+            <div id="direct-live-prepa" class="direct-live-box hidden"></div>
+
+            <!-- VOCAUX ENREGISTRÉS PERSISTANTS SUR LA PAGE (AVEC SUPPRESSION PAR PRISE) -->
+            <div id="prepa-inline-clips-wrap" class="direct-review-tray hidden" style="padding:10px 12px;gap:6px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <span id="prepa-inline-clips-count" class="mono-disp" style="font-size:10px;font-weight:700;color:var(--emerald);letter-spacing:0.06em;text-transform:uppercase;">🎙️ 1 vocal enregistré</span>
+                <button id="btn-prepa-clear-clips" type="button" style="border:none;background:none;color:var(--rose);font-size:11px;font-weight:800;cursor:pointer;">🗑️ Tout effacer</button>
+              </div>
+              <div id="prepa-inline-clips-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+            </div>
+
+            <div id="direct-review-prepa" class="direct-review-tray hidden">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <span id="direct-review-label-prepa" style="font-size:11.5px;font-weight:800;color:var(--emerald);">🎧 Vocal prêt · Touche la particule pour continuer</span>
+                <button id="btn-direct-redo-prepa" type="button" style="border:none;background:none;color:var(--primary);font-size:11.5px;font-weight:800;cursor:pointer;">🔄 Refaire</button>
+              </div>
+              <textarea id="direct-text-prepa" class="textarea-input" rows="2" style="min-height:60px;" placeholder="Ta réponse apparaît ici (ou tape directement au clavier)..."></textarea>
+              <button id="btn-direct-submit-prepa" type="button" class="btn btn-emerald">✅ Envoyer ma réponse au colleur</button>
+            </div>
+
+            <div class="direct-quick-row">
+              <button id="btn-direct-type-prepa" type="button" class="btn btn-secondary">⌨️ Écrire</button>
+            </div>
+          </div>
 
           <div class="kholle-action-bar">
-            <button id="btn-prepa-record" type="button" class="btn btn-primary" style="font-size:15px;box-shadow:var(--shadow-sm);">
+            <button id="btn-prepa-record" type="button" class="btn btn-primary hidden" style="font-size:15px;box-shadow:var(--shadow-sm);">
               <span>🎙️</span> <span id="btn-prepa-record-label">Répondre au colleur (Tour 1)</span>
             </button>
             <button id="btn-prepa-finish-early" type="button" class="btn btn-secondary btn-sm hidden" style="margin-top:2px;">
-              🏁 Conclure la khôlle & Obtenir mon bulletin final sur 20
+              🏁 Conclure la khôlle &amp; Obtenir mon bulletin final sur 20
             </button>
           </div>
         </div>
@@ -11254,9 +11295,11 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
 
       if (session.status === "finished") {
         activeCard.classList.add("hidden");
+        if ($("prepa-mic-stage")) $("prepa-mic-stage").classList.add("hidden");
         finalReport.classList.remove("hidden");
       } else {
         activeCard.classList.remove("hidden");
+        if ($("prepa-mic-stage")) $("prepa-mic-stage").classList.remove("hidden");
         finalReport.classList.add("hidden");
 
         const isFirst = session.rounds.length === 0;
@@ -11315,6 +11358,7 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
         preloadAudio(session.currentQuestion, state.accent);
         if (typeof syncPrepaGuidedPlanUI === "function") syncPrepaGuidedPlanUI(false);
       }
+      if (typeof syncInstrument3DTargets === "function") syncInstrument3DTargets();
     }
 
     async function evaluatePrepaAnswer(item, userText, audioBlob, seq) {
@@ -12019,6 +12063,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         finalReport: null
       };
       resetGroqAsk("prepa");
+      if (typeof resetDirectMicUI === "function") resetDirectMicUI("prepa");
       renderPrepaSessionUI();
     }
 
@@ -17872,7 +17917,7 @@ ${errs}`;
         modalAutoTranscript = combined;
         modalUserEditedText = false;
         const dm = state.modalMode;
-        if (dm === "speak" || dm === "listen") {
+        if (dm === "speak" || dm === "listen" || dm === "prepa") {
           const dTa = $(`direct-text-${dm}`);
           if (dTa) dTa.value = combined;
         }
@@ -17923,14 +17968,19 @@ ${errs}`;
     }
 
     function updateModalLiveAsrUI(visible, finalTxt = "", interimTxt = "", metaText = "", badgeText = "⚡ Nova-3 Live", isWarn = false) {
+      const dm = state.modalMode;
+      const dLive = (dm === "speak" || dm === "listen" || dm === "prepa") ? $(`direct-live-${dm}`) : null;
       const box = $("modal-live-asr");
-      if (!box) return;
       if (!visible) {
-        box.classList.add("hidden");
+        if (box) box.classList.add("hidden");
         if ($("modal-live-asr-text")) $("modal-live-asr-text").innerHTML = "";
+        if (dLive) {
+          dLive.classList.add("hidden");
+          dLive.innerHTML = "";
+        }
         return;
       }
-      box.classList.remove("hidden");
+      if (box) box.classList.remove("hidden");
       const badgeEl = $("modal-live-asr-badge");
       if (badgeEl) {
         badgeEl.textContent = badgeText;
@@ -17947,21 +17997,14 @@ ${errs}`;
           txtEl.innerHTML = `${esc(fin)}${fin && intm ? " " : ""}${intm ? `<span style="color:var(--text-muted);font-style:italic;font-weight:600;">${esc(intm)}</span>` : ""}`;
         }
       }
-      // Miroir dans le Micro Direct inline (Parler / Écouter)
-      const dm = state.modalMode;
-      const dLive = (dm === "speak" || dm === "listen") ? $(`direct-live-${dm}`) : null;
+      // Miroir dans le Micro Direct inline (Parler / Écouter / Khôlle)
       if (dLive) {
-        if (!visible) {
-          dLive.classList.add("hidden");
-          dLive.innerHTML = "";
-        } else {
-          dLive.classList.remove("hidden");
-          const fin = String(finalTxt || "").trim();
-          const intm = String(interimTxt || "").trim();
-          dLive.innerHTML = (!fin && !intm)
-            ? `<span style="color:var(--text-muted);font-weight:600;font-style:italic;">En écoute directe...</span>`
-            : `${esc(fin)}${fin && intm ? " " : ""}${intm ? `<span style="color:var(--text-muted);font-style:italic;font-weight:600;">${esc(intm)}</span>` : ""}`;
-        }
+        dLive.classList.remove("hidden");
+        const fin = String(finalTxt || "").trim();
+        const intm = String(interimTxt || "").trim();
+        dLive.innerHTML = (!fin && !intm)
+          ? `<span style="color:var(--text-muted);font-weight:600;font-style:italic;">En écoute directe...</span>`
+          : `${esc(fin)}${fin && intm ? " " : ""}${intm ? `<span style="color:var(--text-muted);font-style:italic;font-weight:600;">${esc(intm)}</span>` : ""}`;
       }
     }
 
@@ -18168,20 +18211,11 @@ ${errs}`;
       const wrap = $("modal-clips-wrap");
       const list = $("modal-clips-list");
       const cnt = $("modal-clips-count");
-      if (!wrap || !list) return;
-      if (!recordedClips.length) {
-        wrap.classList.add("hidden");
-        list.innerHTML = "";
-        return;
-      }
-      wrap.classList.remove("hidden");
-      if (cnt) {
-        cnt.textContent = recordedClips.length === 1
-          ? "🎙️ 1 prise enregistrée — vous pouvez ajouter la suite !"
-          : `🎙️ ${recordedClips.length} prises enregistrées (assemblées à l'envoi)`;
-      }
-      list.innerHTML = "";
-      recordedClips.forEach((clip, idx) => {
+      const pWrap = $("prepa-inline-clips-wrap");
+      const pList = $("prepa-inline-clips-list");
+      const pCnt = $("prepa-inline-clips-count");
+
+      const buildClipNode = (clip, idx) => {
         const container = document.createElement("div");
         container.style.cssText = "display:flex;flex-direction:column;gap:4px;";
         const row = document.createElement("div");
@@ -18201,8 +18235,15 @@ ${errs}`;
           try { if (clip.url) URL.revokeObjectURL(clip.url); } catch (e) {}
           recordedClips = recordedClips.filter(x => x.id !== clip.id);
           syncModalTextareaFromClips(false);
+          if (state.modalMode === "prepa" && !recordedClips.length) {
+            const dTa = $("direct-text-prepa");
+            if (dTa && !dTa.value.trim() && $("direct-review-prepa")) {
+              $("direct-review-prepa").classList.add("hidden");
+            }
+          }
           renderModalClips();
           setMicUI(isRecording);
+          showToast(`Prise ${idx + 1} supprimée.`);
         });
         row.append(tag, aud, del);
         container.appendChild(row);
@@ -18218,15 +18259,48 @@ ${errs}`;
           cap.innerHTML = `<span style="flex:1;min-width:140px;">⚡ « ${esc(clip.dgText)} »</span>${badgeHtml}`;
           container.appendChild(cap);
         }
-        list.appendChild(container);
-      });
+        return container;
+      };
+
+      if (wrap && list) {
+        if (!recordedClips.length) {
+          wrap.classList.add("hidden");
+          list.innerHTML = "";
+        } else {
+          wrap.classList.remove("hidden");
+          if (cnt) {
+            cnt.textContent = recordedClips.length === 1
+              ? "🎙️ 1 prise enregistrée — vous pouvez ajouter la suite !"
+              : `🎙️ ${recordedClips.length} prises enregistrées (assemblées à l'envoi)`;
+          }
+          list.innerHTML = "";
+          recordedClips.forEach((clip, idx) => list.appendChild(buildClipNode(clip, idx)));
+        }
+      }
+
+      if (pWrap && pList) {
+        const showInlinePrepa = state.modalMode === "prepa" && recordedClips.length > 0;
+        if (!showInlinePrepa) {
+          pWrap.classList.add("hidden");
+          pList.innerHTML = "";
+        } else {
+          pWrap.classList.remove("hidden");
+          if (pCnt) {
+            pCnt.textContent = recordedClips.length === 1
+              ? "🎙️ 1 vocal enregistré (conservé sur la page)"
+              : `🎙️ ${recordedClips.length} vocaux enregistrés (assemblés à l'envoi)`;
+          }
+          pList.innerHTML = "";
+          recordedClips.forEach((clip, idx) => pList.appendChild(buildClipNode(clip, idx)));
+        }
+      }
     }
 
     const DIRECT_MIC_SVG_IDLE = `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>`;
     const DIRECT_MIC_SVG_STOP = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="3"/></svg>`;
 
     function resetDirectMicUI(mode) {
-      if (mode !== "speak" && mode !== "listen") return;
+      if (mode !== "speak" && mode !== "listen" && mode !== "prepa") return;
       const btn = $(`btn-direct-mic-${mode}`);
       const wave = $(`direct-wave-${mode}`);
       const st = $(`direct-status-${mode}`);
@@ -18244,11 +18318,16 @@ ${errs}`;
         st.classList.remove("recording");
         st.textContent = mode === "listen"
           ? "TOUCHER LA PARTICULE POUR RÉSUMER EN FRANÇAIS"
-          : "TOUCHER LA PARTICULE POUR PARLER";
+          : (mode === "prepa" ? "TOUCHER LA PARTICULE POUR RÉPONDRE" : "TOUCHER LA PARTICULE POUR PARLER");
       }
       if (live) { live.classList.add("hidden"); live.innerHTML = ""; }
       if (rev) rev.classList.add("hidden");
       if (dTa) dTa.value = "";
+      if (mode === "prepa") {
+        if ($("prepa-inline-clips-wrap")) $("prepa-inline-clips-wrap").classList.add("hidden");
+        if ($("prepa-inline-clips-list")) $("prepa-inline-clips-list").innerHTML = "";
+        state.pendingPrepaDraft = "";
+      }
       if (state.modalMode === mode && !isRecording) {
         clearRecordedClips();
         if ($("modal-textarea")) $("modal-textarea").value = "";
@@ -18260,13 +18339,14 @@ ${errs}`;
 
     function syncDirectMicUI(active) {
       const dm = state.modalMode;
-      if (dm !== "speak" && dm !== "listen") return;
+      if (dm !== "speak" && dm !== "listen" && dm !== "prepa") return;
       const btn = $(`btn-direct-mic-${dm}`);
       const wave = $(`direct-wave-${dm}`);
       const st = $(`direct-status-${dm}`);
       const rev = $(`direct-review-${dm}`);
       const revLbl = $(`direct-review-label-${dm}`);
       const dTa = $(`direct-text-${dm}`);
+      const isMultiContinueMode = (dm === "listen" || dm === "prepa");
       if (btn) {
         btn.classList.toggle("recording", active);
         btn.innerHTML = active ? DIRECT_MIC_SVG_STOP : DIRECT_MIC_SVG_IDLE;
@@ -18281,19 +18361,19 @@ ${errs}`;
         } else if (isFinalizingRecording) {
           st.textContent = "⏳ ANALYSE AUDIO EN COURS...";
         } else if (recordedClips.length) {
-          st.textContent = dm === "listen"
+          st.textContent = isMultiContinueMode
             ? `TOUCHER LA PARTICULE POUR CONTINUER (PRISE ${recordedClips.length + 1})`
             : "🎧 PRISE PRÊTE · APPUYER SUR CORRIGER";
         } else {
           st.textContent = dm === "listen"
             ? "TOUCHER LA PARTICULE POUR RÉSUMER EN FRANÇAIS"
-            : "TOUCHER LA PARTICULE POUR PARLER";
+            : (dm === "prepa" ? "TOUCHER LA PARTICULE POUR RÉPONDRE" : "TOUCHER LA PARTICULE POUR PARLER");
         }
       }
       if (!active && !isFinalizingRecording && recordedClips.length) {
         if (rev) rev.classList.remove("hidden");
         if (btn) {
-          if (dm === "listen") {
+          if (isMultiContinueMode) {
             btn.classList.remove("compact-hidden");
             btn.classList.add("listen-continue-hit");
           } else {
@@ -18303,15 +18383,25 @@ ${errs}`;
         if (dTa && !modalUserEditedText) dTa.value = $("modal-textarea")?.value || "";
         if (revLbl) {
           const nClips = recordedClips.length;
-          revLbl.textContent = dm === "listen"
-            ? (nClips > 1 ? `🎧 ${nClips} prises prêtes · Continue ou corrige` : "🎧 Prise 1 prête · Touche la particule pour continuer")
-            : (isGeminiAudioDirectReady()
+          if (dm === "listen") {
+            revLbl.textContent = nClips > 1 ? `🎧 ${nClips} prises prêtes · Continue ou corrige` : "🎧 Prise 1 prête · Touche la particule pour continuer";
+          } else if (dm === "prepa") {
+            revLbl.textContent = nClips > 1 ? `🎧 ${nClips} vocaux prêts · Continue ou envoie au colleur` : "🎧 Vocal prêt · Touche la particule pour continuer";
+          } else {
+            revLbl.textContent = isGeminiAudioDirectReady()
               ? "🎧 Audio Direct Gemini prêt · Ou touche un mot pour éditer"
-              : "🎙️ Audio prêt · Touche un mot pour éditer");
+              : "🎙️ Audio prêt · Touche un mot pour éditer";
+          }
         }
-      } else if (btn && $(`${dm}-result`)?.classList.contains("hidden") !== false) {
-        btn.classList.remove("compact-hidden");
-        if (dm === "listen") btn.classList.toggle("listen-continue-hit", !!(rev && !rev.classList.contains("hidden")));
+      } else if (btn) {
+        const finishedPrepa = dm === "prepa" && (!state.prepaSession || state.prepaSession.status === "finished");
+        const hasModeResult = dm === "prepa" ? finishedPrepa : ($(`${dm}-result`)?.classList.contains("hidden") === false);
+        if (!hasModeResult) {
+          btn.classList.remove("compact-hidden");
+          if (isMultiContinueMode) {
+            btn.classList.toggle("listen-continue-hit", !!(rev && !rev.classList.contains("hidden")));
+          }
+        }
       }
       if (typeof syncInstrument3DTargets === "function") syncInstrument3DTargets();
     }
@@ -18538,12 +18628,17 @@ ${errs}`;
         activeAudio = null;
       }
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      const preservePrepaClips = (mode === "prepa" && state.modalMode === "prepa" && recordedClips.length > 0);
       state.modalMode = mode;
       audioChunks = [];
-      clearRecordedClips();
+      if (!preservePrepaClips) {
+        clearRecordedClips();
+        $("modal-textarea").value = (mode === "prepa" && state.pendingPrepaDraft) ? state.pendingPrepaDraft : "";
+        modalUserEditedText = !!(mode === "prepa" && state.pendingPrepaDraft);
+      } else {
+        renderModalClips();
+      }
       isRecording = false;
-      $("modal-textarea").value = (mode === "prepa" && state.pendingPrepaDraft) ? state.pendingPrepaDraft : "";
-      modalUserEditedText = !!(mode === "prepa" && state.pendingPrepaDraft);
       $("modal-mic-alert").classList.add("hidden");
       setMicUI(false);
 
@@ -18635,6 +18730,11 @@ ${errs}`;
       if (micStream) {
         micStream.getTracks().forEach(t => t.stop());
         micStream = null;
+      }
+      if (state.modalMode === "prepa") {
+        if ($("modal-textarea")) state.pendingPrepaDraft = $("modal-textarea").value;
+        renderModalClips();
+        syncDirectMicUI(false);
       }
       $("record-modal").classList.add("hidden");
       syncBodyModalLock();
@@ -18991,22 +19091,25 @@ ${errs}`;
           instrumentCore.colorMode = "gold";
           instrumentCore.targetAlpha = 0.90;
         }
-      } else if (hub === "practice" && (target === "speak" || target === "listen")) {
-        const resEl = $(`${target}-result`);
+      } else if (hub === "practice" && (target === "speak" || target === "listen" || target === "prepa")) {
+        const resEl = target === "prepa" ? $("prepa-final-report") : $(`${target}-result`);
         const revEl = $(`direct-review-${target}`);
         const micBtn = $(`btn-direct-mic-${target}`);
         const audioStage = target === "listen" ? document.querySelector("#tab-listen .audio-stage") : null;
-        const hasResult = !!(resEl && !resEl.classList.contains("hidden"));
+        const hasResult = target === "prepa"
+          ? (!state.prepaSession || state.prepaSession.status === "finished" || !!(resEl && !resEl.classList.contains("hidden")))
+          : !!(resEl && !resEl.classList.contains("hidden"));
         const hasReview = !!(revEl && !revEl.classList.contains("hidden"));
-        const listenContinue = (target === "listen" && hasReview && !hasResult);
+        const hasPrepaClips = (target === "prepa" && state.modalMode === "prepa" && recordedClips.length > 0);
+        const keepContinueOrb = ((target === "listen" || target === "prepa") && (hasReview || hasPrepaClips) && !hasResult);
 
-        if (audioStage) audioStage.classList.toggle("is-compact-bar", listenContinue);
+        if (audioStage) audioStage.classList.toggle("is-compact-bar", target === "listen" && keepContinueOrb);
         if (micBtn) {
-          micBtn.classList.toggle("compact-hidden", hasResult || (hasReview && !listenContinue));
-          micBtn.classList.toggle("listen-continue-hit", listenContinue);
+          micBtn.classList.toggle("compact-hidden", hasResult || (hasReview && !keepContinueOrb));
+          micBtn.classList.toggle("listen-continue-hit", keepContinueOrb);
         }
 
-        if (hasResult || (hasReview && !listenContinue)) {
+        if (hasResult || (hasReview && !keepContinueOrb)) {
           instrumentCore.targetMorph = 1;
           instrumentCore.targetScale = 0.44;
           instrumentCore.targetCy = 66;
@@ -19016,14 +19119,14 @@ ${errs}`;
           instrumentCore.targetAlpha = 0.36;
         } else if (isRecording) {
           instrumentCore.targetMorph = 0.18;
-          instrumentCore.targetScale = listenContinue ? 0.68 : 0.96;
+          instrumentCore.targetScale = keepContinueOrb ? 0.68 : 0.96;
           instrumentCore.targetRotX = 0.30;
           instrumentCore.targetNoise = 0.24;
           instrumentCore.colorMode = "listening";
           instrumentCore.targetAlpha = 0.92;
         } else {
           instrumentCore.targetMorph = 0;
-          instrumentCore.targetScale = listenContinue ? 0.60 : 0.78;
+          instrumentCore.targetScale = keepContinueOrb ? 0.60 : 0.78;
           instrumentCore.targetRotX = 0.24;
           instrumentCore.targetNoise = 0.048;
           instrumentCore.colorMode = "gold";
@@ -19126,7 +19229,7 @@ ${errs}`;
               }
             }
           }
-        } else if (hub === "practice" && (target === "speak" || target === "listen")) {
+        } else if (hub === "practice" && (target === "speak" || target === "listen" || target === "prepa")) {
           const micBtn = $(`btn-direct-mic-${target}`);
           if (micBtn && !micBtn.classList.contains("compact-hidden")) {
             const r = micBtn.getBoundingClientRect();
@@ -20692,8 +20795,8 @@ ${errs}`;
         });
       }
 
-      // Micro Direct en 2 clics (Parler & Écouter)
-      ["speak", "listen"].forEach(m => {
+      // Micro Direct en 2 clics (Parler, Écouter & Khôlle)
+      ["speak", "listen", "prepa"].forEach(m => {
         const micBtn = $(`btn-direct-mic-${m}`);
         const typeBtn = $(`btn-direct-type-${m}`);
         const redoBtn = $(`btn-direct-redo-${m}`);
@@ -20721,7 +20824,7 @@ ${errs}`;
           typeBtn.addEventListener("click", () => {
             state.modalMode = m;
             if (revBox) revBox.classList.remove("hidden");
-            if (micBtn) micBtn.classList.add("compact-hidden");
+            if (micBtn && m !== "prepa" && m !== "listen") micBtn.classList.add("compact-hidden");
             syncInstrument3DTargets();
             if (dTa) {
               dTa.focus();
@@ -20733,6 +20836,7 @@ ${errs}`;
           dTa.addEventListener("input", () => {
             state.modalMode = m;
             if ($("modal-textarea")) $("modal-textarea").value = dTa.value;
+            if (m === "prepa") state.pendingPrepaDraft = dTa.value;
             modalUserEditedText = dTa.value.trim() !== modalAutoTranscript;
           });
         }
@@ -20756,7 +20860,8 @@ ${errs}`;
         }
         if (retryBtn) {
           retryBtn.addEventListener("click", () => {
-            $(`${m}-result`).classList.add("hidden");
+            const resEl = $(`${m}-result`);
+            if (resEl) resEl.classList.add("hidden");
             resetDirectMicUI(m);
             state.modalMode = m;
             const micEl = $(`direct-mic-${m}`);
@@ -20764,6 +20869,22 @@ ${errs}`;
           });
         }
       });
+
+      if ($("btn-prepa-clear-clips")) {
+        $("btn-prepa-clear-clips").addEventListener("click", () => {
+          clearRecordedClips();
+          if (!modalUserEditedText) {
+            if ($("modal-textarea")) $("modal-textarea").value = "";
+            if ($("direct-text-prepa")) $("direct-text-prepa").value = "";
+            state.pendingPrepaDraft = "";
+          }
+          if ($("direct-review-prepa") && !($("direct-text-prepa")?.value || "").trim()) {
+            $("direct-review-prepa").classList.add("hidden");
+          }
+          setMicUI(isRecording);
+          showToast("Vocaux supprimés.");
+        });
+      }
 
       // Pilules tactiles rapides dans Banque
       document.querySelectorAll(".bank-chip[data-bank-chip]").forEach(btn => {
@@ -20919,7 +21040,7 @@ ${errs}`;
         const finalUserText = userEdited ? textVal : (allClips.length ? "" : textVal);
         const clipsToTranscribe = userEdited ? [] : allClips;
         closeRecordModal();
-        if (mode === "speak" || mode === "listen") resetDirectMicUI(mode);
+        if (mode === "speak" || mode === "listen" || mode === "prepa") resetDirectMicUI(mode);
 
         state.correctionSeq += 1;
         const seq = state.correctionSeq;
