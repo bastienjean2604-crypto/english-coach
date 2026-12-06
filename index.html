@@ -3065,7 +3065,7 @@
     }
 
     /* AUDIO STAGE & CALENDAR HERO */
-    .audio-stage, .cal-hero, .guided-banner {
+    .audio-stage, .cal-hero {
       background: var(--surface-strong) !important;
       backdrop-filter: blur(26px);
       -webkit-backdrop-filter: blur(26px);
@@ -3074,6 +3074,213 @@
       padding: 16px !important;
       box-shadow: var(--shadow) !important;
       color: var(--text) !important;
+    }
+
+    /* WIDGET MINIMALISTE SÉANCE GUIDÉE (DA INSTRUMENT V2) */
+    .guided-banner {
+      background: var(--surface) !important;
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid var(--border) !important;
+      border-radius: 16px !important;
+      padding: 8px 10px 7px !important;
+      margin-bottom: 10px !important;
+      box-shadow: var(--shadow-sm) !important;
+      color: var(--text) !important;
+      transition: border-color 0.24s ease, opacity 0.24s ease;
+    }
+    .guided-banner.is-paused {
+      border-color: rgba(var(--gold-rgb), 0.34) !important;
+    }
+    .guided-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: nowrap;
+    }
+    .guided-w-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      flex: 1;
+    }
+    .guided-w-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 8px var(--primary);
+      flex-shrink: 0;
+    }
+    .guided-banner.is-paused .guided-w-dot {
+      background: var(--text-muted);
+      box-shadow: none;
+      opacity: 0.55;
+    }
+    .guided-w-step {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border: 1px solid rgba(var(--gold-rgb), 0.22);
+      border-radius: 999px;
+      padding: 1px 6px;
+      flex-shrink: 0;
+      line-height: 1.45;
+    }
+    .guided-w-title {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-width: 0;
+    }
+    .guided-banner.is-paused .guided-w-title {
+      color: var(--text-muted);
+    }
+    .guided-w-prog {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      flex-shrink: 0;
+    }
+    .guided-w-right {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .guided-w-time {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      padding: 0 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .guided-w-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+    .guided-w-btn svg {
+      width: 11px;
+      height: 11px;
+      stroke: currentColor;
+      stroke-width: 2.2;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .guided-w-btn:hover {
+      border-color: var(--rim-bright);
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .guided-w-btn.is-resume {
+      color: var(--emerald);
+      border-color: rgba(var(--jade-rgb), 0.42);
+      background: var(--emerald-soft);
+    }
+    .guided-w-btn.is-finish {
+      color: var(--emerald);
+      border-color: rgba(var(--jade-rgb), 0.28);
+    }
+    .guided-w-btn.is-finish:hover {
+      background: var(--emerald-soft);
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+    .guided-step-bar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 3px;
+      margin-top: 7px;
+    }
+    .guided-step-seg {
+      height: 2.5px;
+      border-radius: 99px;
+      background: var(--hairline);
+      transition: background 0.25s ease;
+    }
+    .guided-step-seg.done { background: var(--emerald); }
+    .guided-step-seg.current {
+      background: var(--primary);
+      box-shadow: 0 0 6px rgba(var(--gold-rgb), 0.65);
+    }
+    .guided-next-card {
+      background: var(--surface) !important;
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(var(--jade-rgb), 0.36) !important;
+      border-radius: 16px !important;
+      padding: 7px 10px 7px 12px !important;
+      margin-bottom: 10px !important;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: nowrap;
+      box-shadow: var(--shadow-sm) !important;
+      color: var(--text) !important;
+    }
+    .guided-next-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      flex: 1;
+    }
+    .guided-next-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 8px var(--emerald);
+      flex-shrink: 0;
+    }
+    .guided-next-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .guided-next-btn {
+      flex-shrink: 0;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--jade-rgb), 0.45);
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .guided-next-btn:hover {
+      background: var(--emerald);
+      color: #081A12;
+      border-color: var(--emerald);
     }
     .eq-bars { display: none !important; }
     .audio-status {
@@ -3352,7 +3559,7 @@
       border-color: var(--border) !important;
       color: var(--text) !important;
     }
-    .flashcard-box, .guided-next-card {
+    .flashcard-box {
       background: var(--surface-strong) !important;
       border: 1px solid var(--border) !important;
       border-radius: 26px !important;
@@ -3659,35 +3866,43 @@
   <!-- ==================== CONTENU PRINCIPAL ==================== -->
   <main class="main-container">
 
-    <!-- BANDEAU SÉANCE GUIDÉE PILOTE AUTOMATIQUE -->
-    <div id="guided-banner" class="guided-banner hidden">
+    <!-- WIDGET MINIMALISTE SÉANCE GUIDÉE -->
+    <div id="guided-banner" class="guided-banner hidden" role="status" aria-live="polite">
       <div class="guided-banner-top">
-        <div>
-          <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.06em;color:#E6AC78;">
-            🧭 Séance Guidée (<span id="guided-duration-lbl">60</span> min) · Étape <span id="guided-step-num">1</span>/<span id="guided-step-total">7</span>
-          </div>
-          <div id="guided-step-title" style="font-size:15px;font-weight:800;margin-top:2px;">🔥 Échauffement Conjugaison</div>
-          <div id="guided-step-progress" style="font-size:12px;color:#DECBB4;margin-top:1px;">0 / 8 complétés dans ce bloc</div>
+        <div class="guided-w-left">
+          <span class="guided-w-dot" aria-hidden="true"></span>
+          <span class="guided-w-step mono-disp"><span id="guided-step-num">1</span>/<span id="guided-step-total">7</span></span>
+          <span id="guided-duration-lbl" class="hidden">60</span>
+          <span id="guided-step-title" class="guided-w-title">Échauffement Conjugaison</span>
+          <span id="guided-step-progress" class="guided-w-prog mono-disp">0/8</span>
         </div>
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <span id="guided-elapsed-pill" class="badge" style="background:rgba(255,248,238,0.16);color:#FFF8EE;font-size:12px;">⏱️ <span id="guided-elapsed">00:00</span></span>
-          <button id="btn-guided-resume" type="button" class="tool-btn hidden" style="background:#10B981;color:#fff;border-color:#059669;font-weight:800;">▶️ Reprendre</button>
-          <button id="btn-guided-skip" type="button" class="tool-btn" style="background:rgba(255,248,238,0.14);color:#FFF8EE;border-color:rgba(255,248,238,0.28);">⏭️ Passer</button>
-          <button id="btn-guided-stop" type="button" class="tool-btn" style="background:rgba(217,119,6,0.28);color:#FEF3C7;border-color:rgba(253,230,138,0.4);">⏸️ Pause</button>
-          <button id="btn-guided-cut" type="button" class="tool-btn" style="background:rgba(16,185,129,0.28);color:#D1FAE5;border-color:rgba(110,231,183,0.45);" title="Terminer et valider le plan maintenant">🏁 Finir le plan</button>
+        <div class="guided-w-right">
+          <span id="guided-elapsed-pill" class="guided-w-time mono-disp"><span id="guided-elapsed">00:00</span></span>
+          <button id="btn-guided-resume" type="button" class="guided-w-btn is-resume hidden" title="Reprendre la séance" aria-label="Reprendre">
+            <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4" fill="currentColor" stroke="none"/></svg>
+          </button>
+          <button id="btn-guided-stop" type="button" class="guided-w-btn" title="Mettre en pause" aria-label="Pause">
+            <svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14" y="4" width="4" height="16" rx="1" fill="currentColor" stroke="none"/></svg>
+          </button>
+          <button id="btn-guided-skip" type="button" class="guided-w-btn" title="Passer à l'étape suivante" aria-label="Passer">
+            <svg viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4" fill="currentColor" stroke="none"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+          </button>
+          <button id="btn-guided-cut" type="button" class="guided-w-btn is-finish" title="Terminer et valider le plan maintenant" aria-label="Finir le plan">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+          </button>
         </div>
       </div>
       <div id="guided-step-bar" class="guided-step-bar"></div>
     </div>
 
-    <!-- CARTE TRANSITION QUAND UN BLOC EST TERMINÉ -->
+    <!-- BARRE TRANSITION QUAND UN BLOC EST TERMINÉ -->
     <div id="guided-next-card" class="guided-next-card hidden">
-      <div>
-        <div style="font-size:12px;font-weight:800;color:var(--emerald);">🎉 Bloc terminé !</div>
-        <div id="guided-next-label" style="font-size:15px;font-weight:800;color:var(--text);margin-top:2px;">Prêt pour l'étape suivante</div>
+      <div class="guided-next-left">
+        <span class="guided-next-dot" aria-hidden="true"></span>
+        <div id="guided-next-label" class="guided-next-label">Bloc terminé · Prêt pour la suite</div>
       </div>
-      <button id="btn-guided-next-block" type="button" class="btn btn-emerald" style="width:auto;padding:10px 18px;">
-        🚀 Étape suivante ➡️
+      <button id="btn-guided-next-block" type="button" class="guided-next-btn mono-disp">
+        Suivant →
       </button>
     </div>
 
@@ -3717,7 +3932,7 @@
         </div>
         <div class="hub-segment" style="margin-bottom:0;flex-shrink:0;">
           <button type="button" class="hub-pill active" data-hub-target="calendar">NOTE /100</button>
-          <button type="button" class="hub-pill" data-hub-target="errors">FAUTES <span id="hub-badge-errors" class="hub-pill-count hidden">0</span></button>
+          <button type="button" class="hub-pill" data-hub-target="errors">FAUTES</button>
         </div>
       </div>
     </div>
@@ -4222,7 +4437,7 @@
               </select>
             </div>
             <div style="display:flex;align-items:center;gap:5px;">
-              <button id="btn-feed-auto-audio" type="button" class="tool-btn" title="Lecture auto des cartes audio">🔊 Auto</button>
+              <button id="btn-feed-auto-audio" type="button" class="tool-btn" title="Lecture auto des cartes audio">🔇 Muet</button>
               <button id="btn-feed-sfx" type="button" class="tool-btn" title="Effets sonores de combo">🔔 Sons</button>
             </div>
           </div>
@@ -4861,7 +5076,6 @@
           <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
         </span>
         <span>Pratiquer</span>
-        <span id="nav-badge-practice" class="nav-dot-badge hidden">0</span>
       </button>
       <button type="button" class="nav-btn" data-hub="feed" data-tab="feed">
         <span class="nav-ico" aria-hidden="true">
@@ -4874,7 +5088,6 @@
           <svg viewBox="0 0 24 24"><polyline points="3 17 9 11 13 15 21 7"/><polyline points="15 7 21 7 21 13"/></svg>
         </span>
         <span>Progrès</span>
-        <span id="nav-badge-errors" class="nav-dot-badge hidden">0</span>
       </button>
       <button type="button" class="nav-btn" data-hub="library" data-tab="bank">
         <span class="nav-ico" aria-hidden="true">
@@ -5276,7 +5489,6 @@
           <button type="button" class="picker-card active" data-hub-target="speak">
             <div class="picker-card-top">
               <span class="picker-card-ico">🎙️</span>
-              <span id="hub-badge-speak" class="picker-card-badge hidden">0</span>
             </div>
             <div class="picker-card-name">Parler</div>
             <div class="picker-card-sub">Traduction orale FR → EN (Gemini Audio Direct)</div>
@@ -5284,7 +5496,6 @@
           <button type="button" class="picker-card" data-hub-target="listen">
             <div class="picker-card-top">
               <span class="picker-card-ico">🎧</span>
-              <span id="hub-badge-listen" class="picker-card-badge hidden">0</span>
             </div>
             <div class="picker-card-name">Écouter</div>
             <div class="picker-card-sub">Audios courts &amp; Monologues longs BBC/Prépa</div>
@@ -5308,7 +5519,6 @@
           <button type="button" class="picker-card" data-hub-target="drill">
             <div class="picker-card-top">
               <span class="picker-card-ico">⚡</span>
-              <span id="hub-badge-drill" class="picker-card-badge hidden">0</span>
             </div>
             <div class="picker-card-name">Verbes &amp; Pièges</div>
             <div class="picker-card-sub">QCM conjugaison + tes fautes actives</div>
@@ -5316,7 +5526,6 @@
           <button type="button" class="picker-card" data-hub-target="srs">
             <div class="picker-card-top">
               <span class="picker-card-ico">🃏</span>
-              <span id="hub-badge-srs" class="picker-card-badge hidden">0</span>
             </div>
             <div class="picker-card-name">Cartes SRS</div>
             <div class="picker-card-sub">Vocabulaire prépa par répétition espacée</div>
@@ -5603,7 +5812,7 @@
         daily: createEmptyDaily(),
         drillStats: { total: 0, correct: 0 },
         drillSeenIds: {},
-        feedStats: { bestCombo: 0, totalCards: 0, totalCorrect: 0, autoAudio: true, sfxEnabled: true, mode: "all", levelFilter: "CURRENT" },
+        feedStats: { bestCombo: 0, totalCards: 0, totalCorrect: 0, autoAudio: false, autoAudioUserSet: false, sfxEnabled: true, mode: "all", levelFilter: "CURRENT" },
         feedSeenByLevel: { A2: {}, B1: {}, B2: {} }
       };
     }
@@ -5657,7 +5866,7 @@
       daily: createEmptyDaily(),
       drillStats: { total: 0, correct: 0 },
       drillSeenIds: {},
-      feedStats: { bestCombo: 0, totalCards: 0, totalCorrect: 0, autoAudio: true, sfxEnabled: true, mode: "all", levelFilter: "CURRENT" },
+      feedStats: { bestCombo: 0, totalCards: 0, totalCorrect: 0, autoAudio: false, autoAudioUserSet: false, sfxEnabled: true, mode: "all", levelFilter: "CURRENT" },
       feedSeenByLevel: { A2: {}, B1: {}, B2: {} },
       sessionSeen: { speak: [], listen: [], prepa: [] },
       seenIds: new Set(),
@@ -5952,7 +6161,8 @@
         bestCombo: Number(fs.bestCombo) || 0,
         totalCards: Number(fs.totalCards) || 0,
         totalCorrect: Number(fs.totalCorrect) || 0,
-        autoAudio: fs.autoAudio !== false,
+        autoAudio: fs.autoAudioUserSet ? fs.autoAudio === true : false,
+        autoAudioUserSet: !!fs.autoAudioUserSet,
         sfxEnabled: fs.sfxEnabled !== false,
         mode: ["all", "grammar", "audio_vocab"].includes(fs.mode) ? fs.mode : "all",
         levelFilter: ["CURRENT", "A2", "B1", "B2"].includes(fs.levelFilter) ? fs.levelFilter : "CURRENT"
@@ -10265,8 +10475,8 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
     function renderAnimatedWordsHtml(str) {
       const parts = String(str || "").trim().split(/\s+/).filter(Boolean);
       return parts.map((w, idx) =>
-        `<span class="word-reveal" style="animation-delay:${Math.min(0.45, idx * 0.024).toFixed(3)}s">${esc(w)}${idx < parts.length - 1 ? " " : ""}</span>`
-      ).join("");
+        `<span class="word-reveal" style="animation-delay:${Math.min(0.45, idx * 0.024).toFixed(3)}s">${esc(w)}</span>`
+      ).join(" ");
     }
 
     function loadSpeakItem(item) {
@@ -10777,7 +10987,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
 
     function updateFeedHud(animateCombo = false) {
       if (!state.feedStats) {
-        state.feedStats = { bestCombo: 0, totalCards: 0, totalCorrect: 0, autoAudio: true, sfxEnabled: true, mode: "all", levelFilter: "CURRENT" };
+        state.feedStats = { bestCombo: 0, totalCards: 0, totalCorrect: 0, autoAudio: false, autoAudioUserSet: false, sfxEnabled: true, mode: "all", levelFilter: "CURRENT" };
         state.feedSeenByLevel = { A2: {}, B1: {}, B2: {} };
       }
       const combo = feedRuntime.combo || 0;
@@ -10804,7 +11014,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       }
       const autoBtn = $("btn-feed-auto-audio");
       if (autoBtn) {
-        const on = state.feedStats.autoAudio !== false;
+        const on = state.feedStats.autoAudio === true;
         autoBtn.textContent = on ? "🔊 Auto" : "🔇 Muet";
         autoBtn.style.opacity = on ? "1" : "0.68";
       }
@@ -11193,7 +11403,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
             recordFeedOutcome(ok, card.isBoss ? 25 : 15, card.isBoss, card);
             fbBox.innerHTML = `<strong style="color:${ok ? "var(--emerald)" : "var(--rose)"};">${ok ? "✅ Bien vu !" : "❌ Piège !"}</strong> ${esc(card.rule)}`;
             fbBox.classList.remove("hidden");
-            if (card.speakText && state.feedStats.autoAudio !== false) {
+            if (card.speakText && state.feedStats?.autoAudio === true) {
               speakEnglish(card.speakText, 1.0);
             }
           });
@@ -11235,7 +11445,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
           recordFeedOutcome(ok, 15, false, card);
           fbBox.innerHTML = `<strong style="color:${ok ? "var(--emerald)" : "var(--rose)"};">${ok ? "✅ Réflexe éclair !" : "❌ Raté :"}</strong> ${esc(card.rule)}`;
           fbBox.classList.remove("hidden");
-          if (card.speakText && state.feedStats.autoAudio !== false) {
+          if (card.speakText && state.feedStats?.autoAudio === true) {
             speakEnglish(card.speakText, 1.0);
           }
         };
@@ -11318,7 +11528,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
               + (card.grammarNote ? `<br><strong>📌 Note :</strong> ${esc(card.grammarNote)}` : "");
           }
           fbBox.classList.remove("hidden");
-          if (card.speakText && state.feedStats.autoAudio !== false) {
+          if (card.speakText && state.feedStats?.autoAudio === true) {
             speakEnglish(card.speakText, 1.0);
           }
         });
@@ -11365,7 +11575,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
     function recordFeedOutcome(isOk, baseXp = 15, isBoss = false, card = null) {
       ensureDailyFresh();
       if (!state.feedStats) {
-        state.feedStats = { bestCombo: 0, totalCards: 0, totalCorrect: 0, autoAudio: true, sfxEnabled: true, mode: "all", levelFilter: "CURRENT" };
+        state.feedStats = { bestCombo: 0, totalCards: 0, totalCorrect: 0, autoAudio: false, autoAudioUserSet: false, sfxEnabled: true, mode: "all", levelFilter: "CURRENT" };
       }
       if (card) markFeedCardSeen(card, false);
       state.feedStats.totalCards = (state.feedStats.totalCards || 0) + 1;
@@ -11405,7 +11615,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       }
       if (changed) {
         const activeCard = feedRuntime.cards[idx];
-        if (activeCard && activeCard.type === "audio" && feedRuntime.userInteracted && state.feedStats?.autoAudio !== false) {
+        if (activeCard && activeCard.type === "audio" && feedRuntime.userInteracted && state.feedStats?.autoAudio === true) {
           speakEnglish(activeCard.speakText, 1.0);
         }
       }
@@ -11542,7 +11752,7 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         feedRuntime.activeIndex = targetIdx;
         scroller.scrollTo({ top: targetSlide.offsetTop, behavior: "smooth" });
         const activeCard = feedRuntime.cards[targetIdx];
-        if (activeCard && activeCard.type === "audio" && feedRuntime.userInteracted && state.feedStats?.autoAudio !== false) {
+        if (activeCard && activeCard.type === "audio" && feedRuntime.userInteracted && state.feedStats?.autoAudio === true) {
           speakEnglish(activeCard.speakText, 1.0);
         }
       }
@@ -12493,7 +12703,7 @@ Retourne STRICTEMENT ce JSON :
         if (!state.guided || !state.guided.active) return;
         const secs = Math.floor(getGuidedElapsedMs() / 1000);
         if ($("guided-elapsed")) {
-          $("guided-elapsed").textContent = (state.guided.paused ? "⏸️ " : "") + formatChrono(secs);
+          $("guided-elapsed").textContent = formatChrono(secs);
         }
       };
       paint();
@@ -12643,16 +12853,20 @@ Retourne STRICTEMENT ce JSON :
         return;
       }
 
+      const stripLeadingEmoji = (s) => String(s || "").replace(/^[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\s]+/gu, "").trim() || String(s || "");
       banner.classList.remove("hidden");
-      $("guided-duration-lbl").textContent = g.duration === 40 ? "45" : (g.duration === 60 ? "60+" : String(g.duration));
+      banner.classList.toggle("is-paused", !!g.paused);
+      if ($("guided-duration-lbl")) $("guided-duration-lbl").textContent = g.duration === 40 ? "45" : (g.duration === 60 ? "60+" : String(g.duration));
       $("guided-step-num").textContent = `${g.idx + 1}`;
       $("guided-step-total").textContent = `${blocks.length}`;
-      $("guided-step-title").textContent = g.paused ? `⏸️ EN PAUSE · ${cur.title}` : cur.title;
-      $("guided-step-progress").textContent = `${Math.min(g.blockDone, cur.target)} / ${cur.target} fait(s) dans ce bloc`;
+      const cleanTitle = stripLeadingEmoji(cur.title);
+      $("guided-step-title").textContent = g.paused ? `Pause · ${cleanTitle}` : cleanTitle;
+      $("guided-step-title").title = cleanTitle;
+      $("guided-step-progress").textContent = `${Math.min(g.blockDone, cur.target)}/${cur.target}`;
 
       const secs = Math.floor(getGuidedElapsedMs() / 1000);
       if ($("guided-elapsed")) {
-        $("guided-elapsed").textContent = (g.paused ? "⏸️ " : "") + formatChrono(secs);
+        $("guided-elapsed").textContent = formatChrono(secs);
       }
       if ($("btn-guided-resume")) $("btn-guided-resume").classList.toggle("hidden", !g.paused);
       if ($("btn-guided-stop")) $("btn-guided-stop").classList.toggle("hidden", !!g.paused);
@@ -12669,10 +12883,11 @@ Retourne STRICTEMENT ce JSON :
         if (isBlockComplete) {
           const remaining = blocks.slice(g.idx + 1).some(b => !b.autoDone && (b.done < b.target));
           const nextB = blocks.slice(g.idx + 1).find(b => !b.autoDone && (b.done < b.target));
+          const cleanNext = nextB ? stripLeadingEmoji(nextB.title) : "";
           $("guided-next-label").textContent = remaining && nextB
-            ? `Suivant : ${nextB.title}`
-            : `🏁 Dernier bloc terminé (${formatChrono(secs)}) — Clôturer et enregistrer ta note !`;
-          $("btn-guided-next-block").textContent = (remaining && nextB) ? "🚀 Étape suivante ➡️" : "🏆 Terminer & Noter ma journée !";
+            ? `Terminé · Suivant : ${cleanNext}`
+            : `Séance terminée (${formatChrono(secs)})`;
+          $("btn-guided-next-block").textContent = (remaining && nextB) ? "Suivant →" : "Valider ✓";
           nextCard.classList.remove("hidden");
         } else {
           nextCard.classList.add("hidden");
@@ -14936,7 +15151,7 @@ Retourne STRICTEMENT ce JSON :
 
       if (remote.feedStats && typeof remote.feedStats === "object") {
         if (!state.feedStats || typeof state.feedStats !== "object") {
-          state.feedStats = { bestCombo: 0, totalCards: 0, totalCorrect: 0, autoAudio: true, sfxEnabled: true, mode: "all", levelFilter: "CURRENT" };
+          state.feedStats = { bestCombo: 0, totalCards: 0, totalCorrect: 0, autoAudio: false, autoAudioUserSet: false, sfxEnabled: true, mode: "all", levelFilter: "CURRENT" };
         }
         const rb = Number(remote.feedStats.bestCombo) || 0;
         const rtc = Number(remote.feedStats.totalCards) || 0;
@@ -16705,27 +16920,7 @@ ${errs}`;
     }
 
     function updateHubBadges() {
-      try {
-        const missedSp = typeof getMissedItems === "function" ? getMissedItems("speak").length : 0;
-        const missedLs = typeof getMissedItems === "function" ? getMissedItems("listen").length : 0;
-        const activeErrs = (state.errorLog || []).filter(e => typeof isErrorArchived === "function" ? !isErrorArchived(e) : !e.archived).length;
-        const dueSrs = (typeof getSrsPool === "function")
-          ? getSrsPool().filter(c => { const r = state.srs?.[c.id]; return !r || !r.due || r.due <= todayISO(); }).length
-          : 0;
-        const setBadge = (id, n, suffix = "") => {
-          const el = $(id);
-          if (!el) return;
-          el.textContent = (n > 99 ? "99+" : String(n)) + suffix;
-          el.classList.toggle("hidden", n <= 0);
-        };
-        setBadge("hub-badge-speak", missedSp, " à revoir");
-        setBadge("hub-badge-listen", missedLs, " à revoir");
-        setBadge("hub-badge-drill", activeErrs, " fautes");
-        setBadge("hub-badge-srs", dueSrs, " dues");
-        setBadge("hub-badge-errors", activeErrs);
-        setBadge("nav-badge-errors", activeErrs);
-        setBadge("nav-badge-practice", missedSp + missedLs > 0 ? missedSp + missedLs : 0);
-      } catch (_) {}
+      // Pastilles de notification volontairement retirées sur Pratiquer & Progrès
     }
 
     // =========================================================================
@@ -17477,7 +17672,8 @@ ${errs}`;
       });
       $("btn-feed-auto-audio").addEventListener("click", () => {
         if (!state.feedStats) state.feedStats = {};
-        state.feedStats.autoAudio = state.feedStats.autoAudio === false;
+        state.feedStats.autoAudio = state.feedStats.autoAudio !== true;
+        state.feedStats.autoAudioUserSet = true;
         feedRuntime.userInteracted = true;
         saveState();
         updateFeedHud(false);
@@ -18705,7 +18901,7 @@ ${errs}`;
         state.daily = createEmptyDaily();
         state.drillStats = { total: 0, correct: 0 };
         state.drillSeenIds = {};
-        state.feedStats = { bestCombo: 0, totalCards: 0, totalCorrect: 0, autoAudio: true, sfxEnabled: true, mode: "all", levelFilter: "CURRENT" };
+        state.feedStats = { bestCombo: 0, totalCards: 0, totalCorrect: 0, autoAudio: false, autoAudioUserSet: false, sfxEnabled: true, mode: "all", levelFilter: "CURRENT" };
         state.feedSeenByLevel = { A2: {}, B1: {}, B2: {} };
         if (typeof resetFeedDeck === "function") resetFeedDeck(false);
         currentDrill = null;
