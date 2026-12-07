@@ -19082,14 +19082,14 @@ ${errs}`;
           instrumentCore.targetRotX = 0.26;
           instrumentCore.targetNoise = 0.042;
           instrumentCore.colorMode = "gold";
-          instrumentCore.targetAlpha = 0.90;
+          instrumentCore.targetAlpha = 0.98;
         } else {
           instrumentCore.targetMorph = 1;
           instrumentCore.targetScale = 0.62;
           instrumentCore.targetRotX = 0.58;
           instrumentCore.targetNoise = 0.025;
           instrumentCore.colorMode = "gold";
-          instrumentCore.targetAlpha = 0.90;
+          instrumentCore.targetAlpha = 0.96;
         }
       } else if (hub === "practice" && (target === "speak" || target === "listen" || target === "prepa")) {
         const resEl = target === "prepa" ? $("prepa-final-report") : $(`${target}-result`);
@@ -19271,22 +19271,30 @@ ${errs}`;
         const baseR = Math.max(28, liveMaxR * (instrumentCore.scale + instrumentCore.pulseBoost * 0.18));
 
         const chalk = instrumentRuntime.chalk;
+        const isGoldMode = (instrumentCore.colorMode !== "jade" && instrumentCore.colorMode !== "listening");
         const rgb = instrumentCore.colorMode === "jade"
           ? (chalk ? "25, 122, 82" : "82, 209, 156")
           : instrumentCore.colorMode === "listening"
-            ? (chalk ? "196, 40, 61" : "244, 100, 118")
-            : (chalk ? "182, 80, 40" : "229, 152, 102");
+            ? (chalk ? "214, 38, 62" : "255, 108, 128")
+            : (chalk ? "236, 92, 10" : "255, 168, 68");
+        const rgbHot = instrumentCore.colorMode === "jade"
+          ? (chalk ? "22, 156, 102" : "150, 245, 206")
+          : instrumentCore.colorMode === "listening"
+            ? (chalk ? "240, 56, 82" : "255, 178, 190")
+            : (chalk ? "255, 124, 24" : "255, 228, 152");
 
-        const isPracticeHero = (hub === "practice" && (target === "speak" || target === "listen" || target === "prepa") && instrumentCore.morph < 0.5);
-        const glowBase = isPracticeHero ? (chalk ? 0.20 : 0.27) : (chalk ? 0.16 : 0.22);
-        const glowStrength = glowBase * Math.min(1.08, instrumentCore.alpha * 1.15);
-        const grad = ctx.createRadialGradient(cx, cy, baseR * 0.05, cx, cy, baseR * 2.25);
-        grad.addColorStop(0, `rgba(${rgb}, ${glowStrength.toFixed(3)})`);
-        grad.addColorStop(0.52, `rgba(${rgb}, ${(glowStrength * 0.32).toFixed(3)})`);
+        const glowBase = isGoldMode
+          ? (chalk ? 0.28 : 0.38)
+          : (chalk ? 0.20 : 0.30);
+        const glowStrength = glowBase * Math.min(1.12, instrumentCore.alpha * 1.18);
+        const grad = ctx.createRadialGradient(cx, cy, baseR * 0.04, cx, cy, baseR * 2.30);
+        grad.addColorStop(0, `rgba(${rgbHot}, ${Math.min(0.62, glowStrength * 1.25).toFixed(3)})`);
+        grad.addColorStop(0.26, `rgba(${rgb}, ${glowStrength.toFixed(3)})`);
+        grad.addColorStop(0.58, `rgba(${rgb}, ${(glowStrength * 0.34).toFixed(3)})`);
         grad.addColorStop(1, `rgba(${rgb}, 0)`);
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(cx, cy, baseR * 2.25, 0, Math.PI * 2);
+        ctx.arc(cx, cy, baseR * 2.30, 0, Math.PI * 2);
         ctx.fill();
 
         if (instrumentCore.showProgressArc && instrumentCore.morph < 0.45) {
@@ -19294,7 +19302,7 @@ ${errs}`;
           const ringR = baseR * 1.24;
           ctx.save();
           ctx.globalAlpha = alphaRing;
-          ctx.strokeStyle = chalk ? "rgba(38, 26, 18, 0.10)" : "rgba(255, 228, 196, 0.09)";
+          ctx.strokeStyle = chalk ? "rgba(38, 26, 18, 0.14)" : "rgba(255, 228, 196, 0.14)";
           ctx.lineWidth = 1.6;
           ctx.beginPath();
           ctx.arc(cx, cy, ringR, 0, Math.PI * 2);
@@ -19303,8 +19311,8 @@ ${errs}`;
           if (instrumentCore.ringProgress > 0.005) {
             const startA = -Math.PI / 2;
             const endA = startA + Math.PI * 2 * Math.min(1, instrumentCore.ringProgress);
-            ctx.strokeStyle = `rgba(${rgb}, 0.88)`;
-            ctx.lineWidth = 2.4;
+            ctx.strokeStyle = `rgba(${rgb}, 0.95)`;
+            ctx.lineWidth = 2.6;
             ctx.lineCap = "round";
             ctx.beginPath();
             ctx.arc(cx, cy, ringR, startA, endA);
@@ -19319,8 +19327,11 @@ ${errs}`;
         const m = instrumentCore.morph;
         const swirlAngle = Math.sin(m * Math.PI) * 1.15;
         const cosSw = Math.cos(swirlAngle), sinSw = Math.sin(swirlAngle);
-        const masterAlpha = Math.max(0.04, instrumentCore.alpha);
+        const masterAlpha = Math.max(0.06, instrumentCore.alpha);
+        const useAdditiveGlow = !chalk && masterAlpha > 0.42;
 
+        ctx.save();
+        if (useAdditiveGlow) ctx.globalCompositeOperation = "lighter";
         for (let i = 0; i < INSTRUMENT_PARTICLE_COUNT; i++) {
           const p = instrumentParticles[i];
           const harmonic = 1 + instrumentCore.noiseAmp * (
@@ -19346,14 +19357,18 @@ ${errs}`;
           const sx = cx + x1 * scaleProj;
           const sy = cy + y2 * scaleProj;
 
-          const depthAlpha = Math.max(0.10, Math.min(0.96, (z2 + baseR) / (2 * baseR)));
-          const dotR = (z2 > 0 ? 1.85 : 1.05) * scaleProj * 1.24;
+          const depthRaw = Math.max(0, Math.min(1, (z2 + baseR) / (2 * baseR)));
+          const depthAlpha = 0.26 + 0.74 * Math.pow(depthRaw, 0.70);
+          const dotR = (z2 > 0 ? 2.15 : 1.25) * scaleProj * 1.28;
+          const isFrontSpark = z2 > baseR * 0.16;
+          const finalDotAlpha = Math.min(1, depthAlpha * masterAlpha * (chalk ? 1.14 : (isFrontSpark ? 1.0 : 0.92)));
 
-          ctx.fillStyle = `rgba(${rgb}, ${(depthAlpha * masterAlpha).toFixed(2)})`;
+          ctx.fillStyle = `rgba(${isFrontSpark ? rgbHot : rgb}, ${finalDotAlpha.toFixed(2)})`;
           ctx.beginPath();
           ctx.arc(sx, sy, dotR, 0, Math.PI * 2);
           ctx.fill();
         }
+        ctx.restore();
 
         requestAnimationFrame(renderFrame);
       };
