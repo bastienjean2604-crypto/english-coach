@@ -19111,27 +19111,35 @@ ${errs}`;
 
         if (hasResult || (hasReview && !keepContinueOrb)) {
           instrumentCore.targetMorph = 1;
-          instrumentCore.targetScale = 0.44;
+          instrumentCore.targetScale = 0.54;
           instrumentCore.targetCy = 66;
           instrumentCore.targetRotX = 0.65;
-          instrumentCore.targetNoise = 0.02;
+          instrumentCore.targetNoise = 0.025;
           instrumentCore.colorMode = "jade";
-          instrumentCore.targetAlpha = 0.36;
+          instrumentCore.targetAlpha = 0.72;
         } else if (isRecording) {
           instrumentCore.targetMorph = 0.18;
-          instrumentCore.targetScale = keepContinueOrb ? 0.68 : 0.96;
+          instrumentCore.targetScale = keepContinueOrb ? 0.96 : 1.02;
           instrumentCore.targetRotX = 0.30;
           instrumentCore.targetNoise = 0.24;
           instrumentCore.colorMode = "listening";
-          instrumentCore.targetAlpha = 0.92;
+          instrumentCore.targetAlpha = 0.98;
         } else {
           instrumentCore.targetMorph = 0;
-          instrumentCore.targetScale = keepContinueOrb ? 0.60 : 0.78;
-          instrumentCore.targetRotX = 0.24;
-          instrumentCore.targetNoise = 0.048;
+          instrumentCore.targetScale = keepContinueOrb ? 0.86 : 0.94;
+          instrumentCore.targetRotX = 0.26;
+          instrumentCore.targetNoise = 0.044;
           instrumentCore.colorMode = "gold";
-          instrumentCore.targetAlpha = 0.90;
+          instrumentCore.targetAlpha = 0.96;
         }
+      } else if (hub === "practice") {
+        instrumentCore.targetMorph = 1;
+        instrumentCore.targetScale = 0.56;
+        instrumentCore.targetCy = 66;
+        instrumentCore.targetRotX = 0.60;
+        instrumentCore.targetNoise = 0.028;
+        instrumentCore.colorMode = "gold";
+        instrumentCore.targetAlpha = 0.72;
       } else if (hub === "feed") {
         instrumentCore.targetMorph = 1;
         instrumentCore.targetScale = 1.05;
@@ -19234,11 +19242,15 @@ ${errs}`;
           if (micBtn && !micBtn.classList.contains("compact-hidden")) {
             const r = micBtn.getBoundingClientRect();
             if (r.height > 40) {
-              instrumentCore.targetCy = r.top + r.height * 0.50;
+              const orbCy = r.top + r.height * 0.50;
+              instrumentCore.targetCy = orbCy;
               if (r.height < 185) {
-                liveMaxR = Math.min(liveMaxR, r.height * 0.52);
+                liveMaxR = Math.min(liveMaxR, r.height * 0.50);
               }
-              scrollVis = Math.max(0.08, Math.min(1, (h - 60 - r.top) / 135));
+              // Pleine luminosité (1.0) tant que la particule est visible dans l'écran (identique à Plan)
+              const visTop = Math.min(1, (r.bottom - 52) / 64);
+              const visBot = Math.min(1, (h - 28 - r.top) / 64);
+              scrollVis = Math.max(0.12, Math.min(visTop, visBot));
             }
           }
         }
@@ -19265,14 +19277,16 @@ ${errs}`;
             ? (chalk ? "196, 40, 61" : "244, 100, 118")
             : (chalk ? "182, 80, 40" : "229, 152, 102");
 
-        const glowStrength = (chalk ? 0.16 : 0.22) * Math.min(1, instrumentCore.alpha * 1.15);
-        const grad = ctx.createRadialGradient(cx, cy, baseR * 0.05, cx, cy, baseR * 2.15);
+        const isPracticeHero = (hub === "practice" && (target === "speak" || target === "listen" || target === "prepa") && instrumentCore.morph < 0.5);
+        const glowBase = isPracticeHero ? (chalk ? 0.20 : 0.27) : (chalk ? 0.16 : 0.22);
+        const glowStrength = glowBase * Math.min(1.08, instrumentCore.alpha * 1.15);
+        const grad = ctx.createRadialGradient(cx, cy, baseR * 0.05, cx, cy, baseR * 2.25);
         grad.addColorStop(0, `rgba(${rgb}, ${glowStrength.toFixed(3)})`);
-        grad.addColorStop(0.52, `rgba(${rgb}, ${(glowStrength * 0.28).toFixed(3)})`);
+        grad.addColorStop(0.52, `rgba(${rgb}, ${(glowStrength * 0.32).toFixed(3)})`);
         grad.addColorStop(1, `rgba(${rgb}, 0)`);
         ctx.fillStyle = grad;
         ctx.beginPath();
-        ctx.arc(cx, cy, baseR * 2.15, 0, Math.PI * 2);
+        ctx.arc(cx, cy, baseR * 2.25, 0, Math.PI * 2);
         ctx.fill();
 
         if (instrumentCore.showProgressArc && instrumentCore.morph < 0.45) {
