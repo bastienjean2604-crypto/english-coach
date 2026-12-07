@@ -10068,6 +10068,21 @@
       return "webm";
     }
 
+    function cleanAsrHallucinations(rawText, langCode = "en") {
+      let txt = String(rawText || "").replace(/\s+/g, " ").trim();
+      if (!txt) return "";
+      // Supprimer les hallucinations fantômes classiques de Whisper sur les silences/fins d'audio
+      const phantomOnlyRx = /^(thank you(\s+very\s+much)?|thanks(\s+for\s+watching)?|thank you for watching|please subscribe|subscribe|subtitles by.*|amara\.org|mbc.*|sous-titrage.*|merci d'avoir regard[eé].*|bye|you|okay|ok)[\s.!?,…]*$/i;
+      if (phantomOnlyRx.test(txt)) return "";
+      // Supprimer les queues fantômes collées en fin de phrase après une ponctuation
+      txt = txt
+        .replace(/(?:[.!?…]\s+)(thank you(\s+very\s+much)?|thanks\s+for\s+watching|thank you for watching|please subscribe|subtitles by[^.!?]*|sous-titrage[^.!?]*|merci d'avoir regard[eé][^.!?]*)[.!?…\s]*$/i, ".")
+        .replace(/\b([a-zàâäéèêëïîôùûüç']{2,})(?:\s+\1){3,}\b/gi, "$1")
+        .trim();
+      if (phantomOnlyRx.test(txt)) return "";
+      return txt;
+    }
+
     async function transcribeWithGroq(audioBlob, langCode, customKey, opts = {}) {
       const key = (customKey || state.apiKey || "").trim();
       const ext = getAudioExtension(audioBlob.type);
@@ -10080,9 +10095,9 @@
         formData.append("temperature", "0");
         if (langCode) formData.append("language", langCode);
         if (opts.prompt && String(opts.prompt).trim()) {
-          formData.append("prompt", String(opts.prompt).trim().slice(0, 220));
+          formData.append("prompt", String(opts.prompt).trim().slice(0, 140));
         }
-        formData.append("response_format", "json");
+        formData.append("response_format", "verbose_json");
 
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), 45000);
@@ -10109,7 +10124,24 @@
           }
 
           const json = await resp.json();
-          return { text: String(json.text || "").trim(), ms: Math.round(performance.now() - t0), model: modelName };
+          let rawTxt = "";
+          if (Array.isArray(json.segments) && json.segments.length) {
+            // Filtrer les segments où Whisper hallucine sur du silence ou du bruit (no_speech_prob élevé / logprob faible / boucle)
+            const kept = json.segments.filter(seg => {
+              const nsp = typeof seg.no_speech_prob === "number" ? seg.no_speech_prob : 0;
+              const alp = typeof seg.avg_logprob === "number" ? seg.avg_logprob : 0;
+              const cr = typeof seg.compression_ratio === "number" ? seg.compression_ratio : 1;
+              if (nsp >= 0.62) return false;
+              if (alp <= -1.05 && nsp >= 0.35) return false;
+              if (cr >= 2.45) return false;
+              return String(seg.text || "").trim().length > 0;
+            });
+            rawTxt = kept.map(s => String(s.text || "").trim()).join(" ").trim();
+          } else {
+            rawTxt = String(json.text || "").trim();
+          }
+          const cleanTxt = cleanAsrHallucinations(rawTxt, langCode);
+          return { text: cleanTxt, ms: Math.round(performance.now() - t0), model: modelName };
         } catch (err) {
           clearTimeout(timer);
           throw err;
@@ -10161,7 +10193,7 @@
       for (let i = 0; i < clips.length; i++) {
         const clip = clips[i];
         const multiPrefix = clips.length > 1 ? `prise ${i + 1}/${clips.length} ` : "";
-        const dgText = String(clip.dgText || "").trim();
+        const dgText = cleanAsrHallucinations(String(clip.dgText || "").trim(), langCode);
         const dgOk = !!clip.dgOk && dgText.length > 0;
         const dgLow = Array.isArray(clip.dgLowConfWords) ? clip.dgLowConfWords : [];
 
@@ -10183,7 +10215,15 @@
           }
         }
 
-        const wTxt = String(wRes?.text || "").trim();
+        let wTxt = cleanAsrHallucinations(String(wRes?.text || "").trim(), langCode);
+        // Garde-fou anti-hallucination Whisper : si Nova-3 entend une phrase courte et que Whisper invente > 2.2x plus de mots, rejeter la dérive Whisper
+        if (dgOk && wTxt) {
+          const dgWc = dgText.split(/\s+/).filter(Boolean).length;
+          const wWc = wTxt.split(/\s+/).filter(Boolean).length;
+          if (dgWc >= 2 && wWc > Math.max(dgWc * 2.2 + 4, dgWc + 12)) {
+            wTxt = "";
+          }
+        }
         if (dgOk && wTxt) {
           usedNova = true;
           usedWhisper = true;
@@ -10282,7 +10322,7 @@ RÈGLE STRICTE DE FUSION :
         try {
           const payload = {
             model: model,
-            temperature: 0.2,
+            temperature: 0.05,
             max_tokens: 3200,
             messages: [
               { role: "system", content: systemPrompt },
@@ -10440,7 +10480,7 @@ RÈGLE STRICTE DE FUSION :
       const runModelOnce = async (modelName, audioParts, disableThinking) => {
         const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(modelName)}:generateContent?key=${encodeURIComponent(key)}`;
         const genCfg = {
-          temperature: 0.2,
+          temperature: 0.05,
           responseMimeType: "application/json",
           maxOutputTokens: 2800
         };
@@ -10525,9 +10565,34 @@ RÈGLE STRICTE DE FUSION :
       throw new Error(formatNetworkError(lastErr || new Error("Gemini indisponible")));
     }
 
-    // Filtre anti-fautes-bidon (empêche de compter des synonymes 100 % valides comme "Everybody" vs "Everyone" en erreur)
-    function sanitizeGrammarErrors(errs) {
+    function normalizeStrictEnglishCompare(str) {
+      let s = String(str || "")
+        .toLowerCase()
+        .replace(/[’'`]/g, "'")
+        .replace(/[-–—]/g, " ");
+      CONTRACTIONS.forEach(([rx, rep]) => { s = s.replace(rx, rep); });
+      const ukUsMap = [
+        [/\bcolour(s)?\b/g, "color$1"], [/\bfavour(ite|ites|s|ed|ing)?\b/g, "favor$1"],
+        [/\bcentre(s)?\b/g, "center$1"], [/\btheatre(s)?\b/g, "theater$1"],
+        [/\borganis(e|es|ed|ing)\b/g, "organiz$1"], [/\brealis(e|es|ed|ing)\b/g, "realiz$1"],
+        [/\brecognis(e|es|ed|ing)\b/g, "recogniz$1"], [/\btravell(ed|ing|er|ers)\b/g, "travel$1"],
+        [/\bprogramme(s)?\b/g, "program$1"], [/\bbehaviour(s)?\b/g, "behavior$1"],
+        [/\bneighbourhood(s)?\b/g, "neighborhood$1"], [/\banalys(e|es|ed|ing)\b/g, "analyz$1"],
+        [/\bprioritis(e|es|ed|ing)\b/g, "prioritiz$1"], [/\bminimis(e|es|ed|ing)\b/g, "minimiz$1"],
+        [/\bpractising\b/g, "practicing"], [/\bdefence\b/g, "defense"], [/\boffence\b/g, "offense"]
+      ];
+      ukUsMap.forEach(([rx, rep]) => { s = s.replace(rx, rep); });
+      return s.replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+    }
+
+    // Filtre anti-fautes-bidon + respect strict de l'oral (synonymes, contractions, répétitions, hésitations, ponctuation)
+    function sanitizeGrammarErrors(errs, opts = {}) {
       if (!Array.isArray(errs)) return [];
+      const isOral = !!opts.isOral;
+      const fillerRx = /^(uh+|um+|erm+|er+|hmm+|well|like|you know|i mean|actually|so|sorry|okay|ok|euh+|bah|ben|enfin)[\s,.!?…]*$/i;
+      const oralMetaWhyRx = /r[eé]p[eé]tition|b[eé]gaiement|h[eé]sitation|faux\s*d[eé]part|auto-?correction|ponctuation|majuscule|contraction|registre\s*oral|style\s*oral|oral\s*informel|trop\s*oral|filler|hesitation|stutter|repetition/i;
+      const dedupRepeat = s => String(s || "").toLowerCase().replace(/[’'`]/g, "'").replace(/[^a-z0-9'\s]/g, " ").replace(/\b([a-z0-9']+)(\s+\1)+\b/g, "$1").replace(/\s+/g, " ").trim();
+
       return errs.filter(e => {
         if (!e) return false;
         const w = String(e.wrong || "").trim();
@@ -10535,11 +10600,20 @@ RÈGLE STRICTE DE FUSION :
         const why = String(e.why || "").trim().toLowerCase();
         if (!w || !r) return false;
         if (w.toLowerCase() === r.toLowerCase()) return false;
-        if (/les deux sont corrects|les deux formes sont correctes|également correct|tout aussi correct|aussi correct|both are correct|equally correct/i.test(why)) {
+        // Identique une fois ponctuation, majuscules, contractions et orthographe UK/US normalisées
+        if (normalizeStrictEnglishCompare(w) === normalizeStrictEnglishCompare(r)) return false;
+        // Synonymes / variantes valides
+        if (/les deux sont corrects|les deux formes sont correctes|également correct|tout aussi correct|aussi correct|both are correct|equally correct|style|stylistique|plus soutenu|plus idiomatique|variante/i.test(why) && !/faute|incorrect|erreur|impossible|interdit|manque/i.test(why)) {
           return false;
         }
         const escapedW = w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
         if (new RegExp(`\\(ou\\s+${escapedW}\\)|\\(or\\s+${escapedW}\\)`, "i").test(r)) {
+          return false;
+        }
+        // Règles d'oral spontané : jamais pénaliser hésitations, fillers ou répétitions de mots
+        if (fillerRx.test(w)) return false;
+        if (dedupRepeat(w) === dedupRepeat(r)) return false;
+        if (isOral && oralMetaWhyRx.test(why) && !/conjugaison|temps|accord|article|pr[eé]position|calque|faux-?ami|singulier|pluriel/i.test(why)) {
           return false;
         }
         return true;
@@ -10963,6 +11037,46 @@ RÈGLE STRICTE DE FUSION :
       if (editWrap) editWrap.classList.add("hidden");
       if (editForm) editForm.classList.add("hidden");
 
+      // Court-circuit 100% immédiat si la réponse tapée/éditée en Parler correspond exactement à la référence ou à la correction proposée !
+      const isExactSpeakMatch = (txt, refItem, extraBetter = "") => {
+        if (mode !== "speak") return false;
+        const nUser = normalizeStrictEnglishCompare(txt);
+        if (!nUser) return false;
+        const candidates = [refItem?.en, refItem?._lastSuggestedBetter, extraBetter].filter(Boolean);
+        return candidates.some(c => normalizeStrictEnglishCompare(c) === nUser);
+      };
+
+      if (mode === "speak" && finalAnswerText && !clipInputs.length && isExactSpeakMatch(finalAnswerText, item)) {
+        loadEl.classList.add("hidden");
+        const score = 100;
+        const th = scoreTheme(score);
+        $(`${mode}-banner`).className = `result-banner ${th.banner}`;
+        $(`${mode}-verdict`).textContent = "Parfait ! 100 % juste 🎯";
+        $(`${mode}-substatus`).textContent = `Texte validé : "${finalAnswerText}"`;
+        $(`${mode}-latency`).textContent = "⚡ 0 ms";
+        $(`${mode}-score`).textContent = "100%";
+        $(`${mode}-score`).className = `score-circle ${th.bg}`;
+        if (editWrap) {
+          editWrap.classList.remove("hidden");
+          const engBadge = $(`${mode}-asr-engine-badge`);
+          if (engBadge) { engBadge.textContent = "✓ Correspondance exacte"; engBadge.className = "badge badge-emerald"; }
+          const editInp = $(`${mode}-heard-edit-input`);
+          if (editInp) editInp.value = finalAnswerText;
+        }
+        const diff = diffWords(finalAnswerText, finalAnswerText, "en");
+        $(`${mode}-diff`).innerHTML = renderDiffHtml(diff.tokens);
+        $("speak-ref-en").textContent = item.en;
+        $(`${mode}-alts-wrap`).classList.add("hidden");
+        $(`${mode}-errors-wrap`).classList.add("hidden");
+        $(`${mode}-gram-title`).textContent = `📚 ${item.grammarTitle}`;
+        $(`${mode}-gram-rule`).textContent = item.grammarNote;
+        resetGroqAsk(mode, false);
+        setGroqQaSnapshot(mode, `Type : Traduction (FR -> EN)\nPhrase FR : ${item.fr}\nRéponse : ${finalAnswerText}\nScore : 100% (Parfait)`);
+        applyEvaluationOutcome(mode, item, 100, false, isRecheck);
+        markReview(item.id, { lastScore: 100, lastHeard: finalAnswerText.slice(0, 220), lastEngine: "✓ Correspondance exacte" });
+        return;
+      }
+
       if (state.apiKey || isGeminiAudioDirectReady()) {
         try {
           const wfSpeak = getActiveWeeklyFocus();
@@ -11005,32 +11119,42 @@ BARÈME DU SCORE (0-100%, EXIGENCE CPGE) :
               loadTxt.textContent = mode === "listen"
                 ? `🎧 Écoute directe Gemini (${state.geminiModel || "gemini-3.5-flash-lite"})...`
                 : `🎧 Écoute directe Gemini (${state.geminiModel || "gemini-3.5-flash-lite"}) — intonation & correction...`;
+              const dgAnchorSpeak = cleanAsrHallucinations(clipInputs.map(c => c.dgText || "").filter(Boolean).join(" ").trim(), mode === "speak" ? "en" : "fr");
+              const anchorLine = dgAnchorSpeak
+                ? `\nRepère acoustique brut capté en direct (Deepgram Nova-3) : "${dgAnchorSpeak}" (garde-fou anti-hallucination : n'invente JAMAIS de mots absents de l'audio ; ne t'écarte de ce repère que si tu entends distinctement un autre mot réellement prononcé).`
+                : "";
               const gemPrompt = mode === "speak"
                 ? `ÉCOUTE DIRECTEMENT L'AUDIO CI-JOINT de l'élève francophone qui traduit à l'oral la phrase française suivante en anglais (sans transcription intermédiaire !).
 Niveau : ${item.level}.
 Phrase française à traduire : "${item.fr}"
-Exemple de référence anglaise : "${item.en}"
-CONSIGNES AUDIO DIRECT :
-1. Écoute attentivement son intonation, ses pauses et ses reprises : s'il se corrige en parlant (ex: "a good connection... [reprise] good internet connection"), ne note QUE sa version finale reprise (ignore le faux départ).
-2. Transcris fidèlement SA VERSION FINALE REPRISE dans "heardTranscript" SANS corriger ses vraies fautes de grammaire (s'il dit "access to" ou oublie un -s, laisse-le dans "heardTranscript" et corrige-le dans "errors").
-3. Ne mets JAMAIS un synonyme valide (ex: Everybody vs Everyone) dans "errors".
-4. Si un mot est prononcé avec un fort accent français (limite compréhensible), mentionne-le brièvement dans "pronunciationNote" (en français, sinon "").
-5. Dans "correctedUser", réécris LA PHRASE EXACTE DE L'ÉLÈVE en corrigeant UNIQUEMENT ses vraies fautes (garde ses mots et synonymes valides pour que la comparaison visuelle ne surligne que ses vraies fautes !). Mets la tournure la plus idiomatique dans "better".
+Exemple de référence anglaise : "${item.en}"${anchorLine}
+RÈGLE ANTI-HALLUCINATION STRICTE (ABSOLUE) :
+- Transcris dans "heardTranscript" STRICTEMENT ET UNIQUEMENT les mots RÉELLEMENT prononcés par l'élève dans la piste audio (version finale reprise s'il s'auto-corrige).
+- INTERDICTION ABSOLUE d'inventer, d'ajouter ou de deviner un mot que l'élève N'A PAS DIT (même s'il figure dans la phrase de référence ou le français !).
+- Ne remplis JAMAIS un silence, un souffle ou une fin d'enregistrement par un mot fantôme ("Thank you", "okay", etc.). Si la piste ne contient aucune parole intelligible, renvoie "heardTranscript": "".
+CONSIGNES D'ÉVALUATION :
+1. Écoute attentivement son intonation, ses pauses et ses reprises : s'il hésite, répète un mot ou se corrige en parlant (ex: "a good connection... [reprise] good internet connection"), évalue UNIQUEMENT sa version finale reprise (ne compte JAMAIS le faux départ ni une répétition comme faute).
+2. Ne corrige PAS ses vraies fautes de grammaire dans "heardTranscript" (s'il dit "access to" ou oublie un -s, laisse-le dans "heardTranscript" et corrige-le dans "errors").
+3. Ne mets JAMAIS un synonyme valide, une contraction (don't/do not), une différence UK/US ou une ponctuation dans "errors".
+4. COHÉRENCE DU SCORE : si l'élève a 0 vraie faute grammaticale/de sens ("errors": []) et traduit fidèlement toute la phrase (ou dit exactement la référence), donne IMPÉRATIVEMENT 98 à 100 !
+5. Si un mot est prononcé avec un fort accent français (limite compréhensible), mentionne-le brièvement dans "pronunciationNote" (en français, sinon "").
+6. Dans "correctedUser", réécris LA PHRASE EXACTE DE L'ÉLÈVE en corrigeant UNIQUEMENT ses vraies fautes (garde ses mots et synonymes valides). Mets la tournure la plus idiomatique dans "better".
 Réponds STRICTEMENT en JSON :
-{"heardTranscript":"ce que l'élève a réellement dit (version finale reprise)","correctedUser":"phrase de l'élève avec uniquement ses vraies fautes corrigées","pronunciationNote":"","score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle (ou garde celle de l'élève si parfaite)","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
+{"heardTranscript":"ce que l'élève a réellement dit (version finale reprise, ZÉRO mot inventé)","correctedUser":"phrase de l'élève avec uniquement ses vraies fautes corrigées","pronunciationNote":"","score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle (ou garde celle de l'élève si parfaite)","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
                 : `ÉCOUTE DIRECTEMENT L'AUDIO CI-JOINT de l'élève qui résume à l'oral en français ce qu'il a compris d'un audio anglais.
 Niveau : ${item.level}.
 Texte exact de l'audio anglais : "${item.en}"
-Résumé / sens français de référence : "${item.fr}"
-Écoute son résumé oral en ignorant les hésitations/reprises, écris ce qu'il a dit dans "heardTranscript", puis indique à combien de pourcent ("score") il a compris les GRANDES IDÉES (dès >50% avec les idées principales, c'est déjà bien). Réponds STRICTEMENT en JSON :
-{"heardTranscript":"résumé dit par l'élève","score":0,"verdict":"court en français (ex: Grandes idées bien comprises !)","keyIdeasHit":["grande idée comprise 1"],"keyIdeasMissed":["détail ou idée manquée éventuelle"],"better":"résumé clair et naturel en français","alternatives":["autre formulation courte"],"errors":[{"wrong":"contresens ou oubli majeur éventuel","right":"sens réel de l'audio","why":"explication courte en français"}],"grammar":{"title":"point clé EN de l'audio","rule":"explication courte en français"}}`;
+Résumé / sens français de référence : "${item.fr}"${anchorLine}
+RÈGLE ANTI-HALLUCINATION STRICTE : transcris dans "heardTranscript" UNIQUEMENT les mots réellement prononcés en français par l'élève — n'invente JAMAIS un mot absent de l'audio, même présent dans le résumé de référence. Ignore les hésitations/répétitions/reprises, puis indique à combien de pourcent ("score") il a compris les GRANDES IDÉES (dès >50% avec les idées principales, c'est déjà bien). Réponds STRICTEMENT en JSON :
+{"heardTranscript":"résumé réellement dit par l'élève (ZÉRO mot inventé)","score":0,"verdict":"court en français (ex: Grandes idées bien comprises !)","keyIdeasHit":["grande idée comprise 1"],"keyIdeasMissed":["détail ou idée manquée éventuelle"],"better":"résumé clair et naturel en français","alternatives":["autre formulation courte"],"errors":[{"wrong":"contresens ou oubli majeur éventuel","right":"sens réel de l'audio","why":"explication courte en français"}],"grammar":{"title":"point clé EN de l'audio","rule":"explication courte en français"}}`;
 
               const gemRes = await callGeminiAudioJson(sysPrompt, gemPrompt, rawAudioBlobs);
               if (seq !== state.correctionSeq) return;
               data = gemRes.data;
               ms = gemRes.ms;
               usedGeminiDirect = true;
-              finalAnswerText = String(data?.heardTranscript || "").trim() || clipInputs.map(c => c.dgText || "").join(" ").trim() || "(Audio écouté directement par Gemini)";
+              const cleanedGemHeard = cleanAsrHallucinations(String(data?.heardTranscript || "").trim(), mode === "speak" ? "en" : "fr");
+              finalAnswerText = cleanedGemHeard || dgAnchorSpeak || "(Audio écouté directement par Gemini)";
               asrRes = { engineLabel: `🎧 Gemini Audio Direct (${gemRes.model.replace(/^gemini-/, "")})`, hasDisagreement: false };
             } catch (gemErr) {
               console.warn("Gemini Audio Direct échec, repli Groq:", gemErr);
@@ -11046,7 +11170,7 @@ Résumé / sens français de référence : "${item.fr}"
               if (!finalAnswerText) throw new Error("Écris ou enregistre ta réponse.");
               loadTxt.textContent = `Analyse Gemini (${state.geminiModel || "gemini-3.5-flash-lite"})...`;
               const textOnlyPrompt = mode === "speak"
-                ? `Niveau : ${item.level}.\nPhrase française à traduire : "${item.fr}"\nExemple de référence anglaise : "${item.en}"\nRéponse de l'élève (anglais) : "${finalAnswerText}"\nÉvalue la justesse réelle (grammaire, temps, sens) sans mettre aucun synonyme valide dans "errors". Dans "correctedUser", garde la phrase exacte de l'élève en ne corrigeant QUE ses vraies fautes. Réponds STRICTEMENT en JSON :\n{"correctedUser":"phrase de l'élève avec uniquement ses vraies fautes corrigées","score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
+                ? `Niveau : ${item.level}.\nPhrase française à traduire : "${item.fr}"\nExemple de référence anglaise : "${item.en}"\nRéponse de l'élève (anglais) : "${finalAnswerText}"\nÉvalue la justesse réelle (grammaire, temps, sens) sans mettre aucun synonyme valide, contraction (don't/do not), variante UK/US ou ponctuation dans "errors". Si la traduction est fidèle et sans vraie faute ("errors": []), donne IMPÉRATIVEMENT 98 à 100 ! Dans "correctedUser", garde la phrase exacte de l'élève en ne corrigeant QUE ses vraies fautes. Réponds STRICTEMENT en JSON :\n{"correctedUser":"phrase de l'élève avec uniquement ses vraies fautes corrigées","score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
                 : `Niveau : ${item.level}.\nTexte exact de l'audio anglais : "${item.en}"\nRésumé / sens français de référence : "${item.fr}"\nRésumé de l'élève en français : "${finalAnswerText}"\nRéponds STRICTEMENT en JSON :\n{"score":0,"verdict":"court en français","keyIdeasHit":["..."],"keyIdeasMissed":["..."],"better":"résumé clair en français","alternatives":["..."],"errors":[{"wrong":"...","right":"...","why":"..."}],"grammar":{"title":"...","rule":"..."}}`;
               const gemTxtRes = await callGeminiAudioJson(sysPrompt, textOnlyPrompt, []);
               if (seq !== state.correctionSeq) return;
@@ -11079,8 +11203,8 @@ Résumé / sens français de référence : "${item.fr}"
 Phrase française à traduire : "${item.fr}"
 Exemple de référence anglaise : "${item.en}"
 Réponse de l'élève (anglais) : "${finalAnswerText}"${dualBlock}
-Évalue la justesse réelle (grammaire, temps, sens) sans exiger le mot-à-mot avec l'exemple et SANS jamais mettre un synonyme valide dans "errors". Dans "correctedUser", garde la phrase exacte de l'élève en ne corrigeant QUE ses vraies fautes. Réponds STRICTEMENT en JSON :
-{"resolvedTranscript":"texte final retenu (garde celui de l'élève sauf fusion Double Oreille)","correctedUser":"phrase de l'élève avec uniquement ses vraies fautes corrigées","score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle (ou garde celle de l'élève si parfaite)","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
+Évalue la justesse réelle (grammaire, temps, sens) sans exiger le mot-à-mot avec l'exemple et SANS jamais mettre un synonyme valide, contraction (don't/do not), répétition orale, hésitation ou ponctuation dans "errors". Si la traduction est fidèle et sans vraie faute ("errors": []), donne IMPÉRATIVEMENT 98 à 100 ! Dans "correctedUser", garde la phrase exacte de l'élève en ne corrigeant QUE ses vraies fautes. Réponds STRICTEMENT en JSON :
+{"resolvedTranscript":"texte final retenu (garde celui de l'élève sauf fusion Double Oreille, ZÉRO mot inventé)","correctedUser":"phrase de l'élève avec uniquement ses vraies fautes corrigées","score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle (ou garde celle de l'élève si parfaite)","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
                 : `Niveau : ${item.level}.
 Texte exact de l'audio anglais : "${item.en}"
 Résumé / sens français de référence : "${item.fr}"
@@ -11094,7 +11218,8 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
               ms = groqRes.ms;
 
               if (asrRes && asrRes.hasDisagreement && typeof data.resolvedTranscript === "string" && data.resolvedTranscript.trim().length >= 3) {
-                finalAnswerText = data.resolvedTranscript.trim();
+                const resolvedClean = cleanAsrHallucinations(data.resolvedTranscript.trim(), mode === "speak" ? "en" : "fr");
+                if (resolvedClean) finalAnswerText = resolvedClean;
               }
             }
           }
@@ -11102,15 +11227,42 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
           totalMs += ms;
           loadEl.classList.add("hidden");
 
-          const cleanErrors = sanitizeGrammarErrors(data.errors);
+          let cleanErrors = sanitizeGrammarErrors(data.errors, { isOral: mode === "speak" });
           data.errors = cleanErrors;
           const pronNote = String(data.pronunciationNote || "").trim();
 
           let score = typeof data.score === "number" ? Math.max(0, Math.min(100, Math.round(data.score))) : 80;
-          // Garde-fou barème CPGE : une vraie faute grammaticale/conjugaison ne passe jamais à >= 80% en vert
-          if (mode === "speak" && cleanErrors.length > 0) {
-            const maxByErrors = cleanErrors.length === 1 ? 78 : (cleanErrors.length === 2 ? 68 : 58);
-            if (score > maxByErrors) score = maxByErrors;
+          if (mode === "speak") {
+            const exactRefHit = isExactSpeakMatch(finalAnswerText, item, data.better || "");
+            const nUser = normalizeStrictEnglishCompare(finalAnswerText);
+            const nCorr = normalizeStrictEnglishCompare(data.correctedUser || "");
+            const refWordCnt = normalizeStrictEnglishCompare(item.en || "").split(/\s+/).filter(Boolean).length;
+            const userWordCnt = nUser.split(/\s+/).filter(Boolean).length;
+            const seemsComplete = refWordCnt === 0 || userWordCnt >= Math.max(2, Math.floor(refWordCnt * 0.55));
+
+            if (exactRefHit) {
+              // Correspondance exacte avec la référence ou la correction proposée -> TOUJOURS 100 % et 0 erreur !
+              cleanErrors = [];
+              data.errors = [];
+              score = 100;
+              data.verdict = "Parfait ! 100 % juste 🎯";
+              data.correctedUser = finalAnswerText;
+            } else if (cleanErrors.length > 0) {
+              // Garde-fou barème CPGE : une vraie faute grammaticale/conjugaison ne passe jamais à >= 80% en vert
+              const maxByErrors = cleanErrors.length === 1 ? 78 : (cleanErrors.length === 2 ? 68 : 58);
+              if (score > maxByErrors) score = maxByErrors;
+            } else if (cleanErrors.length === 0 && seemsComplete) {
+              // Cohérence absolue : 0 vraie faute relevée + phrase complète -> jamais bloqué à 75% ou 85% !
+              if (nCorr && nCorr === nUser) {
+                score = Math.max(score, 98);
+                if (score >= 95) score = 100;
+              } else if (score >= 70 && score < 95) {
+                score = Math.max(score, 95);
+              }
+            }
+            if (data.better && String(data.better).trim()) {
+              item._lastSuggestedBetter = String(data.better).trim();
+            }
           }
           const th = (mode === "listen" && score >= 51 && score < 85)
             ? { banner: score >= 70 ? "banner-good" : "banner-mid", bg: score >= 70 ? "bg-good" : "bg-mid", verdict: score >= 70 ? "Grandes idées bien comprises ! 👏" : "Essentiel compris (>50%) 👍" }
@@ -11678,10 +11830,16 @@ RÈGLE D'OR D'ADAPTATION DU QUESTIONNEMENT ("detectedLevel") :
   * Si "B2" ou "C1" : vrai registre soutenu et idiomatique de concours CPGE.
 - ⚠️ ADAPTATION ≠ NOTE COMPLAISANTE : adapter tes questions pour qu'il te comprenne NE DOIT JAMAIS adoucir sa note ! Un élève qui parle au niveau A2 avec des fautes reçoit une vraie note stricte de prépa CPGE (ex. 4 à 9/20, scoreRound 25-55).
 
-RÈGLE D'ORAL SPONTANÉ & AUTO-CORRECTION (VRAI COLLEUR ORAL) :
-- Ce texte est une TRANSCRIPTION D'ORAL SPONTANÉ, pas un devoir écrit !
-- Ignore les hésitations ("uh", "um", "well", "sorry") et les points/coupures de ponctuation mis par la transcription lors d'une pause de réflexion.
-- Si l'étudiant fait un faux départ puis SE CORRIGE aussitôt à l'oral (ex: "I think government allow... allows people to...", "the people... well, people who vote"), ÉVALUE UNIQUEMENT SA VERSION REPRISE FINALE : ne compte JAMAIS le faux départ abandonné dans "badWords" ! (L'auto-correction à l'oral est un bon réflexe ; si les hésitations sont très nombreuses, mentionne-le simplement côté fluidité dans "examinerReaction").
+RÈGLE ABSOLUE — NOTATION D'UN VRAI ORAL (ET JAMAIS COMME UN ÉCRIT !) :
+- Cette réponse est un ORAL SPONTANÉ en direct face à un colleur, JAMAIS un devoir rédigé à l'écrit !
+- INTERDICTION FORMELLE de compter comme faute (ni dans "badWords", ni en pénalité sur "scoreRound") :
+  1. Les RÉPÉTITIONS / REPRISES DE MOTS naturelles à l'oral (ex: "the, the problem", "I think, I think", "we can, we can see", "it is, it is very") ;
+  2. Les HÉSITATIONS, PAUSES et marqueurs de réflexion orale ("uh", "um", "erm", "er", "well", "so", "like", "you know", "I mean", "actually", "sorry", "let me think") ;
+  3. Les FAUX DÉPARTS suivis d'une AUTO-CORRECTION à voix haute (ex: "I think government allow... allows people to...", "the people... well, people who vote", "it was... it has been") → ÉVALUE UNIQUEMENT LA VERSION FINALE REPRISE ! Le faux départ abandonné ne compte JAMAIS comme faute ;
+  4. La PONCTUATION, les MAJUSCULES, ou les enchaînements oraux ("and... so... because...") issus de la transcription automatique ;
+  5. Les CONTRACTIONS ORALES ("don't", "isn't", "it's", "can't", "I'd", "they're") et le vocabulaire oral simple mais juste ("a lot of", "big", "get", "think") : un oral naturel n'a PAS à ressembler à un essai académique écrit !
+- Compte dans "badWords" UNIQUEMENT les VRAIES fautes d'anglais persistantes et non corrigées (temps faux, oubli de -s 3e pers., accord faux, article 'the' fautif, mauvaise préposition, faux-ami ou calque français).
+- Si les hésitations/répétitions sont très nombreuses, mentionne-le simplement comme un conseil de fluidité dans "examinerReaction", SANS les mettre dans "badWords" ni les compter dans le nombre de fautes.
 
 Consignes pour ce tour (${currentRoundNum}/${MAX_PREPA_ROUNDS}) :
 1. Diagnostique le niveau réel de cette prise de parole dans "detectedLevel" ("A2" | "B1" | "B2" | "C1").
@@ -11707,16 +11865,21 @@ Réponds STRICTEMENT en JSON valide.`;
         if (useGeminiDirectPrepa) {
           try {
             loadTxt.textContent = `🎧 Le colleur Gemini (${state.geminiModel || "gemini-3.5-flash-lite"}) écoute directement ta voix...`;
+            const dgAnchorPrepa = cleanAsrHallucinations(clipInputs.map(c => c.dgText || "").filter(Boolean).join(" ").trim(), state.prepaLang === "fr" ? "fr" : "en");
+            const prepaAnchorLine = dgAnchorPrepa
+              ? `\nRepère acoustique brut détecté en direct (Deepgram Nova-3) : "${dgAnchorPrepa}" (garde-fou anti-hallucination : n'invente JAMAIS un mot absent de l'audio ; ne t'écarte de ce repère que si tu entends clairement un autre mot prononcé).`
+              : "";
             const gemPrepaPrompt = `ÉCOUTE DIRECTEMENT L'AUDIO CI-JOINT de l'étudiant en khôlle CPGE (sans transcription intermédiaire !).
 Thème général : ${session.topic}.
 Niveau actif de travail dans l'app : ${state.level} | Dernier niveau oral repéré : ${hintLevel} | Défi de la semaine : ${wf.short}.${articleCtx}
 ${historyText ? `Historique des échanges précédents :\n${historyText}\n\n` : ""}
 [Tour ${currentRoundNum}/${MAX_PREPA_ROUNDS}${isRepairRound ? " — RÉPARATION ORALE (Second Take)" : ""}]
 Question posée par le colleur : "${currentQ}"
-${prevHookGoal && !isRepairRound ? `Perche cachée attendue par le colleur sur cette question : "${prevHookGoal}"\n` : ""}${isRepairRound ? `Fautes ciblées à réparer : ${repairTargetsText || "fluidité B1+/B2"}\n` : ""}
-CONSIGNES AUDIO DIRECT :
-- Écoute son intonation et ses auto-corrections orales : s'il fait un faux départ puis se corrige aussitôt à voix haute, évalue UNIQUEMENT sa version reprise finale (ne mets JAMAIS le faux départ ni un synonyme valide dans "badWords").
-- Restitue dans "heardTranscript" ce que l'étudiant a réellement dit (version reprise finale) SANS corriger ses vraies fautes de grammaire.
+${prevHookGoal && !isRepairRound ? `Perche cachée attendue par le colleur sur cette question : "${prevHookGoal}"\n` : ""}${isRepairRound ? `Fautes ciblées à réparer : ${repairTargetsText || "fluidité B1+/B2"}\n` : ""}${prepaAnchorLine}
+CONSIGNES AUDIO DIRECT STRICTES :
+- ANTI-HALLUCINATION ABSOLUE : transcris dans "heardTranscript" UNIQUEMENT les mots RÉELLEMENT prononcés par l'étudiant dans l'audio (version finale reprise) — n'invente JAMAIS un mot non prononcé, ne remplis JAMAIS le silence par des mots fantômes ("Thank you", etc.) et ne complète pas une phrase à sa place.
+- BARÈME DE VRAI ORAL (PAS UN ÉCRIT !) : ignore totalement les hésitations ("uh", "um", "well", "like", "you know"), les répétitions de mots ("the, the", "I think, I think"), les contractions orales ("don't", "it's") et les faux départs aussitôt auto-corrigés à voix haute (évalue UNIQUEMENT la version reprise finale ; ne mets JAMAIS une répétition, hésitation ou faux départ dans "badWords").
+- Dans "heardTranscript", ne corrige PAS ses vraies fautes de grammaire non auto-corrigées.
 
 Retourne l'objet JSON :
 {
@@ -11739,7 +11902,8 @@ Retourne l'objet JSON :
             if (seq !== state.correctionSeq) return;
             data = gemRes.data;
             usedGeminiPrepa = true;
-            finalAnswerText = String(data?.heardTranscript || "").trim() || clipInputs.map(c => c.dgText || "").join(" ").trim() || "(Audio écouté directement par Gemini)";
+            const cleanedPrepaHeard = cleanAsrHallucinations(String(data?.heardTranscript || "").trim(), state.prepaLang === "fr" ? "fr" : "en");
+            finalAnswerText = cleanedPrepaHeard || dgAnchorPrepa || "(Audio écouté directement par Gemini)";
           } catch (gemErr) {
             console.warn("Gemini Khôlle Audio Direct échec, repli Groq:", gemErr);
             if (!state.apiKey) throw gemErr;
@@ -11797,7 +11961,7 @@ Retourne l'objet JSON :
 
         state.pendingPrepaDraft = "";
         loadEl.classList.add("hidden");
-        data.badWords = sanitizeGrammarErrors(data.badWords);
+        data.badWords = sanitizeGrammarErrors(data.badWords, { isOral: true });
 
         const scoreRound = typeof data.scoreRound === "number" ? Math.max(0, Math.min(100, Math.round(data.scoreRound))) : 55;
         const detLvlRaw = String(data.detectedLevel || "").trim().toUpperCase();
