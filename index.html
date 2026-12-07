@@ -7063,17 +7063,20 @@
 
   <!-- ==================== JAVASCRIPT ==================== -->
   <script src="data.js"></script>
+  <script src="real_audios.js"></script>
   <script>
   (function () {
     'use strict';
 
     // -------------------------------------------------------------------------
-    // 1. DONNÉES CHARGÉES DYNAMIQUEMENT DEPUIS data.js
+    // 1. DONNÉES CHARGÉES DYNAMIQUEMENT DEPUIS data.js + real_audios.js
     // -------------------------------------------------------------------------
     const THEMES = window.EC_THEMES || [];
     const PREPA_THEMES = window.EC_PREPA_THEMES || [];
     const BUILTIN_SPEAK = window.EC_BUILTIN_SPEAK || [];
-    const BUILTIN_LISTEN = window.EC_BUILTIN_LISTEN || [];
+    const REAL_SHORT_LISTEN = Array.isArray(window.EC_REAL_SHORT_LISTEN) ? window.EC_REAL_SHORT_LISTEN : [];
+    const REAL_LONG_LISTEN = Array.isArray(window.EC_REAL_LONG_LISTEN) ? window.EC_REAL_LONG_LISTEN : [];
+    const BUILTIN_LISTEN = [...REAL_SHORT_LISTEN, ...(window.EC_BUILTIN_LISTEN || [])];
     const BUILTIN_PREPA = window.EC_BUILTIN_PREPA || [];
     const MINES_PONTS_ESSAYS = window.EC_MINES_PONTS_ESSAYS || [];
     const LEGACY_STORAGE_KEY = "english_coach_v5_jenny";
@@ -7869,7 +7872,7 @@
 
       if (!state.levelPerf || typeof state.levelPerf !== "object") state.levelPerf = createEmptyLevelPerf();
       const speakAll = [...(window.EC_BUILTIN_SPEAK || []), ...(state.aiItems || []).filter(x => x.mode === "speak")];
-      const listenAll = [...(window.EC_BUILTIN_LISTEN || []), ...(window.EC_LONG_LISTEN || []), ...(state.aiItems || []).filter(x => x.mode === "listen")];
+      const listenAll = [...REAL_SHORT_LISTEN, ...REAL_LONG_LISTEN, ...(window.EC_BUILTIN_LISTEN || []), ...(window.EC_LONG_LISTEN || []), ...(state.aiItems || []).filter(x => x.mode === "listen")];
       const drillBank = Array.isArray(window.EC_DRILL_BANK) ? window.EC_DRILL_BANK : [];
 
       ["A2", "B1", "B2"].forEach(lvl => {
@@ -8181,23 +8184,102 @@
         vocab: [["forfeit", "renoncer à / perdre"], ["assessments", "évaluations"]]
       }
     ];
-    const LONG_LISTEN_BANK = (Array.isArray(window.EC_LONG_LISTEN) && window.EC_LONG_LISTEN.length)
-      ? window.EC_LONG_LISTEN
-      : FALLBACK_LONG_LISTEN_BANK;
+    const LONG_LISTEN_BANK = [
+      ...REAL_LONG_LISTEN,
+      ...((Array.isArray(window.EC_LONG_LISTEN) && window.EC_LONG_LISTEN.length)
+        ? window.EC_LONG_LISTEN
+        : FALLBACK_LONG_LISTEN_BANK)
+    ];
 
-    // Sélection intelligente anti-répétition, filtre grammaire, Monologues Longs & Révision
+    // Moteur de ciblage adaptatif par points faibles du profil actif (Bastien / Mathys / Sachatte / Ange)
+    const WEAK_TAG_META = {
+      articles: { label: "Articles (the / a / Ø)", rx: /article|\bthe\b|\ba\/an\b|indéfini|défini|généralité|zéro article/i },
+      third_person_s: { label: "3e pers. (-s / accord)", rx: /3e\s*pers|singulier|-s\b|accord|doesn't|does not|drinks|finds|measures/i },
+      present_perfect: { label: "Present Perfect", rx: /present\s*perfect|have\s+been|has\s+been|since\b|for\s+two|so\s+far|already|last\s+few\s+years/i },
+      past_simple: { label: "Passé daté (Past Simple)", rx: /past\s*simple|prétérit|passé\s*daté|last\s+summer|in\s+19\d\d|in\s+20\d\d|yesterday/i },
+      passive: { label: "Voix passive", rx: /passif|passive|participe\s*passé/i },
+      modals: { label: "Modaux (can / could / should)", rx: /modal|\bcan\b|\bcould\b|\bwould\b|\bshould\b|\bmust\b|be\s+able\s+to/i },
+      conditionals: { label: "Conditionnels & Wish", rx: /conditionnel|\bwish\b|\bif\s+you\b|\bwere\b|irréel/i },
+      prepositions: { label: "Prépositions (on / at / by)", rx: /préposition|preposition|corner|\bat\s+night\b|by\s+\+|when\b/i },
+      phrasal_verbs: { label: "Phrasal verbs", rx: /phrasal|cut\s+off|take\s+over|run\s+out|get\s+rid|idiomatique/i },
+      plural_uncountable: { label: "Pluriels & Indénombrables", rx: /pluriel|indénombrable|non\s*comptable|uncountable|password|food|alcohol|unemployment|news/i },
+      questions_aux: { label: "Questions (do / inversion)", rx: /auxiliaire|inversion|\bdo\s+you\b|question/i },
+      numbers_dates: { label: "Chiffres, dates & %", rx: /chiffre|pourcent|%|million|billion|date|nombre/i }
+    };
+
+    function computeProfileWeakTagWeights() {
+      const weights = {};
+      const nowMs = Date.now();
+      const errs = (state.errorLog || []).filter(e => e && !isErrorArchived(e, nowMs));
+      errs.forEach(e => {
+        const blob = `${e.wrong || ""} ${e.right || ""} ${e.why || ""} ${e.cat || ""}`;
+        const w = Math.min(8, Number(e.count) || 1);
+        Object.keys(WEAK_TAG_META).forEach(tag => {
+          if (WEAK_TAG_META[tag].rx.test(blob)) {
+            weights[tag] = (weights[tag] || 0) + w;
+          }
+        });
+      });
+      return weights;
+    }
+
+    function getItemWeakTags(item) {
+      if (!item) return [];
+      if (Array.isArray(item.weakTags) && item.weakTags.length) return item.weakTags;
+      const blob = `${item.grammarTitle || ""} ${item.grammarNote || ""} ${item.en || ""}`;
+      const tags = [];
+      Object.keys(WEAK_TAG_META).forEach(tag => {
+        if (WEAK_TAG_META[tag].rx.test(blob)) tags.push(tag);
+      });
+      return tags;
+    }
+
+    function scoreListenItemForProfile(item, weakWeights) {
+      const tags = getItemWeakTags(item);
+      let weakScore = 0;
+      const matched = [];
+      tags.forEach(t => {
+        if (weakWeights[t]) {
+          weakScore += weakWeights[t];
+          matched.push({ tag: t, w: weakWeights[t] });
+        }
+      });
+      matched.sort((a, b) => b.w - a.w);
+      const topLabels = matched.slice(0, 2).map(m => WEAK_TAG_META[m.tag]?.label).filter(Boolean);
+      const realBonus = item.isRealAudio ? 18 : 0;
+      return { total: weakScore + realBonus, weakScore, matchedLabel: topLabels.join(" · ") };
+    }
+
+    // Sélection intelligente anti-répétition, filtre grammaire, Monologues Longs & Ciblage par profil
     function pickNextItem(mode, excludeId) {
       const listenM = state.listenMode;
       if (mode === "listen" && listenM === "long") {
-        let longPool = LONG_LISTEN_BANK.filter(x => x.level === state.level);
-        if (!longPool.length) longPool = LONG_LISTEN_BANK;
         const compMap = (state.completed && state.completed.listen) || {};
-        let candidates = longPool.filter(x => !compMap[x.id] && x.id !== excludeId);
+        const sessionList = (state.sessionSeen && state.sessionSeen.listen) || [];
+        // 1. Priorité absolue aux vrais monologues concours découpés (voix authentique)
+        const realAll = REAL_LONG_LISTEN.filter(x => x.id !== excludeId);
+        const realSameLvl = realAll.filter(x => x.level === state.level);
+        const realUncompSame = realSameLvl.filter(x => !compMap[x.id]);
+        const realUncompAny = realAll.filter(x => !compMap[x.id]);
+        let candidates = realUncompSame.length
+          ? realUncompSame
+          : (realUncompAny.length ? realUncompAny : realSameLvl.length ? realSameLvl : realAll);
         if (!candidates.length) {
-          candidates = longPool.filter(x => x.id !== excludeId);
+          let longPool = LONG_LISTEN_BANK.filter(x => x.level === state.level);
+          if (!longPool.length) longPool = LONG_LISTEN_BANK;
+          candidates = longPool.filter(x => !compMap[x.id] && x.id !== excludeId);
+          if (!candidates.length) candidates = longPool.filter(x => x.id !== excludeId);
           if (!candidates.length) candidates = longPool;
         }
-        return candidates[cryptoRandomInt(0, candidates.length - 1)];
+        const fresh = candidates.filter(x => !sessionList.includes(x.id));
+        const finalPool = fresh.length ? fresh : candidates;
+        const chosen = finalPool[cryptoRandomInt(0, finalPool.length - 1)];
+        if (chosen) {
+          if (!state.sessionSeen) state.sessionSeen = { speak: [], listen: [], prepa: [] };
+          state.sessionSeen.listen.push(chosen.id);
+          if (state.sessionSeen.listen.length > 40) state.sessionSeen.listen.shift();
+        }
+        return chosen;
       }
 
       const isReviewMode = (mode === "speak" ? state.speakMode : state.listenMode) === "review";
@@ -8251,9 +8333,30 @@
         freshCandidates = candidates;
       }
 
-      // 4. Tirage 100% aléatoire avec CSPRNG cryptographique sans biais
-      const shuffled = cryptoShuffle(freshCandidates);
-      const chosen = shuffled[cryptoRandomInt(0, shuffled.length - 1)];
+      // 4. En mode Écouter (2 phrases), cibler prioritairement les points faibles du profil actif + voix réelles
+      let chosen = null;
+      if (mode === "listen" && listenM === "normal") {
+        const weakWeights = computeProfileWeakTagWeights();
+        // Inclure aussi les clips 2 phrases réels d'autres niveaux si tous ceux du niveau actif ont été vus en session
+        const realPool = freshCandidates.filter(x => x.isRealAudio);
+        const targetList = realPool.length ? realPool : freshCandidates;
+        const scored = targetList.map(item => ({
+          item,
+          meta: scoreListenItemForProfile(item, weakWeights),
+          tie: Math.random()
+        }));
+        scored.sort((a, b) => (b.meta.total - a.meta.total) || (b.tie - a.tie));
+        const topK = scored.slice(0, Math.min(3, scored.length));
+        const pick = topK[cryptoRandomInt(0, topK.length - 1)];
+        chosen = pick ? pick.item : null;
+        if (chosen) {
+          chosen._matchedWeakLabel = pick.meta.matchedLabel || "";
+        }
+      } else {
+        // Tirage 100% aléatoire avec CSPRNG cryptographique sans biais
+        const shuffled = cryptoShuffle(freshCandidates);
+        chosen = shuffled[cryptoRandomInt(0, shuffled.length - 1)];
+      }
 
       // 5. Mémoriser dans l'historique de session
       if (chosen) {
@@ -9452,6 +9555,77 @@
       if (!item || !item.en) return null;
       const cleanText = item.en.trim();
       const speed = Number(state.listenSpeed) || 1.0;
+
+      // 0. Vrai audio MP3 authentique (zéro TTS, 0 ms, 260 ms silence d'amorçage intégré)
+      if (item.audioFile) {
+        const realKey = `real_${item.audioFile}`;
+        if (listenPlayer.audio && listenPlayer.cacheKey === realKey) {
+          listenPlayer.audio.playbackRate = speed;
+          listenPlayer.audio.preservesPitch = true;
+          listenPlayer.browserFallback = false;
+          return listenPlayer.audio;
+        }
+        listenPlayer.isLoading = true;
+        listenPlayer.browserFallback = false;
+        syncListenPlayerUI();
+        try {
+          const audio = new Audio(item.audioFile);
+          audio.preload = "auto";
+          audio.playbackRate = speed;
+          audio.preservesPitch = true;
+          listenPlayer.audio = audio;
+          listenPlayer.cacheKey = realKey;
+          listenPlayer.duration = Number(item.durationSec) || 0;
+
+          audio.addEventListener("loadedmetadata", () => {
+            if (listenPlayer.audio !== audio) return;
+            if (Number.isFinite(audio.duration) && audio.duration > 0) listenPlayer.duration = audio.duration;
+            syncListenPlayerUI();
+          });
+          audio.addEventListener("timeupdate", () => {
+            if (listenPlayer.audio !== audio) return;
+            if (Number.isFinite(audio.duration) && audio.duration > 0) listenPlayer.duration = audio.duration;
+            syncListenPlayerUI();
+          });
+          audio.addEventListener("play", () => { if (listenPlayer.audio === audio) syncListenPlayerUI(); });
+          audio.addEventListener("pause", () => { if (listenPlayer.audio === audio) syncListenPlayerUI(); });
+          audio.addEventListener("ended", () => { if (listenPlayer.audio === audio) syncListenPlayerUI(); });
+
+          let hadRealErr = false;
+          audio.addEventListener("error", () => {
+            if (listenPlayer.audio !== audio) return;
+            hadRealErr = true;
+          });
+
+          await new Promise((resolve) => {
+            if (Number.isFinite(audio.duration) && audio.duration > 0) {
+              listenPlayer.duration = audio.duration;
+              resolve();
+              return;
+            }
+            const done = () => {
+              if (Number.isFinite(audio.duration) && audio.duration > 0) listenPlayer.duration = audio.duration;
+              resolve();
+            };
+            audio.addEventListener("loadedmetadata", done, { once: true });
+            audio.addEventListener("canplay", done, { once: true });
+            audio.addEventListener("error", done, { once: true });
+            setTimeout(done, 2500);
+          });
+
+          if (!hadRealErr) {
+            listenPlayer.isLoading = false;
+            syncListenPlayerUI();
+            return audio;
+          }
+          console.warn("Échec chargement MP3 réel, repli Studio Neural:", item.audioFile);
+          listenPlayer.audio = null;
+          listenPlayer.cacheKey = "";
+        } catch (realErr) {
+          console.warn("Erreur lecteur MP3 réel:", realErr);
+        }
+      }
+
       const targetLang = state.accent || "en-US";
       if (state.voiceEngine !== "jenny") {
         listenPlayer.browserFallback = true;
@@ -9588,11 +9762,13 @@
 
       const existing = listenPlayer.audio;
       const speed = Number(state.listenSpeed) || 1.0;
-      const expectedVoice = state.voiceEngine === "jenny" ? resolveActiveNeuralVoice(item.en.trim(), state.accent || "en-US") : "";
+      const expectedVoice = (!item.audioFile && state.voiceEngine === "jenny") ? resolveActiveNeuralVoice(item.en.trim(), state.accent || "en-US") : "";
       const dgCnt = state.ttsDeepgramKeys?.length || 0;
       const elCnt = state.ttsElevenKeys?.length || 0;
       const fastFlag = state.ttsFastStream !== false;
-      const expectedKey = expectedVoice ? `studio_${dgCnt}_${elCnt}_${fastFlag}_${expectedVoice}_${speed}_${item.en.trim()}` : "";
+      const expectedKey = item.audioFile
+        ? `real_${item.audioFile}`
+        : (expectedVoice ? `studio_${dgCnt}_${elCnt}_${fastFlag}_${expectedVoice}_${speed}_${item.en.trim()}` : "");
 
       if (!forceRestart && existing && existing.src && listenPlayer.cacheKey === expectedKey && !existing.paused && !existing.ended) {
         existing.pause();
@@ -12046,13 +12222,34 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       if (!item) return;
       state.currentListen = item;
       resetListenPlayer();
-      preloadAudio(item.en, state.accent, state.listenSpeed);
+      if (!item.audioFile) {
+        preloadAudio(item.en, state.accent, state.listenSpeed);
+      } else {
+        listenPlayer.duration = Number(item.durationSec) || 0;
+        syncListenPlayerUI();
+      }
       $("listen-lvl-badge").textContent = item.level;
       $("listen-theme-badge").textContent = item.theme;
-      $("listen-ai-badge").classList.toggle("hidden", !item.isAi);
-      $("listen-status").textContent = item.isLong
-        ? "📻 Monologue long (5 phrases) — Écoutez et résumez par morceaux"
-        : "Écoutez l'audio et résumez les grandes idées en français";
+      const aiBadge = $("listen-ai-badge");
+      if (aiBadge) {
+        if (item.isRealAudio) {
+          aiBadge.textContent = "🎙️ Voix concours";
+          aiBadge.className = "badge badge-emerald";
+        } else {
+          aiBadge.textContent = "✨ IA";
+          aiBadge.className = `badge badge-violet${item.isAi ? "" : " hidden"}`;
+        }
+      }
+      if (item.isRealAudio && item.isLong) {
+        $("listen-status").textContent = `📻 Monologue réel (${item.sourceLabel || "Concours"}) — Résumez par morceaux`;
+      } else if (item.isRealAudio) {
+        const weakTxt = item._matchedWeakLabel ? ` · Ciblé : ${item._matchedWeakLabel}` : "";
+        $("listen-status").textContent = `🎯 2 phrases réelles${weakTxt}`;
+      } else {
+        $("listen-status").textContent = item.isLong
+          ? "📻 Monologue long (5 phrases) — Écoutez et résumez par morceaux"
+          : "Écoutez l'audio et résumez les grandes idées en français";
+      }
       $("listen-result").classList.add("hidden");
       if (typeof resetDirectMicUI === "function") resetDirectMicUI("listen");
       resetGroqAsk("listen");
@@ -20975,8 +21172,14 @@ ${errs}`;
         btn.addEventListener("click", () => {
           state.listenSpeed = parseFloat(btn.dataset.speed) || 1;
           document.querySelectorAll("[data-speed]").forEach(b => b.classList.toggle("active", b === btn));
+          if (state.currentListen?.audioFile && listenPlayer.audio && listenPlayer.cacheKey === `real_${state.currentListen.audioFile}`) {
+            listenPlayer.audio.playbackRate = state.listenSpeed;
+            listenPlayer.audio.preservesPitch = true;
+            syncListenPlayerUI();
+            return;
+          }
           resetListenPlayer();
-          if (state.currentListen) preloadAudio(state.currentListen.en, state.accent, state.listenSpeed);
+          if (state.currentListen && !state.currentListen.audioFile) preloadAudio(state.currentListen.en, state.accent, state.listenSpeed);
         });
       });
 
