@@ -1187,6 +1187,11 @@
       background: #F3EEFF;
       color: #5B3FA6;
     }
+    .profile-pill.ange {
+      border-color: #A8CFE0;
+      background: #EDF7FC;
+      color: #1D5670;
+    }
     .profile-pill:active { transform: scale(0.95); }
 
     .profile-grid {
@@ -1210,6 +1215,7 @@
     .profile-card.active-bastien { border-color: var(--primary); background: var(--primary-soft); }
     .profile-card.active-mathys { border-color: var(--emerald); background: var(--emerald-soft); }
     .profile-card.active-sachatte { border-color: #6E4EC2; background: #F3EEFF; }
+    .profile-card.active-ange { border-color: #2B7A9B; background: #EDF7FC; }
     .profile-avatar {
       width: 42px;
       height: 42px;
@@ -4773,13 +4779,14 @@
     .picker-card.active,
     .profile-card.active-bastien,
     .profile-card.active-mathys,
-    .profile-card.active-sachatte {
+    .profile-card.active-sachatte,
+    .profile-card.active-ange {
       background: linear-gradient(135deg, rgba(var(--gold-rgb), 0.22), rgba(var(--gold-rgb), 0.06)) !important;
       border: 1.5px solid var(--primary) !important;
       color: var(--text) !important;
       box-shadow: 0 0 22px rgba(var(--gold-rgb), 0.20) !important;
     }
-    .profile-pill.mathys, .profile-pill.sachatte {
+    .profile-pill.mathys, .profile-pill.sachatte, .profile-pill.ange {
       background: var(--surface) !important;
       border-color: var(--border) !important;
       color: var(--text) !important;
@@ -5098,7 +5105,7 @@
         </div>
         <div style="min-width:0;display:flex;align-items:center;gap:8px;">
           <div class="brand-title">English Coach</div>
-          <button id="btn-open-profile" type="button" class="profile-pill" title="Changer d'espace (Bastien / Mathys / Sachatte)">
+          <button id="btn-open-profile" type="button" class="profile-pill" title="Changer d'espace (Bastien / Mathys / Sachatte / Ange)">
             <span id="hdr-profile-name">Bastien</span>
             <span style="opacity:0.6;font-size:10px;">▾</span>
           </button>
@@ -6842,7 +6849,7 @@
             <span id="set-sync-badge" class="badge badge-muted">Hors-ligne</span>
           </div>
           <p style="font-size:12px;color:var(--text-muted);margin-top:2px;">
-            Synchronise automatiquement la progression de <strong>Bastien</strong>, <strong>Mathys</strong> &amp; <strong>Sachatte</strong> sur votre dépôt privé GitHub (téléphone ↔ PC ↔ Coach).
+            Synchronise automatiquement la progression de <strong>Bastien</strong>, <strong>Mathys</strong>, <strong>Sachatte</strong> &amp; <strong>Ange</strong> sur votre dépôt privé GitHub (téléphone ↔ PC ↔ Coach).
           </p>
           <div class="input-with-btn">
             <input id="input-sync-token" type="password" class="text-input" placeholder="Token GitHub de synchro (ghp_...)" autocomplete="off">
@@ -6895,7 +6902,7 @@
     </div>
   </div>
 
-  <!-- MODALE CHANGEMENT D'ESPACE (BASTIEN / MATHYS / SACHATTE) -->
+  <!-- MODALE CHANGEMENT D'ESPACE (BASTIEN / MATHYS / SACHATTE / ANGE) -->
   <div id="profile-modal" class="modal-overlay hidden" role="dialog" aria-modal="true">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -6921,6 +6928,11 @@
             <div class="profile-avatar" style="background:linear-gradient(135deg,#7C5AC2,#5B3FA6);">S</div>
             <div style="font-size:16px;font-weight:800;color:var(--text);">Espace Sachatte</div>
             <div id="profile-summary-sachatte" style="font-size:12px;color:var(--text-muted);margin-top:4px;">Chargement...</div>
+          </button>
+          <button id="btn-select-ange" type="button" class="profile-card">
+            <div class="profile-avatar" style="background:linear-gradient(135deg,#2B7A9B,#1D5670);">A</div>
+            <div style="font-size:16px;font-weight:800;color:var(--text);">Espace Ange</div>
+            <div id="profile-summary-ange" style="font-size:12px;color:var(--text-muted);margin-top:4px;">Chargement...</div>
           </button>
         </div>
       </div>
@@ -7071,7 +7083,8 @@
     const PROFILES = {
       bastien: { id: "bastien", name: "Bastien", initial: "B" },
       mathys: { id: "mathys", name: "Mathys", initial: "M" },
-      sachatte: { id: "sachatte", name: "Sachatte", initial: "S" }
+      sachatte: { id: "sachatte", name: "Sachatte", initial: "S" },
+      ange: { id: "ange", name: "Ange", initial: "A" }
     };
 
     function todayISO() {
@@ -8389,6 +8402,7 @@
       if (pill) {
         pill.classList.toggle("mathys", state.profileId === "mathys");
         pill.classList.toggle("sachatte", state.profileId === "sachatte");
+        pill.classList.toggle("ange", state.profileId === "ange");
       }
       const planLbl = $("plan-profile-label");
       if (planLbl) planLbl.textContent = prof.name;
@@ -17787,7 +17801,8 @@ ${errs}`;
       if (state.guided && state.guided.active && !state.guided.paused) {
         pauseGuidedSession(true, false);
       }
-      saveState();
+      saveState(true);
+      if (cloudSyncTimer) { clearTimeout(cloudSyncTimer); cloudSyncTimer = null; }
       if (typeof invalidateVoiceAudioCaches === "function") invalidateVoiceAudioCaches(false);
       else stopSpeech();
       if (guidedTimerInterval) { clearInterval(guidedTimerInterval); guidedTimerInterval = null; }
@@ -17811,6 +17826,7 @@ ${errs}`;
       loadSpeakItem(pickNextItem("speak", null));
       loadListenItem(pickNextItem("listen", null));
       loadPrepaItem(pickNextPrepa(null));
+      if (typeof loadEssayPrompt === "function") loadEssayPrompt(false);
       renderDailyPlan();
       renderErrorNotebook();
       renderCalendarTab();
@@ -19548,13 +19564,14 @@ ${errs}`;
         openProfileModal();
       }
 
-      // Profils Bastien / Mathys / Sachatte
+      // Profils Bastien / Mathys / Sachatte / Ange
       $("btn-open-profile").addEventListener("click", openProfileModal);
       $("btn-close-profile").addEventListener("click", () => { $("profile-modal").classList.add("hidden"); syncBodyModalLock(); });
       $("profile-modal").addEventListener("click", e => { if (e.target === $("profile-modal")) { $("profile-modal").classList.add("hidden"); syncBodyModalLock(); } });
       $("btn-select-bastien").addEventListener("click", () => switchProfile("bastien"));
       $("btn-select-mathys").addEventListener("click", () => switchProfile("mathys"));
       if ($("btn-select-sachatte")) $("btn-select-sachatte").addEventListener("click", () => switchProfile("sachatte"));
+      if ($("btn-select-ange")) $("btn-select-ange").addEventListener("click", () => switchProfile("ange"));
 
       // Sous-onglets Plan / SRS / Drill / Carnet d'erreurs (pause auto du chrono si on sort de l'exercice actif du plan)
       document.querySelectorAll(".subtab-btn").forEach(btn => {
