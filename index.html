@@ -18714,6 +18714,27 @@ ${errs}`;
       if (typeof syncInstrument3DTargets === "function") syncInstrument3DTargets();
     }
 
+    function appendClipTranscriptToEditors(rawNewTxt) {
+      const lang = getActiveRecordLang();
+      const cleaned = typeof cleanAsrHallucinations === "function"
+        ? cleanAsrHallucinations(rawNewTxt, lang)
+        : String(rawNewTxt || "").trim();
+      if (!cleaned) return "";
+      const dm = state.modalMode;
+      const ta = $("modal-textarea");
+      const dTa = (dm === "speak" || dm === "listen" || dm === "prepa") ? $(`direct-text-${dm}`) : null;
+      const base = (dTa && dTa.value.trim())
+        ? dTa.value.trim()
+        : (ta ? ta.value.trim() : "");
+      const combined = base ? `${base} ${cleaned}` : cleaned;
+      if (ta) ta.value = combined;
+      if (dTa) dTa.value = combined;
+      if (dm === "prepa") state.pendingPrepaDraft = combined;
+      const rev = (dm === "speak" || dm === "listen" || dm === "prepa") ? $(`direct-review-${dm}`) : null;
+      if (rev) rev.classList.remove("hidden");
+      return combined;
+    }
+
     function syncDirectMicUI(active) {
       const dm = state.modalMode;
       if (dm !== "speak" && dm !== "listen" && dm !== "prepa") return;
@@ -18723,7 +18744,7 @@ ${errs}`;
       const rev = $(`direct-review-${dm}`);
       const revLbl = $(`direct-review-label-${dm}`);
       const dTa = $(`direct-text-${dm}`);
-      const isMultiContinueMode = (dm === "listen" || dm === "prepa");
+      const isMultiContinueMode = (dm === "speak" || dm === "listen" || dm === "prepa");
       if (btn) {
         btn.classList.toggle("recording", active);
         btn.innerHTML = active ? DIRECT_MIC_SVG_STOP : DIRECT_MIC_SVG_IDLE;
@@ -18738,9 +18759,7 @@ ${errs}`;
         } else if (isFinalizingRecording) {
           st.textContent = "⏳ ANALYSE AUDIO EN COURS...";
         } else if (recordedClips.length) {
-          st.textContent = isMultiContinueMode
-            ? `TOUCHER LA PARTICULE POUR CONTINUER (PRISE ${recordedClips.length + 1})`
-            : "🎧 PRISE PRÊTE · APPUYER SUR CORRIGER";
+          st.textContent = `TOUCHER LA PARTICULE POUR CONTINUER (PRISE ${recordedClips.length + 1})`;
         } else {
           st.textContent = dm === "listen"
             ? "TOUCHER LA PARTICULE POUR RÉSUMER EN FRANÇAIS"
@@ -18750,14 +18769,13 @@ ${errs}`;
       if (!active && !isFinalizingRecording && recordedClips.length) {
         if (rev) rev.classList.remove("hidden");
         if (btn) {
-          if (isMultiContinueMode) {
-            btn.classList.remove("compact-hidden");
-            btn.classList.add("listen-continue-hit");
-          } else {
-            btn.classList.add("compact-hidden");
-          }
+          btn.classList.remove("compact-hidden");
+          btn.classList.add("listen-continue-hit");
         }
-        if (dTa && !modalUserEditedText) dTa.value = $("modal-textarea")?.value || "";
+        const mVal = $("modal-textarea")?.value || "";
+        if (dTa && document.activeElement !== dTa && (!modalUserEditedText || (mVal && mVal.length > dTa.value.length))) {
+          dTa.value = mVal;
+        }
         if (revLbl) {
           const nClips = recordedClips.length;
           if (dm === "listen") {
@@ -18765,9 +18783,11 @@ ${errs}`;
           } else if (dm === "prepa") {
             revLbl.textContent = nClips > 1 ? `🎧 ${nClips} vocaux prêts · Continue ou envoie au colleur` : "🎧 Vocal prêt · Touche la particule pour continuer";
           } else {
-            revLbl.textContent = isGeminiAudioDirectReady()
-              ? "🎧 Audio Direct Gemini prêt · Ou touche un mot pour éditer"
-              : "🎙️ Audio prêt · Touche un mot pour éditer";
+            revLbl.textContent = nClips > 1
+              ? `🎧 ${nClips} prises prêtes · Continue ou corrige`
+              : (isGeminiAudioDirectReady()
+                ? "🎧 Prise prête · Touche la particule pour continuer ou éditer"
+                : "🎙️ Prise prête · Touche la particule pour continuer ou éditer");
           }
         }
       } else if (btn) {
@@ -18861,41 +18881,67 @@ ${errs}`;
           };
           recordedClips.push(clipObj);
 
-          // Pré-remplir immédiatement la zone éditable #modal-textarea pour pouvoir modifier/effacer 1 mot en 1 tap
+          // Pré-remplir / compléter immédiatement les zones éditables (#modal-textarea ET #direct-text-${mode}), même après édition manuelle !
           if (clipObj.dgOk && clipObj.dgText) {
-            const ta = $("modal-textarea");
-            if (ta) {
-              if (!modalUserEditedText) {
-                syncModalTextareaFromClips(true);
-              } else {
-                const cur = ta.value.trim();
-                ta.value = cur ? `${cur} ${clipObj.dgText}` : clipObj.dgText;
-              }
+            if (!modalUserEditedText) {
+              syncModalTextareaFromClips(true);
+            } else {
+              appendClipTranscriptToEditors(clipObj.dgText);
             }
           }
 
-          // Pré-lancer immédiatement l'oreille 2 (Whisper-large-v3 32 couches) en arrière-plan uniquement si Gemini Audio Direct n'est pas actif
-          if (state.apiKey && !isGeminiAudioDirectReady()) {
+          // Lancer Whisper-v3 (si clé Groq dispo et soit Gemini Direct off, soit besoin de transcrire après édition manuelle / absence Nova-3)
+          const needWhisperAppend = (!clipObj.dgOk && modalUserEditedText);
+          if (state.apiKey && (!isGeminiAudioDirectReady() || needWhisperAppend)) {
             const recLang = getActiveRecordLang();
             const prepaHint = (state.modalMode === "prepa" && recLang === "en" && state.prepaSession)
-              ? `${state.prepaSession.topic || ""}. ${state.prepaSession.currentQuestion || ""}`.slice(0, 200)
+              ? `${state.prepaSession.topic || ""}. ${state.prepaSession.currentQuestion || ""}`.slice(0, 140)
               : "";
             clipObj.whisperPromise = transcribeWithGroq(blob, recLang, null, { model: "whisper-large-v3", prompt: prepaHint })
               .then(res => {
                 clipObj.whisperDone = true;
                 clipObj.whisperText = res?.text || "";
-                // Si Nova-3 n'avait rien sorti, pré-remplir la zone éditable avec Whisper-v3 !
-                if (!clipObj.dgOk && clipObj.whisperText && !modalUserEditedText) {
+                // Si Nova-3 n'avait rien sorti, remplir OU ajouter la suite dictée après le texte édité !
+                if (!clipObj.dgOk && clipObj.whisperText) {
                   clipObj.dgText = clipObj.whisperText;
-                  syncModalTextareaFromClips(true);
+                  if (!modalUserEditedText) {
+                    syncModalTextareaFromClips(true);
+                  } else {
+                    appendClipTranscriptToEditors(clipObj.whisperText);
+                  }
                 }
                 renderModalClips();
+                syncDirectMicUI(isRecording);
                 return res;
               })
               .catch(() => {
                 clipObj.whisperDone = true;
                 return null;
               });
+          } else if (!clipObj.dgOk && !state.apiKey && isGeminiAudioDirectReady()) {
+            // Cas clé Gemini seule sans Deepgram Live ni Groq : transcrire rapidement la prise pour l'afficher immédiatement dans le champ texte
+            const recLang = getActiveRecordLang();
+            const langLabel = recLang === "fr" ? "français" : "anglais";
+            clipObj.whisperPromise = callGeminiAudioJson(
+              `Tu es un transcripteur audio strict en ${langLabel}. Transcris UNIQUEMENT les mots réellement prononcés, sans rien inventer ni corriger. Réponds en JSON : {"text":"..."}.`,
+              `Transcris littéralement cet audio en ${langLabel}. Si silence, renvoie {"text":""}.`,
+              [blob]
+            ).then(res => {
+              clipObj.whisperDone = true;
+              const gTxt = cleanAsrHallucinations(String(res?.data?.text || "").trim(), recLang);
+              if (gTxt) {
+                clipObj.dgOk = true;
+                clipObj.dgText = gTxt;
+                if (!modalUserEditedText) {
+                  syncModalTextareaFromClips(true);
+                } else {
+                  appendClipTranscriptToEditors(gTxt);
+                }
+                renderModalClips();
+                syncDirectMicUI(isRecording);
+              }
+              return { text: gTxt };
+            }).catch(() => { clipObj.whisperDone = true; return null; });
           }
         }
 
@@ -19478,7 +19524,7 @@ ${errs}`;
           : !!(resEl && !resEl.classList.contains("hidden"));
         const hasReview = !!(revEl && !revEl.classList.contains("hidden"));
         const hasPrepaClips = (target === "prepa" && state.modalMode === "prepa" && recordedClips.length > 0);
-        const keepContinueOrb = ((target === "listen" || target === "prepa") && (hasReview || hasPrepaClips) && !hasResult);
+        const keepContinueOrb = ((target === "speak" || target === "listen" || target === "prepa") && (hasReview || hasPrepaClips) && !hasResult);
 
         if (audioStage) audioStage.classList.toggle("is-compact-bar", target === "listen" && keepContinueOrb);
         if (micBtn) {
@@ -21206,7 +21252,6 @@ ${errs}`;
           typeBtn.addEventListener("click", () => {
             state.modalMode = m;
             if (revBox) revBox.classList.remove("hidden");
-            if (micBtn && m !== "prepa" && m !== "listen") micBtn.classList.add("compact-hidden");
             syncInstrument3DTargets();
             if (dTa) {
               dTa.focus();
@@ -21413,6 +21458,9 @@ ${errs}`;
       $("btn-submit-answer").addEventListener("click", async () => {
         if (isRecording || finalizingRecordingPromise) {
           await stopRecordingGraceful();
+        }
+        if (modalUserEditedText && recordedClips.some(c => c.whisperPromise && !c.whisperDone)) {
+          await Promise.all(recordedClips.map(c => c.whisperPromise).filter(Boolean)).catch(() => {});
         }
         const textVal = $("modal-textarea").value.trim();
         const userEdited = modalUserEditedText && textVal !== modalAutoTranscript;
