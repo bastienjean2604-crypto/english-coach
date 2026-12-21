@@ -10,7 +10,7 @@
   <link rel="manifest" href="./manifest.json?v=2">
   <meta name="theme-color" content="#0E1117">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
   <meta name="apple-mobile-web-app-title" content="English Coach">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2497,7 +2497,7 @@
       max-width: 424px;
       width: 100%;
       margin: 0 auto;
-      padding: 13px 20px 4px;
+      padding: calc(13px + env(safe-area-inset-top, 0px)) 20px 4px;
       gap: 6px;
     }
     .filters-bar {
