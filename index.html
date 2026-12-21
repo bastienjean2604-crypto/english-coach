@@ -5085,6 +5085,127 @@
       border-radius: 16px !important;
     }
 
+    /* ==================== PRONONCIATION INTERACTIVE ==================== */
+    .pron-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 12px;
+      margin-top: 8px;
+      transition: border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+    .pron-card.is-ok {
+      border-color: rgba(16, 185, 129, 0.58) !important;
+      background: rgba(16, 185, 129, 0.11) !important;
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.18);
+    }
+    .pron-card.is-ko {
+      border-color: rgba(244, 63, 94, 0.58) !important;
+      background: rgba(244, 63, 94, 0.10) !important;
+      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.18);
+    }
+    .pron-word-line {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+    .pron-heard-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(244, 63, 94, 0.14);
+      color: var(--rose);
+      border: 1px solid rgba(244, 63, 94, 0.28);
+    }
+    .pron-target-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.34);
+    }
+    .pron-ipa {
+      font-family: "JetBrains Mono", ui-monospace, monospace;
+      font-size: 12px;
+      color: var(--primary);
+      opacity: 0.92;
+    }
+    .pron-tip {
+      font-size: 12.2px;
+      color: var(--text-muted);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+    .pron-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .btn-pron-rec {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(var(--gold-rgb), 0.42);
+      background: rgba(var(--gold-rgb), 0.14);
+      color: var(--text);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-pron-rec:hover {
+      border-color: var(--primary);
+      background: rgba(var(--gold-rgb), 0.24);
+    }
+    .btn-pron-rec.recording {
+      border-color: var(--rose) !important;
+      background: rgba(244, 63, 94, 0.22) !important;
+      color: #fff !important;
+      animation: pronPulse 1.1s ease-in-out infinite;
+    }
+    @keyframes pronPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(244, 63, 94, 0); }
+    }
+    .pron-status {
+      margin-top: 7px;
+      font-size: 12.2px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 10px;
+      display: none;
+    }
+    .pron-status.show { display: block; }
+    .pron-status.ok {
+      background: rgba(16, 185, 129, 0.16);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.36);
+    }
+    .pron-status.ko {
+      background: rgba(244, 63, 94, 0.15);
+      color: var(--rose);
+      border: 1px solid rgba(244, 63, 94, 0.34);
+    }
+    .pron-status.rec {
+      background: rgba(var(--gold-rgb), 0.14);
+      color: var(--primary);
+      border: 1px solid rgba(var(--gold-rgb), 0.34);
+    }
+
   </style>
 </head>
 <body>
@@ -5591,6 +5712,7 @@
           </div>
           <div class="mode-switch-bar" style="margin-bottom:10px;">
             <button id="btn-err-view-active" type="button" class="mode-switch-btn active">🔥 Actives 10j (<span id="err-active-count">0</span>)</button>
+            <button id="btn-err-view-pron" type="button" class="mode-switch-btn">🗣️ Prononciation (<span id="err-pron-count">0</span>)</button>
             <button id="btn-err-view-archived" type="button" class="mode-switch-btn">✅ Guéries (<span id="err-healed-count">0</span>)</button>
           </div>
           <button id="btn-err-drill-active" type="button" class="btn btn-primary btn-sm" style="width:100%;margin-bottom:10px;">
@@ -5953,6 +6075,11 @@
               <span>🔴 Faute / en trop</span>
               <span>🟡 Correction</span>
             </div>
+          </div>
+
+          <div id="speak-pronunciation-wrap" class="hidden">
+            <div class="prompt-label" style="color:var(--primary);">🗣️ Prononciation à travailler <span style="font-weight:500;opacity:.78;font-size:11px;">(adapté par contexte · non pénalisé)</span></div>
+            <div id="speak-pronunciation-list"></div>
           </div>
 
           <div id="speak-errors-wrap" class="hidden">
@@ -7302,6 +7429,7 @@
         completed: { speak: {}, listen: {}, prepa: {} },
         srs: {},
         errorLog: [],
+        pronunciationLog: [],
         history: {},
         planLog: [],
         levelPerf: createEmptyLevelPerf(),
@@ -7356,6 +7484,7 @@
       completed: { speak: {}, listen: {}, prepa: {} },
       srs: {},
       errorLog: [],
+      pronunciationLog: [],
       history: {},
       planLog: [],
       levelPerf: createEmptyLevelPerf(),
@@ -7641,6 +7770,7 @@
       } : { speak: {}, listen: {}, prepa: {} };
       state.srs = (d.srs && typeof d.srs === "object") ? d.srs : {};
       state.errorLog = Array.isArray(d.errorLog) ? d.errorLog : [];
+      state.pronunciationLog = Array.isArray(d.pronunciationLog) ? d.pronunciationLog : [];
       state.history = pruneHistory(d.history);
       state.planLog = Array.isArray(d.planLog) ? d.planLog.slice(0, 120) : [];
       state.levelPerf = normalizeLevelPerf(d.levelPerf);
@@ -7978,6 +8108,7 @@
         completed: state.completed,
         srs: state.srs,
         errorLog: state.errorLog,
+        pronunciationLog: state.pronunciationLog,
         history: state.history,
         planLog: state.planLog,
         levelPerf: state.levelPerf,
@@ -10869,6 +11000,356 @@ RÈGLE STRICTE DE FUSION :
       if (typeof renderErrorNotebook === "function") renderErrorNotebook();
     }
 
+    // =========================================================================
+    // PRONONCIATION : ADAPTATION CONTEXTUELLE + JOURNAL + TESTEUR MOT PRÉCIS
+    // =========================================================================
+    function normalizePronunciationIssues(rawIssues) {
+      if (!Array.isArray(rawIssues)) return [];
+      const seen = new Set();
+      const out = [];
+      rawIssues.forEach(item => {
+        if (!item || typeof item !== "object") return;
+        const intended = String(item.intended || item.right || item.target || "").trim();
+        const heard = String(item.heard || item.wrong || item.raw || "").trim();
+        const phonetic = String(item.phonetic || item.ipa || "").trim();
+        const tipFr = String(item.tipFr || item.tip || item.why || "").trim();
+        if (!intended || intended.length > 48) return;
+        const key = intended.toLowerCase().replace(/[^a-z0-9'-]/g, "");
+        if (!key || seen.has(key)) return;
+        if (heard && heard.toLowerCase().replace(/[^a-z0-9'-]/g, "") === key && !tipFr) return;
+        seen.add(key);
+        out.push({
+          key,
+          intended,
+          heard: heard || intended,
+          phonetic,
+          tipFr: tipFr || "Articule clairement chaque syllabe et réécoute le modèle audio."
+        });
+      });
+      return out.slice(0, 8);
+    }
+
+    function logPronunciationIssues(issues, contextSentence = "") {
+      const clean = normalizePronunciationIssues(issues);
+      if (!clean.length) return [];
+      if (!Array.isArray(state.pronunciationLog)) state.pronunciationLog = [];
+      const now = new Date().toISOString();
+      const ctx = String(contextSentence || "").trim().slice(0, 220);
+      clean.forEach(p => {
+        const existing = state.pronunciationLog.find(x => x && x.key === p.key);
+        if (existing) {
+          existing.count = (existing.count || 1) + 1;
+          existing.lastAt = now;
+          existing.validated = false;
+          if (p.heard) {
+            existing.heard = p.heard;
+            if (!Array.isArray(existing.heardVariants)) existing.heardVariants = [];
+            if (!existing.heardVariants.includes(p.heard)) existing.heardVariants.unshift(p.heard);
+            existing.heardVariants = existing.heardVariants.slice(0, 5);
+          }
+          if (p.phonetic) existing.phonetic = p.phonetic;
+          if (p.tipFr) existing.tipFr = p.tipFr;
+          if (ctx) existing.exampleEn = ctx;
+        } else {
+          state.pronunciationLog.unshift({
+            key: p.key,
+            intended: p.intended,
+            heard: p.heard,
+            heardVariants: p.heard ? [p.heard] : [],
+            phonetic: p.phonetic,
+            tipFr: p.tipFr,
+            exampleEn: ctx,
+            count: 1,
+            validated: false,
+            validatedAt: "",
+            lastAt: now
+          });
+        }
+      });
+      if (state.pronunciationLog.length > 150) {
+        state.pronunciationLog = state.pronunciationLog.slice(0, 150);
+      }
+      saveState();
+      if (typeof renderErrorNotebook === "function") renderErrorNotebook();
+      return clean;
+    }
+
+    function renderPronCardHtml(p, opts = {}) {
+      const cardId = `pron-card-${esc(opts.scope || "speak")}-${esc(p.key)}`;
+      const isValidated = !!p.validated;
+      const showExample = !!(opts.showExample && p.exampleEn);
+      const countBadge = opts.showCount && (p.count || 1) > 1
+        ? `<span class="badge badge-amber" style="font-size:10.5px;">×${p.count} fois</span>`
+        : "";
+      const valBadge = isValidated
+        ? `<span class="badge badge-emerald" style="font-size:10.5px;">✅ Validé</span>`
+        : "";
+      const heardLabel = (p.heard && p.heard.toLowerCase() !== p.intended.toLowerCase())
+        ? `<span style="font-size:11.5px;color:var(--text-muted);font-weight:600;">Entendu :</span> <span class="pron-heard-chip">« ${esc(p.heard)} »</span> <span style="opacity:.6;">→</span> `
+        : `<span style="font-size:11.5px;color:var(--text-muted);font-weight:600;">À prononcer :</span> `;
+      return `
+        <div id="${cardId}" class="pron-card ${isValidated ? "is-ok" : ""}" data-pron-card="${esc(p.key)}">
+          <div class="pron-word-line">
+            ${heardLabel}
+            <span class="pron-target-chip">${esc(p.intended)}</span>
+            ${p.phonetic ? `<span class="pron-ipa">${esc(p.phonetic)}</span>` : ""}
+            ${countBadge}
+            ${valBadge}
+          </div>
+          ${p.tipFr ? `<div class="pron-tip">💡 ${esc(p.tipFr)}</div>` : ""}
+          ${showExample ? `<div style="font-size:11.5px;color:var(--text-muted);font-style:italic;margin-bottom:8px;">« ${esc(p.exampleEn)} »</div>` : ""}
+          <div class="pron-actions">
+            <button type="button" class="tool-btn" data-pron-listen="${esc(p.intended)}" title="Écouter la bonne prononciation">🔊 Écouter</button>
+            <button type="button" class="btn-pron-rec" data-pron-rec="${esc(p.intended)}" data-pron-key="${esc(p.key)}" data-pron-card-id="${cardId}">
+              🎙️ Redire « ${esc(p.intended)} »
+            </button>
+          </div>
+          <div class="pron-status ${isValidated ? "show ok" : ""}" data-pron-status>
+            ${isValidated ? `✅ Prononciation validée pour « ${esc(p.intended)} » !` : ""}
+          </div>
+        </div>`;
+    }
+
+    function renderSpeakPronunciationIssues(issues) {
+      const wrap = $("speak-pronunciation-wrap");
+      const listEl = $("speak-pronunciation-list");
+      if (!wrap || !listEl) return;
+      const clean = normalizePronunciationIssues(issues);
+      if (!clean.length) {
+        wrap.classList.add("hidden");
+        listEl.innerHTML = "";
+        return;
+      }
+      listEl.innerHTML = clean.map(p => renderPronCardHtml(p, { scope: "speak" })).join("");
+      wrap.classList.remove("hidden");
+    }
+
+    function matchesPronouncedWord(heardText, targetWord) {
+      const norm = s => String(s || "")
+        .toLowerCase()
+        .replace(/[’']/g, "'")
+        .replace(/[^a-z0-9'\s-]/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      const h = norm(heardText);
+      const t = norm(targetWord);
+      if (!h || !t) return false;
+      if (h === t) return true;
+      const escT = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      if (new RegExp(`(^|\\s)${escT}(\\s|$)`, "i").test(h)) return true;
+      const hCompact = h.replace(/['-]/g, "");
+      const tCompact = t.replace(/['-]/g, "");
+      if (hCompact === tCompact) return true;
+      return false;
+    }
+
+    const pronTestRuntime = {
+      active: false,
+      recorder: null,
+      stream: null,
+      chunks: [],
+      autoStopTimer: null,
+      btnEl: null,
+      cardEl: null,
+      targetWord: "",
+      pronKey: ""
+    };
+
+    function stopWordPronCapture() {
+      if (pronTestRuntime.autoStopTimer) {
+        clearTimeout(pronTestRuntime.autoStopTimer);
+        pronTestRuntime.autoStopTimer = null;
+      }
+      try {
+        if (pronTestRuntime.recorder && pronTestRuntime.recorder.state !== "inactive") {
+          pronTestRuntime.recorder.stop();
+        }
+      } catch (_) {}
+      try {
+        if (pronTestRuntime.stream) {
+          pronTestRuntime.stream.getTracks().forEach(t => t.stop());
+        }
+      } catch (_) {}
+      pronTestRuntime.stream = null;
+    }
+
+    async function transcribeSingleWordStrict(audioBlob, targetWord) {
+      if (state.apiKey && audioBlob && audioBlob.size > 100) {
+        const res = await transcribeWithGroq(audioBlob, "en", null, { model: "whisper-large-v3", prompt: "" });
+        return cleanAsrHallucinations(String(res?.text || "").trim(), "en");
+      }
+      if (isGeminiAudioDirectReady() && audioBlob && audioBlob.size > 100) {
+        const sys = "Tu es un phonéticien anglais strict. Transcris LITTÉRALEMENT ce que tu entends sans corriger ni deviner.";
+        const prompt = `Écoute cet audio très court d'un francophone qui essaie de prononcer le mot anglais "${targetWord}".
+Transcris LITTÉRALEMENT le mot anglais que tu entends phonétiquement (sans être complaisant : s'il dit "his" ou "zis" au lieu de "this", écris "his" ; s'il prononce clairement "${targetWord}", écris "${targetWord}").
+Réponds STRICTEMENT en JSON : {"heard":"mot entendu littéralement","accepted":true}`;
+        const res = await callGeminiAudioJson(sys, prompt, [audioBlob]);
+        const heard = String(res?.data?.heard || "").trim();
+        return res?.data?.accepted === true && !heard ? targetWord : heard;
+      }
+      return "";
+    }
+
+    function applyPronTestOutcome(cardEl, btnEl, targetWord, pronKey, heardText) {
+      const statusEl = cardEl ? cardEl.querySelector("[data-pron-status]") : null;
+      const ok = matchesPronouncedWord(heardText, targetWord);
+      if (btnEl) {
+        btnEl.classList.remove("recording");
+        btnEl.disabled = false;
+        btnEl.textContent = ok ? `✅ Refaire « ${targetWord} »` : `🎙️ Réessayer « ${targetWord} »`;
+      }
+      if (cardEl) {
+        cardEl.classList.toggle("is-ok", ok);
+        cardEl.classList.toggle("is-ko", !ok);
+      }
+      if (statusEl) {
+        statusEl.className = `pron-status show ${ok ? "ok" : "ko"}`;
+        if (ok) {
+          statusEl.textContent = `✅ Validé ! Le micro a bien reconnu « ${heardText || targetWord} »`;
+        } else {
+          statusEl.textContent = heardText
+            ? `❌ Pas encore — le micro a entendu « ${heardText} » au lieu de « ${targetWord} ». Réessaie !`
+            : `❌ Aucun son clair détecté pour « ${targetWord} ». Rapproche-toi du micro et réessaie !`;
+        }
+      }
+      if (typeof playFeedbackSfx === "function") {
+        playFeedbackSfx(ok ? "correct" : "wrong");
+      }
+      if (ok && pronKey && Array.isArray(state.pronunciationLog)) {
+        const entry = state.pronunciationLog.find(x => x && x.key === pronKey);
+        if (entry) {
+          entry.validated = true;
+          entry.validatedAt = new Date().toISOString();
+          saveState();
+          if ($("err-pron-count")) {
+            $("err-pron-count").textContent = state.pronunciationLog.filter(x => x && !x.validated).length;
+          }
+        }
+      }
+    }
+
+    async function toggleWordPronTest(btnEl, targetWord, pronKey) {
+      if (!btnEl || !targetWord) return;
+      const cardEl = btnEl.closest(".pron-card");
+      const statusEl = cardEl ? cardEl.querySelector("[data-pron-status]") : null;
+
+      if (pronTestRuntime.active) {
+        const wasSame = pronTestRuntime.btnEl === btnEl;
+        stopWordPronCapture();
+        if (wasSame) return;
+      }
+
+      if (isRecording) {
+        showToast("Arrête d'abord l'enregistrement principal avant de tester un mot.");
+        return;
+      }
+
+      if (!state.apiKey && !isGeminiAudioDirectReady()) {
+        const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) {
+          showToast("Configure une clé Groq ou Gemini pour tester la prononciation.");
+          return;
+        }
+        pronTestRuntime.active = true;
+        pronTestRuntime.btnEl = btnEl;
+        btnEl.classList.add("recording");
+        btnEl.textContent = `⏹️ Prononce « ${targetWord} »...`;
+        if (statusEl) {
+          statusEl.className = "pron-status show rec";
+          statusEl.textContent = `🎙️ Parle maintenant : dis « ${targetWord} » clairement...`;
+        }
+        const sr = new SR();
+        sr.lang = state.accent || "en-US";
+        sr.interimResults = false;
+        sr.maxAlternatives = 2;
+        let gotResult = false;
+        sr.onresult = ev => {
+          gotResult = true;
+          const tr = ev.results?.[0]?.[0]?.transcript || "";
+          pronTestRuntime.active = false;
+          applyPronTestOutcome(cardEl, btnEl, targetWord, pronKey, tr);
+        };
+        sr.onerror = () => {
+          pronTestRuntime.active = false;
+          applyPronTestOutcome(cardEl, btnEl, targetWord, pronKey, "");
+        };
+        sr.onend = () => {
+          if (!gotResult && pronTestRuntime.active) {
+            pronTestRuntime.active = false;
+            applyPronTestOutcome(cardEl, btnEl, targetWord, pronKey, "");
+          }
+        };
+        sr.start();
+        return;
+      }
+
+      try {
+        let stream;
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1 }
+          });
+        } catch (_) {
+          stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        }
+
+        pronTestRuntime.active = true;
+        pronTestRuntime.stream = stream;
+        pronTestRuntime.chunks = [];
+        pronTestRuntime.btnEl = btnEl;
+        pronTestRuntime.cardEl = cardEl;
+        pronTestRuntime.targetWord = targetWord;
+        pronTestRuntime.pronKey = pronKey;
+
+        const rec = new MediaRecorder(stream);
+        pronTestRuntime.recorder = rec;
+        rec.ondataavailable = ev => {
+          if (ev.data && ev.data.size > 0) pronTestRuntime.chunks.push(ev.data);
+        };
+        rec.onstop = async () => {
+          const blob = new Blob(pronTestRuntime.chunks, { type: rec.mimeType || "audio/webm" });
+          pronTestRuntime.active = false;
+          pronTestRuntime.recorder = null;
+          if (btnEl) {
+            btnEl.classList.remove("recording");
+            btnEl.disabled = true;
+            btnEl.textContent = "⏳ Vérification...";
+          }
+          if (statusEl) {
+            statusEl.className = "pron-status show rec";
+            statusEl.textContent = "⏳ Analyse phonétique stricte en cours...";
+          }
+          try {
+            const heard = await transcribeSingleWordStrict(blob, targetWord);
+            applyPronTestOutcome(cardEl, btnEl, targetWord, pronKey, heard);
+          } catch (err) {
+            if (btnEl) {
+              btnEl.disabled = false;
+              btnEl.textContent = `🎙️ Réessayer « ${targetWord} »`;
+            }
+            if (statusEl) {
+              statusEl.className = "pron-status show ko";
+              statusEl.textContent = `⚠️ Erreur d'analyse : ${err?.message || "réessaie"}`;
+            }
+          }
+        };
+
+        rec.start(150);
+        btnEl.classList.add("recording");
+        btnEl.textContent = `⏹️ Stop (dis « ${targetWord} »)`;
+        if (statusEl) {
+          statusEl.className = "pron-status show rec";
+          statusEl.textContent = `🎙️ Prononce « ${targetWord} » maintenant (arrêt auto 3s)...`;
+        }
+        pronTestRuntime.autoStopTimer = setTimeout(() => {
+          if (pronTestRuntime.active) stopWordPronCapture();
+        }, 3200);
+      } catch (err) {
+        pronTestRuntime.active = false;
+        showToast("Micro inaccessible : " + (err?.message || "vérifie les permissions"));
+      }
+    }
+
     function recordLevelAttempt(kind, item, scoreOrOk, extra = null) {
       const lvl = ["A2", "B1", "B2"].includes(item?.level) ? item.level : state.level;
       if (!state.levelPerf || typeof state.levelPerf !== "object") state.levelPerf = createEmptyLevelPerf();
@@ -11038,6 +11519,9 @@ RÈGLE STRICTE DE FUSION :
       const editForm = $(`${mode}-heard-edit-form`);
       if (editWrap) editWrap.classList.add("hidden");
       if (editForm) editForm.classList.add("hidden");
+      if (mode === "speak" && $("speak-pronunciation-wrap")) {
+        $("speak-pronunciation-wrap").classList.add("hidden");
+      }
 
       // Court-circuit 100% immédiat si la réponse tapée/éditée en Parler correspond exactement à la référence ou à la correction proposée !
       const isExactSpeakMatch = (txt, refItem, extraBetter = "") => {
@@ -11139,10 +11623,12 @@ CONSIGNES D'ÉVALUATION :
 2. Ne corrige PAS ses vraies fautes de grammaire dans "heardTranscript" (s'il dit "access to" ou oublie un -s, laisse-le dans "heardTranscript" et corrige-le dans "errors").
 3. Ne mets JAMAIS un synonyme valide, une contraction (don't/do not), une différence UK/US ou une ponctuation dans "errors".
 4. COHÉRENCE DU SCORE : si l'élève a 0 vraie faute grammaticale/de sens ("errors": []) et traduit fidèlement toute la phrase (ou dit exactement la référence), donne IMPÉRATIVEMENT 98 à 100 !
-5. Si un mot est prononcé avec un fort accent français (limite compréhensible), mentionne-le brièvement dans "pronunciationNote" (en français, sinon "").
+5. ADAPTATION CONTEXTUELLE & PRONONCIATION (SOUPLESSE VOCALE) :
+- Si l'élève prononce un mot avec un accent français ou une articulation imprécise qui ressemble phonétiquement à un autre mot sans sens dans la phrase (ex: "his"/"is"/"zis" au lieu de "this", "ze" au lieu de "the", "sink" au lieu de "think", "tree" au lieu de "three", "air" au lieu de "hair", "live" au lieu de "leave", etc.), écris LE BON MOT VOULU par l'élève dans "heardTranscript" en t'appuyant sur le contexte de sa phrase, NE LE PÉNALISE PAS dans "errors" ni dans "score", et ajoute-le dans "pronunciationIssues" avec ce qui a été entendu brut ("heard"), le mot visé ("intended"), sa phonétique IPA ("phonetic") et un conseil court en français ("tipFr").
+- Laisse "pronunciationIssues": [] si tous les mots sont bien prononcés.
 6. Dans "correctedUser", réécris LA PHRASE EXACTE DE L'ÉLÈVE en corrigeant UNIQUEMENT ses vraies fautes (garde ses mots et synonymes valides). Mets la tournure la plus idiomatique dans "better".
 Réponds STRICTEMENT en JSON :
-{"heardTranscript":"ce que l'élève a réellement dit (version finale reprise, ZÉRO mot inventé)","correctedUser":"phrase de l'élève avec uniquement ses vraies fautes corrigées","pronunciationNote":"","score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle (ou garde celle de l'élève si parfaite)","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
+{"heardTranscript":"ce que l'élève a voulu dire en adaptant par contexte les seuls glissements de prononciation, ZÉRO mot inventé","correctedUser":"phrase de l'élève avec uniquement ses vraies fautes corrigées","pronunciationNote":"","pronunciationIssues":[{"heard":"mot entendu brut (ex: his)","intended":"mot anglais visé (ex: this)","phonetic":"/ðɪs/","tipFr":"conseil court en français"}],"score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle (ou garde celle de l'élève si parfaite)","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
                 : `ÉCOUTE DIRECTEMENT L'AUDIO CI-JOINT de l'élève qui résume à l'oral en français ce qu'il a compris d'un audio anglais.
 Niveau : ${item.level}.
 Texte exact de l'audio anglais : "${item.en}"
@@ -11199,14 +11685,19 @@ RÈGLE ANTI-HALLUCINATION STRICTE : transcris dans "heardTranscript" UNIQUEMENT 
               loadTxt.textContent = mode === "listen"
                 ? `2/2 Évaluation de compréhension (${state.groqModel})...`
                 : `2/2 Analyse grammaticale (${state.groqModel})...`;
+              const rawBeforeAdapt = finalAnswerText;
               const dualBlock = buildDualAsrFusionBlock(asrRes);
               const userPrompt = mode === "speak"
                 ? `Niveau : ${item.level}.
 Phrase française à traduire : "${item.fr}"
 Exemple de référence anglaise : "${item.en}"
-Réponse de l'élève (anglais) : "${finalAnswerText}"${dualBlock}
-Évalue la justesse réelle (grammaire, temps, sens) sans exiger le mot-à-mot avec l'exemple et SANS jamais mettre un synonyme valide, contraction (don't/do not), répétition orale, hésitation ou ponctuation dans "errors". Si la traduction est fidèle et sans vraie faute ("errors": []), donne IMPÉRATIVEMENT 98 à 100 ! Dans "correctedUser", garde la phrase exacte de l'élève en ne corrigeant QUE ses vraies fautes. Réponds STRICTEMENT en JSON :
-{"resolvedTranscript":"texte final retenu (garde celui de l'élève sauf fusion Double Oreille, ZÉRO mot inventé)","correctedUser":"phrase de l'élève avec uniquement ses vraies fautes corrigées","score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle (ou garde celle de l'élève si parfaite)","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
+Réponse de l'élève (anglais, transcription brute du micro) : "${finalAnswerText}"${dualBlock}
+RÈGLE DE SOUPLESSE VOCALE & ADAPTATION CONTEXTUELLE (TRÈS IMPORTANT) :
+- La transcription micro d'un francophone confond souvent des mots phonétiquement proches qui n'ont aucun sens dans la phrase (ex: "his"/"is"/"zis" au lieu de "this", "ze" au lieu de "the", "sink" au lieu de "think", "tree" au lieu de "three", "air" au lieu de "hair", "heat" au lieu de "eat", "live" au lieu de "leave", "hotels" au lieu de "voters", "word" au lieu de "world").
+- Analyse TOUTE la phrase et le contexte : si un mot brut est clairement une erreur de prononciation / captation micro pour un mot anglais phonétiquement proche qui rend la phrase cohérente, ADAPTE-le dans "resolvedTranscript" (mets le bon mot voulu), NE LE COMPTE PAS comme une faute dans "errors" ni dans "score", et répertorie-le dans "pronunciationIssues" (avec "heard", "intended", "phonetic" en IPA, et "tipFr" en français).
+- En revanche, ne corrige JAMAIS une vraie faute de grammaire/conjugaison/temps dans "resolvedTranscript" (oubli du -s, mauvais temps, "access to", etc. restent dans "errors").
+- Si la traduction est fidèle et sans vraie faute ("errors": []), donne IMPÉRATIVEMENT 98 à 100 ! Dans "correctedUser", garde la phrase adaptée de l'élève en ne corrigeant QUE ses vraies fautes. Réponds STRICTEMENT en JSON :
+{"resolvedTranscript":"texte final adapté par contexte (corrige uniquement les mots mal captés/mal prononcés, ZÉRO mot inventé)","correctedUser":"phrase de l'élève avec uniquement ses vraies fautes corrigées","pronunciationIssues":[{"heard":"mot brut entendu (ex: his)","intended":"mot anglais voulu (ex: this)","phonetic":"/ðɪs/","tipFr":"conseil court en français"}],"score":0,"verdict":"court en français","better":"meilleure phrase EN naturelle (ou garde celle de l'élève si parfaite)","alternatives":["alt EN 1"],"errors":[{"wrong":"vraie erreur","right":"correction","why":"explication courte en français"}],"grammar":{"title":"règle courte","rule":"explication courte en français"}}`
                 : `Niveau : ${item.level}.
 Texte exact de l'audio anglais : "${item.en}"
 Résumé / sens français de référence : "${item.fr}"
@@ -11219,9 +11710,18 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
               data = groqRes.data;
               ms = groqRes.ms;
 
-              if (asrRes && asrRes.hasDisagreement && typeof data.resolvedTranscript === "string" && data.resolvedTranscript.trim().length >= 3) {
+              if (typeof data.resolvedTranscript === "string" && data.resolvedTranscript.trim().length >= 2) {
                 const resolvedClean = cleanAsrHallucinations(data.resolvedTranscript.trim(), mode === "speak" ? "en" : "fr");
-                if (resolvedClean) finalAnswerText = resolvedClean;
+                const rawWords = rawBeforeAdapt.split(/\s+/).filter(Boolean).length;
+                const resWords = resolvedClean.split(/\s+/).filter(Boolean).length;
+                const lengthSane = !rawWords || (resWords >= Math.max(1, Math.floor(rawWords * 0.45)) && resWords <= Math.max(rawWords + 4, Math.ceil(rawWords * 1.65)));
+                const shouldAdapt = (mode === "speak" && clipInputs.length > 0 && lengthSane) || (asrRes && asrRes.hasDisagreement && lengthSane);
+                if (resolvedClean && shouldAdapt) {
+                  finalAnswerText = resolvedClean;
+                  if (normalizeStrictEnglishCompare(rawBeforeAdapt) !== normalizeStrictEnglishCompare(resolvedClean)) {
+                    data._rawHeardBeforeAdapt = rawBeforeAdapt;
+                  }
+                }
               }
             }
           }
@@ -11229,7 +11729,19 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
           totalMs += ms;
           loadEl.classList.add("hidden");
 
+          const pronIssues = mode === "speak" ? normalizePronunciationIssues(data.pronunciationIssues) : [];
           let cleanErrors = sanitizeGrammarErrors(data.errors, { isOral: mode === "speak" });
+          if (pronIssues.length && cleanErrors.length) {
+            const pronPairs = new Set(pronIssues.map(p => `${p.heard.toLowerCase()}__${p.intended.toLowerCase()}`));
+            const pronTargets = new Set(pronIssues.map(p => p.intended.toLowerCase()));
+            cleanErrors = cleanErrors.filter(e => {
+              const w = String(e?.wrong || "").trim().toLowerCase();
+              const r = String(e?.right || "").trim().toLowerCase();
+              if (pronPairs.has(`${w}__${r}`)) return false;
+              if (pronTargets.has(r) && w && pronIssues.some(p => p.heard.toLowerCase() === w)) return false;
+              return true;
+            });
+          }
           data.errors = cleanErrors;
           const pronNote = String(data.pronunciationNote || "").trim();
 
@@ -11272,7 +11784,12 @@ Indique à combien de pourcent ("score") l'élève a compris l'audio en te basan
 
           $(`${mode}-banner`).className = `result-banner ${th.banner}`;
           $(`${mode}-verdict`).textContent = data.verdict || th.verdict;
-          $(`${mode}-substatus`).textContent = `Entendu : "${finalAnswerText}"${pronNote ? ` · 🗣️ ${pronNote}` : ""}`;
+          const rawAdaptedSuffix = data._rawHeardBeforeAdapt ? ` (adapté depuis : "${data._rawHeardBeforeAdapt}")` : "";
+          $(`${mode}-substatus`).textContent = `Entendu : "${finalAnswerText}"${rawAdaptedSuffix}${pronNote ? ` · 🗣️ ${pronNote}` : ""}`;
+          if (mode === "speak") {
+            renderSpeakPronunciationIssues(pronIssues);
+            if (pronIssues.length) logPronunciationIssues(pronIssues, finalAnswerText);
+          }
           $(`${mode}-latency`).textContent = `⚡ ${totalMs} ms`;
           $(`${mode}-score`).textContent = `${score}%`;
           $(`${mode}-score`).className = `score-circle ${th.bg}`;
@@ -11893,6 +12410,7 @@ Retourne l'objet JSON :
   "repairedCheck": ${isRepairRound ? '"Bilan précis en français des fautes corrigées vs restantes"' : '""'},
   "goodPoints": ["point fort 1", "expression 2"],
   "badWords": [{"wrong":"...","right":"...","why":"..."}],
+  "pronunciationIssues": [{"heard":"mot entendu brut mal prononcé (si applicable)","intended":"mot anglais visé","phonetic":"/IPA/","tipFr":"conseil court en français"}],
   "examinerReaction": "Réaction naturelle du colleur sur la réponse...",
   "hookFeedback": ${prevHookGoal && !isRepairRound ? '"Explication directe : ce que le colleur voulait te faire dire et si tu as bien saisi la perche"' : '""'},
   "missedAngles": ["Angle / exemple non abordé 1 qui aurait enrichi la réponse", "Angle / nuance non abordé 2"],
@@ -11943,6 +12461,7 @@ Retourne l'objet JSON :
   "repairedCheck": ${isRepairRound ? '"Bilan précis en français des fautes corrigées vs restantes"' : '""'},
   "goodPoints": ["point fort 1", "expression 2"],
   "badWords": [{"wrong":"...","right":"...","why":"..."}],
+  "pronunciationIssues": [{"heard":"mot entendu brut mal prononcé (si applicable)","intended":"mot anglais visé","phonetic":"/IPA/","tipFr":"conseil court en français"}],
   "examinerReaction": "Réaction naturelle du colleur sur la réponse...",
   "hookFeedback": ${prevHookGoal && !isRepairRound ? '"Explication directe : ce que le colleur voulait te faire dire et si tu as bien saisi la perche"' : '""'},
   "missedAngles": ["Angle / exemple non abordé 1 qui aurait enrichi la réponse", "Angle / nuance non abordé 2"],
@@ -11964,6 +12483,10 @@ Retourne l'objet JSON :
         state.pendingPrepaDraft = "";
         loadEl.classList.add("hidden");
         data.badWords = sanitizeGrammarErrors(data.badWords, { isOral: true });
+        const prepaPronIssues = normalizePronunciationIssues(data.pronunciationIssues);
+        if (prepaPronIssues.length) {
+          logPronunciationIssues(prepaPronIssues, finalAnswerText);
+        }
 
         const scoreRound = typeof data.scoreRound === "number" ? Math.max(0, Math.min(100, Math.round(data.scoreRound))) : 55;
         if (typeof playFeedbackSfx === "function") {
@@ -13758,11 +14281,31 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         .sort((a, b) => (b.count || 1) - (a.count || 1) || (b.lastAt || "").localeCompare(a.lastAt || ""));
       const healedList = all.filter(err => isErrorArchived(err, nowMs))
         .sort((a, b) => (b.lastAt || "").localeCompare(a.lastAt || ""));
+      const pronAll = Array.isArray(state.pronunciationLog) ? state.pronunciationLog : [];
+      const pronToFixCount = pronAll.filter(p => p && !p.validated).length;
 
       if ($("err-active-count")) $("err-active-count").textContent = activeList.length;
+      if ($("err-pron-count")) $("err-pron-count").textContent = pronToFixCount;
       if ($("err-healed-count")) $("err-healed-count").textContent = healedList.length;
       if ($("btn-err-view-active")) $("btn-err-view-active").classList.toggle("active", errorNotebookView === "active");
+      if ($("btn-err-view-pron")) $("btn-err-view-pron").classList.toggle("active", errorNotebookView === "pronunciation");
       if ($("btn-err-view-archived")) $("btn-err-view-archived").classList.toggle("active", errorNotebookView === "archived");
+
+      if (errorNotebookView === "pronunciation") {
+        const sortedPron = [...pronAll].sort((a, b) => Number(!!a.validated) - Number(!!b.validated) || (b.count || 1) - (a.count || 1) || (b.lastAt || "").localeCompare(a.lastAt || ""));
+        if (!sortedPron.length) {
+          container.innerHTML = `<div style="text-align:center;padding:24px 12px;color:var(--text-muted);font-size:13px;">
+            🗣️ Aucun mot de prononciation à corriger pour le moment.<br>Dès que le micro détectera un mot mal prononcé (ex. « his » au lieu de « this »), il apparaîtra ici avec son guide et un test vocal mot par mot !
+          </div>`;
+          return;
+        }
+        container.innerHTML = sortedPron.map(p => renderPronCardHtml(p, {
+          scope: "nb",
+          showExample: true,
+          showCount: true
+        })).join("");
+        return;
+      }
 
       const list = errorNotebookView === "archived" ? healedList : activeList;
       if (!list.length) {
@@ -17332,6 +17875,7 @@ Retourne STRICTEMENT ce JSON :
         essayLog: (state.essayLog || []).slice(0, 50),
         completed: state.completed,
         errorLog: (state.errorLog || []).slice(0, 200),
+        pronunciationLog: (state.pronunciationLog || []).slice(0, 150),
         reviews: state.reviews,
         srs: state.srs,
         ttsDeepgramKeys: state.ttsDeepgramKeys || [],
@@ -17731,6 +18275,33 @@ Retourne STRICTEMENT ce JSON :
           }
         });
         state.errorLog = Array.from(map.values()).sort((a, b) => (b.lastAt || "").localeCompare(a.lastAt || "")).slice(0, 200);
+      }
+
+      if (Array.isArray(remote.pronunciationLog)) {
+        const pMap = new Map((state.pronunciationLog || []).map(x => [x.key, x]));
+        remote.pronunciationLog.forEach(rp => {
+          if (!rp || !rp.key) return;
+          const lp = pMap.get(rp.key);
+          if (!lp) {
+            pMap.set(rp.key, rp);
+            changed = true;
+          } else {
+            const mc = Math.max(lp.count || 1, rp.count || 1);
+            const useRemote = (rp.lastAt || "") > (lp.lastAt || "");
+            const latestVal = (rp.validatedAt || "") > (lp.validatedAt || "") ? !!rp.validated : !!lp.validated;
+            if (mc !== lp.count || useRemote || latestVal !== !!lp.validated) {
+              pMap.set(rp.key, {
+                ...lp,
+                ...(useRemote ? rp : {}),
+                count: mc,
+                validated: latestVal,
+                validatedAt: (rp.validatedAt || "") > (lp.validatedAt || "") ? rp.validatedAt : lp.validatedAt
+              });
+              changed = true;
+            }
+          }
+        });
+        state.pronunciationLog = Array.from(pMap.values()).sort((a, b) => (b.lastAt || "").localeCompare(a.lastAt || "")).slice(0, 150);
       }
 
       if (remote.reviews && typeof remote.reviews === "object") {
@@ -20123,20 +20694,49 @@ ${errs}`;
       });
       window.addEventListener("resize", () => { if (state.tab === "feed") fitFeedHeight(); });
 
-      // Carnet d'erreurs (10 jours glissants + archive guéries)
+      // Carnet d'erreurs (10 jours glissants + prononciation + archive guéries)
       $("btn-err-view-active").addEventListener("click", () => {
         errorNotebookView = "active";
         renderErrorNotebook();
       });
+      if ($("btn-err-view-pron")) {
+        $("btn-err-view-pron").addEventListener("click", () => {
+          errorNotebookView = "pronunciation";
+          renderErrorNotebook();
+        });
+      }
       $("btn-err-view-archived").addEventListener("click", () => {
         errorNotebookView = "archived";
         renderErrorNotebook();
       });
       $("btn-clear-errors").addEventListener("click", () => {
+        if (errorNotebookView === "pronunciation") {
+          state.pronunciationLog = [];
+          saveState();
+          renderErrorNotebook();
+          showToast("Liste de prononciation vidée.");
+          return;
+        }
         state.errorLog = [];
         saveState();
         renderErrorNotebook();
         showToast("Carnet d'erreurs vidé.");
+      });
+
+      // Délégation globale pour les cartes de prononciation (Parler + Carnet d'erreurs)
+      document.addEventListener("click", e => {
+        const listenBtn = e.target.closest("[data-pron-listen]");
+        if (listenBtn) {
+          e.stopPropagation();
+          const w = listenBtn.dataset.pronListen;
+          if (w) speakEnglish(w, 0.85);
+          return;
+        }
+        const recBtn = e.target.closest("[data-pron-rec]");
+        if (recBtn) {
+          e.stopPropagation();
+          toggleWordPronTest(recBtn, recBtn.dataset.pronRec, recBtn.dataset.pronKey);
+        }
       });
       $("error-notebook-list").addEventListener("click", e => {
         const archBtn = e.target.closest("[data-archive-err]");
@@ -21934,6 +22534,7 @@ ${errs}`;
         state.completed = { speak: {}, listen: {}, prepa: {} };
         state.srs = {};
         state.errorLog = [];
+        state.pronunciationLog = [];
         state.history = {};
         state.kholleLog = [];
         state.essayLog = [];
