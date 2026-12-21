@@ -10917,7 +10917,9 @@ RÈGLE STRICTE DE FUSION :
       const isReviewFlow = (mode === "speak" ? state.speakMode : state.listenMode) === "review";
       const passThreshold = mode === "listen" ? 51 : 80;
       if (typeof syncInstrument3DTargets === "function") syncInstrument3DTargets();
-      if (typeof playInstrumentTone === "function") {
+      if (typeof playFeedbackSfx === "function") {
+        playFeedbackSfx(score >= 95 ? "perfect" : (score >= passThreshold ? "correct" : "wrong"));
+      } else if (typeof playInstrumentTone === "function") {
         playInstrumentTone(score >= passThreshold ? [523.25, 659.25, 783.99] : [392.00, 466.16], 0.18);
       }
       recordLevelAttempt(mode, item, score, { isReview: isReviewFlow });
@@ -11964,6 +11966,9 @@ Retourne l'objet JSON :
         data.badWords = sanitizeGrammarErrors(data.badWords, { isOral: true });
 
         const scoreRound = typeof data.scoreRound === "number" ? Math.max(0, Math.min(100, Math.round(data.scoreRound))) : 55;
+        if (typeof playFeedbackSfx === "function") {
+          playFeedbackSfx(scoreRound >= 85 ? "perfect" : (scoreRound >= 60 ? "correct" : "wrong"));
+        }
         const detLvlRaw = String(data.detectedLevel || "").trim().toUpperCase();
         const detectedLevel = ["A2", "B1", "B2", "C1"].includes(detLvlRaw) ? detLvlRaw : hintLevel;
         session.detectedLevel = detectedLevel;
@@ -12548,6 +12553,9 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
       }
       if (typeof recordGuidedProgress === "function") recordGuidedProgress("srs");
       awardXP(days >= 3 ? 12 : 6);
+      if (typeof playFeedbackSfx === "function") {
+        playFeedbackSfx(days === 0 ? "wrong" : "correct");
+      }
       saveState();
       currentSrsCard = null;
       renderSrsCard(true);
@@ -12825,6 +12833,10 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
         }
       }
 
+      if (typeof playFeedbackSfx === "function") {
+        playFeedbackSfx(isOk ? (healedPersonalMsg.includes("🏆") ? "perfect" : "correct") : "wrong");
+      }
+
       if (!isOk) {
         const dDate = todayISO();
         if (!state.history) state.history = {};
@@ -12907,40 +12919,13 @@ Retourne STRICTEMENT un objet JSON avec la clé "items" :
 
     function playFeedSfx(type, combo = 0) {
       if (!state.feedStats || state.feedStats.sfxEnabled === false) return;
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        if (!feedRuntime.audioCtx) feedRuntime.audioCtx = new Ctx();
-        const ctx = feedRuntime.audioCtx;
-        if (ctx.state === "suspended") ctx.resume().catch(() => {});
-
-        const playTone = (freq, dur, delay = 0, vol = 0.08, wave = "triangle") => {
-          const t0 = ctx.currentTime + delay;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = wave;
-          osc.frequency.setValueAtTime(freq, t0);
-          gain.gain.setValueAtTime(0.001, t0);
-          gain.gain.exponentialRampToValueAtTime(vol, t0 + 0.015);
-          gain.gain.exponentialRampToValueAtTime(0.001, t0 + dur);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(t0);
-          osc.stop(t0 + dur + 0.02);
-        };
-
+      if (typeof playFeedbackSfx === "function") {
         if (type === "ok") {
-          const base = 440 * Math.pow(1.055, Math.min(combo, 12));
-          playTone(base, 0.14, 0, 0.08, "triangle");
-          playTone(base * 1.25, 0.18, 0.07, 0.08, "triangle");
-          if (combo > 0 && combo % 5 === 0) {
-            playTone(base * 1.5, 0.24, 0.14, 0.09, "sine");
-          }
+          playFeedbackSfx(combo > 0 && combo % 5 === 0 ? "perfect" : "correct", combo);
         } else {
-          playTone(170, 0.15, 0, 0.07, "sine");
-          playTone(135, 0.18, 0.09, 0.06, "sine");
+          playFeedbackSfx("wrong", 0);
         }
-      } catch (e) {}
+      }
     }
 
     function showFeedXpPop(xp, mult, isBoss = false) {
@@ -14297,6 +14282,9 @@ Retourne STRICTEMENT ce JSON :
           loadEl.classList.add("hidden");
 
           const grade = typeof data.grade20 === "number" ? Math.max(4, Math.min(20, Math.round(data.grade20))) : 14;
+          if (typeof playFeedbackSfx === "function") {
+            playFeedbackSfx(grade >= 16 ? "perfect" : (grade >= 11 ? "correct" : "wrong"));
+          }
           const pct = Math.round((grade / 20) * 100);
           const th = scoreTheme(pct);
           $("essay-banner").className = `result-banner ${th.banner}`;
@@ -19370,6 +19358,58 @@ ${errs}`;
           osc.start(now + idx * 0.038);
           osc.stop(now + idx * 0.038 + dur + 0.02);
         });
+      } catch (_) {}
+    }
+
+    function playFeedbackSfx(kind = "correct", combo = 0) {
+      if (!instrumentRuntime.sfxEnabled || isRecording) return;
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!instrumentRuntime.audioCtx && Ctx) instrumentRuntime.audioCtx = new Ctx();
+        const ctx = instrumentRuntime.audioCtx;
+        if (!ctx) return;
+        if (ctx.state === "suspended") ctx.resume().catch(() => {});
+        const now = ctx.currentTime;
+
+        const playNote = (freq, dur, delay = 0, vol = 0.16, wave = "sine") => {
+          const t0 = now + delay;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, t0);
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.exponentialRampToValueAtTime(vol, t0 + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          osc.connect(g);
+          g.connect(ctx.destination);
+          osc.start(t0);
+          osc.stop(t0 + dur + 0.025);
+        };
+
+        if (kind === "wrong") {
+          // Son doux et net d'erreur (double note descendante grave)
+          playNote(280, 0.14, 0, 0.14, "triangle");
+          playNote(140, 0.14, 0, 0.08, "sine");
+          playNote(205, 0.23, 0.095, 0.14, "triangle");
+          playNote(102.5, 0.23, 0.095, 0.08, "sine");
+          return;
+        }
+
+        const lift = combo > 1 ? Math.pow(1.035, Math.min(combo - 1, 8)) : 1;
+        if (kind === "perfect") {
+          // Carillon cristallin 3 temps (100% / faute guérie / combo)
+          playNote(880 * lift, 0.16, 0, 0.15, "sine");
+          playNote(1108.73 * lift, 0.18, 0.065, 0.15, "sine");
+          playNote(1318.51 * lift, 0.28, 0.13, 0.17, "sine");
+          playNote(2637.02 * lift, 0.16, 0.13, 0.04, "sine");
+          return;
+        }
+
+        // "Ding !" clair et agréable (bonne réponse)
+        playNote(880 * lift, 0.16, 0, 0.15, "sine");
+        playNote(1760 * lift, 0.10, 0, 0.04, "sine");
+        playNote(1318.51 * lift, 0.27, 0.065, 0.17, "sine");
+        playNote(2637.02 * lift, 0.14, 0.065, 0.04, "sine");
       } catch (_) {}
     }
 
